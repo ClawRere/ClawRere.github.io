@@ -398,167 +398,274 @@ const BiomeDecoration: React.FC<{ biome: BiomeKind }> = ({ biome }) => {
   );
 };
 
-// Faithful /effects/image_animation/ 3D Cubic-Bezier Triangle-Mesh Disintegration
+let __imgAnimLibPromise: Promise<void> | null = null;
+function loadImageAnimationLibs(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.reject();
+  const w = window as any;
+  if (w.THREE && w.THREE.BAS && w.TweenMax) return Promise.resolve();
+  if (__imgAnimLibPromise) return __imgAnimLibPromise;
+
+  const loadScript = (src: string) =>
+    new Promise<void>((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Failed ${src}`));
+      document.head.appendChild(s);
+    });
+
+  __imgAnimLibPromise = loadScript('/effects/image_animation/js/three.min.js')
+    .then(() => loadScript('/effects/image_animation/js/TweenMax.min.js'))
+    .then(() => loadScript('/effects/image_animation/js/bas.js'));
+  return __imgAnimLibPromise;
+}
+
+// Exact /effects/image_animation/ WebGL THREE.BAS + TweenMax 3D Triangle-Mesh Disintegration
 const BurnCanvas: React.FC<{ msg: CommentItem }> = ({ msg }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const host = hostRef.current;
+    if (!host) return;
+    let disposed = false;
+    let raf = 0;
+    let renderer: any = null;
+    let tween: any = null;
 
-    const padX = 56;
-    const padY = 64;
-    const w = Math.max(320, (canvas.offsetWidth || 640) - padX * 2);
-    const h = Math.max(160, (canvas.offsetHeight || 220) - padY * 2);
-    canvas.width = w + padX * 2;
-    canvas.height = h + padY * 2;
+    const cw = host.offsetWidth || 680;
+    const ch = host.offsetHeight || 280;
 
-    // 1. Render offscreen card snapshot so triangles carry the real card texture
+    // Build crisp card texture matching the real message card
     const snap = document.createElement('canvas');
-    snap.width = w;
-    snap.height = h;
+    snap.width = 640;
+    snap.height = 240;
     const sctx = snap.getContext('2d');
     if (sctx) {
       const isDark = document.documentElement.classList.contains('dark');
       sctx.fillStyle = isDark ? '#18181b' : '#ffffff';
-      sctx.strokeStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(217,119,87,0.35)';
-      sctx.lineWidth = 2;
+      sctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(217,119,87,0.40)';
+      sctx.lineWidth = 3;
       sctx.beginPath();
-      sctx.roundRect(1, 1, w - 2, h - 2, 16);
+      sctx.roundRect(2, 2, 636, 236, 20);
       sctx.fill();
       sctx.stroke();
 
-      // Avatar + Name
-      sctx.fillStyle = 'rgba(217,119,87,0.22)';
+      sctx.fillStyle = 'rgba(217,119,87,0.25)';
       sctx.beginPath();
-      sctx.arc(36, 36, 14, 0, Math.PI * 2);
+      sctx.arc(46, 46, 18, 0, Math.PI * 2);
       sctx.fill();
       sctx.fillStyle = isDark ? '#faf8f5' : '#1f2430';
-      sctx.font = 'bold 14px system-ui, sans-serif';
-      sctx.fillText(msg.name || '访客', 58, 41);
+      sctx.font = 'bold 20px system-ui, sans-serif';
+      sctx.fillText(msg.name || '访客', 74, 53);
 
-      // Message text lines
       sctx.fillStyle = isDark ? '#e4e0d8' : '#3d4452';
-      sctx.font = '14px system-ui, sans-serif';
+      sctx.font = '18px system-ui, sans-serif';
       const text = msg.content || '';
-      const maxChars = Math.max(18, Math.floor((w - 56) / 14));
-      for (let line = 0; line < 3; line++) {
+      const maxChars = 28;
+      for (let line = 0; line < 4; line++) {
         const slice = text.slice(line * maxChars, (line + 1) * maxChars);
         if (!slice) break;
-        sctx.fillText(slice, 26, 76 + line * 22);
+        sctx.fillText(slice, 32, 98 + line * 30);
       }
     }
 
-    // 2. High-density plane triangulation matching /effects/image_animation/
-    const cols = 42;
-    const rows = 16;
-    const cw = w / cols;
-    const ch = h / rows;
+    loadImageAnimationLibs()
+      .then(() => {
+        if (disposed || !host) return;
+        const THREE = (window as any).THREE;
+        const TweenMax = (window as any).TweenMax;
+        const Power0 = (window as any).Power0;
+        if (!THREE || !THREE.BAS || !TweenMax) return;
 
-    interface TriShard {
-      pts: [number, number, number, number, number, number];
-      cx: number;
-      cy: number;
-      delay: number;
-      dur: number;
-      c0x: number;
-      c0y: number;
-      c0z: number;
-      c1x: number;
-      c1y: number;
-      c1z: number;
-    }
+        const fov = 60;
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setClearColor(0x000000, 0);
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        renderer.setSize(cw, ch);
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+        host.innerHTML = '';
+        host.appendChild(renderer.domElement);
 
-    const shards: TriShard[] = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x0 = c * cw, y0 = r * ch, x1 = x0 + cw, y1 = y0 + ch;
-        const tris: Array<[number, number, number, number, number, number]> = [
-          [x0, y0, x1, y0, x0, y1],
-          [x1, y0, x1, y1, x0, y1],
-        ];
-        for (const pts of tris) {
-          const cx = (pts[0] + pts[2] + pts[4]) / 3;
-          const cy = (pts[1] + pts[3] + pts[5]) / 3;
-          const delayX = (cx / w) * 0.62;
-          const delayY = (1 - Math.abs(cy - h * 0.5) / (h * 0.5)) * 0.14;
-          const dur = 0.65 + Math.random() * 0.35;
-          const delay = delayX + delayY + Math.random() * 0.11 * dur;
-          const signY = cy < h * 0.5 ? -1 : 1;
-          shards.push({
-            pts,
-            cx,
-            cy,
-            delay,
-            dur,
-            c0x: cx + (0.1 + Math.random() * 0.22) * 140,
-            c0y: cy + signY * (0.1 + Math.random() * 0.22) * 110,
-            c0z: (Math.random() - 0.5) * 45,
-            c1x: cx + (0.3 + Math.random() * 0.3) * 140,
-            c1y: cy - signY * (0.3 + Math.random() * 0.3) * 110,
-            c1z: (Math.random() - 0.5) * 45,
-          });
+        const camera = new THREE.PerspectiveCamera(fov, cw / ch, 1, 10000);
+        camera.position.set(0, 0, 90);
+        const scene = new THREE.Scene();
+
+        // Exact plane dimensions & face count matching /effects/image_animation/js/script.js
+        const width = 100;
+        const height = 40;
+        const plane = new THREE.PlaneGeometry(width, height, width * 2, height * 2);
+        THREE.BAS.Utils.separateFaces(plane);
+
+        const geometry = new THREE.BAS.ModelBufferGeometry(plane);
+        geometry.bufferPositions = function () {
+          const positionBuffer = this.createAttribute('position', 3).array;
+          for (let i = 0; i < this.faceCount; i++) {
+            const face = this.modelGeometry.faces[i];
+            const centroid = THREE.BAS.Utils.computeCentroid(this.modelGeometry, face);
+            const a = this.modelGeometry.vertices[face.a];
+            const b = this.modelGeometry.vertices[face.b];
+            const c = this.modelGeometry.vertices[face.c];
+            positionBuffer[face.a * 3] = a.x - centroid.x;
+            positionBuffer[face.a * 3 + 1] = a.y - centroid.y;
+            positionBuffer[face.a * 3 + 2] = a.z - centroid.z;
+            positionBuffer[face.b * 3] = b.x - centroid.x;
+            positionBuffer[face.b * 3 + 1] = b.y - centroid.y;
+            positionBuffer[face.b * 3 + 2] = b.z - centroid.z;
+            positionBuffer[face.c * 3] = c.x - centroid.x;
+            positionBuffer[face.c * 3 + 1] = c.y - centroid.y;
+            positionBuffer[face.c * 3 + 2] = c.z - centroid.z;
+          }
+        };
+        geometry.bufferPositions();
+        geometry.bufferUVs();
+
+        const aAnimation = geometry.createAttribute('aAnimation', 2);
+        const aStartPosition = geometry.createAttribute('aStartPosition', 3);
+        const aControl0 = geometry.createAttribute('aControl0', 3);
+        const aControl1 = geometry.createAttribute('aControl1', 3);
+        const aEndPosition = geometry.createAttribute('aEndPosition', 3);
+
+        const minDuration = 0.8;
+        const maxDuration = 1.2;
+        const maxDelayX = 0.9;
+        const maxDelayY = 0.125;
+        const stretch = 0.11;
+        const totalDuration = maxDuration + maxDelayX + maxDelayY + stretch;
+
+        const startPosition = new THREE.Vector3();
+        const control0 = new THREE.Vector3();
+        const control1 = new THREE.Vector3();
+        const endPosition = new THREE.Vector3();
+        const tempPoint = new THREE.Vector3();
+
+        const getControlPoint0 = (centroid: any) => {
+          const signY = Math.sign(centroid.y);
+          tempPoint.x = THREE.Math.randFloat(0.1, 0.3) * 50;
+          tempPoint.y = signY * THREE.Math.randFloat(0.1, 0.3) * 70;
+          tempPoint.z = THREE.Math.randFloatSpread(20);
+          return tempPoint;
+        };
+        const getControlPoint1 = (centroid: any) => {
+          const signY = Math.sign(centroid.y);
+          tempPoint.x = THREE.Math.randFloat(0.3, 0.6) * 50;
+          tempPoint.y = -signY * THREE.Math.randFloat(0.3, 0.6) * 70;
+          tempPoint.z = THREE.Math.randFloatSpread(20);
+          return tempPoint;
+        };
+
+        for (let i = 0, i2 = 0, i3 = 0; i < geometry.faceCount; i++, i2 += 6, i3 += 9) {
+          const face = plane.faces[i];
+          const centroid = THREE.BAS.Utils.computeCentroid(plane, face);
+          const duration = THREE.Math.randFloat(minDuration, maxDuration);
+          const delayX = THREE.Math.mapLinear(centroid.x, -width * 0.5, width * 0.5, 0.0, maxDelayX);
+          const delayY = THREE.Math.mapLinear(Math.abs(centroid.y), 0, height * 0.5, maxDelayY, 0.0);
+
+          for (let v = 0; v < 6; v += 2) {
+            aAnimation.array[i2 + v] = delayX + delayY + Math.random() * stretch * duration;
+            aAnimation.array[i2 + v + 1] = duration;
+          }
+
+          endPosition.copy(centroid);
+          startPosition.copy(centroid);
+          control0.copy(centroid).add(getControlPoint0(centroid));
+          control1.copy(centroid).add(getControlPoint1(centroid));
+
+          for (let v = 0; v < 9; v += 3) {
+            aStartPosition.array[i3 + v] = startPosition.x;
+            aStartPosition.array[i3 + v + 1] = startPosition.y;
+            aStartPosition.array[i3 + v + 2] = startPosition.z;
+            aControl0.array[i3 + v] = control0.x;
+            aControl0.array[i3 + v + 1] = control0.y;
+            aControl0.array[i3 + v + 2] = control0.z;
+            aControl1.array[i3 + v] = control1.x;
+            aControl1.array[i3 + v + 1] = control1.y;
+            aControl1.array[i3 + v + 2] = control1.z;
+            aEndPosition.array[i3 + v] = endPosition.x;
+            aEndPosition.array[i3 + v + 1] = endPosition.y;
+            aEndPosition.array[i3 + v + 2] = endPosition.z;
+          }
         }
-      }
-    }
 
-    const easeInOutCubic = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const texture = new THREE.Texture(snap);
+        texture.needsUpdate = true;
 
-    const cubicBezier = (p0: number, p1: number, p2: number, p3: number, t: number) => {
-      const u = 1 - t;
-      return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
+        const material = new THREE.BAS.BasicAnimationMaterial(
+          {
+            shading: THREE.FlatShading,
+            side: THREE.DoubleSide,
+            uniforms: { uTime: { type: 'f', value: 0 } },
+            shaderFunctions: [
+              THREE.BAS.ShaderChunk['cubic_bezier'],
+              THREE.BAS.ShaderChunk['ease_in_out_cubic'],
+              THREE.BAS.ShaderChunk['quaternion_rotation'],
+            ],
+            shaderParameters: [
+              'uniform float uTime;',
+              'attribute vec2 aAnimation;',
+              'attribute vec3 aStartPosition;',
+              'attribute vec3 aControl0;',
+              'attribute vec3 aControl1;',
+              'attribute vec3 aEndPosition;',
+            ],
+            shaderVertexInit: [
+              'float tDelay = aAnimation.x;',
+              'float tDuration = aAnimation.y;',
+              'float tTime = clamp(uTime - tDelay, 0.0, tDuration);',
+              'float tProgress = ease(tTime, 0.0, 1.0, tDuration);',
+            ],
+            shaderTransformPosition: [
+              'transformed *= 1.0 - tProgress;',
+              'transformed += cubicBezier(aStartPosition, aControl0, aControl1, aEndPosition, tProgress);',
+            ],
+          },
+          { map: texture }
+        );
+
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.frustumCulled = false;
+        scene.add(mesh);
+
+        const animObj = { time: 0 };
+        tween = TweenMax.fromTo(
+          animObj,
+          1.6,
+          { time: 0.0 },
+          {
+            time: totalDuration,
+            ease: Power0.easeInOut,
+            onUpdate: () => {
+              material.uniforms['uTime'].value = animObj.time;
+            },
+          }
+        );
+
+        const tick = () => {
+          if (disposed) return;
+          renderer.render(scene, camera);
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      })
+      .catch(() => {});
+
+    return () => {
+      disposed = true;
+      if (raf) cancelAnimationFrame(raf);
+      if (tween && tween.kill) tween.kill();
+      if (renderer && renderer.dispose) renderer.dispose();
     };
-
-    const startTime = performance.now();
-    let raf = 0;
-
-    const render = (now: number) => {
-      const uTime = (now - startTime) / 1000;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let anyActive = false;
-
-      for (const s of shards) {
-        const tTime = Math.max(0, Math.min(s.dur, uTime - s.delay));
-        const tProgress = easeInOutCubic(tTime / s.dur);
-        if (tTime < s.dur) anyActive = true;
-
-        const scale = 1.0 - tProgress;
-        if (scale <= 0.02) continue;
-
-        const px = cubicBezier(s.cx, s.c0x, s.c1x, s.cx, tProgress);
-        const py = cubicBezier(s.cy, s.c0y, s.c1y, s.cy, tProgress);
-        const pz = cubicBezier(0, s.c0z, s.c1z, 0, tProgress);
-        const persp = 260 / Math.max(80, 260 - pz);
-
-        ctx.save();
-        ctx.translate(px + padX, py + padY);
-        ctx.scale(scale * persp, scale * persp);
-        ctx.beginPath();
-        ctx.moveTo(s.pts[0] - s.cx, s.pts[1] - s.cy);
-        ctx.lineTo(s.pts[2] - s.cx, s.pts[3] - s.cy);
-        ctx.lineTo(s.pts[4] - s.cx, s.pts[5] - s.cy);
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(snap, -s.cx, -s.cy);
-        ctx.restore();
-      }
-
-      if (anyActive || uTime < 1.5) {
-        raf = requestAnimationFrame(render);
-      }
-    };
-
-    raf = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(raf);
   }, [msg]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute -inset-x-14 -inset-y-16 w-[calc(100%+7rem)] h-[calc(100%+8rem)] z-40"
+    <div
+      ref={hostRef}
+      className="pointer-events-none absolute -inset-x-16 -inset-y-20 w-[calc(100%+8rem)] h-[calc(100%+10rem)] z-40"
     />
   );
 };

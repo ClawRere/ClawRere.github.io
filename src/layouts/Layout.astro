@@ -44,6 +44,9 @@ const entertainItems = [
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
     <script is:inline>
       window.__applySitePrefs = function () {
         try {
@@ -436,8 +439,8 @@ const entertainItems = [
           }`}
         >
           <span
-            class="wm-text block text-[13vw] sm:text-[6.5rem] lg:text-[8.5rem] font-black leading-none tracking-[0.12em] bg-clip-text text-transparent truncate px-2 transition-opacity duration-300"
-            style="background-image: linear-gradient(90deg, rgb(var(--theme-accent, 217 119 87) / 0.55), rgb(var(--theme-accent, 217 119 87) / 0.30) 55%, rgba(251, 191, 36, 0.42));"
+            class="wm-text block text-[13vw] sm:text-[6.5rem] lg:text-[8.5rem] font-bold leading-none tracking-[0.14em] bg-clip-text text-transparent truncate px-2 transition-opacity duration-300"
+            style="font-family: 'Fredoka', 'ZCOOL KuaiLe', 'YouYuan', 'PingFang SC', rounded, sans-serif; background-image: linear-gradient(90deg, rgb(var(--theme-accent, 217 119 87) / 0.55), rgb(var(--theme-accent, 217 119 87) / 0.30) 55%, rgba(251, 191, 36, 0.42));"
           >
             {resolvedWatermark}
           </span>

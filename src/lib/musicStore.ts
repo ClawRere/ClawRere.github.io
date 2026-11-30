@@ -7,10 +7,11 @@ export interface Track {
 
 export const NETEASE_PLAYLISTS = [
   { id: '711502311', name: '专注轻音乐', desc: '默认推荐 · I Still Want Your Love' },
+  { id: 'xuezhiqian', name: '薛之谦精选', desc: '演员 · 丑八怪 · 刚刚好' },
+  { id: 'lironghao', name: '李荣浩精选', desc: '李白 · 模特 · 年少有为' },
   { id: '9333187603', name: '免费精选歌单', desc: '全曲目免费可播' },
   { id: '901594222', name: '磊大大私藏', desc: '原博客经典歌单' },
   { id: '3778678', name: '网易云热歌榜', desc: '每周热门流行' },
-  { id: '2884035', name: '网易云原创榜', desc: '独立音乐人佳作' },
 ];
 
 export const DEFAULT_PLAYLIST_ID = '711502311';

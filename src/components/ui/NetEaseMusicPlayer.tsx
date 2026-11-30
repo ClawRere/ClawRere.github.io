@@ -20,6 +20,19 @@ export const NetEaseMusicPlayer: React.FC = () => {
   const [isOnMusicPage, setIsOnMusicPage] = useState(false);
   const [activeDrawer, setActiveDrawer] = useState<'none' | 'playlists' | 'songs'>('none');
   const [music, setMusic] = useState<UnifiedMusicState>(() => musicPlayerEngine.state);
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelAutoClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleAutoClose = () => {
+    cancelAutoClose();
+    closeTimerRef.current = setTimeout(() => setActiveDrawer('none'), 800);
+  };
 
   useEffect(() => {
     if (localStorage.getItem('show_music') === 'false') setIsEnabled(false);
@@ -54,7 +67,11 @@ export const NetEaseMusicPlayer: React.FC = () => {
   if (!isEnabled || isOnMusicPage) return null;
 
   return (
-    <div className="fixed bottom-5 left-4 z-40 flex flex-col items-start gap-2">
+    <div
+      onMouseEnter={cancelAutoClose}
+      onMouseLeave={scheduleAutoClose}
+      className="fixed bottom-5 left-4 z-40 flex flex-col items-start gap-2"
+    >
       {/* Direct Left Drawer: Playlists (点击胶囊左边直接展开歌单清单) */}
       {activeDrawer === 'playlists' && (
         <div className="w-60 rounded-2xl border border-white/15 bg-zinc-950/95 backdrop-blur-2xl text-white p-2.5 shadow-2xl space-y-2">

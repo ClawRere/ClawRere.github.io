@@ -27,10 +27,15 @@ function formatTime(sec: number): string {
 export const MusicLounge: React.FC = () => {
   const [music, setMusic] = useState<UnifiedMusicState>(() => musicPlayerEngine.state);
   const [displayMode, setDisplayMode] = useState<'lyrics' | 'immersive'>('lyrics');
-  const [drawerOpen, setDrawerOpen] = useState(true);
-  const [drawerPinned, setDrawerPinned] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerPinned, setDrawerPinned] = useState(false); // 默认自动吸附隐藏
+  const [bottomOpen, setBottomOpen] = useState(false);
+  const [bottomPinned, setBottomPinned] = useState(false); // 底部控制栏默认自动吸附隐藏
   const [drawerTab, setDrawerTab] = useState<'queue' | 'playlists'>('queue');
   const [showOfficialOutchain, setShowOfficialOutchain] = useState(false);
+
+  const bottomTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drawerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Custom bouncing music-note cursor
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number; visible: boolean }>({
@@ -117,10 +122,42 @@ export const MusicLounge: React.FC = () => {
     musicPlayerEngine.playSong(music.songs[idx]);
   };
 
+  const revealDrawer = () => {
+    if (drawerTimerRef.current) clearTimeout(drawerTimerRef.current);
+    setDrawerOpen(true);
+  };
+
+  const scheduleHideDrawer = () => {
+    if (drawerPinned) return;
+    if (drawerTimerRef.current) clearTimeout(drawerTimerRef.current);
+    drawerTimerRef.current = setTimeout(() => setDrawerOpen(false), 600);
+  };
+
+  const revealBottom = () => {
+    if (bottomTimerRef.current) clearTimeout(bottomTimerRef.current);
+    setBottomOpen(true);
+  };
+
+  const scheduleHideBottom = () => {
+    if (bottomPinned) return;
+    if (bottomTimerRef.current) clearTimeout(bottomTimerRef.current);
+    bottomTimerRef.current = setTimeout(() => setBottomOpen(false), 1200);
+  };
+
+  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    setCursorPos({ x: e.clientX, y: e.clientY, visible: true });
+    if (e.clientX <= 28) revealDrawer();
+    if (window.innerHeight - e.clientY <= 48) revealBottom();
+  };
+
   return (
     <div
-      onMouseMove={(e) => setCursorPos({ x: e.clientX, y: e.clientY, visible: true })}
-      onMouseLeave={() => setCursorPos((c) => ({ ...c, visible: false }))}
+      onMouseMove={handleStageMouseMove}
+      onMouseLeave={() => {
+        setCursorPos((c) => ({ ...c, visible: false }));
+        scheduleHideDrawer();
+        scheduleHideBottom();
+      }}
       className="relative h-screen w-full bg-[#05060b] text-white overflow-hidden md:cursor-none select-none"
     >
       {/* Starry Night Background Canvas */}
@@ -150,20 +187,21 @@ export const MusicLounge: React.FC = () => {
         </div>
       )}
 
-      {/* Left-Edge Hover Trigger when Drawer is Auto-Hidden */}
+      {/* Left-Edge Docked Handle when Drawer is Auto-Hidden */}
       {!drawerOpen && (
         <div
-          onMouseEnter={() => setDrawerOpen(true)}
-          className="fixed left-0 top-16 bottom-24 w-4 z-30"
+          onMouseEnter={revealDrawer}
+          className="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center pl-1 pr-2 py-6 cursor-pointer group"
           title="移入展开歌单 / 队列"
-        />
+        >
+          <div className="w-1.5 h-16 rounded-full bg-white/20 group-hover:bg-rose-400/80 group-hover:h-24 transition-all duration-300 shadow-[0_0_12px_rgba(255,255,255,0.2)]" />
+        </div>
       )}
 
       {/* MineRadio Floating Left Card: 歌单 / 队列 */}
       <aside
-        onMouseLeave={() => {
-          if (!drawerPinned) setDrawerOpen(false);
-        }}
+        onMouseEnter={revealDrawer}
+        onMouseLeave={scheduleHideDrawer}
         className={`fixed left-4 sm:left-6 top-12 bottom-24 w-72 sm:w-80 z-30 rounded-2xl border border-white/12 bg-[#0d0f17]/88 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden transition-all duration-300 ${
           drawerOpen ? 'translate-x-0 opacity-100' : '-translate-x-[115%] opacity-0 pointer-events-none'
         }`}
@@ -367,8 +405,32 @@ export const MusicLounge: React.FC = () => {
         )}
       </div>
 
-      {/* MineRadio Bottom Floating Pill Dock */}
-      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-3xl">
+      {/* Bottom-Edge Docked Handle when Bottom Dock is Auto-Hidden */}
+      {!bottomOpen && !bottomPinned && (
+        <div
+          onMouseEnter={revealBottom}
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 px-10 pt-3 pb-1.5 cursor-pointer group"
+          title="移入展开播放控制栏"
+        >
+          <div className="w-36 h-1.5 rounded-full bg-white/20 group-hover:bg-rose-400/80 group-hover:w-48 transition-all duration-300 overflow-hidden">
+            <div
+              className="h-full rounded-full transition-all duration-150"
+              style={{ width: `${progressPct}%`, background: music.activeSong.accent }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* MineRadio Bottom Floating Pill Dock (Auto-docks & hides to bottom edge) */}
+      <div
+        onMouseEnter={revealBottom}
+        onMouseLeave={scheduleHideBottom}
+        className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-3xl transition-all duration-300 ${
+          bottomOpen || bottomPinned
+            ? 'translate-y-0 opacity-100'
+            : 'translate-y-[calc(100%+28px)] opacity-0 pointer-events-none'
+        }`}
+      >
         <div className="relative rounded-full border border-white/15 bg-[#10121b]/88 backdrop-blur-2xl shadow-[0_16px_50px_rgba(0,0,0,0.75)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
           {/* Sleek Top Progress Line */}
           <div
@@ -481,6 +543,17 @@ export const MusicLounge: React.FC = () => {
               title="切换官方外链播放器"
             >
               {showOfficialOutchain ? <ToggleRight className="w-4 h-4 text-rose-400" /> : <ToggleLeft className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBottomPinned((p) => !p)}
+              className={`p-1.5 rounded-full transition-colors ${
+                bottomPinned ? 'text-rose-300 bg-white/12' : 'text-white/55 hover:text-white hover:bg-white/10'
+              }`}
+              title={bottomPinned ? '取消固定底部控制栏（移开自动隐藏）' : '固定底部控制栏'}
+            >
+              {bottomPinned ? <Pin className="w-3.5 h-3.5" /> : <PinOff className="w-3.5 h-3.5" />}
             </button>
           </div>
 

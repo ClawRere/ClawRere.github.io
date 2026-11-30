@@ -65,13 +65,15 @@ export const NetEaseMusicPlayer: React.FC = () => {
     music.lyrics[activeLyricIdx]?.text || `${music.activeSong.name} - ${music.activeSong.artist}`;
   const progressPct = music.duration > 0 ? Math.min(100, (music.currentTime / music.duration) * 100) : 0;
 
-  if (!isEnabled || isOnMusicPage) return null;
+  if (!isEnabled) return null;
 
   return (
     <div
       onMouseEnter={cancelAutoClose}
       onMouseLeave={scheduleAutoClose}
-      className="fixed bottom-5 left-4 z-40 flex flex-col items-start gap-2"
+      className={`fixed left-4 z-50 flex flex-col items-start gap-2 ${
+        isOnMusicPage ? 'bottom-20 md:bottom-5' : 'bottom-5'
+      }`}
     >
       {/* Direct Left Drawer: Playlists (点击胶囊左边直接展开歌单清单) */}
       {activeDrawer === 'playlists' && (
@@ -184,10 +186,14 @@ export const NetEaseMusicPlayer: React.FC = () => {
         </div>
       )}
 
-      {/* Minimal Capsule: Left Click = 歌单 | Center = 上/下/暂停 | Right Click (Button Left of Lyrics) = 歌曲 */}
+      {/* Minimal Capsule: Prominent Glowing Edge + Interactive Motion */}
       <div
         style={{ transform: 'scale(var(--pill-scale, 1))', transformOrigin: 'bottom left' }}
-        className="relative group flex items-center gap-1.5 px-2 py-1.5 rounded-full bg-gradient-to-r from-zinc-900/95 to-zinc-950/95 border border-white/15 shadow-2xl backdrop-blur-xl text-white transition-all duration-300 overflow-hidden"
+        className={`relative group flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-zinc-900/95 via-[#141622]/95 to-zinc-950/95 border border-white/35 ring-1 ring-white/20 backdrop-blur-2xl text-white transition-all duration-300 ease-out overflow-hidden hover:scale-[1.03] hover:border-white/60 hover:ring-rose-400/45 active:scale-[0.98] ${
+          music.isPlaying
+            ? 'shadow-[0_10px_34px_rgba(0,0,0,0.75),0_0_24px_rgba(244,63,94,0.28)]'
+            : 'shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_16px_rgba(255,255,255,0.12)]'
+        }`}
       >
         {/* Real-time synced progress bar */}
         <div

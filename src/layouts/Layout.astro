@@ -279,7 +279,7 @@ const entertainItems = [
       data-autohide={isMusicPage ? 'true' : 'false'}
       class={`z-40 transition-all duration-300 ${
         isMusicPage
-          ? 'relative shrink-0 h-0 opacity-0 pointer-events-none overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10'
+          ? 'relative shrink-0 h-14 opacity-100 pointer-events-auto overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10'
           : currentPath === '/'
             ? 'fixed top-0 left-0 right-0 at-home-top bg-gradient-to-b from-black/25 to-transparent'
             : 'fixed top-0 left-0 right-0 bg-transparent'
@@ -519,9 +519,12 @@ const entertainItems = [
           }
         });
 
-        // Auto-hide navbar on /entertain/music: show on top mouse move, stay 3s after leave
+        // Auto-hide navbar on /entertain/music: show 1s on entry then collapse immediately on leave (mobile stays open)
         var hideTimer = null;
         var headerHovering = false;
+        function isMobileView() {
+          return window.innerWidth < 768;
+        }
         function showAutoHeader() {
           var hdr = document.getElementById('site-header');
           if (!hdr || hdr.dataset.autohide !== 'true') return;
@@ -529,21 +532,22 @@ const entertainItems = [
           hdr.classList.remove('h-0', 'opacity-0', 'pointer-events-none');
           hdr.classList.add('h-14', 'opacity-100', 'pointer-events-auto');
         }
-        function scheduleHideAutoHeader() {
+        function hideAutoHeaderNow() {
+          if (isMobileView() || headerHovering) return;
           var hdr = document.getElementById('site-header');
           if (!hdr || hdr.dataset.autohide !== 'true') return;
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(function () {
-            if (headerHovering) return;
-            var h = document.getElementById('site-header');
-            if (!h || h.dataset.autohide !== 'true') return;
-            h.classList.add('h-0', 'opacity-0', 'pointer-events-none');
-            h.classList.remove('h-14', 'opacity-100', 'pointer-events-auto');
-          }, 3000);
+          hdr.classList.add('h-0', 'opacity-0', 'pointer-events-none');
+          hdr.classList.remove('h-14', 'opacity-100', 'pointer-events-auto');
         }
         function bindAutoHideHeader() {
           var hdr = document.getElementById('site-header');
-          if (!hdr || hdr.dataset.autohide !== 'true' || hdr.dataset.ahBound) return;
+          if (!hdr || hdr.dataset.autohide !== 'true') return;
+          showAutoHeader();
+          if (!isMobileView()) {
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(hideAutoHeaderNow, 1000);
+          }
+          if (hdr.dataset.ahBound) return;
           hdr.dataset.ahBound = '1';
           hdr.addEventListener('mouseenter', function () {
             headerHovering = true;
@@ -551,15 +555,16 @@ const entertainItems = [
           });
           hdr.addEventListener('mouseleave', function () {
             headerHovering = false;
-            scheduleHideAutoHeader();
+            hideAutoHeaderNow();
           });
         }
         document.addEventListener('mousemove', function (e) {
           var hdr = document.getElementById('site-header');
-          if (!hdr || hdr.dataset.autohide !== 'true') return;
+          if (!hdr || hdr.dataset.autohide !== 'true' || isMobileView()) return;
           if (e.clientY <= 36) {
             showAutoHeader();
-            if (!headerHovering) scheduleHideAutoHeader();
+          } else if (!headerHovering && e.clientY > 64) {
+            hideAutoHeaderNow();
           }
         }, { passive: true });
         bindAutoHideHeader();

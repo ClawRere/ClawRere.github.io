@@ -102,6 +102,14 @@ class MusicPlayerEngine {
       };
       win.__larryUnifiedState = this.state;
       this.selectPlaylist(initPl);
+      // Preload lyrics for the initial paused song so lyrics are immediately visible on entry
+      if (this.state.activeSong) {
+        fetchSongLyrics(this.state.activeSong).then((lrc) => {
+          if (!this.state.isPlaying && lrc.length > 0) {
+            this.emit({ lyrics: lrc });
+          }
+        });
+      }
     }
 
     const audio = this.audio;

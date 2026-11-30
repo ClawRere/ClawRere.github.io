@@ -245,7 +245,7 @@ const entertainItems = [
     </script>
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100 transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta overflow-x-hidden">
+  <body class={`${isMusicPage ? 'h-screen overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100 transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
     <!-- Top accent line -->
     <div class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-terracotta/60 to-transparent z-50 pointer-events-none" />
 
@@ -272,13 +272,17 @@ const entertainItems = [
       />
     </div>
 
-    <!-- TOP NAVIGATION BAR (auto-hides on music page; reveals on top hover for 3s) -->
+    <!-- TOP NAVIGATION BAR (auto-hides on music page and pushes page down on reveal for 3s) -->
     <header
       id="site-header"
       data-home={currentPath === '/' ? 'true' : 'false'}
       data-autohide={isMusicPage ? 'true' : 'false'}
-      class={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        currentPath === '/' ? 'at-home-top bg-gradient-to-b from-black/25 to-transparent' : isMusicPage ? '-translate-y-full opacity-0 pointer-events-none bg-zinc-950/90 backdrop-blur-xl shadow-lg border-b border-white/10' : 'bg-transparent'
+      class={`z-40 transition-all duration-300 ${
+        isMusicPage
+          ? 'relative shrink-0 h-0 opacity-0 pointer-events-none overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10'
+          : currentPath === '/'
+            ? 'fixed top-0 left-0 right-0 at-home-top bg-gradient-to-b from-black/25 to-transparent'
+            : 'fixed top-0 left-0 right-0 bg-transparent'
       }`}
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
@@ -433,7 +437,7 @@ const entertainItems = [
     {sideTitle && <HangingSideBoard client:load title={sideTitle} />}
 
     <!-- Main Content Slot -->
-    <main class={`flex-1 w-full relative z-10 ${currentPath === '/' || isMusicPage ? '' : 'pt-14'} ${fullWidth ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
+    <main class={`flex-1 w-full relative z-10 ${isMusicPage ? 'min-h-0 overflow-hidden' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
       {currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
         <div
           data-parallax-watermark
@@ -451,7 +455,7 @@ const entertainItems = [
           <canvas class="wm-canvas pointer-events-none absolute inset-0 w-full h-full opacity-0 transition-opacity duration-300" />
         </div>
       )}
-      <div class="relative z-10">
+      <div class={`relative z-10 ${isMusicPage ? 'h-full w-full' : ''}`}>
         <slot />
       </div>
     </main>
@@ -522,8 +526,8 @@ const entertainItems = [
           var hdr = document.getElementById('site-header');
           if (!hdr || hdr.dataset.autohide !== 'true') return;
           if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
-          hdr.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
-          hdr.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+          hdr.classList.remove('h-0', 'opacity-0', 'pointer-events-none');
+          hdr.classList.add('h-14', 'opacity-100', 'pointer-events-auto');
         }
         function scheduleHideAutoHeader() {
           var hdr = document.getElementById('site-header');
@@ -533,8 +537,8 @@ const entertainItems = [
             if (headerHovering) return;
             var h = document.getElementById('site-header');
             if (!h || h.dataset.autohide !== 'true') return;
-            h.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-            h.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            h.classList.add('h-0', 'opacity-0', 'pointer-events-none');
+            h.classList.remove('h-14', 'opacity-100', 'pointer-events-auto');
           }, 3000);
         }
         function bindAutoHideHeader() {

@@ -22,22 +22,6 @@ export const PLAYLIST_SONGS_MAP: Record<string, SongItem[]> = {
     { id: '139774', name: 'The Truth That You Leave', artist: 'Pianoboy高至豪', accent: ACCENTS[4] },
     { id: '287035', name: 'Kiss The Rain', artist: 'Yiruma', accent: ACCENTS[5] },
   ],
-  xuezhiqian: [
-    { id: '32507038', name: '演员', artist: '薛之谦', accent: ACCENTS[0] },
-    { id: '27808044', name: '丑八怪', artist: '薛之谦', accent: ACCENTS[6] },
-    { id: '415792881', name: '刚刚好', artist: '薛之谦', accent: ACCENTS[5] },
-    { id: '32102855', name: '绅士', artist: '薛之谦', accent: ACCENTS[1] },
-    { id: '169185', name: '认真的雪', artist: '薛之谦', accent: ACCENTS[2] },
-    { id: '27955658', name: '方圆几里', artist: '薛之谦', accent: ACCENTS[4] },
-  ],
-  lironghao: [
-    { id: '27731176', name: '李白', artist: '李荣浩', accent: ACCENTS[3] },
-    { id: '27731177', name: '模特', artist: '李荣浩', accent: ACCENTS[4] },
-    { id: '1293886117', name: '年少有为', artist: '李荣浩', accent: ACCENTS[0] },
-    { id: '1407551413', name: '麻雀', artist: '李荣浩', accent: ACCENTS[7] },
-    { id: '2007720312', name: '乌梅子酱', artist: '李荣浩', accent: ACCENTS[5] },
-    { id: '518686034', name: '戒烟', artist: '李荣浩', accent: ACCENTS[2] },
-  ],
   '9333187603': [
     { id: '2600493765', name: '默认精选曲目', artist: '网易云单曲', accent: ACCENTS[0] },
     { id: '1330348068', name: '起风了', artist: '买辣椒也用券', accent: ACCENTS[6] },

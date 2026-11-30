@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Palette, ChevronDown, X, Check } from 'lucide-react';
+import { Palette, ChevronDown, X, Check, Globe } from 'lucide-react';
 import { FireworksOverlay } from './FireworksOverlay';
 
 const wallpaperPresets = [
@@ -196,6 +196,17 @@ export const HeroCover: React.FC = () => {
         </button>
 
         <FireworksOverlay inlineTrigger={true} />
+
+        <a
+          href="/planet"
+          className="group inline-flex items-center h-10 px-3 rounded-full bg-black/35 hover:bg-black/60 backdrop-blur-md border border-white/25 text-white transition-all duration-300 shadow-lg overflow-hidden"
+          title="进入 Three.js 3D 像素交互星球"
+        >
+          <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
+          <span className="max-w-0 group-hover:max-w-[90px] group-hover:ml-2 overflow-hidden whitespace-nowrap text-xs font-mono transition-all duration-300">
+            3D 星球
+          </span>
+        </a>
       </div>
 
       {/* Enlarged Switcher Modal (max-w-2xl) */}

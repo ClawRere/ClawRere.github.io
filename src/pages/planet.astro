@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { PixelPlanetWorld } from '@/components/planet/PixelPlanetWorld';
+---
+
+<Layout title="3D 像素星球入口 | 磊大大の小栈" hideFooter={true} fullWidth={true}>
+  <PixelPlanetWorld client:only="react" />
+</Layout>

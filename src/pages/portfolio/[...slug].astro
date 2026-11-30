@@ -2,32 +2,56 @@
 import Layout from '@/layouts/Layout.astro';
 import { CoCreationBadge } from '@/components/portfolio/CoCreationBadge';
 import { ThinkingAccordion } from '@/components/portfolio/ThinkingAccordion';
+import { PortfolioDeck } from '@/components/portfolio/PortfolioDeck';
 import { getCollection, render } from 'astro:content';
 import { ArrowLeft, ExternalLink, Sparkles, User, Bot } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/Icons';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+  );
+  return projects.map((project, idx) => ({
     params: { slug: project.id },
-    props: { project },
+    props: {
+      project,
+      nextProject: projects[(idx + 1) % projects.length]
+        ? { id: projects[(idx + 1) % projects.length].id, title: projects[(idx + 1) % projects.length].data.title }
+        : null,
+    },
   }));
 }
 
-const { project } = Astro.props;
+const { project, nextProject } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<Layout title={`${project.data.title} | AI 共创作品复盘`}>
-  <article class="py-6 max-w-3xl mx-auto">
-    <!-- Back link -->
+<Layout title={`${project.data.title} | 宣发路演 PPT`}>
+  <div class="py-6 max-w-5xl mx-auto">
     <a
       href="/portfolio"
-      class="inline-flex items-center gap-1.5 text-xs font-mono text-charcoal-100 dark:text-cream-400 hover:text-terracotta transition-colors mb-6"
+      class="inline-flex items-center gap-1.5 text-xs font-mono text-charcoal-100 dark:text-cream-400 hover:text-terracotta transition-colors mb-5"
     >
       <ArrowLeft class="w-3.5 h-3.5" />
       返回作品集
     </a>
+
+    <PortfolioDeck
+      client:load
+      slug={project.id}
+      title={project.data.title}
+      description={project.data.description}
+      category={project.data.category}
+      date={String(project.data.date)}
+      cover={project.data.cover || '/img/covers/pmos-cover.svg'}
+      demoUrl={project.data.demoUrl}
+      githubUrl={project.data.githubUrl}
+      tags={project.data.tags || []}
+      coCreation={project.data.coCreation}
+      rawBody={project.body || ''}
+      nextProject={nextProject}
+    >
+      <article class="max-w-3xl mx-auto">
 
     <!-- Header -->
     <header class="mb-8 pb-6 border-b border-charcoal-500/10 dark:border-white/10">
@@ -126,5 +150,7 @@ const { Content } = await render(project);
     <div class="prose prose-charcoal dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-medium prose-a:text-terracotta prose-pre:bg-charcoal-900 prose-pre:border prose-pre:border-white/5 my-8">
       <Content />
     </div>
-  </article>
+      </article>
+    </PortfolioDeck>
+  </div>
 </Layout>

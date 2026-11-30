@@ -14,9 +14,16 @@ const isEmbeddableDemo = (url?: string | null) =>
 <Layout title="个人作品集合 | 磊大大の小栈" sideTitle="个人作品集合" watermarkTitle="作品集">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 relative">
 
-    <div class="mb-4 xl:hidden">
-      <p class="text-xs font-mono uppercase tracking-widest text-terracotta mb-1">Portfolio · {validProjects.length} projects</p>
-      <h1 class="text-3xl font-extrabold text-charcoal-DEFAULT dark:text-cream-50 tracking-tight">个人作品集合</h1>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="xl:hidden">
+        <p class="text-xs font-mono uppercase tracking-widest text-terracotta mb-1">Portfolio · {validProjects.length} decks</p>
+        <h1 class="text-3xl font-extrabold text-charcoal-DEFAULT dark:text-cream-50 tracking-tight">个人作品集合</h1>
+      </div>
+      <div class="flex items-center gap-2 ml-auto">
+        <span class="px-3 py-1 rounded-full bg-terracotta/12 text-terracotta border border-terracotta/25 text-xs font-mono font-semibold">
+          🎬 宣发级 HTML PPT 路演画廊（共 {validProjects.length} 份）
+        </span>
+      </div>
     </div>
 
     <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -25,8 +32,8 @@ const isEmbeddableDemo = (url?: string | null) =>
 
         return (
           <div class="scroll-reveal-card ring-collapse group flex flex-col rounded-[18px] border border-charcoal-500/10 dark:border-white/10 ring-1 ring-inset ring-white/40 dark:ring-white/10 overflow-hidden hover:border-terracotta/30 shadow-[0_10px_28px_rgba(31,36,48,0.10)] hover:shadow-[0_18px_40px_rgba(31,36,48,0.18)] hover:-translate-y-1.5 transition-all duration-500 ease-[cubic-bezier(0.25,0.75,0.2,1)] bg-white/70 dark:bg-zinc-900/65">
-            {/* Cover: Compact Custom Cover Image */}
-            <div class="relative overflow-hidden bg-zinc-950 h-44">
+            {/* Cover: 16:9 Pitch Deck Cover */}
+            <div class="relative overflow-hidden bg-zinc-950 aspect-video">
               <a href={`/portfolio/${project.id}`} class="block w-full h-full">
                 <img
                   src={project.data.cover}
@@ -34,9 +41,12 @@ const isEmbeddableDemo = (url?: string | null) =>
                   loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               </a>
               <div class="absolute top-3 right-3 flex items-center gap-1.5 pointer-events-none">
+                <span class="px-2.5 py-0.5 rounded-full bg-terracotta/90 text-white text-[10px] font-mono font-semibold shadow">
+                  7 Slides
+                </span>
                 {canEmbed && (
                   <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/90 text-white text-[10px] font-mono font-semibold shadow">
                     ● DEMO

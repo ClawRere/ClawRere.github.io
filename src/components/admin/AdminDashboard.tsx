@@ -12,9 +12,25 @@ import {
   RotateCcw,
   ExternalLink,
   AlertCircle,
+  Presentation,
+  Globe,
 } from 'lucide-react';
 
-type AdminTab = 'layout' | 'home' | 'about' | 'guestbook' | 'api';
+type AdminTab = 'layout' | 'home' | 'about' | 'guestbook' | 'ppt' | 'planet' | 'api';
+
+const PROJECT_SLUGS = [
+  { slug: 'pmos-ai-workspace', label: 'PMOS｜AI 产品经理工作台' },
+  { slug: 'bestcem-ai-interviewer', label: 'BestCEM AI 访谈主持人' },
+  { slug: 'ccnu-xiaoya-ai', label: '华师小雅 AI 教学助教' },
+  { slug: 'cursor-agent-workspace', label: 'Cursor Agent 工作区' },
+  { slug: 'daily-report-workbench', label: '每日一报 AI 聚合台' },
+  { slug: 'effects-showroom-matrix', label: '93+ 原生动效矩阵' },
+  { slug: 'feishu-agent-bridge', label: '飞书 Agent 桥接器' },
+  { slug: 'obsidian-rag-second-brain', label: 'Obsidian RAG 第二大脑' },
+  { slug: 'persona-sync-skill', label: 'PersonaSync 人设同步技能' },
+  { slug: 'personality-test-lab', label: '人格测评实验室' },
+  { slug: 'whisperlive-pipeline', label: 'WhisperLive 实时语音流' },
+];
 
 export const AdminDashboard: React.FC = () => {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -51,6 +67,19 @@ export const AdminDashboard: React.FC = () => {
   const [ghToken, setGhToken] = useState('');
   const [webhookUrl, setWebhookUrl] = useState('');
   const [webhookKey, setWebhookKey] = useState('');
+
+  // PPT & 3D Planet states
+  const [selectedPptSlug, setSelectedPptSlug] = useState(PROJECT_SLUGS[0].slug);
+  const [pptSubtitle, setPptSubtitle] = useState('');
+  const [pptKpi1, setPptKpi1] = useState('');
+  const [pptKpi2, setPptKpi2] = useState('');
+  const [pptKpi3, setPptKpi3] = useState('');
+  const [pptNote, setPptNote] = useState('');
+
+  const [planetDoorLabel, setPlanetDoorLabel] = useState('进入磊大大の小栈');
+  const [planetDefaultSkin, setPlanetDefaultSkin] = useState('leidadada');
+  const [planetDayNight, setPlanetDayNight] = useState<'night' | 'day'>('night');
+  const [planetDefaultEntry, setPlanetDefaultEntry] = useState(true);
 
   // Dragging refs
   const draggingRef = useRef<'card' | 'pill' | 'pip' | null>(null);
@@ -217,6 +246,37 @@ export const AdminDashboard: React.FC = () => {
     notify('API 凭证已安全保存至本地浏览器');
   };
 
+  const savePptOverride = () => {
+    try {
+      const raw = localStorage.getItem('portfolio_ppt_overrides');
+      const map = raw ? JSON.parse(raw) : {};
+      map[selectedPptSlug] = {
+        subtitle: pptSubtitle.trim() || undefined,
+        kpi1: pptKpi1.trim() || undefined,
+        kpi2: pptKpi2.trim() || undefined,
+        kpi3: pptKpi3.trim() || undefined,
+        speakerNote: pptNote.trim() || undefined,
+      };
+      localStorage.setItem('portfolio_ppt_overrides', JSON.stringify(map));
+      notify(`已保存「${selectedPptSlug}」的 PPT 宣发自定义配置`);
+    } catch {
+      notify('保存 PPT 配置失败', 'err');
+    }
+  };
+
+  const savePlanetConfig = () => {
+    localStorage.setItem('planet_default_entry', String(planetDefaultEntry));
+    localStorage.setItem(
+      'planet_config',
+      JSON.stringify({
+        doorLabel: planetDoorLabel.trim() || '进入磊大大の小栈',
+        defaultSkin: planetDefaultSkin,
+        dayNight: planetDayNight,
+      })
+    );
+    notify('3D 像素星球配置已保存，前往 /planet 立即生效！');
+  };
+
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (loginPass === 'ldd534') {
@@ -266,6 +326,8 @@ export const AdminDashboard: React.FC = () => {
     { id: 'home', label: '全局开关与标语', icon: Home },
     { id: 'about', label: '关于页面管理', icon: ShieldCheck },
     { id: 'guestbook', label: '留言板审核', icon: MessageSquare },
+    { id: 'ppt', label: '作品集 PPT', icon: Presentation },
+    { id: 'planet', label: '3D 星球配置', icon: Globe },
     { id: 'api', label: 'API 发布配置', icon: KeyRound },
   ];
 
@@ -596,7 +658,111 @@ export const AdminDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* 4. API CONFIG */}
+        {/* 4. PORTFOLIO PPT CONFIG */}
+        {activeTab === 'ppt' && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-serif text-lg font-bold">作品集 HTML 宣发 PPT 自定义</h2>
+                <p className="text-xs opacity-70 mt-1">覆盖指定项目的宣发副标题、KPI 指标与演讲备注（实时生效）。</p>
+              </div>
+              <a href={`/portfolio/${selectedPptSlug}`} className="text-xs font-mono text-terracotta hover:underline">
+                预览当前路演 →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-mono mb-1">选择作品项目</label>
+                <select
+                  value={selectedPptSlug}
+                  onChange={(e) => setSelectedPptSlug(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/80 dark:bg-zinc-900 text-xs font-mono"
+                >
+                  {PROJECT_SLUGS.map((p) => (
+                    <option key={p.slug} value={p.slug}>{p.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-mono mb-1">封面宣发副标题（留空则使用默认简介）</label>
+                <input type="text" value={pptSubtitle} onChange={(e) => setPptSubtitle(e.target.value)} placeholder="一句话核心价值定位..." className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs" />
+              </div>
+              <div>
+                <label className="block text-xs font-mono mb-1">KPI 指标 1</label>
+                <input type="text" value={pptKpi1} onChange={(e) => setPptKpi1(e.target.value)} placeholder="例如：提效 65%" className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs" />
+              </div>
+              <div>
+                <label className="block text-xs font-mono mb-1">KPI 指标 2</label>
+                <input type="text" value={pptKpi2} onChange={(e) => setPptKpi2(e.target.value)} placeholder="例如：20+ 企业落地" className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs" />
+              </div>
+              <div>
+                <label className="block text-xs font-mono mb-1">KPI 指标 3</label>
+                <input type="text" value={pptKpi3} onChange={(e) => setPptKpi3(e.target.value)} placeholder="例如：在线可交互" className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs" />
+              </div>
+              <div>
+                <label className="block text-xs font-mono mb-1">演讲者备注覆盖</label>
+                <input type="text" value={pptNote} onChange={(e) => setPptNote(e.target.value)} placeholder="路演口播提示..." className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs" />
+              </div>
+            </div>
+            <button onClick={savePptOverride} className="px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs font-mono hover:opacity-90">
+              保存 PPT 宣发配置
+            </button>
+          </div>
+        )}
+
+        {/* 5. 3D PLANET CONFIG */}
+        {activeTab === 'planet' && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-serif text-lg font-bold">3D 像素风交互星球配置</h2>
+                <p className="text-xs opacity-70 mt-1">自定义主屋门口欢迎语、默认像素角色皮肤与星球昼夜氛围。</p>
+              </div>
+              <a href="/planet" className="text-xs font-mono text-terracotta hover:underline">
+                进入 3D 星球 →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-mono mb-1">中心岛屿木屋门口交互提示语</label>
+                <input type="text" value={planetDoorLabel} onChange={(e) => setPlanetDoorLabel(e.target.value)} className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs" />
+              </div>
+              <div>
+                <label className="block text-xs font-mono mb-1">默认像素角色皮肤</label>
+                <select value={planetDefaultSkin} onChange={(e) => setPlanetDefaultSkin(e.target.value)} className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/80 dark:bg-zinc-900 text-xs font-mono">
+                  <option value="leidadada">磊大大 (暖陶土)</option>
+                  <option value="explorer">像素探险家 (森林绿)</option>
+                  <option value="astronaut">赛博宇航员 (星海蓝)</option>
+                  <option value="dragon">暖橙小火龙 (火焰橙)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-mono mb-1">星球默认昼夜模式</label>
+                <select value={planetDayNight} onChange={(e) => setPlanetDayNight(e.target.value as 'night' | 'day')} className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/80 dark:bg-zinc-900 text-xs font-mono">
+                  <option value="night">🌌 星空夜晚（默认）</option>
+                  <option value="day">☀️ 晴空白天</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2 flex items-center justify-between p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-charcoal-500/10 dark:border-white/10">
+                <div>
+                  <div className="text-xs font-semibold">将 3D 星球设为网站默认首屏入口</div>
+                  <div className="text-[11px] opacity-65">开启后，首次访问根目录将进入 /planet，推开木屋门后进入主页</div>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={planetDefaultEntry}
+                  onChange={(e) => setPlanetDefaultEntry(e.target.checked)}
+                  className="w-4 h-4 accent-terracotta cursor-pointer"
+                />
+              </div>
+            </div>
+            <button onClick={savePlanetConfig} className="px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs font-mono hover:opacity-90">
+              保存星球配置
+            </button>
+          </div>
+        )}
+
+        {/* 6. API CONFIG */}
         {activeTab === 'api' && (
           <div className="space-y-5">
             <div>

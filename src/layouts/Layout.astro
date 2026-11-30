@@ -27,6 +27,7 @@ const resolvedWatermark =
   watermarkTitle || sideTitle || (currentPath !== '/' ? title.split('|')[0].trim() : '');
 
 const entertainItems = [
+  { name: '3D 像素星球', href: '/planet', emoji: '🪐' },
   { name: '音乐馆', href: '/entertain/music', emoji: '🎵' },
   { name: '壁纸图库', href: '/entertain/gallery', emoji: '🖼️' },
   { name: '93+ 特效实验室', href: '/effects', emoji: '✨' },
@@ -396,6 +397,7 @@ const entertainItems = [
             <div class="mobile-nav-panel absolute top-full right-0 mt-2.5 w-56 p-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-black/10 dark:border-white/15 shadow-2xl backdrop-blur-xl z-50 space-y-0.5 text-charcoal-800 dark:text-cream-100">
               {[
                 { name: '首页', href: '/' },
+                { name: '3D 像素星球', href: '/planet' },
                 { name: '作品集', href: '/portfolio' },
                 { name: '博客', href: '/posts' },
                 { name: '娱乐 · 音乐馆', href: '/entertain/music' },

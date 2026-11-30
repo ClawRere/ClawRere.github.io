@@ -229,21 +229,19 @@ export const NetEaseMusicPlayer: React.FC = () => {
           </button>
         </div>
 
-        {/* Hover Lyric Preview */}
-        <span className="max-w-0 group-hover:max-w-[200px] overflow-hidden whitespace-nowrap text-[11px] text-rose-300/90 transition-all duration-300 ease-out">
-          <span className="pl-1.5 border-l border-white/15">{currentLyricText}</span>
-        </span>
-
-        {/* Right Zone: Click to directly open 歌曲清单 */}
+        {/* Right Zone: Click anywhere on lyrics OR button to open 歌曲清单 */}
         <button
           type="button"
           onClick={() => setActiveDrawer((d) => (d === 'songs' ? 'none' : 'songs'))}
-          className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs transition-colors shrink-0 ${
+          className={`flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full text-xs transition-colors shrink-0 ${
             activeDrawer === 'songs' ? 'bg-rose-500/25 text-rose-200' : 'hover:bg-white/10 text-white/75 hover:text-white'
           }`}
           title="点击展开歌曲清单"
         >
-          <Music2 className="w-3.5 h-3.5" />
+          <span className="max-w-0 group-hover:max-w-[200px] overflow-hidden whitespace-nowrap text-[11px] text-rose-300/90 transition-all duration-300 ease-out">
+            <span className="pl-1.5 border-l border-white/15">{music.errorMsg || currentLyricText}</span>
+          </span>
+          <Music2 className="w-3.5 h-3.5 shrink-0" />
         </button>
       </div>
     </div>

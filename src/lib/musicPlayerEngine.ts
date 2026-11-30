@@ -19,6 +19,7 @@ export interface UnifiedMusicState {
   duration: number;
   volume: number;
   isMuted: boolean;
+  errorMsg: string;
 }
 
 type Listener = (state: UnifiedMusicState) => void;
@@ -32,6 +33,8 @@ class MusicPlayerEngine {
   private listeners = new Set<Listener>();
   private initialized = false;
   private playRequestSeq = 0;
+  private skipTimer: ReturnType<typeof setTimeout> | null = null;
+  private watchdogTimer: ReturnType<typeof setTimeout> | null = null;
 
   public state: UnifiedMusicState = {
     playlistId: DEFAULT_PL,
@@ -44,7 +47,28 @@ class MusicPlayerEngine {
     duration: 0,
     volume: 0.3,
     isMuted: false,
+    errorMsg: '',
   };
+
+  private clearTimers() {
+    if (this.skipTimer) {
+      clearTimeout(this.skipTimer);
+      this.skipTimer = null;
+    }
+    if (this.watchdogTimer) {
+      clearTimeout(this.watchdogTimer);
+      this.watchdogTimer = null;
+    }
+  }
+
+  private scheduleAutoSkip(reason: string, delayMs: number) {
+    if (this.skipTimer) clearTimeout(this.skipTimer);
+    this.emit({ isPlaying: false, errorMsg: reason });
+    this.skipTimer = setTimeout(() => {
+      this.skipTimer = null;
+      this.playOffset(1);
+    }, delayMs);
+  }
 
   private ensureInit() {
     if (typeof window === 'undefined' || this.initialized) return;
@@ -82,14 +106,32 @@ class MusicPlayerEngine {
 
     const audio = this.audio;
     audio.ontimeupdate = () => {
-      this.emit({ currentTime: audio.currentTime || 0, duration: audio.duration || 0 });
+      if (audio.currentTime > 0 && this.watchdogTimer) {
+        clearTimeout(this.watchdogTimer);
+        this.watchdogTimer = null;
+      }
+      this.emit({ currentTime: audio.currentTime || 0, duration: audio.duration || 0, errorMsg: '' });
+    };
+    audio.onplaying = () => {
+      this.clearTimers();
+      this.emit({ isPlaying: true, errorMsg: '' });
     };
     audio.onloadedmetadata = () => {
       this.emit({ duration: audio.duration || 0 });
     };
     audio.onplay = () => this.emit({ isPlaying: true });
     audio.onpause = () => this.emit({ isPlaying: false });
-    audio.onended = () => this.playOffset(1);
+    audio.onended = () => {
+      this.clearTimers();
+      this.playOffset(1);
+    };
+    audio.onerror = () => {
+      if (this.state.songs.length > 1) {
+        this.scheduleAutoSkip('当前曲目无法播放，即将切换下一首', 1800);
+      } else {
+        this.emit({ isPlaying: false, errorMsg: '当前曲目无法播放' });
+      }
+    };
   }
 
   private emit(partial: Partial<UnifiedMusicState>) {
@@ -122,16 +164,50 @@ class MusicPlayerEngine {
 
   public async playSong(song: SongItem) {
     this.ensureInit();
+    this.clearTimers();
     const seq = ++this.playRequestSeq;
-    this.emit({ activeSong: song });
+    this.emit({ activeSong: song, errorMsg: '' });
+
+    // 30s timeout watchdog: if track fails to start within 30s, auto-skip to next
+    this.watchdogTimer = setTimeout(() => {
+      if (seq !== this.playRequestSeq) return;
+      if (this.audio && (this.audio.paused || this.audio.currentTime === 0) && this.state.songs.length > 1) {
+        this.scheduleAutoSkip('加载超时，自动切换下一首', 1200);
+      }
+    }, 30000);
+
     const [url, lrc] = await Promise.all([resolveSongAudioById(song.id), fetchSongLyrics(song)]);
     if (seq !== this.playRequestSeq) return;
     this.emit({ lyrics: lrc, audioUrl: url });
-    if (this.audio && url) {
+
+    if (!url) {
+      if (this.state.songs.length > 1) {
+        this.scheduleAutoSkip('暂无可用音源，即将切换下一首', 1800);
+      } else {
+        this.emit({ isPlaying: false, errorMsg: '暂无可用音源' });
+      }
+      return;
+    }
+
+    if (this.audio) {
       this.audio.src = url;
       this.audio.volume = this.state.isMuted ? 0 : this.state.volume;
       this.audio.load();
-      this.audio.play().then(() => this.emit({ isPlaying: true })).catch(() => this.emit({ isPlaying: false }));
+      this.audio
+        .play()
+        .then(() => {
+          this.emit({ isPlaying: true, errorMsg: '' });
+        })
+        .catch((err) => {
+          if (err?.name === 'NotAllowedError') {
+            this.clearTimers();
+            this.emit({ isPlaying: false, errorMsg: '请点击播放按钮开始聆听' });
+          } else if (this.state.songs.length > 1) {
+            this.scheduleAutoSkip('当前曲目无法播放，即将切换下一首', 1800);
+          } else {
+            this.emit({ isPlaying: false, errorMsg: '当前曲目无法播放' });
+          }
+        });
     }
   }
 
@@ -143,8 +219,16 @@ class MusicPlayerEngine {
     }
     if (!this.audio) return;
     if (this.audio.paused) {
-      this.audio.play().then(() => this.emit({ isPlaying: true })).catch(() => {});
+      this.audio
+        .play()
+        .then(() => this.emit({ isPlaying: true, errorMsg: '' }))
+        .catch(() => {
+          if (this.state.songs.length > 1) {
+            this.scheduleAutoSkip('当前曲目无法播放，即将切换下一首', 1800);
+          }
+        });
     } else {
+      this.clearTimers();
       this.audio.pause();
       this.emit({ isPlaying: false });
     }

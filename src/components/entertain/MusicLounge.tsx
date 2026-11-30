@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   Play,
   Pause,
@@ -28,14 +29,15 @@ export const MusicLounge: React.FC = () => {
   const [music, setMusic] = useState<UnifiedMusicState>(() => musicPlayerEngine.state);
   const [displayMode, setDisplayMode] = useState<'lyrics' | 'immersive'>('lyrics');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerPinned, setDrawerPinned] = useState(false); // 默认自动吸附隐藏
+  const [drawerPinned, setDrawerPinned] = useState(false);
   const [bottomOpen, setBottomOpen] = useState(false);
-  const [bottomPinned, setBottomPinned] = useState(false); // 底部控制栏默认自动吸附隐藏
-  const [drawerTab, setDrawerTab] = useState<'queue' | 'playlists'>('queue');
+  const [bottomPinned, setBottomPinned] = useState(false);
   const [showOfficialOutchain, setShowOfficialOutchain] = useState(false);
 
   const bottomTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drawerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isPlayingRef = useRef(music.isPlaying);
+  isPlayingRef.current = music.isPlaying;
 
   // Custom bouncing music-note cursor
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number; visible: boolean }>({
@@ -44,15 +46,25 @@ export const MusicLounge: React.FC = () => {
     visible: false,
   });
 
+  // 3D mouse-tilt for lyrics (matching About page TiltCard)
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const springX = useSpring(tiltX, { stiffness: 260, damping: 24 });
+  const springY = useSpring(tiltY, { stiffness: 260, damping: 24 });
+  const rotateX = useTransform(springY, [-0.5, 0.5], ['8deg', '-8deg']);
+  const rotateY = useTransform(springX, [-0.5, 0.5], ['-8deg', '8deg']);
+
   const starCanvasRef = useRef<HTMLCanvasElement>(null);
   const lyricsBoxRef = useRef<HTMLDivElement>(null);
   const activeLineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Default dark mode on music lounge page
+    document.documentElement.classList.add('dark');
     return musicPlayerEngine.subscribe(setMusic);
   }, []);
 
-  // Starfield background canvas (MineRadio aesthetic)
+  // River-flowing beat-reactive particle canvas
   useEffect(() => {
     const canvas = starCanvasRef.current;
     if (!canvas) return;
@@ -67,23 +79,44 @@ export const MusicLounge: React.FC = () => {
     resize();
     window.addEventListener('resize', resize);
 
-    const stars = Array.from({ length: 180 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random() * 0.65 + 0.15,
-      vx: (Math.random() - 0.5) * 0.12,
-      vy: (Math.random() - 0.5) * 0.12,
-    }));
+    const particles = Array.from({ length: 240 }, (_, i) => {
+      const lane = i % 3;
+      const laneY = lane === 0 ? 0.34 : lane === 1 ? 0.52 : 0.68;
+      return {
+        x: Math.random() * canvas.width,
+        yOffset: (Math.random() - 0.5) * 90,
+        laneY,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.45 + Math.random() * 0.9,
+        baseR: 0.8 + Math.random() * 1.4,
+        alpha: 0.22 + Math.random() * 0.55,
+      };
+    });
 
+    let t = 0;
     const tick = () => {
+      const playing = isPlayingRef.current;
+      t += playing ? 0.032 : 0.01;
+      const beat = playing ? 0.55 + 0.45 * Math.abs(Math.sin(t * 2.8)) : 0.15;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of stars) {
-        s.x = (s.x + s.vx + canvas.width) % canvas.width;
-        s.y = (s.y + s.vy + canvas.height) % canvas.height;
-        ctx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
+
+      for (const p of particles) {
+        p.x += p.speed * (playing ? 1.55 + beat * 0.8 : 0.45);
+        if (p.x > canvas.width + 20) p.x = -20;
+
+        // Converge into flowing river streams across the screen
+        const wave =
+          Math.sin(p.x * 0.0045 + t * 0.9 + p.laneY * 4) * (36 + beat * 28) +
+          Math.cos(p.x * 0.009 - t * 1.2 + p.phase) * (10 + beat * 16);
+        const py = canvas.height * p.laneY + wave + p.yOffset * (playing ? 0.85 : 1.15);
+
+        const r = p.baseR * (playing ? 0.9 + beat * 0.85 : 0.85);
+        const a = Math.min(0.95, p.alpha * (playing ? 0.75 + beat * 0.65 : 0.5));
+
+        ctx.fillStyle = `rgba(226, 232, 240, ${a.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(p.x, py, r, 0, Math.PI * 2);
         ctx.fill();
       }
       raf = requestAnimationFrame(tick);
@@ -146,6 +179,8 @@ export const MusicLounge: React.FC = () => {
 
   const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     setCursorPos({ x: e.clientX, y: e.clientY, visible: true });
+    tiltX.set(e.clientX / window.innerWidth - 0.5);
+    tiltY.set(e.clientY / window.innerHeight - 0.5);
     if (e.clientX <= 28) revealDrawer();
     if (window.innerHeight - e.clientY <= 48) revealBottom();
   };
@@ -155,21 +190,30 @@ export const MusicLounge: React.FC = () => {
       onMouseMove={handleStageMouseMove}
       onMouseLeave={() => {
         setCursorPos((c) => ({ ...c, visible: false }));
+        tiltX.set(0);
+        tiltY.set(0);
         scheduleHideDrawer();
         scheduleHideBottom();
       }}
-      className="relative h-screen w-full bg-[#05060b] text-white overflow-hidden md:cursor-none select-none"
+      className="relative h-screen w-full bg-[#05060b] text-white overflow-hidden md:cursor-none [&_*]:md:cursor-none select-none"
     >
-      {/* Starry Night Background Canvas */}
+      {/* River-Flowing Beat-Reactive Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      {/* Subtle Ambient Glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-[150px] opacity-15 pointer-events-none transition-colors duration-700"
-        style={{ background: music.activeSong.accent }}
-      />
+      {/* Top Always-Visible Song Title & Artist + Brief Playback Notice */}
+      <div className="fixed top-5 left-1/2 -translate-x-1/2 z-20 text-center pointer-events-none px-4 max-w-md w-full">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-wide text-white/95 truncate">
+          {music.activeSong.name}
+        </h1>
+        <p className="text-xs text-white/45 truncate mt-0.5">{music.activeSong.artist}</p>
+        {music.errorMsg && (
+          <div className="mt-2 inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-white/75 backdrop-blur-md">
+            {music.errorMsg}
+          </div>
+        )}
+      </div>
 
-      {/* Floating Music-Note Cursor that bounces to the beat */}
+      {/* Floating Music-Note Cursor (OS mouse hidden everywhere on desktop) */}
       {cursorPos.visible && (
         <div
           style={{
@@ -178,8 +222,8 @@ export const MusicLounge: React.FC = () => {
           className="hidden md:flex fixed top-0 left-0 z-[80] pointer-events-none items-center justify-center"
         >
           <span
-            className={`text-xl font-bold drop-shadow-[0_0_10px_rgba(244,63,94,0.85)] transition-transform ${
-              music.isPlaying ? 'animate-bounce text-rose-400' : 'text-white/80'
+            className={`text-xl font-bold drop-shadow-[0_0_10px_rgba(255,255,255,0.65)] transition-transform ${
+              music.isPlaying ? 'animate-bounce text-white' : 'text-white/70'
             }`}
           >
             {music.isPlaying ? '♫' : '♪'}
@@ -191,27 +235,27 @@ export const MusicLounge: React.FC = () => {
       {!drawerOpen && (
         <div
           onMouseEnter={revealDrawer}
-          className="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center pl-1 pr-2 py-6 cursor-pointer group"
+          className="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center pl-1 pr-2 py-6 group"
           title="移入展开歌单 / 队列"
         >
-          <div className="w-1.5 h-16 rounded-full bg-white/20 group-hover:bg-rose-400/80 group-hover:h-24 transition-all duration-300 shadow-[0_0_12px_rgba(255,255,255,0.2)]" />
+          <div className="w-1.5 h-16 rounded-full bg-white/20 group-hover:bg-white/60 group-hover:h-24 transition-all duration-300" />
         </div>
       )}
 
-      {/* MineRadio Floating Left Card: 歌单 / 队列 */}
+      {/* Left Floating Dark Card: 歌单 (Left) + 歌曲清单队列 (Right) */}
       <aside
         onMouseEnter={revealDrawer}
         onMouseLeave={scheduleHideDrawer}
-        className={`fixed left-4 sm:left-6 top-12 bottom-24 w-72 sm:w-80 z-30 rounded-2xl border border-white/12 bg-[#0d0f17]/88 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden transition-all duration-300 ${
+        className={`fixed left-4 sm:left-6 top-14 bottom-24 w-[330px] sm:w-[400px] z-30 rounded-2xl border border-white/10 bg-[#0b0c12]/90 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden transition-all duration-300 ${
           drawerOpen ? 'translate-x-0 opacity-100' : '-translate-x-[115%] opacity-0 pointer-events-none'
         }`}
       >
         {/* Header */}
-        <div className="px-4 pt-3.5 pb-2.5 border-b border-white/8 flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-white/8 flex items-center justify-between shrink-0">
           <div>
-            <div className="text-sm font-semibold tracking-wide">歌单 / 队列</div>
-            <div className="text-[10px] font-mono text-white/40 mt-0.5">
-              QUEUE · {drawerPinned ? '已固定显示' : '鼠标移开自动隐藏'}
+            <div className="text-xs font-semibold tracking-wide text-white/90">歌单 · 队列</div>
+            <div className="text-[10px] font-mono text-white/35 mt-0.5">
+              {drawerPinned ? '已固定显示' : '鼠标移开自动隐藏'}
             </div>
           </div>
           <div className="flex items-center gap-1.5">
@@ -220,8 +264,8 @@ export const MusicLounge: React.FC = () => {
               onClick={() => setDrawerPinned((p) => !p)}
               className={`p-1.5 rounded-lg border text-xs transition-colors ${
                 drawerPinned
-                  ? 'bg-white/10 border-white/20 text-white'
-                  : 'bg-transparent border-white/10 text-white/50 hover:text-white'
+                  ? 'bg-white/10 border-white/30 text-white'
+                  : 'bg-transparent border-white/10 text-white/45 hover:text-white'
               }`}
               title={drawerPinned ? '取消固定（移开自动隐藏）' : '固定面板'}
             >
@@ -230,7 +274,7 @@ export const MusicLounge: React.FC = () => {
             <button
               type="button"
               onClick={playRandom}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/8 hover:bg-white/15 border border-white/10 text-[11px] text-white/80 transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-white/75 transition-colors"
               title="随机播放"
             >
               <Shuffle className="w-3 h-3" />
@@ -239,158 +283,134 @@ export const MusicLounge: React.FC = () => {
           </div>
         </div>
 
-        {/* Tabs: 当前队列 | 精选歌单 */}
-        <div className="px-4 py-2.5 flex items-center gap-2 border-b border-white/8">
-          <button
-            type="button"
-            onClick={() => setDrawerTab('queue')}
-            className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-              drawerTab === 'queue'
-                ? 'bg-white/15 text-white border border-white/20'
-                : 'text-white/55 hover:text-white/85 border border-transparent'
-            }`}
-          >
-            当前队列 ({music.songs.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setDrawerTab('playlists')}
-            className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-              drawerTab === 'playlists'
-                ? 'bg-white/15 text-white border border-white/20'
-                : 'text-white/55 hover:text-white/85 border border-transparent'
-            }`}
-          >
-            精选歌单 ({NETEASE_PLAYLISTS.length})
-          </button>
-        </div>
+        {/* Two Columns: 歌单 on Left, 歌曲清单 on Right (Dark, No Numbers, Border only when selected) */}
+        <div className="flex-1 flex min-h-0">
+          {/* Left Column: Playlists */}
+          <div className="w-32 sm:w-36 shrink-0 border-r border-white/8 overflow-y-auto p-2 space-y-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="px-2 py-1 text-[10px] font-mono text-white/35">歌单</div>
+            {NETEASE_PLAYLISTS.map((pl) => {
+              const active = pl.id === music.playlistId;
+              return (
+                <button
+                  key={pl.id}
+                  type="button"
+                  onClick={() => musicPlayerEngine.selectPlaylist(pl.id)}
+                  className={`w-full px-2.5 py-2 rounded-xl text-left transition-all border ${
+                    active
+                      ? 'bg-white/10 border-white/40 text-white'
+                      : 'bg-transparent border-transparent text-white/55 hover:bg-white/[0.04] hover:text-white/85'
+                  }`}
+                >
+                  <div className="text-xs font-medium truncate">{pl.name}</div>
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
-          {drawerTab === 'queue'
-            ? music.songs.map((song, idx) => {
-                const active = song.id === music.activeSong.id;
-                return (
-                  <button
-                    key={`${song.id}-${idx}`}
-                    type="button"
-                    onClick={() => musicPlayerEngine.playSong(song)}
-                    className={`w-full flex items-center gap-2.5 p-2 rounded-xl border text-left transition-all ${
-                      active
-                        ? 'bg-white/10 border-white/25 text-white shadow-sm'
-                        : 'bg-white/[0.025] border-white/6 text-white/75 hover:bg-white/[0.07] hover:border-white/15'
-                    }`}
-                  >
-                    <div
-                      className="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white/90 border border-white/15"
-                      style={{ background: song.accent }}
-                    >
-                      {active && music.isPlaying ? '♫' : String(idx + 1).padStart(2, '0')}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-medium truncate">{song.name}</div>
-                      <div className="text-[10px] text-white/45 truncate mt-0.5">{song.artist}</div>
-                    </div>
-                  </button>
-                );
-              })
-            : NETEASE_PLAYLISTS.map((pl) => {
-                const active = pl.id === music.playlistId;
-                return (
-                  <button
-                    key={pl.id}
-                    type="button"
-                    onClick={() => {
-                      musicPlayerEngine.selectPlaylist(pl.id);
-                      setDrawerTab('queue');
-                    }}
-                    className={`w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border text-left transition-all ${
-                      active
-                        ? 'bg-rose-500/20 border-rose-400/45 text-white'
-                        : 'bg-white/[0.025] border-white/6 text-white/75 hover:bg-white/[0.07] hover:border-white/15'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold truncate">{pl.name}</div>
-                      <div className="text-[10px] text-white/45 truncate mt-0.5">{pl.desc}</div>
-                    </div>
-                    {active && <span className="text-[10px] font-mono text-rose-300 shrink-0">当前</span>}
-                  </button>
-                );
-              })}
+          {/* Right Column: Song Queue (No index numbers, no bright colors) */}
+          <div className="flex-1 overflow-y-auto p-2 space-y-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="px-2 py-1 text-[10px] font-mono text-white/35">歌曲清单</div>
+            {music.songs.map((song, idx) => {
+              const active = song.id === music.activeSong.id;
+              return (
+                <button
+                  key={`${song.id}-${idx}`}
+                  type="button"
+                  onClick={() => musicPlayerEngine.playSong(song)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all ${
+                    active
+                      ? 'bg-white/10 border-white/40 text-white'
+                      : 'bg-transparent border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white/90'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-medium truncate">{song.name}</div>
+                    <div className="text-[10px] text-white/40 truncate mt-0.5">{song.artist}</div>
+                  </div>
+                  {active && music.isPlaying && (
+                    <span className="text-xs text-white/80 animate-pulse shrink-0">♫</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </aside>
 
       {/* Main Center Stage */}
       <div
-        className={`relative z-10 h-full w-full flex flex-col items-center justify-center pb-24 transition-all duration-300 ${
-          drawerOpen ? 'lg:pl-72' : ''
+        className={`relative z-10 h-full w-full flex flex-col items-center justify-center pt-16 pb-20 transition-all duration-300 ${
+          drawerOpen ? 'lg:pl-80' : ''
         }`}
       >
         {!showOfficialOutchain ? (
           displayMode === 'lyrics' ? (
-            /* MineRadio Center Glowing Auto-Scrolling Lyrics */
-            <div
-              ref={lyricsBoxRef}
-              className="w-full max-w-3xl h-[62vh] overflow-y-auto scrollbar-none px-6 py-28 space-y-5 text-center"
+            /* 3D Mouse-Tilt Glowing Lyrics (No Scrollbar) */
+            <motion.div
+              style={{
+                rotateX,
+                rotateY,
+                transformPerspective: 900,
+                transformStyle: 'preserve-3d',
+              }}
+              className="w-full max-w-3xl"
             >
-              {music.lyrics.map((line, i) => {
-                const isActive = i === activeLyricIdx;
-                return (
-                  <div
-                    key={`${line.time}-${i}`}
-                    ref={isActive ? activeLineRef : undefined}
-                    onClick={() => musicPlayerEngine.seek(line.time)}
-                    className={`cursor-pointer transition-all duration-300 ${
-                      isActive
-                        ? 'text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.65)] scale-[1.03]'
-                        : 'text-base sm:text-xl font-medium text-white/35 hover:text-white/70'
-                    }`}
-                  >
-                    {line.text}
-                  </div>
-                );
-              })}
-            </div>
+              <div
+                ref={lyricsBoxRef}
+                className="w-full h-[62vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-6 py-28 space-y-5 text-center"
+              >
+                {music.lyrics.map((line, i) => {
+                  const isActive = i === activeLyricIdx;
+                  return (
+                    <div
+                      key={`${line.time}-${i}`}
+                      ref={isActive ? activeLineRef : undefined}
+                      onClick={() => musicPlayerEngine.seek(line.time)}
+                      className={`transition-all duration-300 ${
+                        isActive
+                          ? 'text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.65)] scale-[1.03]'
+                          : 'text-base sm:text-xl font-medium text-white/30 hover:text-white/65'
+                      }`}
+                    >
+                      {line.text}
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
           ) : (
-            /* Immersive Vinyl / Film Box Mode */
-            <div className="flex flex-col items-center justify-center text-center space-y-6 px-6">
+            /* Immersive Dark Vinyl / Film Box Mode */
+            <motion.div
+              style={{
+                rotateX,
+                rotateY,
+                transformPerspective: 900,
+              }}
+              className="flex flex-col items-center justify-center text-center px-6"
+            >
               <div
                 onClick={() => musicPlayerEngine.togglePlay()}
-                className="relative w-56 h-56 sm:w-68 sm:h-68 rounded-3xl bg-gradient-to-br from-zinc-800/80 to-zinc-950/90 border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.85)] flex items-center justify-center cursor-pointer"
+                className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl bg-gradient-to-br from-zinc-900/90 to-black/95 border border-white/12 shadow-[0_24px_70px_rgba(0,0,0,0.85)] flex items-center justify-center"
               >
-                {music.isPlaying && (
-                  <div
-                    className="absolute inset-3 rounded-full blur-2xl opacity-35 animate-pulse pointer-events-none"
-                    style={{ background: music.activeSong.accent }}
-                  />
-                )}
                 <div
-                  className={`w-44 h-44 sm:w-52 sm:h-52 rounded-full border-4 border-zinc-700/80 shadow-inner flex items-center justify-center ${
+                  className={`w-44 h-44 sm:w-52 sm:h-52 rounded-full border-4 border-zinc-800 shadow-inner flex items-center justify-center ${
                     music.isPlaying ? 'animate-spin [animation-duration:7s]' : ''
                   }`}
                   style={{
                     background:
-                      'repeating-radial-gradient(circle at center, #141418 0px, #141418 3px, #27272d 4px, #141418 5px)',
+                      'repeating-radial-gradient(circle at center, #111216 0px, #111216 3px, #23242b 4px, #111216 5px)',
                   }}
                 >
-                  <div
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center border-2 border-white/25 shadow-lg"
-                    style={{ background: music.activeSong.accent }}
-                  >
-                    <div className="w-4 h-4 rounded-full bg-zinc-950 border border-white/40" />
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-zinc-800 flex items-center justify-center border border-white/20 shadow-lg">
+                    <div className="w-4 h-4 rounded-full bg-zinc-950 border border-white/35" />
                   </div>
                 </div>
               </div>
-              <div className="space-y-1.5">
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-wide">{music.activeSong.name}</h2>
-                <p className="text-xs text-white/50">{music.activeSong.artist}</p>
-              </div>
-            </div>
+            </motion.div>
           )
         ) : (
           <div className="w-full max-w-3xl px-6">
-            <div className="rounded-2xl overflow-hidden bg-white shadow-2xl ring-1 ring-white/15 h-[480px]">
+            <div className="rounded-2xl overflow-hidden bg-zinc-900 shadow-2xl ring-1 ring-white/15 h-[480px]">
               <iframe
                 key={music.playlistId}
                 frameBorder="no"
@@ -409,19 +429,19 @@ export const MusicLounge: React.FC = () => {
       {!bottomOpen && !bottomPinned && (
         <div
           onMouseEnter={revealBottom}
-          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 px-10 pt-3 pb-1.5 cursor-pointer group"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 px-10 pt-3 pb-1.5 group"
           title="移入展开播放控制栏"
         >
-          <div className="w-36 h-1.5 rounded-full bg-white/20 group-hover:bg-rose-400/80 group-hover:w-48 transition-all duration-300 overflow-hidden">
+          <div className="w-36 h-1.5 rounded-full bg-white/20 group-hover:bg-white/55 group-hover:w-48 transition-all duration-300 overflow-hidden">
             <div
-              className="h-full rounded-full transition-all duration-150"
-              style={{ width: `${progressPct}%`, background: music.activeSong.accent }}
+              className="h-full rounded-full bg-white/75 transition-all duration-150"
+              style={{ width: `${progressPct}%` }}
             />
           </div>
         </div>
       )}
 
-      {/* MineRadio Bottom Floating Pill Dock (Auto-docks & hides to bottom edge) */}
+      {/* Bottom Floating Pill Dock (Auto-docks & hides to bottom edge) */}
       <div
         onMouseEnter={revealBottom}
         onMouseLeave={scheduleHideBottom}
@@ -431,7 +451,7 @@ export const MusicLounge: React.FC = () => {
             : 'translate-y-[calc(100%+28px)] opacity-0 pointer-events-none'
         }`}
       >
-        <div className="relative rounded-full border border-white/15 bg-[#10121b]/88 backdrop-blur-2xl shadow-[0_16px_50px_rgba(0,0,0,0.75)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <div className="relative rounded-full border border-white/12 bg-[#0d0f17]/90 backdrop-blur-2xl shadow-[0_16px_50px_rgba(0,0,0,0.85)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
           {/* Sleek Top Progress Line */}
           <div
             onClick={(e) => {
@@ -440,27 +460,26 @@ export const MusicLounge: React.FC = () => {
               const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
               musicPlayerEngine.seek(ratio * music.duration);
             }}
-            className="absolute top-0 left-7 right-7 h-[3px] rounded-full bg-white/10 cursor-pointer overflow-hidden"
+            className="absolute top-0 left-7 right-7 h-[3px] rounded-full bg-white/10 overflow-hidden"
             title="点击跳转进度"
           >
             <div
-              className="h-full rounded-full transition-all duration-150"
-              style={{ width: `${progressPct}%`, background: music.activeSong.accent }}
+              className="h-full rounded-full bg-white/75 transition-all duration-150"
+              style={{ width: `${progressPct}%` }}
             />
           </div>
 
-          {/* Left: Mini Cover + Title + Artist */}
+          {/* Left: Mini Dark Icon + Title + Artist */}
           <div className="flex items-center gap-2.5 min-w-0 max-w-[160px] sm:max-w-[200px]">
             <div
-              className={`w-9 h-9 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold border border-white/15 ${
+              className={`w-9 h-9 rounded-lg shrink-0 bg-white/8 border border-white/15 flex items-center justify-center text-xs text-white/80 ${
                 music.isPlaying ? 'animate-pulse' : ''
               }`}
-              style={{ background: music.activeSong.accent }}
             >
               ♪
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold truncate">{music.activeSong.name}</div>
+              <div className="text-xs font-semibold truncate text-white/90">{music.activeSong.name}</div>
               <div className="text-[10px] text-white/45 truncate">{music.activeSong.artist}</div>
             </div>
           </div>
@@ -498,7 +517,7 @@ export const MusicLounge: React.FC = () => {
               type="button"
               onClick={() => setDrawerOpen((v) => !v)}
               className={`p-1.5 rounded-full transition-colors ${
-                drawerOpen ? 'text-rose-300 bg-white/10' : 'text-white/65 hover:text-white hover:bg-white/10'
+                drawerOpen ? 'text-white bg-white/12' : 'text-white/60 hover:text-white hover:bg-white/10'
               }`}
               title="显示/隐藏歌单队列"
             >
@@ -508,9 +527,7 @@ export const MusicLounge: React.FC = () => {
             <button
               type="button"
               onClick={() => setDisplayMode((m) => (m === 'lyrics' ? 'immersive' : 'lyrics'))}
-              className={`px-2 py-1 rounded-full text-xs font-medium transition-colors ${
-                displayMode === 'lyrics' ? 'text-white bg-white/12' : 'text-amber-300 bg-white/12'
-              }`}
+              className="px-2 py-1 rounded-full text-xs font-medium text-white/85 bg-white/10 hover:bg-white/15 transition-colors"
               title={displayMode === 'lyrics' ? '切换沉浸式胶片' : '切换歌词模式'}
             >
               {displayMode === 'lyrics' ? '词' : <Sparkles className="w-3.5 h-3.5" />}
@@ -532,24 +549,24 @@ export const MusicLounge: React.FC = () => {
                 step={0.02}
                 value={music.isMuted ? 0 : music.volume}
                 onChange={(e) => musicPlayerEngine.setVolume(Number(e.target.value))}
-                className="w-14 accent-rose-400 cursor-pointer"
+                className="w-14 accent-white/80"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setShowOfficialOutchain((v) => !v)}
-              className="hidden sm:inline-flex p-1.5 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+              className="hidden sm:inline-flex p-1.5 rounded-full text-white/55 hover:text-white hover:bg-white/10 transition-colors"
               title="切换官方外链播放器"
             >
-              {showOfficialOutchain ? <ToggleRight className="w-4 h-4 text-rose-400" /> : <ToggleLeft className="w-4 h-4" />}
+              {showOfficialOutchain ? <ToggleRight className="w-4 h-4 text-white" /> : <ToggleLeft className="w-4 h-4" />}
             </button>
 
             <button
               type="button"
               onClick={() => setBottomPinned((p) => !p)}
               className={`p-1.5 rounded-full transition-colors ${
-                bottomPinned ? 'text-rose-300 bg-white/12' : 'text-white/55 hover:text-white hover:bg-white/10'
+                bottomPinned ? 'text-white bg-white/12' : 'text-white/55 hover:text-white hover:bg-white/10'
               }`}
               title={bottomPinned ? '取消固定底部控制栏（移开自动隐藏）' : '固定底部控制栏'}
             >
@@ -558,7 +575,7 @@ export const MusicLounge: React.FC = () => {
           </div>
 
           {/* Right: Time */}
-          <div className="hidden md:block text-[11px] font-mono text-white/50 shrink-0">
+          <div className="hidden md:block text-[11px] font-mono text-white/45 shrink-0">
             {formatTime(music.currentTime)} / {formatTime(music.duration)}
           </div>
         </div>

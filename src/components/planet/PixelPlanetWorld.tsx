@@ -23,7 +23,8 @@ type MoveMode = 'walk' | 'swim' | 'car' | 'boat' | 'cable' | 'climb';
 function makePixelTexture(
   size: number,
   palette: string[],
-  noiseSeed = 1
+  noiseSeed = 1,
+  repeat = 1
 ): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = size;
@@ -45,6 +46,7 @@ function makePixelTexture(
   tex.minFilter = THREE.NearestFilter;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeat, repeat);
   return tex;
 }
 
@@ -92,23 +94,24 @@ export const PixelPlanetWorld: React.FC = () => {
   const showToast = (msg: string) => {
     setToastMsg(msg);
     window.clearTimeout((showToast as any)._t);
-    (showToast as any)._t = window.setTimeout(() => setToastMsg(null), 3000);
+    (showToast as any)._t = window.setTimeout(() => setToastMsg(null), 3200);
   };
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    const R = 26; // Planet base radius
+    // Massive Planet (R = 900) -> flat horizon feel (like Bruno Simon Folio-2019), ~15-25 min full lap on foot!
+    const R = 900;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(isNight ? 0x0b1020 : 0x87ceeb);
-    scene.fog = new THREE.FogExp2(isNight ? 0x0b1020 : 0x87ceeb, 0.0085);
+    scene.fog = new THREE.FogExp2(isNight ? 0x0b1020 : 0x9bd7f5, 0.0038);
 
     const camera = new THREE.PerspectiveCamera(
-      55,
+      52,
       container.clientWidth / container.clientHeight,
-      0.1,
-      500
+      0.5,
+      2000
     );
 
     const renderer = new THREE.WebGLRenderer({ antialias: false });
@@ -117,93 +120,88 @@ export const PixelPlanetWorld: React.FC = () => {
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Lighting
-    const ambient = new THREE.AmbientLight(isNight ? 0x8ea4d2 : 0xffffff, isNight ? 0.75 : 0.95);
+    // Warm Studio Lighting (Bruno Simon inspired warm key + cool fill)
+    const ambient = new THREE.AmbientLight(isNight ? 0x8ea4d2 : 0xffffff, isNight ? 0.8 : 0.95);
     scene.add(ambient);
     const sun = new THREE.DirectionalLight(isNight ? 0xffe4b5 : 0xfffbeb, isNight ? 1.15 : 1.35);
-    sun.position.set(45, 65, 35);
+    sun.position.set(180, 320, 140);
     scene.add(sun);
 
-    // Tiny Reusable 16x16 Pixel Textures (< 5 KB total!)
-    const texGrass = makePixelTexture(16, ['#4ade80', '#22c55e', '#16a34a', '#15803d'], 11);
-    const texWater = makePixelTexture(16, ['#0ea5e9', '#0284c7', '#38bdf8', '#0369a1'], 22);
-    const texRoad = makePixelTexture(16, ['#64748b', '#475569', '#94a3b8', '#334155'], 33);
-    const texSnow = makePixelTexture(16, ['#f8fafc', '#e2e8f0', '#cbd5e1', '#ffffff'], 44);
-    const texWood = makePixelTexture(16, ['#92400e', '#b45309', '#78350f', '#a16207'], 55);
-    const texLeaf = makePixelTexture(16, ['#16a34a', '#15803d', '#22c55e', '#166534'], 66);
-    const texRoof = makePixelTexture(16, ['#dc2626', '#b91c1c', '#ef4444', '#991b1b'], 77);
+    // Reusable 16x16 Pixel Textures (< 5 KB total)
+    const texGrass = makePixelTexture(16, ['#4ade80', '#22c55e', '#16a34a', '#15803d'], 11, 80);
+    const texWater = makePixelTexture(16, ['#0ea5e9', '#0284c7', '#38bdf8', '#0369a1'], 22, 60);
+    const texWood = makePixelTexture(16, ['#92400e', '#b45309', '#78350f', '#a16207'], 55, 1);
+    const texLeaf = makePixelTexture(16, ['#16a34a', '#15803d', '#22c55e', '#166534'], 66, 1);
+    const texRoof = makePixelTexture(16, ['#dc2626', '#b91c1c', '#ef4444', '#991b1b'], 77, 1);
 
     // Starfield
     const starGeo = new THREE.BufferGeometry();
     const starVerts: number[] = [];
-    for (let i = 0; i < 450; i++) {
-      const v = new THREE.Vector3(
-        Math.random() - 0.5,
-        Math.random() - 0.5,
-        Math.random() - 0.5
-      )
+    for (let i = 0; i < 650; i++) {
+      const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5)
         .normalize()
-        .multiplyScalar(140 + Math.random() * 60);
+        .multiplyScalar(R + 320 + Math.random() * 240);
       starVerts.push(v.x, v.y, v.z);
     }
     starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
-    const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.9, opacity: isNight ? 0.9 : 0.2, transparent: true });
-    scene.add(new THREE.Points(starGeo, starMat));
+    scene.add(
+      new THREE.Points(
+        starGeo,
+        new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, opacity: isNight ? 0.9 : 0.18, transparent: true })
+      )
+    );
 
-    // Helper: biome at normalized direction
+    // Biomes by latitude (dir.y)
     const getBiome = (dir: THREE.Vector3): 'island' | 'water' | 'road' | 'mountain' => {
-      if (dir.y > 0.68) return 'island';
-      if (dir.y > 0.16) return 'water';
-      if (dir.y > -0.25) return 'road';
+      if (dir.y > 0.78) return 'island';
+      if (dir.y > 0.35) return 'water';
+      if (dir.y > -0.35) return 'road';
       return 'mountain';
     };
 
     const getTerrainRadius = (dir: THREE.Vector3): number => {
       const b = getBiome(dir);
-      if (b === 'water') return R - 0.55;
+      if (b === 'water') return R - 0.9;
       if (b === 'mountain') {
-        const peak = Math.max(0, -dir.y - 0.25) * 6.5;
+        const peak = Math.max(0, -dir.y - 0.35) * 45;
         return R + peak;
       }
       return R;
     };
 
-    // Planet Core (Vertex-colored low-poly pixel-styled sphere + biome rings)
-    const planetGeo = new THREE.IcosahedronGeometry(R, 4);
+    // Planet Surface Sphere
+    const planetGeo = new THREE.IcosahedronGeometry(R, 6);
     const posAttr = planetGeo.attributes.position;
     const colors: number[] = [];
     const cTmp = new THREE.Color();
     for (let i = 0; i < posAttr.count; i++) {
-      const vx = posAttr.getX(i);
-      const vy = posAttr.getY(i);
-      const vz = posAttr.getZ(i);
-      const dir = new THREE.Vector3(vx, vy, vz).normalize();
-      const targetR = getTerrainRadius(dir);
-      posAttr.setXYZ(i, dir.x * targetR, dir.y * targetR, dir.z * targetR);
-
+      const dir = new THREE.Vector3(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i)).normalize();
+      const tr = getTerrainRadius(dir);
+      posAttr.setXYZ(i, dir.x * tr, dir.y * tr, dir.z * tr);
       const b = getBiome(dir);
       if (b === 'island') cTmp.set(0x4ade80);
       else if (b === 'water') cTmp.set(0x0ea5e9);
       else if (b === 'road') cTmp.set(0x64748b);
-      else cTmp.set(dir.y < -0.65 ? 0xf8fafc : 0x94a3b8);
+      else cTmp.set(dir.y < -0.68 ? 0xf8fafc : 0x94a3b8);
       colors.push(cTmp.r, cTmp.g, cTmp.b);
     }
     planetGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     planetGeo.computeVertexNormals();
-    const planetMesh = new THREE.Mesh(
-      planetGeo,
-      new THREE.MeshLambertMaterial({ vertexColors: true, map: texGrass, flatShading: true })
+    scene.add(
+      new THREE.Mesh(
+        planetGeo,
+        new THREE.MeshLambertMaterial({ vertexColors: true, map: texGrass, flatShading: true })
+      )
     );
-    scene.add(planetMesh);
 
-    // Animated Water Shell
-    const waterShell = new THREE.Mesh(
-      new THREE.SphereGeometry(R - 0.22, 32, 24),
-      new THREE.MeshLambertMaterial({ map: texWater, transparent: true, opacity: 0.72 })
+    // Water Shell
+    scene.add(
+      new THREE.Mesh(
+        new THREE.SphereGeometry(R - 0.35, 48, 32),
+        new THREE.MeshLambertMaterial({ map: texWater, transparent: true, opacity: 0.72 })
+      )
     );
-    scene.add(waterShell);
 
-    // Helper: orient object on sphere surface
     const placeOnSphere = (obj: THREE.Object3D, dir: THREE.Vector3, extraY = 0) => {
       const n = dir.clone().normalize();
       const r = getTerrainRadius(n) + extraY;
@@ -211,186 +209,152 @@ export const PixelPlanetWorld: React.FC = () => {
       obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
     };
 
-    // === CENTER ISLAND CABIN ("磊大大の小栈") ===
+    // === CENTER ISLAND WOODEN CABIN ("磊大大の小栈") ===
     const houseGroup = new THREE.Group();
     const walls = new THREE.Mesh(
-      new THREE.BoxGeometry(3.8, 2.6, 3.4),
+      new THREE.BoxGeometry(5.2, 3.4, 4.6),
       new THREE.MeshLambertMaterial({ map: texWood })
     );
-    walls.position.y = 1.3;
+    walls.position.y = 1.7;
     houseGroup.add(walls);
 
     const roof = new THREE.Mesh(
-      new THREE.ConeGeometry(3.2, 1.9, 4),
+      new THREE.ConeGeometry(4.4, 2.5, 4),
       new THREE.MeshLambertMaterial({ map: texRoof })
     );
-    roof.position.y = 3.55;
+    roof.position.y = 4.6;
     roof.rotation.y = Math.PI / 4;
     houseGroup.add(roof);
 
     const door = new THREE.Mesh(
-      new THREE.BoxGeometry(1.1, 1.7, 0.2),
+      new THREE.BoxGeometry(1.4, 2.2, 0.25),
       new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
     );
-    door.position.set(0, 0.85, 1.72);
+    door.position.set(0, 1.1, 2.35);
     houseGroup.add(door);
 
     const winMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
-    const winL = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.2), winMat);
-    winL.position.set(-1.1, 1.5, 1.72);
-    const winR = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.2), winMat);
-    winR.position.set(1.1, 1.5, 1.72);
+    const winL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.25), winMat);
+    winL.position.set(-1.5, 1.9, 2.35);
+    const winR = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.25), winMat);
+    winR.position.set(1.5, 1.9, 2.35);
     houseGroup.add(winL, winR);
 
-    const houseDir = new THREE.Vector3(0, 1, 0.08).normalize();
+    const houseDir = new THREE.Vector3(0, 1, 0.008).normalize();
     placeOnSphere(houseGroup, houseDir, 0);
     scene.add(houseGroup);
 
-    // Glowing door portal ring
-    const doorWorldPos = new THREE.Vector3();
-    door.getWorldPosition(doorWorldPos);
     const portalRing = new THREE.Mesh(
-      new THREE.RingGeometry(1.2, 1.6, 16),
+      new THREE.RingGeometry(1.6, 2.1, 20),
       new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
     );
-    placeOnSphere(portalRing, new THREE.Vector3(0, 1, 0.22).normalize(), 0.08);
+    placeOnSphere(portalRing, new THREE.Vector3(0, 1, 0.014).normalize(), 0.12);
     portalRing.rotateX(Math.PI / 2);
     scene.add(portalRing);
 
-    // === PIXEL TREES & GRASS (Interactive!) ===
-    interface TreeProp {
-      group: THREE.Group;
-      pos: THREE.Vector3;
-      shake: number;
-    }
-    const trees: TreeProp[] = [];
-    const treeDirs = [
-      new THREE.Vector3(0.42, 0.88, 0.22),
-      new THREE.Vector3(-0.45, 0.86, 0.2),
-      new THREE.Vector3(0.25, 0.88, -0.4),
-      new THREE.Vector3(-0.32, 0.87, -0.35),
-      new THREE.Vector3(0.55, 0.78, -0.25),
-      new THREE.Vector3(-0.52, 0.8, 0.3),
-    ];
-    for (const d of treeDirs) {
-      const tg = new THREE.Group();
-      const trunk = new THREE.Mesh(
-        new THREE.BoxGeometry(0.65, 1.8, 0.65),
-        new THREE.MeshLambertMaterial({ map: texWood })
-      );
-      trunk.position.y = 0.9;
-      const crown = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 2.0, 2.1),
-        new THREE.MeshLambertMaterial({ map: texLeaf })
-      );
-      crown.position.y = 2.4;
-      tg.add(trunk, crown);
-      placeOnSphere(tg, d);
-      scene.add(tg);
-      trees.push({ group: tg, pos: tg.position.clone(), shake: 0 });
-    }
+    // === INSTANCED PIXEL TREES & GRASS ACROSS THE HUGE ISLAND & BIOMES ===
+    const treeCount = 140;
+    const trunkInst = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(0.8, 2.2, 0.8),
+      new THREE.MeshLambertMaterial({ map: texWood }),
+      treeCount
+    );
+    const crownInst = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(2.6, 2.5, 2.6),
+      new THREE.MeshLambertMaterial({ map: texLeaf }),
+      treeCount
+    );
+    const treePositions: THREE.Vector3[] = [];
+    const dummy = new THREE.Object3D();
 
-    // Pixel Grass Tufts
-    const grassPatches: { mesh: THREE.Mesh; pos: THREE.Vector3; sway: number }[] = [];
-    for (let i = 0; i < 22; i++) {
-      const ang = (i / 22) * Math.PI * 2;
-      const rad = 0.25 + (i % 3) * 0.14;
-      const d = new THREE.Vector3(Math.cos(ang) * rad, 0.9, Math.sin(ang) * rad).normalize();
-      const gm = new THREE.Mesh(
-        new THREE.BoxGeometry(0.5, 0.6, 0.5),
-        new THREE.MeshLambertMaterial({ map: texGrass })
-      );
-      placeOnSphere(gm, d, 0.25);
-      scene.add(gm);
-      grassPatches.push({ mesh: gm, pos: gm.position.clone(), sway: 0 });
+    for (let i = 0; i < treeCount; i++) {
+      const ang = (i * 2.39996) % (Math.PI * 2);
+      const rad = 0.03 + ((i % 20) / 20) * 0.56;
+      const d = new THREE.Vector3(Math.cos(ang) * rad, 1.0, Math.sin(ang) * rad).normalize();
+      placeOnSphere(dummy, d, 1.1);
+      dummy.updateMatrix();
+      trunkInst.setMatrixAt(i, dummy.matrix);
+
+      placeOnSphere(dummy, d, 3.0);
+      dummy.updateMatrix();
+      crownInst.setMatrixAt(i, dummy.matrix);
+      treePositions.push(dummy.position.clone());
     }
+    scene.add(trunkInst, crownInst);
+
+    const grassCount = 260;
+    const grassInst = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(0.65, 0.75, 0.65),
+      new THREE.MeshLambertMaterial({ map: texGrass }),
+      grassCount
+    );
+    const grassPositions: THREE.Vector3[] = [];
+    for (let i = 0; i < grassCount; i++) {
+      const ang = (i * 1.618033) * Math.PI * 2;
+      const rad = 0.02 + ((i % 25) / 25) * 0.58;
+      const d = new THREE.Vector3(Math.cos(ang) * rad, 1.0, Math.sin(ang) * rad).normalize();
+      placeOnSphere(dummy, d, 0.35);
+      dummy.updateMatrix();
+      grassInst.setMatrixAt(i, dummy.matrix);
+      grassPositions.push(dummy.position.clone());
+    }
+    scene.add(grassInst);
 
     // === VEHICLES & CABLE CAR ===
-    // 1. Pixel Car on Equator Road
+    // 1. Pixel Car parked near the center island road edge
     const carGroup = new THREE.Group();
-    const carBody = new THREE.Mesh(
-      new THREE.BoxGeometry(1.7, 0.8, 2.6),
-      new THREE.MeshLambertMaterial({ color: 0xef4444 })
-    );
-    carBody.position.y = 0.6;
-    const carCabin = new THREE.Mesh(
-      new THREE.BoxGeometry(1.3, 0.6, 1.3),
-      new THREE.MeshLambertMaterial({ color: 0xf8fafc })
-    );
-    carCabin.position.set(0, 1.2, -0.1);
+    const carBody = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 3.4), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+    carBody.position.y = 0.65;
+    const carCabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.7, 1.6), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
+    carCabin.position.set(0, 1.35, -0.15);
     carGroup.add(carBody, carCabin);
-    const carDir = new THREE.Vector3(1, 0, 0).normalize();
+    const carDir = new THREE.Vector3(0.032, 1, 0.01).normalize();
     placeOnSphere(carGroup, carDir);
     scene.add(carGroup);
 
-    // 2. Pixel Boat in Sea Ring
+    // 2. Pixel Boat at the Ocean Ring Shore
     const boatGroup = new THREE.Group();
-    const boatHull = new THREE.Mesh(
-      new THREE.BoxGeometry(1.6, 0.6, 2.8),
-      new THREE.MeshLambertMaterial({ map: texWood })
-    );
-    boatHull.position.y = 0.25;
-    const boatMast = new THREE.Mesh(
-      new THREE.BoxGeometry(0.2, 2.2, 0.2),
-      new THREE.MeshLambertMaterial({ map: texWood })
-    );
-    boatMast.position.set(0, 1.3, 0);
-    const boatSail = new THREE.Mesh(
-      new THREE.BoxGeometry(1.4, 1.2, 0.1),
-      new THREE.MeshBasicMaterial({ color: 0xffffff })
-    );
-    boatSail.position.set(0, 1.7, 0.15);
+    const boatHull = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.7, 3.4), new THREE.MeshLambertMaterial({ map: texWood }));
+    boatHull.position.y = 0.3;
+    const boatMast = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.6, 0.24), new THREE.MeshLambertMaterial({ map: texWood }));
+    boatMast.position.set(0, 1.5, 0);
+    const boatSail = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 0.12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    boatSail.position.set(0, 2.0, 0.18);
     boatGroup.add(boatHull, boatMast, boatSail);
-    const boatDir = new THREE.Vector3(0.75, 0.45, 0.48).normalize();
-    placeOnSphere(boatGroup, boatDir, 0.1);
+    const boatDir = new THREE.Vector3(0.58, 0.75, 0.32).normalize();
+    placeOnSphere(boatGroup, boatDir, 0.15);
     scene.add(boatGroup);
 
-    // 3. Cable Car on South Snow Mountain
+    // 3. Cable Car on South Mountain
     const cableGroup = new THREE.Group();
-    const cableBox = new THREE.Mesh(
-      new THREE.BoxGeometry(1.5, 1.4, 1.5),
-      new THREE.MeshLambertMaterial({ color: 0xf59e0b })
-    );
-    cableBox.position.y = 2.6;
+    const cableBox = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.6, 1.8), new THREE.MeshLambertMaterial({ color: 0xf59e0b }));
+    cableBox.position.y = 3.0;
     cableGroup.add(cableBox);
-    const cableStartDir = new THREE.Vector3(0, -0.3, 0.95).normalize();
-    const cableEndDir = new THREE.Vector3(0, -0.92, 0.38).normalize();
+    const cableStartDir = new THREE.Vector3(0, -0.36, 0.93).normalize();
+    const cableEndDir = new THREE.Vector3(0, -0.94, 0.34).normalize();
     placeOnSphere(cableGroup, cableStartDir, 0);
     scene.add(cableGroup);
 
     // === MINI-GAMES ===
-    // 1. 10 Pixel Stars to Collect
     const stars: { mesh: THREE.Mesh; collected: boolean }[] = [];
-    for (let i = 0; i < 10; i++) {
-      const phi = (i / 10) * Math.PI * 2;
-      const y = i < 4 ? 0.82 : i < 7 ? 0.38 : i < 9 ? 0.0 : -0.6;
-      const rHoriz = Math.sqrt(Math.max(0.05, 1 - y * y));
-      const d = new THREE.Vector3(Math.cos(phi) * rHoriz, y, Math.sin(phi) * rHoriz).normalize();
-      const sm = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.65, 0),
-        new THREE.MeshBasicMaterial({ color: 0xfde047 })
-      );
-      placeOnSphere(sm, d, 1.35);
+    for (let i = 0; i < 12; i++) {
+      const phi = (i / 12) * Math.PI * 2;
+      const rad = i < 6 ? 0.06 + i * 0.035 : 0.45 + (i - 6) * 0.12;
+      const d = new THREE.Vector3(Math.cos(phi) * rad, i < 8 ? 1.0 : -0.5, Math.sin(phi) * rad).normalize();
+      const sm = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+      placeOnSphere(sm, d, 1.6);
       scene.add(sm);
       stars.push({ mesh: sm, collected: false });
     }
 
-    // 2. Seaside Drift Bottle Dock Marker
-    const dockDir = new THREE.Vector3(-0.7, 0.5, 0.5).normalize();
-    const dockMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(2.2, 0.4, 2.2),
-      new THREE.MeshLambertMaterial({ map: texWood })
-    );
-    placeOnSphere(dockMesh, dockDir, 0.2);
+    const dockDir = new THREE.Vector3(-0.55, 0.76, 0.34).normalize();
+    const dockMesh = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.5, 3.0), new THREE.MeshLambertMaterial({ map: texWood }));
+    placeOnSphere(dockMesh, dockDir, 0.25);
     scene.add(dockMesh);
 
-    // 3. Summit Firework Pad (-Y South Pole)
     const summitDir = new THREE.Vector3(0, -1, 0);
-    const summitPad = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.8, 2.0, 0.4, 8),
-      new THREE.MeshBasicMaterial({ color: 0xf43f5e })
-    );
-    placeOnSphere(summitPad, summitDir, 0.2);
+    const summitPad = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, 0.5, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+    placeOnSphere(summitPad, summitDir, 0.25);
     scene.add(summitPad);
 
     // === BLOCKY MINECRAFT-STYLE CHARACTER ===
@@ -399,25 +363,31 @@ export const PixelPlanetWorld: React.FC = () => {
     const torsoMat = new THREE.MeshLambertMaterial({ color: skinRef.current.torso });
     const legMat = new THREE.MeshLambertMaterial({ color: skinRef.current.legs });
 
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.75), headMat);
-    head.position.y = 1.65;
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.85, 0.4), torsoMat);
-    torso.position.y = 0.9;
-    const armL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.75, 0.25), torsoMat);
-    armL.position.set(-0.52, 0.9, 0);
-    const armR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.75, 0.25), torsoMat);
-    armR.position.set(0.52, 0.9, 0);
-    const legL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.65, 0.3), legMat);
-    legL.position.set(-0.18, 0.32, 0);
-    const legR = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.65, 0.3), legMat);
-    legR.position.set(0.18, 0.32, 0);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), headMat);
+    head.position.y = 1.85;
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.95, 0.45), torsoMat);
+    torso.position.y = 1.05;
+    const armL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), torsoMat);
+    armL.position.set(-0.58, 1.05, 0);
+    const armR = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), torsoMat);
+    armR.position.set(0.58, 1.05, 0);
+    const legL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.72, 0.34), legMat);
+    legL.position.set(-0.2, 0.36, 0);
+    const legR = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.72, 0.34), legMat);
+    legR.position.set(0.2, 0.36, 0);
 
     playerGroup.add(head, torso, armL, armR, legL, legR);
     scene.add(playerGroup);
 
-    // Player Spherical State
-    const playerDir = new THREE.Vector3(0, 0.96, 0.28).normalize();
-    let forwardDir = new THREE.Vector3(0, 0, -1).projectOnPlane(playerDir).normalize();
+    // === GIMBAL-FREE PARALLEL TRANSPORT SPHERICAL STATE ===
+    const playerDir = new THREE.Vector3(0, 1, 0.028).normalize();
+    const prevPlayerDir = playerDir.clone();
+    // Persistent camera forward vector on the tangent plane (rotated by Q/E & mouse!)
+    const camBasisFwd = new THREE.Vector3(0, 0, -1).projectOnPlane(playerDir).normalize();
+    const charFacingFwd = camBasisFwd.clone();
+
+    let camPitch = 0.42;
+    let camDist = 20;
     let jumpHeight = 0;
     let jumpVel = 0;
     let currentMode: MoveMode = 'walk';
@@ -425,14 +395,11 @@ export const PixelPlanetWorld: React.FC = () => {
     let cableRiding = false;
     let cableDirSign = 1;
 
-    // Pixel Particle Pool (Leaves, Splashes, Fireworks)
+    // Particle Pool
     const particles: { mesh: THREE.Mesh; vel: THREE.Vector3; life: number }[] = [];
-    const spawnBurst = (origin: THREE.Vector3, normal: THREE.Vector3, colorHex: number, count = 8, speed = 0.14) => {
+    const spawnBurst = (origin: THREE.Vector3, normal: THREE.Vector3, colorHex: number, count = 8, speed = 0.16) => {
       for (let i = 0; i < count; i++) {
-        const pm = new THREE.Mesh(
-          new THREE.BoxGeometry(0.28, 0.28, 0.28),
-          new THREE.MeshBasicMaterial({ color: colorHex })
-        );
+        const pm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), new THREE.MeshBasicMaterial({ color: colorHex }));
         pm.position.copy(origin);
         scene.add(pm);
         const vel = normal
@@ -443,28 +410,26 @@ export const PixelPlanetWorld: React.FC = () => {
       }
     };
 
-    // Camera Orbit Controls
-    let camYaw = 0;
-    let camPitch = 0.48;
-    let camDist = 17;
+    // Mouse Controls: drag or move to steer camera direction smoothly
     let isDragging = false;
     let lastMouse = { x: 0, y: 0 };
-
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
       lastMouse = { x: e.clientX, y: e.clientY };
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!isDragging) return;
-      camYaw -= (e.clientX - lastMouse.x) * 0.007;
-      camPitch = Math.max(0.15, Math.min(1.2, camPitch + (e.clientY - lastMouse.y) * 0.005));
+      const dx = e.clientX - lastMouse.x;
+      const dy = e.clientY - lastMouse.y;
+      camBasisFwd.applyAxisAngle(playerDir, -dx * 0.0055).projectOnPlane(playerDir).normalize();
+      camPitch = Math.max(0.14, Math.min(1.15, camPitch + dy * 0.0045));
       lastMouse = { x: e.clientX, y: e.clientY };
     };
     const onPointerUp = () => {
       isDragging = false;
     };
     const onWheel = (e: WheelEvent) => {
-      camDist = Math.max(8, Math.min(34, camDist + e.deltaY * 0.01));
+      camDist = Math.max(10, Math.min(48, camDist + e.deltaY * 0.015));
     };
 
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -472,7 +437,6 @@ export const PixelPlanetWorld: React.FC = () => {
     window.addEventListener('pointerup', onPointerUp);
     renderer.domElement.addEventListener('wheel', onWheel, { passive: true });
 
-    // Interaction Handler (E key or Button)
     let activeAction: (() => void) | null = null;
     interactTriggerRef.current = () => {
       if (activeAction) activeAction();
@@ -481,9 +445,9 @@ export const PixelPlanetWorld: React.FC = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       keysRef.current[k] = true;
-      if (k === 'e') interactTriggerRef.current();
+      if (k === 'f') interactTriggerRef.current();
       if (k === 'c') setSkinIdx((s) => (s + 1) % PLANET_SKINS.length);
-      if (k === ' ' && jumpHeight === 0) jumpVel = 0.32;
+      if (k === ' ' && jumpHeight === 0) jumpVel = 0.34;
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keysRef.current[e.key.toLowerCase()] = false;
@@ -494,12 +458,14 @@ export const PixelPlanetWorld: React.FC = () => {
     let raf = 0;
     let tickCount = 0;
     let lastSkinId = skinRef.current.id;
+    let lastTreeBurst = 0;
+    let lastGrassBurst = 0;
+    const qTransport = new THREE.Quaternion();
 
     const animate = () => {
       raf = requestAnimationFrame(animate);
       tickCount++;
 
-      // Sync skin colors if changed
       if (lastSkinId !== skinRef.current.id) {
         lastSkinId = skinRef.current.id;
         headMat.color.set(skinRef.current.head);
@@ -507,8 +473,17 @@ export const PixelPlanetWorld: React.FC = () => {
         legMat.color.set(skinRef.current.legs);
       }
 
-      // 1. Movement Input
       const keys = keysRef.current;
+
+      // Q / E Smooth Camera Rotation around Planet Surface Normal!
+      if (keys['q']) {
+        camBasisFwd.applyAxisAngle(playerDir, 0.032).projectOnPlane(playerDir).normalize();
+      }
+      if (keys['e']) {
+        camBasisFwd.applyAxisAngle(playerDir, -0.032).projectOnPlane(playerDir).normalize();
+      }
+
+      // WASD Movement strictly aligned with Camera Direction
       let moveF = 0;
       let moveR = 0;
       if (keys['w'] || keys['arrowup']) moveF += 1;
@@ -523,7 +498,7 @@ export const PixelPlanetWorld: React.FC = () => {
       setMoveMode(currentMode);
 
       if (cableRiding) {
-        cableT += 0.008 * cableDirSign;
+        cableT += 0.004 * cableDirSign;
         if (cableT >= 1 || cableT <= 0) {
           cableT = Math.max(0, Math.min(1, cableT));
           cableDirSign *= -1;
@@ -531,54 +506,58 @@ export const PixelPlanetWorld: React.FC = () => {
           currentMode = 'walk';
           showToast('缆车已到达终点站！');
         }
+        prevPlayerDir.copy(playerDir);
         playerDir.lerpVectors(cableStartDir, cableEndDir, cableT).normalize();
+        qTransport.setFromUnitVectors(prevPlayerDir, playerDir);
+        camBasisFwd.applyQuaternion(qTransport).projectOnPlane(playerDir).normalize();
         placeOnSphere(cableGroup, playerDir, 0);
-        placeOnSphere(playerGroup, playerDir, 2.2);
+        placeOnSphere(playerGroup, playerDir, 2.5);
       } else {
-        // Compute camera-relative tangent vectors on sphere
-        const camOffset = playerGroup.position.clone().sub(camera.position).projectOnPlane(playerDir);
-        const basisFwd = camOffset.lengthSq() > 0.001 ? camOffset.normalize() : forwardDir;
-        const basisRight = new THREE.Vector3().crossVectors(basisFwd, playerDir).normalize();
-
+        const basisRight = new THREE.Vector3().crossVectors(camBasisFwd, playerDir).normalize();
         const moveVec = new THREE.Vector3()
-          .addScaledVector(basisFwd, moveF)
+          .addScaledVector(camBasisFwd, moveF)
           .addScaledVector(basisRight, moveR);
 
-        const speed =
+        // Angular speed tuned for R=900 (~15-20 min full lap on foot!)
+        const linearSpeed =
           currentMode === 'car'
-            ? 0.022
+            ? 0.28
             : currentMode === 'boat'
-            ? 0.019
+            ? 0.22
             : currentMode === 'swim'
-            ? 0.008
-            : 0.011;
+            ? 0.08
+            : 0.11;
+        const angSpeed = linearSpeed / R;
 
         if (moveVec.lengthSq() > 0.001) {
           moveVec.normalize();
-          forwardDir.copy(moveVec);
+          charFacingFwd.copy(moveVec);
+          prevPlayerDir.copy(playerDir);
           const axis = new THREE.Vector3().crossVectors(playerDir, moveVec).normalize();
-          playerDir.applyAxisAngle(axis, speed).normalize();
+          playerDir.applyAxisAngle(axis, angSpeed).normalize();
 
-          // Limb swing animation
-          const swing = Math.sin(tickCount * 0.25) * 0.55;
+          // Parallel-transport camera basis so ZERO gimbal flip anywhere on the planet!
+          qTransport.setFromUnitVectors(prevPlayerDir, playerDir);
+          camBasisFwd.applyQuaternion(qTransport).projectOnPlane(playerDir).normalize();
+
+          const swing = Math.sin(tickCount * 0.24) * 0.55;
           armL.rotation.x = swing;
           armR.rotation.x = -swing;
           legL.rotation.x = -swing;
           legR.rotation.x = swing;
 
-          if (currentMode === 'car' && tickCount % 6 === 0) {
-            spawnBurst(playerGroup.position, playerDir, 0x94a3b8, 2, 0.08);
+          if (currentMode === 'car' && tickCount % 5 === 0) {
+            spawnBurst(playerGroup.position, playerDir, 0x94a3b8, 2, 0.09);
           } else if (currentMode === 'swim' && tickCount % 8 === 0) {
             spawnBurst(playerGroup.position, playerDir, 0xbae6fd, 3, 0.09);
           }
         } else {
-          armL.rotation.x *= 0.8;
-          armR.rotation.x *= 0.8;
-          legL.rotation.x *= 0.8;
-          legR.rotation.x *= 0.8;
+          armL.rotation.x *= 0.82;
+          armR.rotation.x *= 0.82;
+          legL.rotation.x *= 0.82;
+          legR.rotation.x *= 0.82;
         }
 
-        // Jump physics
         if (jumpHeight > 0 || jumpVel !== 0) {
           jumpHeight += jumpVel;
           jumpVel -= 0.022;
@@ -588,12 +567,11 @@ export const PixelPlanetWorld: React.FC = () => {
           }
         }
 
-        const extraY = currentMode === 'car' ? 0.9 : currentMode === 'boat' ? 0.5 : jumpHeight;
+        const extraY = currentMode === 'car' ? 0.95 : currentMode === 'boat' ? 0.55 : jumpHeight;
         placeOnSphere(playerGroup, playerDir, extraY);
 
-        // Align player facing
         const up = playerDir.clone();
-        const fwd = forwardDir.clone().projectOnPlane(up).normalize();
+        const fwd = charFacingFwd.clone().projectOnPlane(up).normalize();
         const right = new THREE.Vector3().crossVectors(up, fwd).normalize();
         const mat = new THREE.Matrix4().makeBasis(right, up, fwd);
         playerGroup.quaternion.setFromRotationMatrix(mat);
@@ -602,115 +580,112 @@ export const PixelPlanetWorld: React.FC = () => {
           placeOnSphere(carGroup, playerDir, 0);
           carGroup.quaternion.copy(playerGroup.quaternion);
         } else if (currentMode === 'boat') {
-          placeOnSphere(boatGroup, playerDir, 0.1);
+          placeOnSphere(boatGroup, playerDir, 0.15);
           boatGroup.quaternion.copy(playerGroup.quaternion);
         }
       }
 
-      // 2. Tree & Grass Touch Interactions
-      for (const t of trees) {
-        if (playerGroup.position.distanceTo(t.pos) < 2.2) {
-          if (t.shake <= 0.1) {
-            t.shake = 1.0;
-            spawnBurst(t.pos.clone().addScaledVector(playerDir, 2.5), playerDir, 0x22c55e, 6, 0.12);
+      // Tree & Grass Touch Interactions
+      if (tickCount - lastTreeBurst > 18) {
+        for (const tp of treePositions) {
+          if (playerGroup.position.distanceToSquared(tp) < 9.0) {
+            lastTreeBurst = tickCount;
+            spawnBurst(tp, playerDir, 0x22c55e, 6, 0.14);
+            break;
           }
         }
-        if (t.shake > 0) {
-          t.group.rotation.z = Math.sin(tickCount * 0.8) * 0.12 * t.shake;
-          t.shake *= 0.92;
-        }
       }
-      for (const g of grassPatches) {
-        if (playerGroup.position.distanceTo(g.pos) < 1.5 && g.sway <= 0.1) {
-          g.sway = 1.0;
-          spawnBurst(g.pos, playerDir, 0xfde047, 3, 0.08);
-        }
-        if (g.sway > 0) {
-          g.mesh.rotation.z = Math.sin(tickCount * 0.7) * 0.25 * g.sway;
-          g.sway *= 0.9;
+      if (tickCount - lastGrassBurst > 14) {
+        for (const gp of grassPositions) {
+          if (playerGroup.position.distanceToSquared(gp) < 4.5) {
+            lastGrassBurst = tickCount;
+            spawnBurst(gp, playerDir, 0xfde047, 3, 0.09);
+            break;
+          }
         }
       }
 
-      // 3. Collect Pixel Stars
+      // Collect Pixel Stars
       for (const s of stars) {
         if (s.collected) continue;
         s.mesh.rotation.y += 0.04;
-        if (playerGroup.position.distanceTo(s.mesh.position) < 2.1) {
+        if (playerGroup.position.distanceToSquared(s.mesh.position) < 7.0) {
           s.collected = true;
           s.mesh.visible = false;
           setStarsCollected((c) => c + 1);
-          spawnBurst(s.mesh.position, playerDir, 0xfde047, 12, 0.18);
+          spawnBurst(s.mesh.position, playerDir, 0xfde047, 12, 0.2);
           showToast('★ 收集到一颗灵感像素星！');
         }
       }
 
-      // 4. Contextual Prompts (Cabin Door / Car / Boat / Cable Car / Mini-Games)
+      // Contextual Prompts (F key or click)
       const doorWorld = new THREE.Vector3();
       portalRing.getWorldPosition(doorWorld);
       let nextPrompt: string | null = null;
       activeAction = null;
 
-      if (playerGroup.position.distanceTo(doorWorld) < 3.4) {
-        nextPrompt = `[E] ${doorLabel}`;
+      if (playerGroup.position.distanceTo(doorWorld) < 4.6) {
+        nextPrompt = `[F] ${doorLabel}`;
         activeAction = () => {
-          try { sessionStorage.setItem('entered_home', '1'); } catch {}
+          try {
+            sessionStorage.setItem('entered_home', '1');
+          } catch {}
           setEnteringHome(true);
           setTimeout(() => {
             window.location.href = '/';
           }, 550);
         };
       } else if (currentMode === 'car') {
-        nextPrompt = '[E] 下车徒步';
+        nextPrompt = '[F] 下车徒步';
         activeAction = () => {
           currentMode = 'walk';
         };
       } else if (currentMode === 'boat') {
-        nextPrompt = '[E] 下船';
+        nextPrompt = '[F] 下船';
         activeAction = () => {
           currentMode = 'walk';
         };
-      } else if (!cableRiding && playerGroup.position.distanceTo(carGroup.position) < 3.2) {
-        nextPrompt = '[E] 驾驶像素小车 (加速 2.2x)';
+      } else if (!cableRiding && playerGroup.position.distanceTo(carGroup.position) < 4.2) {
+        nextPrompt = '[F] 驾驶像素小车 (加速 2.5x)';
         activeAction = () => {
           currentMode = 'car';
-          showToast('🚗 已上车！WASD 极速环游星球');
+          showToast('🚗 已上车！WASD 驾驶，Q/E 旋转视角');
         };
-      } else if (!cableRiding && playerGroup.position.distanceTo(boatGroup.position) < 3.4) {
-        nextPrompt = '[E] 乘坐像素帆船';
+      } else if (!cableRiding && playerGroup.position.distanceTo(boatGroup.position) < 4.5) {
+        nextPrompt = '[F] 乘坐像素帆船';
         activeAction = () => {
           currentMode = 'boat';
           showToast('⛵ 已登船！开启海上航行');
         };
-      } else if (!cableRiding && playerGroup.position.distanceTo(cableGroup.position) < 3.5) {
-        nextPrompt = '[E] 乘坐高山缆车';
+      } else if (!cableRiding && playerGroup.position.distanceTo(cableGroup.position) < 4.5) {
+        nextPrompt = '[F] 乘坐高山缆车';
         activeAction = () => {
           cableRiding = true;
           currentMode = 'cable';
           showToast('🚡 缆车启动，俯瞰星球雪峰！');
         };
-      } else if (playerGroup.position.distanceTo(dockMesh.position) < 3.2) {
-        nextPrompt = '[E] 捞起海边漂流瓶';
+      } else if (playerGroup.position.distanceTo(dockMesh.position) < 4.5) {
+        nextPrompt = '[F] 捞起海边漂流瓶';
         activeAction = () => {
-          const msg = DRIFT_BOTTLES[Math.floor(Math.random() * DRIFT_BOTTLES.length)];
-          showToast(msg);
+          showToast(DRIFT_BOTTLES[Math.floor(Math.random() * DRIFT_BOTTLES.length)]);
         };
-      } else if (playerGroup.position.distanceTo(summitPad.position) < 3.2) {
-        nextPrompt = '[E] 发射山顶像素烟花';
+      } else if (playerGroup.position.distanceTo(summitPad.position) < 4.5) {
+        nextPrompt = '[F] 发射山顶像素烟花';
         activeAction = () => {
           const cols = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0xa855f7];
           spawnBurst(
-            summitPad.position.clone().addScaledVector(playerDir, 4.5),
+            summitPad.position.clone().addScaledVector(playerDir, 5.5),
             playerDir,
             cols[Math.floor(Math.random() * cols.length)],
             20,
-            0.25
+            0.28
           );
           showToast('🎆 山顶像素烟花绽放！');
         };
       }
       setPromptText(nextPrompt);
 
-      // 5. Update Particle Pool
+      // Update Particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.mesh.position.add(p.vel);
@@ -722,23 +697,17 @@ export const PixelPlanetWorld: React.FC = () => {
         }
       }
 
-      // 6. Smooth Follow Camera aligned with Sphere Normal
-      const upVec = playerDir.clone();
-      const refNorth = Math.abs(upVec.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, -1);
-      const tangentX = new THREE.Vector3().crossVectors(refNorth, upVec).normalize();
-      const tangentZ = new THREE.Vector3().crossVectors(upVec, tangentX).normalize();
-
+      // Smooth Camera strictly behind camBasisFwd (zero gimbal jump!)
       const horizDist = Math.cos(camPitch) * camDist;
       const vertDist = Math.sin(camPitch) * camDist;
       const desiredCam = playerGroup.position
         .clone()
-        .addScaledVector(upVec, vertDist + 1.5)
-        .addScaledVector(tangentZ, Math.cos(camYaw) * horizDist)
-        .addScaledVector(tangentX, Math.sin(camYaw) * horizDist);
+        .addScaledVector(playerDir, vertDist + 1.8)
+        .addScaledVector(camBasisFwd, -horizDist);
 
-      camera.position.lerp(desiredCam, 0.12);
-      camera.up.lerp(upVec, 0.12);
-      camera.lookAt(playerGroup.position.clone().addScaledVector(upVec, 1.2));
+      camera.position.lerp(desiredCam, 0.14);
+      camera.up.lerp(playerDir, 0.14);
+      camera.lookAt(playerGroup.position.clone().addScaledVector(playerDir, 1.4));
 
       renderer.render(scene, camera);
     };
@@ -772,7 +741,6 @@ export const PixelPlanetWorld: React.FC = () => {
     <div className="fixed inset-0 z-50 bg-[#0b1020] text-white select-none overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Entering Home Fade Overlay */}
       {enteringHome && (
         <div className="fixed inset-0 z-50 bg-cream-50 dark:bg-obsidian flex items-center justify-center transition-opacity duration-500">
           <div className="text-center space-y-2">
@@ -822,7 +790,7 @@ export const PixelPlanetWorld: React.FC = () => {
 
           <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-mono text-amber-300">
             <Star className="w-3.5 h-3.5 fill-current" />
-            <span>{starsCollected} / 10</span>
+            <span>{starsCollected} / 12</span>
           </div>
         </div>
 
@@ -838,7 +806,9 @@ export const PixelPlanetWorld: React.FC = () => {
           <a
             href="/"
             onClick={() => {
-              try { sessionStorage.setItem('entered_home', '1'); } catch {}
+              try {
+                sessionStorage.setItem('entered_home', '1');
+              } catch {}
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold shadow-lg transition-all"
           >
@@ -848,7 +818,7 @@ export const PixelPlanetWorld: React.FC = () => {
         </div>
       </div>
 
-      {/* Contextual Action Prompt */}
+      {/* Contextual Prompt */}
       {promptText && (
         <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-30">
           <button
@@ -861,18 +831,23 @@ export const PixelPlanetWorld: React.FC = () => {
         </div>
       )}
 
-      {/* Toast Message */}
       {toastMsg && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-mono shadow-xl">
           {toastMsg}
         </div>
       )}
 
-      {/* Bottom Controls Hint + Mobile Touch Pad */}
+      {/* Bottom Controls Hint + Touch Pad */}
       <div className="fixed bottom-5 left-5 right-5 z-30 flex items-end justify-between pointer-events-none">
-        {/* Mobile Touch D-pad */}
         <div className="grid grid-cols-3 gap-1 w-28 pointer-events-auto sm:opacity-75 hover:opacity-100 transition-opacity">
-          <div />
+          <button
+            onPointerDown={() => setKey('q', true)}
+            onPointerUp={() => setKey('q', false)}
+            onPointerLeave={() => setKey('q', false)}
+            className="h-9 rounded-lg bg-black/55 border border-white/20 text-[10px] font-bold active:bg-terracotta"
+          >
+            Q↺
+          </button>
           <button
             onPointerDown={() => setKey('w', true)}
             onPointerUp={() => setKey('w', false)}
@@ -881,7 +856,14 @@ export const PixelPlanetWorld: React.FC = () => {
           >
             ↑
           </button>
-          <div />
+          <button
+            onPointerDown={() => setKey('e', true)}
+            onPointerUp={() => setKey('e', false)}
+            onPointerLeave={() => setKey('e', false)}
+            className="h-9 rounded-lg bg-black/55 border border-white/20 text-[10px] font-bold active:bg-terracotta"
+          >
+            E↻
+          </button>
           <button
             onPointerDown={() => setKey('a', true)}
             onPointerUp={() => setKey('a', false)}
@@ -910,7 +892,7 @@ export const PixelPlanetWorld: React.FC = () => {
 
         <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white/80">
           <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-          <span>WASD 移动 · Space 跳跃 · E 交互(进屋/坐车/坐船/缆车/小游戏) · C 换装 · 拖拽旋转视角</span>
+          <span>WASD 移动 · Q/E 或鼠标拖拽旋转视角 · Space 跳跃 · F 交互(进屋/坐车/坐船/缆车) · C 换装</span>
         </div>
 
         <div className="flex gap-2 pointer-events-auto">
@@ -919,7 +901,7 @@ export const PixelPlanetWorld: React.FC = () => {
             onClick={() => interactTriggerRef.current()}
             className="px-4 py-2.5 rounded-full bg-amber-400/90 text-zinc-950 font-bold text-xs shadow-lg"
           >
-            交互 (E)
+            交互 (F)
           </button>
           <button
             type="button"

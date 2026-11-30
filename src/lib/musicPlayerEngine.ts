@@ -1,0 +1,192 @@
+import { NETEASE_PLAYLISTS } from '@/lib/musicStore';
+import {
+  PLAYLIST_SONGS_MAP,
+  fetchPlaylistSongs,
+  resolveSongAudioById,
+  fetchSongLyrics,
+  type SongItem,
+  type LyricLine,
+} from '@/lib/musicCatalog';
+
+export interface UnifiedMusicState {
+  playlistId: string;
+  songs: SongItem[];
+  activeSong: SongItem;
+  audioUrl: string;
+  lyrics: LyricLine[];
+  isPlaying: boolean;
+  currentTime: number;
+  duration: number;
+  volume: number;
+  isMuted: boolean;
+}
+
+type Listener = (state: UnifiedMusicState) => void;
+
+const DEFAULT_PL = NETEASE_PLAYLISTS[0].id;
+const DEFAULT_SONGS = PLAYLIST_SONGS_MAP[DEFAULT_PL] || [];
+const DEFAULT_SONG = DEFAULT_SONGS[0];
+
+class MusicPlayerEngine {
+  private audio: HTMLAudioElement | null = null;
+  private listeners = new Set<Listener>();
+  private initialized = false;
+  private playRequestSeq = 0;
+
+  public state: UnifiedMusicState = {
+    playlistId: DEFAULT_PL,
+    songs: DEFAULT_SONGS,
+    activeSong: DEFAULT_SONG,
+    audioUrl: '',
+    lyrics: [{ time: 0, text: '轻点曲目即刻聆听 ♪' }],
+    isPlaying: false,
+    currentTime: 0,
+    duration: 0,
+    volume: 0.3,
+    isMuted: false,
+  };
+
+  private ensureInit() {
+    if (typeof window === 'undefined' || this.initialized) return;
+    this.initialized = true;
+
+    const win = window as any;
+    const savedVol = localStorage.getItem('larry_music_volume');
+    const initialVol = savedVol !== null ? Math.max(0, Math.min(1, Number(savedVol))) : 0.3;
+    const savedPl = localStorage.getItem('larry_netease_playlist_id');
+    const initPl = savedPl && NETEASE_PLAYLISTS.some((p) => p.id === savedPl) ? savedPl : DEFAULT_PL;
+
+    if (win.__larryUnifiedAudio instanceof HTMLAudioElement) {
+      this.audio = win.__larryUnifiedAudio;
+      if (win.__larryUnifiedState) {
+        this.state = { ...this.state, ...win.__larryUnifiedState };
+      }
+      this.state.isPlaying = !this.audio.paused;
+      this.state.currentTime = this.audio.currentTime || 0;
+      this.state.duration = this.audio.duration || 0;
+    } else {
+      this.audio = new Audio();
+      this.audio.volume = initialVol;
+      win.__larryUnifiedAudio = this.audio;
+      const initSongs = PLAYLIST_SONGS_MAP[initPl] || DEFAULT_SONGS;
+      this.state = {
+        ...this.state,
+        playlistId: initPl,
+        songs: initSongs,
+        activeSong: initSongs[0] || DEFAULT_SONG,
+        volume: initialVol,
+      };
+      win.__larryUnifiedState = this.state;
+      this.selectPlaylist(initPl);
+    }
+
+    const audio = this.audio;
+    audio.ontimeupdate = () => {
+      this.emit({ currentTime: audio.currentTime || 0, duration: audio.duration || 0 });
+    };
+    audio.onloadedmetadata = () => {
+      this.emit({ duration: audio.duration || 0 });
+    };
+    audio.onplay = () => this.emit({ isPlaying: true });
+    audio.onpause = () => this.emit({ isPlaying: false });
+    audio.onended = () => this.playOffset(1);
+  }
+
+  private emit(partial: Partial<UnifiedMusicState>) {
+    this.state = { ...this.state, ...partial };
+    if (typeof window !== 'undefined') {
+      (window as any).__larryUnifiedState = this.state;
+    }
+    this.listeners.forEach((fn) => fn(this.state));
+  }
+
+  public subscribe(fn: Listener) {
+    this.ensureInit();
+    this.listeners.add(fn);
+    fn(this.state);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  }
+
+  public async selectPlaylist(id: string) {
+    this.ensureInit();
+    localStorage.setItem('larry_netease_playlist_id', id);
+    const immediate = PLAYLIST_SONGS_MAP[id] || this.state.songs;
+    this.emit({ playlistId: id, songs: immediate });
+    const list = await fetchPlaylistSongs(id);
+    if (this.state.playlistId === id && list.length > 0) {
+      this.emit({ songs: list });
+    }
+  }
+
+  public async playSong(song: SongItem) {
+    this.ensureInit();
+    const seq = ++this.playRequestSeq;
+    this.emit({ activeSong: song });
+    const [url, lrc] = await Promise.all([resolveSongAudioById(song.id), fetchSongLyrics(song)]);
+    if (seq !== this.playRequestSeq) return;
+    this.emit({ lyrics: lrc, audioUrl: url });
+    if (this.audio && url) {
+      this.audio.src = url;
+      this.audio.volume = this.state.isMuted ? 0 : this.state.volume;
+      this.audio.load();
+      this.audio.play().then(() => this.emit({ isPlaying: true })).catch(() => this.emit({ isPlaying: false }));
+    }
+  }
+
+  public togglePlay() {
+    this.ensureInit();
+    if (!this.state.audioUrl) {
+      this.playSong(this.state.activeSong);
+      return;
+    }
+    if (!this.audio) return;
+    if (this.audio.paused) {
+      this.audio.play().then(() => this.emit({ isPlaying: true })).catch(() => {});
+    } else {
+      this.audio.pause();
+      this.emit({ isPlaying: false });
+    }
+  }
+
+  public playOffset(delta: number) {
+    this.ensureInit();
+    const { songs, activeSong } = this.state;
+    if (songs.length === 0) return;
+    const idx = songs.findIndex((s) => s.id === activeSong.id);
+    const nextIdx = (idx + delta + songs.length) % songs.length;
+    this.playSong(songs[nextIdx]);
+  }
+
+  public setVolume(val: number) {
+    this.ensureInit();
+    const clamped = Math.max(0, Math.min(1, val));
+    if (this.audio) {
+      this.audio.volume = clamped;
+      this.audio.muted = false;
+    }
+    localStorage.setItem('larry_music_volume', String(clamped));
+    this.emit({ volume: clamped, isMuted: false });
+  }
+
+  public toggleMute() {
+    this.ensureInit();
+    const nextMuted = !this.state.isMuted;
+    if (this.audio) {
+      this.audio.muted = nextMuted;
+      this.audio.volume = nextMuted ? 0 : this.state.volume;
+    }
+    this.emit({ isMuted: nextMuted });
+  }
+
+  public seek(time: number) {
+    this.ensureInit();
+    if (this.audio && isFinite(time)) {
+      this.audio.currentTime = time;
+      this.emit({ currentTime: time });
+    }
+  }
+}
+
+export const musicPlayerEngine = new MusicPlayerEngine();

@@ -23,6 +23,7 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const isMusicPage = currentPath.startsWith('/entertain/music');
 const resolvedWatermark =
   watermarkTitle || sideTitle || (currentPath !== '/' ? title.split('|')[0].trim() : '');
 
@@ -80,7 +81,7 @@ const entertainItems = [
 
       window.__updateHeaderBg = function () {
         var hdr = document.getElementById('site-header');
-        if (!hdr) return;
+        if (!hdr || hdr.dataset.autohide === 'true') return;
         var isHome = hdr.dataset.home === 'true';
         var heroThreshold = isHome ? Math.max(360, (window.innerHeight || 760) * 0.72) : 24;
         var scrolled = window.scrollY > 24;
@@ -271,12 +272,13 @@ const entertainItems = [
       />
     </div>
 
-    <!-- TOP NAVIGATION BAR (no bottom line, white text + subtle scrim over home hero, normal text below) -->
+    <!-- TOP NAVIGATION BAR (auto-hides on music page; reveals on top hover for 3s) -->
     <header
       id="site-header"
       data-home={currentPath === '/' ? 'true' : 'false'}
+      data-autohide={isMusicPage ? 'true' : 'false'}
       class={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        currentPath === '/' ? 'at-home-top bg-gradient-to-b from-black/25 to-transparent' : 'bg-transparent'
+        currentPath === '/' ? 'at-home-top bg-gradient-to-b from-black/25 to-transparent' : isMusicPage ? '-translate-y-full opacity-0 pointer-events-none bg-zinc-950/90 backdrop-blur-xl shadow-lg border-b border-white/10' : 'bg-transparent'
       }`}
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
@@ -431,8 +433,8 @@ const entertainItems = [
     {sideTitle && <HangingSideBoard client:load title={sideTitle} />}
 
     <!-- Main Content Slot -->
-    <main class={`flex-1 w-full relative z-10 ${currentPath === '/' ? '' : 'pt-14'} ${fullWidth ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
-      {currentPath !== '/' && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
+    <main class={`flex-1 w-full relative z-10 ${currentPath === '/' || isMusicPage ? '' : 'pt-14'} ${fullWidth ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
+      {currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
         <div
           data-parallax-watermark
           data-wm-text={resolvedWatermark}
@@ -512,6 +514,52 @@ const entertainItems = [
             mn.removeAttribute('open');
           }
         });
+
+        // Auto-hide navbar on /entertain/music: show on top mouse move, stay 3s after leave
+        var hideTimer = null;
+        var headerHovering = false;
+        function showAutoHeader() {
+          var hdr = document.getElementById('site-header');
+          if (!hdr || hdr.dataset.autohide !== 'true') return;
+          if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+          hdr.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          hdr.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        }
+        function scheduleHideAutoHeader() {
+          var hdr = document.getElementById('site-header');
+          if (!hdr || hdr.dataset.autohide !== 'true') return;
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () {
+            if (headerHovering) return;
+            var h = document.getElementById('site-header');
+            if (!h || h.dataset.autohide !== 'true') return;
+            h.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+            h.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+          }, 3000);
+        }
+        function bindAutoHideHeader() {
+          var hdr = document.getElementById('site-header');
+          if (!hdr || hdr.dataset.autohide !== 'true' || hdr.dataset.ahBound) return;
+          hdr.dataset.ahBound = '1';
+          hdr.addEventListener('mouseenter', function () {
+            headerHovering = true;
+            showAutoHeader();
+          });
+          hdr.addEventListener('mouseleave', function () {
+            headerHovering = false;
+            scheduleHideAutoHeader();
+          });
+        }
+        document.addEventListener('mousemove', function (e) {
+          var hdr = document.getElementById('site-header');
+          if (!hdr || hdr.dataset.autohide !== 'true') return;
+          if (e.clientY <= 36) {
+            showAutoHeader();
+            if (!headerHovering) scheduleHideAutoHeader();
+          }
+        }, { passive: true });
+        bindAutoHideHeader();
+        document.addEventListener('astro:page-load', bindAutoHideHeader);
       })();
     </script>
   </body>

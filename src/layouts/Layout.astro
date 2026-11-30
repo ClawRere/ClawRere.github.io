@@ -28,12 +28,12 @@ const resolvedWatermark =
   watermarkTitle || sideTitle || (currentPath !== '/' ? title.split('|')[0].trim() : '');
 
 const entertainItems = [
-  { name: '3D 像素星球', href: '/planet', emoji: '🪐' },
   { name: '音乐馆', href: '/entertain/music', emoji: '🎵' },
   { name: '壁纸图库', href: '/entertain/gallery', emoji: '🖼️' },
   { name: '93+ 特效实验室', href: '/effects', emoji: '✨' },
   { name: '烟花秀', href: '/entertain/fireworks', emoji: '🎆' },
   { name: '雨声院', href: '/entertain/rain', emoji: '🌧️' },
+  { name: '3D 像素星球', href: '/planet', emoji: '🪐' },
 ];
 ---
 
@@ -403,13 +403,11 @@ const entertainItems = [
             <div class="mobile-nav-panel absolute top-full right-0 mt-2.5 w-56 p-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-black/10 dark:border-white/15 shadow-2xl backdrop-blur-xl z-50 space-y-0.5 text-charcoal-800 dark:text-cream-100">
               {[
                 { name: '首页', href: '/' },
-                { name: '3D 像素星球', href: '/planet' },
-                { name: '作品集', href: '/portfolio' },
-                { name: '博客', href: '/posts' },
                 { name: '娱乐 · 音乐馆', href: '/entertain/music' },
                 { name: '娱乐 · 93+特效', href: '/effects' },
                 { name: '娱乐 · 烟花', href: '/entertain/fireworks' },
                 { name: '娱乐 · 雨声', href: '/entertain/rain' },
+                { name: '娱乐 · 3D 像素星球', href: '/planet' },
                 { name: '工具箱', href: '/tools' },
                 { name: '友链', href: '/links' },
                 { name: '关于', href: '/about' },

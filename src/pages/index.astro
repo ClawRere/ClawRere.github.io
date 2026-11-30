@@ -22,15 +22,6 @@ const latestPosts = allPosts
 ---
 
 <Layout title="磊大大の小栈 | AI 产品经理与共创作品集" fullWidth={true}>
-  <script is:inline>
-    (function () {
-      try {
-        if (!sessionStorage.getItem('entered_home') && localStorage.getItem('planet_default_entry') !== 'false') {
-          window.location.replace('/planet');
-        }
-      } catch (e) {}
-    })();
-  </script>
   <!-- Full viewport hero cover (1st screen, lightweight & interactive) -->
   <HeroCover client:load />
 

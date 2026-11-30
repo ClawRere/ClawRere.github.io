@@ -1,5 +1,59 @@
 [
   {
+    "title": "猫咪互动",
+    "path": "/effects/lovely_cat",
+    "image": "",
+    "category": "趣味动效"
+  },
+  {
+    "title": "秘密涂鸦",
+    "path": "/effects/secret_graffiti",
+    "image": "",
+    "category": "趣味动效"
+  },
+  {
+    "title": "纸飞机飞行",
+    "path": "/effects/airplane_fly",
+    "image": "",
+    "category": "3D视觉"
+  },
+  {
+    "title": "我的世界角色图鉴",
+    "path": "/effects/minecraft_scene",
+    "image": "",
+    "category": "互动游戏"
+  },
+  {
+    "title": "柴犬动画",
+    "path": "/effects/shiba_inu",
+    "image": "",
+    "category": "趣味动效"
+  },
+  {
+    "title": "ISO 毛玻璃卡片",
+    "path": "/effects/iso_frosted_glass",
+    "image": "",
+    "category": "UI交互"
+  },
+  {
+    "title": "黑洞入口",
+    "path": "/effects/black_hole",
+    "image": "",
+    "category": "3D视觉"
+  },
+  {
+    "title": "滑冰兔子",
+    "path": "/effects/skating_rabbit",
+    "image": "",
+    "category": "趣味动效"
+  },
+  {
+    "title": "海边灯塔",
+    "path": "/effects/lighthouse",
+    "image": "",
+    "category": "3D视觉"
+  },
+  {
     "title": "邮箱订阅邮筒旗帜",
     "path": "/effects/mailbox_subscribe",
     "image": "",
@@ -199,7 +253,7 @@
   },
   {
     "title": "彩虹猪加载",
-    "path": "/effect/rambo_pig_loding",
+    "path": "/effects/rambo_pig_loding",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090007988.png",
     "category": "加载动画"
   },
@@ -301,7 +355,7 @@
   },
   {
     "title": "星际旋转",
-    "path": "/effects/solar_rotation",
+    "path": "/effects/solar_animation",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171420600.png",
     "category": "趣味动效"
   },

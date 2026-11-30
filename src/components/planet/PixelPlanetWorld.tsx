@@ -5,6 +5,7 @@ import { Sparkles, Home, User, Car, Ship, CableCar, Compass, Star, Sun, Moon } f
 export interface PlanetSkin {
   id: string;
   name: string;
+  sprite: string;
   head: string;
   torso: string;
   legs: string;
@@ -12,10 +13,23 @@ export interface PlanetSkin {
 }
 
 export const PLANET_SKINS: PlanetSkin[] = [
-  { id: 'leidadada', name: '磊大大', head: '#f5cba7', torso: '#D97757', legs: '#334155', accent: '#fbbf24' },
-  { id: 'explorer', name: '像素探险家', head: '#fde68a', torso: '#10b981', legs: '#78350f', accent: '#34d399' },
-  { id: 'astronaut', name: '赛博宇航员', head: '#e2e8f0', torso: '#3b82f6', legs: '#1e293b', accent: '#38bdf8' },
-  { id: 'dragon', name: '暖橙小火龙', head: '#fb923c', torso: '#ea580c', legs: '#9a3412', accent: '#fde047' },
+  { id: 'cat', name: '猫咪 (Cat)', sprite: 'https://assets.codepen.io/36869/cat.webp', head: '#f59e0b', torso: '#fbbf24', legs: '#fef3c7', accent: '#f97316' },
+  { id: 'panda', name: '熊猫 (Panda)', sprite: 'https://assets.codepen.io/36869/panda.webp', head: '#f8fafc', torso: '#1e293b', legs: '#0f172a', accent: '#cbd5e1' },
+  { id: 'fox', name: '狐狸 (Fox)', sprite: 'https://assets.codepen.io/36869/fox.webp', head: '#ea580c', torso: '#f97316', legs: '#431407', accent: '#fef3c7' },
+  { id: 'wolf', name: '狼 (Wolf)', sprite: 'https://assets.codepen.io/36869/wolf.webp', head: '#cbd5e1', torso: '#94a3b8', legs: '#475569', accent: '#e2e8f0' },
+  { id: 'creeper', name: '苦力怕 (Creeper)', sprite: 'https://assets.codepen.io/36869/creeper.webp', head: '#22c55e', torso: '#16a34a', legs: '#15803d', accent: '#86efac' },
+  { id: 'enderman', name: '末影人 (Enderman)', sprite: 'https://assets.codepen.io/36869/enderman.webp', head: '#18181b', torso: '#09090b', legs: '#09090b', accent: '#c084fc' },
+  { id: 'golem', name: '铁傀儡 (Golem)', sprite: 'https://assets.codepen.io/36869/golem.webp', head: '#d6d3d1', torso: '#a8a29e', legs: '#78716c', accent: '#22c55e' },
+  { id: 'skeleton', name: '骷髅 (Skeleton)', sprite: 'https://assets.codepen.io/36869/skeleton.webp', head: '#e2e8f0', torso: '#cbd5e1', legs: '#94a3b8', accent: '#f8fafc' },
+  { id: 'ocelot', name: '豹猫 (Ocelot)', sprite: 'https://assets.codepen.io/36869/ocelot.webp', head: '#eab308', torso: '#ca8a04', legs: '#854d0e', accent: '#fef08a' },
+  { id: 'villager', name: '村民 (Villager)', sprite: 'https://assets.codepen.io/36869/villager.webp', head: '#d97706', torso: '#78350f', legs: '#451a03', accent: '#10b981' },
+];
+
+const PLANET_LANDMARKS = [
+  { id: 'home', name: '中心木屋 · 磊大大の小栈', desc: '北极主岛入口', dir: [0, 1, 0] as [number, number, number] },
+  { id: 'equator', name: '赤道驿站', desc: '环形公路起点', dir: [0, 0.05, 1] as [number, number, number] },
+  { id: 'sea', name: '东海码头', desc: '乘船出海处', dir: [0.85, 0.52, 0] as [number, number, number] },
+  { id: 'snow', name: '南极雪峰', desc: '高空缆车观景点', dir: [0, -0.92, 0.38] as [number, number, number] },
 ];
 
 type MoveMode = 'walk' | 'swim' | 'car' | 'boat' | 'cable' | 'climb';
@@ -67,10 +81,18 @@ export const PixelPlanetWorld: React.FC = () => {
   const [isNight, setIsNight] = useState(true);
   const [doorLabel, setDoorLabel] = useState('进入磊大大の小栈');
   const [enteringHome, setEnteringHome] = useState(false);
+  const [showOverview, setShowOverview] = useState(false);
+  const [showSkinModal, setShowSkinModal] = useState(false);
 
   const keysRef = useRef<Record<string, boolean>>({});
   const interactTriggerRef = useRef<() => void>(() => {});
+  const teleportRef = useRef<(dir: [number, number, number], label: string) => void>(() => {});
+  const overviewRef = useRef(false);
   const skinRef = useRef(PLANET_SKINS[0]);
+
+  useEffect(() => {
+    overviewRef.current = showOverview;
+  }, [showOverview]);
 
   useEffect(() => {
     skinRef.current = PLANET_SKINS[skinIdx];
@@ -169,38 +191,17 @@ export const PixelPlanetWorld: React.FC = () => {
       return R;
     };
 
-    // Planet Surface Sphere
-    const planetGeo = new THREE.IcosahedronGeometry(R, 6);
-    const posAttr = planetGeo.attributes.position;
-    const colors: number[] = [];
-    const cTmp = new THREE.Color();
-    for (let i = 0; i < posAttr.count; i++) {
-      const dir = new THREE.Vector3(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i)).normalize();
-      const tr = getTerrainRadius(dir);
-      posAttr.setXYZ(i, dir.x * tr, dir.y * tr, dir.z * tr);
-      const b = getBiome(dir);
-      if (b === 'island') cTmp.set(0x4ade80);
-      else if (b === 'water') cTmp.set(0x0ea5e9);
-      else if (b === 'road') cTmp.set(0x64748b);
-      else cTmp.set(dir.y < -0.68 ? 0xf8fafc : 0x94a3b8);
-      colors.push(cTmp.r, cTmp.g, cTmp.b);
-    }
-    planetGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    planetGeo.computeVertexNormals();
-    scene.add(
-      new THREE.Mesh(
-        planetGeo,
-        new THREE.MeshLambertMaterial({ vertexColors: true, map: texGrass, flatShading: true })
-      )
-    );
-
-    // Water Shell
-    scene.add(
-      new THREE.Mesh(
-        new THREE.SphereGeometry(R - 0.35, 48, 32),
-        new THREE.MeshLambertMaterial({ map: texWater, transparent: true, opacity: 0.72 })
-      )
-    );
+    // Subtle Planet Orbit Reference Ring (No heavy ground/water meshes)
+    const ringGeo = new THREE.RingGeometry(R - 1, R + 1, 96);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: isNight ? 0x334155 : 0x94a3b8,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.22,
+    });
+    const eqRing = new THREE.Mesh(ringGeo, ringMat);
+    eqRing.rotation.x = Math.PI / 2;
+    scene.add(eqRing);
 
     const placeOnSphere = (obj: THREE.Object3D, dir: THREE.Vector3, extraY = 0) => {
       const n = dir.clone().normalize();
@@ -697,19 +698,37 @@ export const PixelPlanetWorld: React.FC = () => {
         }
       }
 
-      // Smooth Camera strictly behind camBasisFwd (zero gimbal jump!)
-      const horizDist = Math.cos(camPitch) * camDist;
-      const vertDist = Math.sin(camPitch) * camDist;
-      const desiredCam = playerGroup.position
-        .clone()
-        .addScaledVector(playerDir, vertDist + 1.8)
-        .addScaledVector(camBasisFwd, -horizDist);
+      // Smooth Camera: Orbital Full-Planet Overview OR Third-Person behind camBasisFwd
+      if (overviewRef.current) {
+        const overviewCam = playerDir.clone().multiplyScalar(R + 1450);
+        camera.position.lerp(overviewCam, 0.08);
+        camera.up.lerp(new THREE.Vector3(0, 1, 0), 0.08);
+        camera.lookAt(0, 0, 0);
+      } else {
+        const horizDist = Math.cos(camPitch) * camDist;
+        const vertDist = Math.sin(camPitch) * camDist;
+        const desiredCam = playerGroup.position
+          .clone()
+          .addScaledVector(playerDir, vertDist + 1.8)
+          .addScaledVector(camBasisFwd, -horizDist);
 
-      camera.position.lerp(desiredCam, 0.14);
-      camera.up.lerp(playerDir, 0.14);
-      camera.lookAt(playerGroup.position.clone().addScaledVector(playerDir, 1.4));
+        camera.position.lerp(desiredCam, 0.14);
+        camera.up.lerp(playerDir, 0.14);
+        camera.lookAt(playerGroup.position.clone().addScaledVector(playerDir, 1.4));
+      }
 
       renderer.render(scene, camera);
+    };
+
+    teleportRef.current = (dirArr, label) => {
+      const target = new THREE.Vector3(dirArr[0], dirArr[1], dirArr[2]).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(playerDir, target);
+      camBasisFwd.applyQuaternion(q).projectOnPlane(target).normalize();
+      playerDir.copy(target);
+      charFacingFwd.copy(camBasisFwd);
+      placeOnSphere(playerGroup, playerDir, 0);
+      setShowOverview(false);
+      showToast(`🚀 已传送至：${label}`);
     };
 
     raf = requestAnimationFrame(animate);
@@ -755,12 +774,26 @@ export const PixelPlanetWorld: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
           <button
             type="button"
-            onClick={() => setSkinIdx((s) => (s + 1) % PLANET_SKINS.length)}
+            onClick={() => setShowSkinModal(true)}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/20 text-xs font-mono shadow-lg transition-all"
-            title="切换角色皮肤 (快捷键 C)"
+            title="打开我的世界角色选择界面 (快捷键 C)"
           >
             <User className="w-3.5 h-3.5 text-amber-300" />
             <span>角色：{PLANET_SKINS[skinIdx].name}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowOverview((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-mono shadow-lg transition-all ${
+              showOverview
+                ? 'bg-amber-400 text-zinc-950 border-white font-bold'
+                : 'bg-black/55 hover:bg-black/75 text-white border-white/20'
+            }`}
+            title="查看全星球并快速传送到不同坐标"
+          >
+            <Compass className="w-3.5 h-3.5" />
+            <span>{showOverview ? '返回地面视角' : '全星球总览 / 传送'}</span>
           </button>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-mono">
@@ -834,6 +867,88 @@ export const PixelPlanetWorld: React.FC = () => {
       {toastMsg && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-mono shadow-xl">
           {toastMsg}
+        </div>
+      )}
+
+      {/* Full-Planet Overview Quick-Teleport Panel */}
+      {showOverview && (
+        <div className="fixed top-20 right-4 z-40 w-64 rounded-2xl bg-zinc-950/90 backdrop-blur-xl border border-white/20 p-3 shadow-2xl space-y-2">
+          <div className="text-[11px] font-mono text-amber-300 uppercase tracking-wider px-1">
+            全星球坐标 · 快速传送
+          </div>
+          <div className="space-y-1.5">
+            {PLANET_LANDMARKS.map((lm) => (
+              <button
+                key={lm.id}
+                type="button"
+                onClick={() => teleportRef.current(lm.dir, lm.name)}
+                className="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-300/50 transition-all"
+              >
+                <div className="text-xs font-semibold text-white">{lm.name}</div>
+                <div className="text-[10px] text-white/50">{lm.desc}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Minecraft-Style Character Selection Modal (Default: Cat) */}
+      {showSkinModal && (
+        <div
+          onClick={() => setShowSkinModal(false)}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl rounded-3xl bg-[#181a20] border-2 border-white/20 p-5 sm:p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-white">我的世界 · 角色选择</h3>
+                <p className="text-[11px] font-mono text-white/50">默认：猫咪 (Cat) · 点击切换星球角色外观</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSkinModal(false)}
+                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs"
+              >
+                关闭
+              </button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              {PLANET_SKINS.map((sk, idx) => {
+                const selected = idx === skinIdx;
+                return (
+                  <button
+                    key={sk.id}
+                    type="button"
+                    onClick={() => {
+                      setSkinIdx(idx);
+                      setShowSkinModal(false);
+                      showToast(`🎭 已切换角色：${sk.name}`);
+                    }}
+                    className={`flex flex-col items-center gap-2 p-3 rounded-2xl border-2 transition-all ${
+                      selected
+                        ? 'bg-amber-400/20 border-amber-300 scale-[1.03]'
+                        : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30'
+                    }`}
+                  >
+                    <div
+                      className="w-12 h-12 rounded-xl border border-white/20 overflow-hidden flex items-center justify-center bg-zinc-900"
+                      style={{
+                        backgroundImage: `url(${sk.sprite})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: '0 0',
+                      }}
+                    />
+                    <span className="text-[11px] font-medium text-white truncate w-full text-center">
+                      {sk.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       )}
 

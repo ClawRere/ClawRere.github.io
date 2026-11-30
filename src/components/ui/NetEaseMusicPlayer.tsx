@@ -71,8 +71,8 @@ export const NetEaseMusicPlayer: React.FC = () => {
     <div
       onMouseEnter={cancelAutoClose}
       onMouseLeave={scheduleAutoClose}
-      className={`fixed left-4 z-50 flex flex-col items-start gap-2 ${
-        isOnMusicPage ? 'bottom-20 md:bottom-5' : 'bottom-5'
+      className={`fixed left-4 z-50 flex-col items-start gap-2 ${
+        isOnMusicPage ? 'hidden md:flex bottom-5' : 'flex bottom-5'
       }`}
     >
       {/* Direct Left Drawer: Playlists (点击胶囊左边直接展开歌单清单) */}

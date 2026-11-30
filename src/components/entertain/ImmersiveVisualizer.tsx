@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export type VisualStyle = 'planet' | 'flame' | 'butterfly' | 'particles';
+export type VisualStyle = 'solar' | 'planet' | 'flame' | 'butterfly' | 'particles';
 export type PlanetType = 'moon' | 'mars' | 'neptune' | 'venus';
 
 interface ImmersiveVisualizerProps {
@@ -21,7 +21,7 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
   currentLyric,
   onTogglePlay,
 }) => {
-  const [style, setStyle] = useState<VisualStyle>('planet');
+  const [style, setStyle] = useState<VisualStyle>('solar');
   const [planet, setPlanet] = useState<PlanetType>('moon');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playingRef = useRef(isPlaying);
@@ -221,15 +221,33 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
   }, [style, planet]);
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-center px-6">
-      {/* Center Rotating Planet or Pure Ring */}
-      <div onClick={onTogglePlay} className="relative flex items-center justify-center">
-        <canvas ref={canvasRef} className="w-[290px] h-[290px] sm:w-[340px] sm:h-[340px]" />
-      </div>
+    <div className="relative w-full h-full flex flex-col items-center justify-center px-6 overflow-hidden">
+      {/* Center Rotating Planet / Fullscreen Solar System / Pure Ring */}
+      {style === 'solar' ? (
+        <div
+          onClick={onTogglePlay}
+          className="absolute inset-0 flex items-center justify-center overflow-hidden"
+        >
+          <iframe
+            src="/effects/solar_animation/widget.html"
+            title="太阳系星球运行动画"
+            scrolling="no"
+            className="w-[125vw] h-[125vh] min-w-[900px] min-h-[700px] scale-[1.25] sm:scale-[1.45] border-0 bg-transparent pointer-events-none"
+          />
+        </div>
+      ) : (
+        <div onClick={onTogglePlay} className="relative flex items-center justify-center">
+          <canvas ref={canvasRef} className="w-[290px] h-[290px] sm:w-[340px] sm:h-[340px]" />
+        </div>
+      )}
 
       {/* Single Current Lyric Line Only */}
-      <div className="mt-4 max-w-xl text-center px-4 min-h-[2.5rem] flex items-center justify-center">
-        <p className="text-base sm:text-xl font-medium text-white/90 tracking-wide drop-shadow-[0_0_16px_rgba(255,255,255,0.45)] transition-all duration-300">
+      <div
+        className={`relative z-20 max-w-xl text-center px-4 min-h-[2.5rem] flex items-center justify-center ${
+          style === 'solar' ? 'mt-auto mb-6' : 'mt-4'
+        }`}
+      >
+        <p className="text-base sm:text-xl font-medium text-white/95 tracking-wide drop-shadow-[0_0_16px_rgba(0,0,0,0.95)] transition-all duration-300">
           {currentLyric}
         </p>
       </div>
@@ -238,6 +256,7 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
       <div className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col items-end gap-2">
         <div className="flex flex-col gap-1.5 p-1.5 rounded-2xl border border-white/12 bg-[#0a0c13]/80 backdrop-blur-xl">
           {[
+            { id: 'solar' as const, label: '太阳系' },
             { id: 'planet' as const, label: '星球' },
             { id: 'flame' as const, label: '火焰光环' },
             { id: 'butterfly' as const, label: '蝴蝶光环' },

@@ -79,15 +79,21 @@ const LiveEffectFrame: React.FC<{
         </div>
       )}
 
-      {/* 3D Double Doors: Seamless Closed Gradient (no gap, no icon, no text), Open on Hover */}
-      <div
-        className={`absolute inset-y-0 left-0 w-[50.5%] origin-left bg-gradient-to-br ${styleCfg.gradient} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-10`}
-        style={{ transform: isHovered ? 'rotateY(-108deg)' : 'rotateY(0deg)' }}
-      />
-      <div
-        className={`absolute inset-y-0 right-0 w-[50.5%] origin-right bg-gradient-to-bl ${styleCfg.gradient} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-10`}
-        style={{ transform: isHovered ? 'rotateY(108deg)' : 'rotateY(0deg)' }}
-      />
+      {/* Single Seamless Gradient Cover when closed (ZERO vertical seam), 3D Doors open on hover */}
+      {!isHovered ? (
+        <div className={`absolute inset-0 bg-gradient-to-br ${styleCfg.gradient} z-10`} />
+      ) : (
+        <>
+          <div
+            className={`absolute inset-y-0 left-0 w-1/2 origin-left bg-gradient-to-br ${styleCfg.gradient} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-10`}
+            style={{ transform: 'rotateY(-108deg)' }}
+          />
+          <div
+            className={`absolute inset-y-0 right-0 w-1/2 origin-right bg-gradient-to-bl ${styleCfg.gradient} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-10`}
+            style={{ transform: 'rotateY(108deg)' }}
+          />
+        </>
+      )}
     </div>
   );
 };

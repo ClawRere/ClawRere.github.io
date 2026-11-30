@@ -276,14 +276,16 @@ export const MusicLounge: React.FC = () => {
         </div>
       )}
 
-      {/* Left-Edge Docked Handle when Drawer is Auto-Hidden */}
+      {/* Left-Edge Docked Handle: > 歌单 */}
       {!drawerOpen && (
         <div
           onMouseEnter={revealDrawer}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-30 flex items-center pl-1 pr-2 py-6 group"
-          title="移入展开歌曲队列"
+          onClick={revealDrawer}
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-30 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/80 backdrop-blur-md transition-all"
+          title="移入或点击展开歌单"
         >
-          <div className="w-1.5 h-16 rounded-full bg-white/20 group-hover:bg-white/60 group-hover:h-24 transition-all duration-300" />
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span>歌单</span>
         </div>
       )}
 
@@ -480,19 +482,16 @@ export const MusicLounge: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom-Edge Docked Handle when Bottom Dock is Auto-Hidden */}
+      {/* Bottom-Edge Docked Handle: > 控制台 */}
       {!bottomOpen && !bottomPinned && (
         <div
           onMouseEnter={revealBottom}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 z-30 px-10 pt-3 pb-1.5 group"
-          title="移入展开播放控制栏"
+          onClick={revealBottom}
+          className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/80 backdrop-blur-md transition-all"
+          title="移入或点击展开控制台"
         >
-          <div className="w-36 h-1.5 rounded-full bg-white/20 group-hover:bg-white/55 group-hover:w-48 transition-all duration-300 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-white/75 transition-all duration-150"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
+          <ChevronRight className="w-3.5 h-3.5 -rotate-90" />
+          <span>控制台</span>
         </div>
       )}
 

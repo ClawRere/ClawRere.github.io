@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工作经历 — 余磊简历</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/resume.css" />
+  <style>
+    .exp-stack { display: flex; flex-direction: column; gap: 22px; }
+    .exp-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--line);
+      margin-bottom: 18px;
+    }
+    .exp-company { font-size: 21px; font-weight: 700; }
+    .exp-role { font-size: 14px; font-weight: 600; color: var(--terracotta); margin-top: 3px; }
+    .exp-period {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .exp-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+    .exp-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 10px;
+      color: var(--terracotta);
+    }
+    .exp-side-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .exp-side-box h4 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .exp-side-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 12px; }
+    @media (max-width: 780px) {
+      .exp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">Y</span>
+        <span>
+          <span class="brand-name">余 磊</span>
+          <span class="brand-sub mono">AI &amp; SaaS Product Manager</span>
+        </span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="./index.html">首页</a>
+        <a href="./experience.html" class="active">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono">
+      <a href="./index.html">首页</a> <span>/</span> <span>工作经历</span>
+    </div>
+
+    <section class="rise-in">
+      <div class="section-head">
+        <h1 class="serif" style="font-size:34px;font-weight:700;">工作经历 <span style="font-size:20px;color:var(--muted);font-weight:500;font-style:italic;">Work Experience</span></h1>
+        <span class="section-sub">2018 – 2026 · 从数据运营、算法产品到企业级 AI / SaaS 产品</span>
+      </div>
+      <hr class="section-rule is-visible" />
+    </section>
+
+    <section class="exp-stack">
+      <!-- 1. BestCEM -->
+      <article class="r-card reveal" data-accent="terracotta">
+        <div class="exp-card-head">
+          <div>
+            <h2 class="exp-company">上海众言网络科技有限公司｜倍市得 BestCEM</h2>
+            <div class="exp-role">AI 产品经理 / SaaS 产品经理</div>
+          </div>
+          <span class="exp-period mono">2024.09 – 至今</span>
+        </div>
+        <div class="exp-grid">
+          <ul class="exp-list">
+            <li>负责问卷、客户旅程、行动工单、品牌体验官、企业管理及系统商后台等核心业务线；围绕体验管理全链路设计 AI 生成问卷、客户旅程梳理、工单处理建议与推荐话术。</li>
+            <li>主导 <strong>AI 访谈主持人</strong> 从 0 到 1 设计与上线，拆解“大纲确认—在线主持—动态追问—访后分析”闭环，引入话题偏离约束与原文溯源机制，目前已有 <strong>20+ 家企业使用</strong>。</li>
+            <li>持续推进 SaaS 产品迭代，累计上线或升级 <strong>200+ 个功能点</strong>，常态交付节奏保持每周 1–5 个；独立完成需求分析、PRD/原型输出、研发协同与上线验收。</li>
+            <li>支撑 <strong>CHANEL、麦当劳、国寿、华润、LV 等 50+ 家中大型客户</strong> 的定制功能需求，跨产品、研发、测试及项目实施团队推进复杂交付。</li>
+            <li>沉淀 <strong>专利成果 3 项</strong>（1 项已授权、2 项已公开）；累计面试、培训及带教实习生 <strong>20+ 人</strong>，日常管理 5–8 名产品与测试实习生。</li>
+          </ul>
+          <aside class="exp-side-box">
+            <h4 class="mono">重点成果与协同</h4>
+            <p>将 AI 能力与企业级体验管理（CEM）深度结合，兼顾标准化 SaaS 高频迭代与头部品牌定制交付。</p>
+            <div class="r-tags">
+              <span class="r-tag">AI 访谈主持人</span>
+              <span class="r-tag">20+ 企业使用</span>
+              <span class="r-tag">200+ 功能迭代</span>
+              <span class="r-tag">50+ 大客户</span>
+              <span class="r-tag">3 项专利</span>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="r-btn" href="./projects/bestcem-ai.html">查看 AI 访谈项目详情 →</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 2. Xiaoya -->
+      <article class="r-card reveal" data-accent="cobalt">
+        <div class="exp-card-head">
+          <div>
+            <h2 class="exp-company">华师小雅智能教学平台｜武汉华大国数</h2>
+            <div class="exp-role">AI 产品经理</div>
+          </div>
+          <span class="exp-period mono">2024.06 – 2024.09</span>
+        </div>
+        <div class="exp-grid">
+          <ul class="exp-list">
+            <li>参与高校 AI 助教的方案规划与小雅平台功能升级，深入教师授课与学生学习场景，将教学需求转化为结构化的 AI 辅助产品方案。</li>
+            <li>针对 AI 功能落地不可控问题，把“测试数据如何收集、样本如何使用、不同结果按什么标准评价”一并纳入产品规划，为功能验证建立标准化测试数据集。</li>
+            <li>参与制定数据收集、评价标准和使用规范，建立完整的 <strong>AI 产品评价体系</strong>，为功能升级前后的效果对比与质量回归提供统一依据。</li>
+          </ul>
+          <aside class="exp-side-box">
+            <h4 class="mono">方法论沉淀</h4>
+            <p>确立“教学场景拆解 + 评测集前置 + 一致性 Rubric 验收”机制，避免只看单次生成效果的盲目迭代。</p>
+            <div class="r-tags">
+              <span class="r-tag">高校 AI 助教</span>
+              <span class="r-tag">测试数据集</span>
+              <span class="r-tag">AI 评价体系</span>
+              <span class="r-tag">使用规范</span>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="r-btn" href="./projects/xiaoya-ai.html">查看小雅项目详情 →</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 3. Fengtu / SF -->
+      <article class="r-card reveal" data-accent="teal">
+        <div class="exp-card-head">
+          <div>
+            <h2 class="exp-company">丰图科技（深圳）有限公司｜顺丰全资子公司</h2>
+            <div class="exp-role">算法产品经理</div>
+          </div>
+          <span class="exp-period mono">2021.04 – 2024.02</span>
+        </div>
+        <div class="exp-grid">
+          <ul class="exp-list">
+            <li>负责地址匹配、搜索评价及 <strong>WIFI 指纹定位</strong> 核心算法产品；定义准确率、到访识别率等业务与算法指标口径，编写 Python 脚本抽样评测结果，协同算法及业务团队完成验收。</li>
+            <li>在 WIFI 指纹定位项目中，将履约任务、位置轨迹、网络特征与业务规则整合进统一判断链路，项目材料记录<strong>定位准确率 95%、到访识别率 90%+</strong>。</li>
+            <li>主导设计 POI / 地址去重方案并优化多源数据处理流程，推动材料记录<strong>入库重复率降低 60%、挂接效率提升 10%</strong>。</li>
+          </ul>
+          <aside class="exp-side-box">
+            <h4 class="mono">工程与指标能力</h4>
+            <p>区分“定位是否准确”与“业务到访是否识别正确”，用 Python 自动化评测脚本连接算法精度与物流履约业务结果。</p>
+            <div class="r-tags">
+              <span class="r-tag">WIFI 指纹定位</span>
+              <span class="r-tag">定位准确率 95%</span>
+              <span class="r-tag">重复率降 60%</span>
+              <span class="r-tag">Python 评测</span>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="r-btn" href="./projects/wifi-location.html">查看 WIFI 定位详情 →</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 4. Jiliguala -->
+      <article class="r-card reveal" data-accent="gold">
+        <div class="exp-card-head">
+          <div>
+            <h2 class="exp-company">叽里呱啦文化传播（上海）有限公司</h2>
+            <div class="exp-role">数据分析师</div>
+          </div>
+          <span class="exp-period mono">2020.10 – 2021.03</span>
+        </div>
+        <div class="exp-grid">
+          <ul class="exp-list">
+            <li>为武汉业务团队建立日、周、月多维监控指标体系，深入分析业务人员画像、过程转化指标与用户转介绍链路，累计输出 <strong>100+ 份日报、周报及月报</strong>。</li>
+            <li>通过精细化指标拆解与漏斗定位，协助业务整体<strong>提升销售额 5%</strong>；结合用户绘本使用行为数据支持内容板块调整，并与业务团队协同推动转介绍链路优化。</li>
+          </ul>
+          <aside class="exp-side-box">
+            <h4 class="mono">增长与归因</h4>
+            <p>把过程指标、人员画像与内容使用数据串联起来，用高频数据复盘直接驱动业务转化提升。</p>
+            <div class="r-tags">
+              <span class="r-tag">监控指标体系</span>
+              <span class="r-tag">100+ 份报告</span>
+              <span class="r-tag">销售额 +5%</span>
+              <span class="r-tag">转介绍优化</span>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 5. Tianyu -->
+      <article class="r-card reveal" data-accent="terracotta">
+        <div class="exp-card-head">
+          <div>
+            <h2 class="exp-company">武汉天喻教育科技有限公司</h2>
+            <div class="exp-role">产品运营 / 数据分析</div>
+          </div>
+          <span class="exp-period mono">2018.07 – 2020.08</span>
+        </div>
+        <div class="exp-grid">
+          <ul class="exp-list">
+            <li>负责活动工具及学生学习产品运营，协调学校、教师与出版社完成需求确认、上线部署和效果复盘；累计支持全国教育活动 <strong>300+ 次</strong>，参与人数<strong>超过 200 万</strong>。</li>
+            <li>主导浙江省寒假公益课堂活动策划、名师学校邀约与第三方合作协调，约 <strong>30 万人参与</strong>；参与建设武汉空中课堂，搭建分析看板驾驶舱并用 Python 简化数据采集及固定报告生成（交付 15+ 份分析材料）。</li>
+          </ul>
+          <aside class="exp-side-box">
+            <h4 class="mono">大型活动协同</h4>
+            <p>在多方资源紧耦合的省级教育项目中，建立“运营支持—数据观察—问题定位”闭环。</p>
+            <div class="r-tags">
+              <span class="r-tag">300+ 教育活动</span>
+              <span class="r-tag">200 万+ 参与</span>
+              <span class="r-tag">武汉空中课堂</span>
+              <span class="r-tag">Python 自动化</span>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="r-btn" href="./projects/edu-digital.html">查看教育项目详情 →</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="./index.html">首页</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/resume.js"></script>
+</body>
+</html>

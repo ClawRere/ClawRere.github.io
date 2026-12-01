@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMOS｜AI 产品经理工作台 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+    .flow-step strong { display: block; font-size: 11px; color: var(--cobalt); margin-bottom: 4px; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html" class="active">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono">
+      <a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>PMOS｜AI 产品经理工作台</span>
+    </div>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 02 · 个人原型实践（在线可操作演示）</span>
+      <h1 class="case-title serif">PMOS｜AI 产品经理工作台</h1>
+      <p class="case-lead">
+        为解决日常产品工作中“讨论结束后重新整理文档”和“修改一处后其他关联原型不知是否受影响”的痛点，独立设计并开发的可操作工作台演示版。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <a class="r-btn primary" href="https://pmos-portfolio-demo.pages.dev/" target="_blank" rel="noopener">打开 PMOS 在线演示 ↗</a>
+        <span class="r-tag">五层关系架构</span>
+        <span class="r-tag">定向修改</span>
+        <span class="r-tag">影响范围提示</span>
+      </div>
+    </section>
+
+    <section class="grid-2 reveal">
+      <article class="r-card" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">五层结构化关系</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          以项目为容器，组织“<strong>需求对话 — 阶段结论 — 产品成果 — 修订记录 — 影响提示</strong>”五层关系。对话层记录需求与待确认问题；成果层承载文档与可操作原型；系统严格区分讨论内容、已确认决策与仍待验证的假设。
+        </p>
+      </article>
+
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">02 / HUMAN IN THE LOOP</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">可控修改与影响告知</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          每次修改先锁定目标成果，再主动提示哪些关联原型或文档可能受到影响，最后由产品经理决定是否同步、以及采用何种同步方式，避免 AI 一次修改无声覆盖其他已经确认的内容。
+        </p>
+      </article>
+    </section>
+
+    <section class="section-block reveal">
+      <div class="r-card" data-accent="teal">
+        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">03 / CORE WORKFLOW</span>
+        <h2 style="font-size:18px;margin:8px 0 6px;">核心操作路径</h2>
+        <div class="flow-steps">
+          <div class="flow-step"><strong class="mono">STEP 01</strong>建立项目并围绕产品目标持续对话</div>
+          <div class="flow-step"><strong class="mono">STEP 02</strong>沉淀阶段性结论并查看对应成果</div>
+          <div class="flow-step"><strong class="mono">STEP 03</strong>指定某份文档或原型做定向修改</div>
+          <div class="flow-step"><strong class="mono">STEP 04</strong>查看受影响的关联成果清单</div>
+          <div class="flow-step"><strong class="mono">STEP 05</strong>人工决定同步策略并回看版本基线</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="./bestcem-ai.html">← 上一个：BestCEM AI 访谈</a>
+      <a class="r-btn primary" href="./wifi-location.html">下一个：WIFI 指纹定位 →</a>
+    </div>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js"></script>
+</body>
+</html>

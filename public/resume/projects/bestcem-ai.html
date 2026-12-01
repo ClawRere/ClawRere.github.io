@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BestCEM AI 访谈主持人 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+    .flow-step strong { display: block; font-size: 11px; color: var(--terracotta); margin-bottom: 4px; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html" class="active">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono">
+      <a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>BestCEM AI 访谈主持人</span>
+    </div>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 01 · 企业用研 AI 产品（已上线）</span>
+      <h1 class="case-title serif">BestCEM AI 访谈主持人</h1>
+      <p class="case-lead">
+        帮助企业研究团队扩大深度访谈覆盖面，减少重复主持、笔录整理与初步归纳的时间，让研究人员把精力集中在研究目标、关键追问与结论审核上。
+      </p>
+      <div class="r-tags" style="margin-top:16px;">
+        <span class="r-tag">20+ 企业使用</span>
+        <span class="r-tag">动态追问</span>
+        <span class="r-tag">话题偏离约束</span>
+        <span class="r-tag">原文溯源</span>
+      </div>
+    </section>
+
+    <section class="grid-2 reveal">
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">逻辑架构与角色分工</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          以“研究项目”为主线，连接五类信息与角色：研究人员定义研究目标、样本范围与访谈大纲；受访者通过项目入口参与访谈；AI 主持人依照大纲与回答上下文推进对话；访谈记录保留逐轮原始表达；分析报告把主题、观点和结论直接关联回证据原话。
+        </p>
+      </article>
+
+      <article class="r-card" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / DESIGN PRINCIPLES</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">关键设计约束</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          整个链路遵循 <strong>“研究方案由人确定、访谈过程由 AI 辅助执行、研究结论由人审核”</strong> 的边界。重点设计了话题偏离约束（防止受访者跑题或模型发散）以及原文溯源机制：研究人员可从任何一条 AI 分析结论直接回看受访者原话，再决定是否写入正式报告。
+        </p>
+      </article>
+    </section>
+
+    <section class="section-block reveal">
+      <div class="r-card" data-accent="teal">
+        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">03 / CORE WORKFLOW</span>
+        <h2 style="font-size:18px;margin:8px 0 6px;">核心业务流程</h2>
+        <div class="flow-steps">
+          <div class="flow-step"><strong class="mono">STEP 01</strong>创建研究项目与大纲（支持采纳/调整 AI 大纲）</div>
+          <div class="flow-step"><strong class="mono">STEP 02</strong>发布访谈入口（或导入线下笔录/录音）</div>
+          <div class="flow-step"><strong class="mono">STEP 03</strong>受访者在线参与，AI 按回答上下文动态追问</div>
+          <div class="flow-step"><strong class="mono">STEP 04</strong>保留逐轮原话记录，跨访谈自动归纳主题</div>
+          <div class="flow-step"><strong class="mono">STEP 05</strong>研究人员通过原文溯源复核结论并输出报告</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block reveal">
+      <div class="r-card" data-accent="gold">
+        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">04 / ROLE &amp; OUTCOME</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">我的职责与落地结果</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          主导 AI 访谈主持人的功能规划、核心流程与交互设计，推动 AI 主持、笔录结构化、动态追问与访后分析协同落地。目前产品已正式上线商用，已有 <strong>20+ 家企业客户</strong>在实际研究项目中使用。
+        </p>
+      </div>
+    </section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="../projects.html">← 返回项目列表</a>
+      <a class="r-btn primary" href="./pmos.html">下一个项目：PMOS 工作台 →</a>
+    </div>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js"></script>
+</body>
+</html>

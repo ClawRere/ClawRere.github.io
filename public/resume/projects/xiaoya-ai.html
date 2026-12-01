@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华师小雅智能教学平台 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+    .flow-step strong { display: block; font-size: 11px; color: var(--gold); margin-bottom: 4px; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html" class="active">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono">
+      <a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>华师小雅智能教学平台</span>
+    </div>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 04 · 高等教育 AI 助教与评测</span>
+      <h1 class="case-title serif">华师小雅智能教学平台</h1>
+      <p class="case-lead">
+        围绕高校 AI 助教能力升级，把教学需求与验收标准一并纳入产品规划，通过一致的测试样本与评价口径判断功能是否真正适配教师与学生使用。
+      </p>
+      <div class="r-tags" style="margin-top:16px;">
+        <span class="r-tag">高校 AI 助教</span>
+        <span class="r-tag">测试数据集</span>
+        <span class="r-tag">评价体系</span>
+        <span class="r-tag">回归验收</span>
+      </div>
+    </section>
+
+    <section class="grid-2 reveal">
+      <article class="r-card" data-accent="gold">
+        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">场景拆解与评测前置</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          从真实教学任务出发，先识别教师授课与学生学习的差异化需求，再拆解为产品功能、交互规范与可评价表现维度。评测层通过测试数据集、评价标准和使用规范记录功能表现，问题反馈直接进入下一轮升级。
+        </p>
+      </article>
+
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">02 / EVALUATION SYSTEM</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">可持续复核的评价体系</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          重点不是单次生成效果惊艳，而是明确测试数据如何收集、样本如何使用，以及不同结果按什么标准评价，让同一功能在版本升级前后拥有可对齐、可复核的客观依据。
+        </p>
+      </article>
+    </section>
+
+    <section class="section-block reveal">
+      <div class="r-card" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">03 / CORE WORKFLOW</span>
+        <h2 style="font-size:18px;margin:8px 0 6px;">核心迭代流程</h2>
+        <div class="flow-steps">
+          <div class="flow-step"><strong class="mono">STEP 01</strong>收集高校教学真实场景诉求</div>
+          <div class="flow-step"><strong class="mono">STEP 02</strong>明确 AI 助教功能目标与交互规范</div>
+          <div class="flow-step"><strong class="mono">STEP 03</strong>建立标准测试样本集与评价口径</div>
+          <div class="flow-step"><strong class="mono">STEP 04</strong>对照评测结果定位 Badcase 并升级</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="./wifi-location.html">← 上一个：WIFI 指纹定位</a>
+      <a class="r-btn primary" href="./edu-digital.html">下一个：之江汇 &amp; 武汉空中课堂 →</a>
+    </div>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js"></script>
+</body>
+</html>

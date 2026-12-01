@@ -3,236 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>余磊 · 简一 Wy — AI 产品经理 / SaaS 产品经理简历</title>
-  <meta name="description" content="余磊（简一 · Wy）个人简历 — AI 产品经理 / SaaS 产品经理，专注 AI 访谈、评测体系、SaaS 架构与可操作原型。" />
-  <meta name="theme-color" content="#F6F4F0" />
+  <title>余磊 · AI 产品经理 / SaaS 产品经理</title>
+  <meta name="description" content="余磊个人简历 — AI 产品经理 / SaaS 产品经理，专注 AI 访谈、评测体系、SaaS 架构与可操作原型。" />
+  <meta name="theme-color" content="#F6F1E7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/resume.css" />
   <style>
-    :root {
-      --bg: #F6F4F0;
-      --paper: #FAF7F2;
-      --surface: #FFFFFF;
-      --ink: #14161B;
-      --ink-soft: #23252C;
-      --muted: #5C6370;
-      --line: #E3DFD6;
-      --jade: #2DD4BF;
-      --jade-deep: #0D9488;
-      --jade-soft: rgba(45, 212, 191, 0.16);
-      --amber: #FDBA74;
-      --amber-soft: rgba(253, 186, 116, 0.22);
-      --cobalt: #2547C8;
-      --terracotta: #D94F22;
-      --shadow-sm: 0 2px 8px rgba(20, 22, 27, 0.04);
-      --shadow-md: 0 12px 32px rgba(20, 22, 27, 0.07);
-      --shadow-lg: 0 20px 48px rgba(20, 22, 27, 0.11);
-      --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Editorial dot-grid paper backdrop */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(20, 22, 27, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-      opacity: 0.45;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.10), transparent 36%),
-        radial-gradient(circle at 88% 16%, rgba(253, 186, 116, 0.12), transparent 34%),
-        radial-gradient(circle at 80% 88%, rgba(45, 212, 191, 0.07), transparent 40%);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--jade-deep); outline-offset: 3px; border-radius: 6px; }
-
-    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
-    .serif { font-family: "Fraunces", "Noto Serif SC", Georgia, serif; }
-
-    /* Sticky Glass Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      background: rgba(246, 244, 240, 0.84);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      transition: transform 0.35s var(--ease-out);
-      flex-shrink: 0;
-    }
-    .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.06); }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-    .brand-text strong { font-size: 15px; }
-    .brand-text span { font-size: 11px; color: var(--muted); font-weight: 500; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .nav-links a {
-      position: relative;
-      padding: 4px 0;
-      transition: color 0.2s;
-    }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--jade-deep);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s var(--ease-out);
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    .topbar-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-    .btn-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--ink-soft);
-      box-shadow: var(--shadow-md);
-    }
-    .btn-pill.primary {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-    .btn-pill.primary:hover { background: var(--jade-deep); border-color: var(--jade-deep); }
-    .btn-pill.jade-active {
-      background: #CCFBF1;
-      color: #0F766E;
-      border-color: var(--jade);
-    }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 40px 24px 96px;
-    }
-
-    /* Hero Section */
-    .hero {
+    .hero-panel {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 36px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
       align-items: center;
-      padding: 18px 0 44px;
+      padding: 18px 0 36px;
     }
-    .hero-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-      animation: pulse 2.2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-    .role-tilt {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 8px;
-      background: var(--ink);
-      color: var(--paper);
-      transform: rotate(-1.5deg);
-      transition: transform 0.25s var(--ease-out), background 0.25s;
-    }
-    .role-tilt:hover { transform: rotate(1.5deg) scale(1.04); background: var(--jade-deep); }
-
-    .hero-name-wrap {
+    .hero-name-row {
       display: flex;
       align-items: baseline;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin: 14px 0 12px;
     }
     .hero-name {
       font-size: clamp(38px, 5vw, 54px);
@@ -241,1524 +32,298 @@
       line-height: 1.1;
     }
     .hero-en {
-      font-size: clamp(20px, 2.5vw, 26px);
+      font-size: clamp(20px, 2.5vw, 25px);
       font-style: italic;
       color: var(--muted);
-      font-weight: 500;
     }
-    .hero-summary {
+    .hero-lead {
       font-size: 15.5px;
       color: var(--ink-soft);
       line-height: 1.85;
+      max-width: 610px;
       margin-bottom: 22px;
-      max-width: 580px;
     }
-
-    /* Highlighter sweep (inspired by lchenchen.com) */
-    .highlight-sweep {
-      background-image: linear-gradient(120deg, rgba(45, 212, 191, 0.34) 0%, rgba(253, 186, 116, 0.34) 100%);
-      background-repeat: no-repeat;
-      background-position: 0 88%;
-      background-size: 0% 38%;
-      padding: 0 3px;
-      border-radius: 3px;
-      font-weight: 600;
-      animation: markerSweep 0.9s var(--ease-out) 0.35s forwards;
-    }
-    @keyframes markerSweep {
-      to { background-size: 100% 38%; }
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .stat-chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
-    }
-    .stat-chip:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .stat-chip strong {
-      display: block;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-    .stat-chip span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .contact-strip {
+    .contact-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: center;
     }
-    .contact-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      padding: 7px 13px;
-      border-radius: 10px;
+    .hero-aside-card {
       background: var(--paper);
       border: 1px solid var(--line);
-      transition: all 0.2s var(--ease-out);
-    }
-    .contact-chip:hover {
-      background: var(--surface);
-      border-color: var(--jade-deep);
-      transform: translateY(-2px);
-    }
-
-    /* Staggered Hero Entrance */
-    .rise-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: riseIn 0.75s var(--ease-out) forwards;
-    }
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.18s; }
-    .delay-3 { animation-delay: 0.28s; }
-    .delay-4 { animation-delay: 0.38s; }
-    @keyframes riseIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Right Hero: 3D Skill Sphere + Companion + Gesture Stage */
-    .sphere-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-    .sphere-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 4;
-    }
-    .sphere-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .sphere-stage {
-      position: relative;
-      height: 360px;
+      border-top: 4px solid var(--terracotta);
       border-radius: 20px;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(45, 212, 191, 0.14), rgba(250, 247, 242, 0.9) 62%, #F3EFE7 100%);
-      border: 1px solid #EAE5DC;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-    }
-    .sphere-stage:active { cursor: grabbing; }
-
-    .skill-node {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      border: 1px solid rgba(20, 22, 27, 0.1);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      box-shadow: 0 4px 12px rgba(20, 22, 27, 0.06);
-      transform-origin: center center;
-      transition: box-shadow 0.2s, border-color 0.2s;
-      will-change: transform, opacity;
-      cursor: grab;
-    }
-    .skill-node:hover {
-      border-color: var(--jade-deep);
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.22);
-      z-index: 999 !important;
-    }
-    .skill-node[data-cat="ai"] { background: #ECFDF5; border-color: #99F6E4; color: #0F766E; }
-    .skill-node[data-cat="product"] { background: #FFF7ED; border-color: #FED7AA; color: #9A3412; }
-    .skill-node[data-cat="tech"] { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
-    .skill-node[data-cat="data"] { background: #FAF5FF; border-color: #E9D5FF; color: #6B21A8; }
-    .skill-node.fused {
-      background: linear-gradient(120deg, #2DD4BF, #FDBA74, #60A5FA) !important;
-      color: #14161B !important;
-      border-color: #14161B !important;
-      box-shadow: 0 0 22px rgba(45, 212, 191, 0.55) !important;
-    }
-
-    /* Companion widget floating in corner of sphere */
-    .ip-dock {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 6px 12px 6px 6px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.25s var(--ease-out);
-    }
-    .ip-dock:hover { transform: translateY(-2px); }
-    .ip-dock svg { width: 42px; height: 42px; flex-shrink: 0; }
-    .ip-bubble { font-size: 11.5px; line-height: 1.35; }
-    .ip-bubble strong { display: block; font-size: 11px; color: var(--jade-deep); }
-    .ip-bubble span { color: var(--muted); }
-
-    .sphere-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .fusion-toast {
-      color: var(--jade-deep);
-      font-weight: 600;
-      min-height: 18px;
-    }
-
-    /* Floating Gesture Webcam Debug Window */
-    .gesture-panel {
-      display: none;
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 60;
-      width: 248px;
-      background: rgba(20, 22, 27, 0.92);
-      color: #FAF7F2;
-      border-radius: 18px;
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      padding: 12px;
-      box-shadow: var(--shadow-lg);
-      backdrop-filter: blur(12px);
-    }
-    .gesture-panel.active { display: block; }
-    .gesture-panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      margin-bottom: 8px;
-    }
-    .gesture-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4/3;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0B0D10;
-    }
-    .gesture-video-wrap video,
-    .gesture-video-wrap canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-    }
-    .gesture-status {
-      margin-top: 8px;
-      font-size: 11px;
-      color: #9CA3AF;
-      line-height: 1.45;
-    }
-    .gesture-status strong { color: var(--jade); }
-
-    /* Section Header & Dashed Rule (lchenchen.com style) */
-    .section-block { margin-top: 64px; }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .section-head h2 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .section-idx {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--jade-deep);
-    }
-    .section-sub { font-size: 13px; color: var(--muted); }
-    .section-rule {
-      height: 1px;
-      border: none;
-      border-top: 1px dashed #CFC9BC;
-      margin-bottom: 28px;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.85s var(--ease-out);
-    }
-    .reveal.is-visible .section-rule,
-    .section-rule.is-visible { transform: scaleX(1); }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-    /* Experience Timeline + Sticky Detail Panel (babeat.online style) */
-    .exp-layout {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .timeline-list {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-left: 20px;
-    }
-    .timeline-list::before {
-      content: "";
-      position: absolute;
-      left: 6px;
-      top: 14px;
-      bottom: 14px;
-      width: 2px;
-      background: var(--line);
-    }
-    .timeline-item {
-      position: relative;
-      text-align: left;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--line);
-      transition: all 0.25s var(--ease-out);
-      opacity: 0.78;
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -19px;
-      top: 22px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 2px solid var(--muted);
-      transition: all 0.25s;
-    }
-    .timeline-item:hover { opacity: 1; transform: translateX(4px); }
-    .timeline-item.active {
-      opacity: 1;
-      background: var(--surface);
-      border-color: var(--jade-deep);
+      padding: 24px;
       box-shadow: var(--shadow-md);
     }
-    .timeline-item.active::before {
-      background: var(--jade);
-      border-color: var(--jade-deep);
-      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
-    }
-    .tl-date { font-size: 11.5px; color: var(--jade-deep); font-weight: 700; margin-bottom: 4px; }
-    .tl-company { font-size: 15.5px; font-weight: 700; color: var(--ink); }
-    .tl-role { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    .exp-detail {
-      position: sticky;
-      top: 86px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-    }
-    .exp-detail-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
-    }
-    .exp-detail-head h3 { font-size: 20px; font-weight: 700; }
-    .exp-detail-head .exp-sub { font-size: 13.5px; color: var(--jade-deep); font-weight: 600; margin-top: 3px; }
-    .exp-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .exp-bullets li {
-      position: relative;
-      padding-left: 18px;
-      font-size: 14px;
-      color: var(--ink-soft);
-      line-height: 1.75;
-    }
-    .exp-bullets li::before {
-      content: "◆";
-      position: absolute;
-      left: 0;
-      top: 1px;
-      font-size: 10px;
-      color: var(--jade-deep);
-    }
-    .exp-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--line);
-    }
-    .mini-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-      transition: transform 0.2s var(--ease-out);
-    }
-    .mini-tag:nth-child(odd):hover { transform: rotate(-2deg) scale(1.04); }
-    .mini-tag:nth-child(even):hover { transform: rotate(2deg) scale(1.04); }
-
-    /* Portfolio & Projects Grid */
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-    .filter-tab {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      transition: all 0.2s;
-    }
-    .filter-tab:hover { color: var(--ink); border-color: var(--ink-soft); }
-    .filter-tab.active {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-    .project-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--jade-deep);
-      border-radius: 18px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
-    }
-    .project-card[data-accent="amber"] { border-top-color: #D97706; }
-    .project-card[data-accent="cobalt"] { border-top-color: var(--cobalt); }
-    .project-card[data-accent="terracotta"] { border-top-color: var(--terracotta); }
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .project-num { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .project-badge {
+    .aside-kicker {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      margin-bottom: 12px;
     }
-    .project-card h3 { font-size: 18px; font-weight: 700; line-height: 1.35; }
-    .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
-    .project-metric {
-      font-size: 12.5px;
+    .aside-quote {
+      font-size: 15px;
       font-weight: 600;
-      color: var(--jade-deep);
-      background: #F0FDFA;
-      border: 1px solid #CCFBF1;
-      padding: 8px 12px;
-      border-radius: 10px;
-    }
-    .project-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .detail-trigger {
-      font-size: 13px;
-      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 16px;
       color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      transition: all 0.2s;
     }
-    .detail-trigger:hover { background: var(--ink); color: var(--paper); }
-    .ext-link {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--jade-deep);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .ext-link span { transition: transform 0.2s; }
-    .ext-link:hover span { transform: translate(2px, -2px); }
-
-    /* Education & Feature Grid */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    .edu-card, .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .edu-item + .edu-item {
-      margin-top: 18px;
-      padding-top: 18px;
+    .aside-meta {
       border-top: 1px dashed var(--line);
-    }
-    .edu-school { font-size: 16px; font-weight: 700; }
-    .edu-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-    .feature-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 14px; }
-
-    /* Modal for Case Study Details */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(20, 22, 27, 0.45);
-      backdrop-filter: blur(5px);
-      padding: 24px;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: min(720px, 100%);
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: var(--shadow-lg);
-      animation: riseIn 0.25s var(--ease-out);
-    }
-    .modal-head {
+      padding-top: 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 20px;
-    }
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .modal-close:hover { background: var(--ink); color: var(--paper); }
-    .modal-section { margin-bottom: 16px; }
-    .modal-section h4 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--jade-deep);
-      margin-bottom: 6px;
-    }
-    .modal-section p { font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(20px);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 90;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--shadow-lg);
-      transition: all 0.25s var(--ease-out);
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    footer {
-      margin-top: 72px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
+      gap: 8px;
       font-size: 13px;
       color: var(--muted);
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a:hover { color: var(--jade-deep); text-decoration: underline; }
+    .aside-meta div { display: flex; justify-content: space-between; gap: 10px; }
+    .aside-meta strong { color: var(--ink); }
 
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; }
-      .exp-layout { grid-template-columns: 1fr; }
-      .exp-detail { position: static; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .two-col { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     }
-    @media (max-width: 560px) {
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .topbar-inner { padding: 10px 16px; }
-      .container { padding: 24px 16px 72px; }
-      .sphere-stage { height: 310px; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stat-card strong { display: block; font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .stat-card span { font-size: 12.5px; color: var(--muted); }
+
+    .tech-card h3 { font-size: 17px; font-weight: 700; margin: 10px 0 8px; }
+    .tech-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.7; }
+    .nav-hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .nav-hub-card h3 { font-size: 19px; font-weight: 700; margin-top: 8px; }
+    .nav-hub-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .nav-hub-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--terracotta);
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
-      .highlight-sweep { background-size: 100% 38%; }
-    }
-
-    @media print {
-      body::before, body::after, .topbar, .sphere-card, .filter-tabs, .detail-trigger, .gesture-panel, .toast { display: none !important; }
-      body { background: #FFFFFF; padding: 0; }
-      .container { max-width: 100%; padding: 0; }
-      .hero { grid-template-columns: 1fr; padding: 0 0 18px; }
-      .reveal { opacity: 1; transform: none; }
-      .section-rule { transform: scaleX(1); }
-      .exp-layout { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr 1fr; }
-      .project-card, .exp-detail, .edu-card, .feature-card { break-inside: avoid; box-shadow: none; }
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Topbar -->
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="余磊 简一 Wy">
-        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-          <rect x="16" y="16" width="224" height="224" rx="56" fill="#111317"/>
-          <path d="M44 50 L76 50 L118 106 L158 76 L176 100 L132 136 L132 194 L104 194 L104 138 Z" fill="#F8FAFC"/>
-          <path d="M105 119 L131 119 L118 141.5 Z" fill="#111317"/>
-          <circle cx="187" cy="75" r="11.5" fill="#2DD4BF"/>
-        </svg>
-        <div class="brand-text">
-          <strong>余磊 · 简一 Wy</strong>
-          <span class="mono">clawrere.io/resume</span>
-        </div>
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">Y</span>
+        <span>
+          <span class="brand-name">余 磊</span>
+          <span class="brand-sub mono">AI &amp; SaaS Product Manager</span>
+        </span>
       </a>
 
-      <nav class="nav-links" aria-label="简历导航">
-        <a href="#experience">工作经历</a>
-        <a href="#projects">核心项目</a>
-        <a href="#education">教育与特色</a>
-        <a href="https://clawrere.io/" target="_blank" rel="noopener">主站 ↗</a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="./index.html" class="active">首页</a>
+        <a href="./experience.html">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html">关于我</a>
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="btn-pill" id="gesture-toggle-btn" title="开启摄像头手势控制 3D 技能球">
-          ✋ <span>手势控制</span>
-        </button>
-        <button type="button" class="btn-pill primary" id="print-btn">
-          导出 PDF
-        </button>
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main class="container">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero-panel">
       <div>
-        <div class="hero-meta-row rise-in">
-          <span class="status-badge"><span class="pulse-dot"></span>武汉 · AI / SaaS 产品经理</span>
-          <span class="role-tilt mono">6Y+ EXP · MBA</span>
+        <div class="rise-in" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="role-pill">AI 产品经理 / SaaS 产品经理</span>
+          <span class="mono" style="font-size:12px;color:var(--muted);">武汉 · 6年+产品与数据经验</span>
         </div>
 
-        <div class="hero-name-wrap rise-in delay-1">
+        <div class="hero-name-row rise-in delay-1">
           <h1 class="hero-name serif">余 磊</h1>
-          <span class="hero-en serif">Yu Lei · Wy</span>
+          <span class="hero-en serif">Yu Lei</span>
         </div>
 
-        <p class="hero-summary rise-in delay-2">
-          华中科技大学 MBA，现任 BestCEM AI / SaaS 产品经理。主导 <span class="highlight-sweep">AI 访谈主持人</span> 从设计到上线（已有 <span class="highlight-sweep">20+ 家企业使用</span>），累计推进 SaaS <strong>200+ 功能迭代</strong>并支持 CHANEL、LV、麦当劳等 <strong>50+ 中大型客户</strong>；习惯将复杂业务难题做成可操作原型（独立开发 PMOS 演示版）。
+        <p class="hero-lead rise-in delay-2">
+          华中科技大学 MBA，现任倍市得 BestCEM AI / SaaS 产品经理。主导 <span class="highlight-sweep">AI 访谈主持人</span> 从设计到上线（已服务 <span class="highlight-sweep">20+ 家企业</span>），累计推进 SaaS <strong>200+ 功能迭代</strong>，支撑 CHANEL、LV、麦当劳等 <strong>50+ 中大型客户</strong>；习惯把复杂工作难题做成可操作原型。
         </p>
 
-        <div class="hero-stats rise-in delay-3">
-          <div class="stat-chip">
-            <strong class="mono">20+</strong>
-            <span>AI 访谈企业客户</span>
-          </div>
-          <div class="stat-chip">
-            <strong class="mono">200+</strong>
-            <span>SaaS 功能迭代</span>
-          </div>
-          <div class="stat-chip">
-            <strong class="mono">95%</strong>
-            <span>WIFI 定位准确率</span>
-          </div>
-          <div class="stat-chip">
-            <strong class="mono">3项</strong>
-            <span>发明专利成果</span>
-          </div>
-        </div>
-
-        <div class="contact-strip rise-in delay-4">
-          <button type="button" class="contact-chip" data-copy="15347058845">
-            📞 <span class="mono">15347058845</span>
-          </button>
-          <button type="button" class="contact-chip" data-copy="945223572@qq.com">
-            ✉️ <span class="mono">945223572@qq.com</span>
-          </button>
-          <a class="contact-chip" href="https://github.com/ClawRere" target="_blank" rel="noopener">
-            ⌘ <span class="mono">GitHub / ClawRere</span>
-          </a>
-          <a class="contact-chip" href="https://pmos-portfolio-demo.pages.dev/" target="_blank" rel="noopener">
-            ⚡ <span>PMOS 原型演示 ↗</span>
-          </a>
+        <div class="contact-bar rise-in delay-3">
+          <button type="button" class="r-btn" data-copy="15347058845">📞 <span class="mono">15347058845</span></button>
+          <button type="button" class="r-btn" data-copy="945223572@qq.com">✉️ <span class="mono">945223572@qq.com</span></button>
+          <a class="r-btn" href="./projects.html">浏览项目作品 →</a>
         </div>
       </div>
 
-      <!-- Interactive 3D Skill Sphere + IP Companion -->
-      <div class="sphere-card rise-in delay-2">
-        <div class="sphere-head">
-          <div class="sphere-title">
-            <span class="mono">3D SKILL SPHERE</span>
-            <span>· 拖拽旋转 / 甩动融合</span>
-          </div>
-          <button type="button" class="btn-pill" id="reset-sphere-btn" style="padding:4px 10px;font-size:11.5px;">重置视角</button>
+      <aside class="hero-aside-card tilt-card rise-in delay-2" data-parallax="-0.04">
+        <div class="aside-kicker mono">CORE PROFILE / 2026</div>
+        <p class="aside-quote">
+          “把研究方案、规则约束与人工确认放进系统，让 AI 能力真正转化为可核查、可复用的业务结果。”
+        </p>
+        <div class="aside-meta">
+          <div><span>当前职位</span><strong>BestCEM AI / SaaS PM</strong></div>
+          <div><span>硕士学历</span><strong>华中科技大学 MBA</strong></div>
+          <div><span>本科学历</span><strong>中南财经政法大学</strong></div>
+          <div><span>专利成果</span><strong>3 项（1 授权 / 2 公开）</strong></div>
         </div>
+      </aside>
+    </section>
 
-        <div class="sphere-stage" id="sphere-stage" aria-label="可拖拽和手势控制的 3D 技能词云球">
-          <!-- Interactive IP-14 Companion Dock -->
-          <div class="ip-dock" id="ip-dock" title="点击切换简一状态">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
-              <ellipse cx="128" cy="218" rx="54" ry="8" fill="#1E1F24" opacity="0.10"/>
-              <circle cx="45" cy="148" r="6.8" fill="#FAF7F2" stroke="#23252C" stroke-width="2.6"/>
-              <circle cx="211" cy="142" r="6.8" fill="#FAF7F2" stroke="#23252C" stroke-width="2.6"/>
-              <path d="M56 132 C56 76 86 48 128 48 C170 48 200 76 200 132 C200 182 174 206 128 206 C82 206 56 182 56 132 Z" fill="#23252C"/>
-              <path d="M74 172 C61 156 62 114 78 88 C96 60 144 58 170 82 C192 102 184 142 152 164 C122 184 86 186 74 172 Z" fill="#FAF7F2"/>
-              <ellipse cx="90" cy="134" rx="9.5" ry="5.5" fill="#FDBA74" opacity="0.55"/>
-              <ellipse cx="152" cy="126" rx="9.5" ry="5.5" fill="#FDBA74" opacity="0.55"/>
-              <circle cx="101" cy="118" r="8" fill="#23252C"/>
-              <circle cx="103.5" cy="115.5" r="2.6" fill="#FAF7F2"/>
-              <circle cx="142" cy="112" r="8" fill="#23252C"/>
-              <circle cx="144.5" cy="109.5" r="2.6" fill="#FAF7F2"/>
-              <path d="M115 129 Q123 135 130 127" stroke="#23252C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-              <path d="M114 182 C132 180 148 171 156 165 C173 153 184 139 187 128 C196 142 197 168 184 186 C170 202 140 202 122 194 Z" fill="#2DD4BF"/>
-              <circle cx="164" cy="174" r="5" fill="#FDBA74"/>
-              <path d="M128 48 C128 36 136 28 146 28 C146 38 138 46 128 48 Z" fill="#2DD4BF"/>
-            </svg>
-            <div class="ip-bubble">
-              <strong>简一 · Wy</strong>
-              <span id="ip-status-text">拖拽词云或开启手势 ✋</span>
-            </div>
-          </div>
+    <!-- Key Metrics -->
+    <section class="reveal" style="margin-top:12px;">
+      <div class="grid-4">
+        <div class="stat-card">
+          <strong class="mono">20+</strong>
+          <span>AI 访谈已上线企业客户</span>
         </div>
-
-        <div class="sphere-foot">
-          <span class="fusion-toast" id="fusion-toast">提示：拖动背景旋转球体，快速甩动标签可碰撞融合</span>
-          <span class="mono">24 NODES</span>
+        <div class="stat-card">
+          <strong class="mono">200+</strong>
+          <span>SaaS 功能上线与升级</span>
+        </div>
+        <div class="stat-card">
+          <strong class="mono">95%</strong>
+          <span>WIFI 指纹定位准确率</span>
+        </div>
+        <div class="stat-card">
+          <strong class="mono">50+</strong>
+          <span>中大型标杆客户定制交付</span>
         </div>
       </div>
     </section>
 
-    <!-- 01 Experience -->
-    <section id="experience" class="section-block reveal">
+    <!-- Technical & Product Capabilities Showcase -->
+    <section class="section-block reveal">
       <div class="section-head">
-        <h2><span class="section-idx mono">01</span>工作经历 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Experience</span></h2>
-        <span class="section-sub">点击左侧时间轴节点切换查看详细职责与成果</span>
+        <h2><span class="section-idx mono">01</span>技术与能力展示 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Technical Stack</span></h2>
+        <span class="section-sub">从 AI 评测闭环、SaaS 产品架构到原型工程实现</span>
       </div>
       <hr class="section-rule" />
 
-      <div class="exp-layout">
-        <div class="timeline-list" id="timeline-list"></div>
-        <article class="exp-detail" id="exp-detail" aria-live="polite"></article>
+      <div class="grid-2">
+        <article class="r-card tech-card tilt-card" data-accent="terracotta">
+          <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / AI PRODUCT &amp; EVALS</span>
+          <h3>AI 产品设计与评测闭环</h3>
+          <p>覆盖多轮对话、Prompt 约束、RAG 知识检索与人工确认机制；擅长建立测试数据集与评价标准，通过 Badcase 失败样本分析推动模型与流程迭代。</p>
+          <div class="r-tags">
+            <span class="r-tag">多轮对话控制</span>
+            <span class="r-tag">Prompt Engineering</span>
+            <span class="r-tag">RAG 检索</span>
+            <span class="r-tag">AI 评测集</span>
+            <span class="r-tag">原文溯源</span>
+          </div>
+        </article>
+
+        <article class="r-card tech-card tilt-card" data-accent="cobalt">
+          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / SAAS &amp; ENTERPRISE</span>
+          <h3>SaaS 业务架构与大客户交付</h3>
+          <p>负责问卷、客户旅程、行动工单、品牌体验官与系统商后台等复杂业务线；保持每周 1–5 个高频迭代节奏，协同研发与测试保障大客户定制交付。</p>
+          <div class="r-tags">
+            <span class="r-tag">客户旅程</span>
+            <span class="r-tag">行动工单</span>
+            <span class="r-tag">PRD / 原型</span>
+            <span class="r-tag">企业级权限</span>
+            <span class="r-tag">带教 20+ 实习生</span>
+          </div>
+        </article>
+
+        <article class="r-card tech-card tilt-card" data-accent="gold">
+          <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">03 / ALGO &amp; DATA</span>
+          <h3>算法指标定义与数据分析</h3>
+          <p>在顺丰丰图负责地址匹配、搜索评价与 WIFI 指纹定位产品，定义准确率与到访识别率口径，编写 Python 脚本评测结果并推进规则优化。</p>
+          <div class="r-tags">
+            <span class="r-tag">Python 评测脚本</span>
+            <span class="r-tag">SQL / Excel</span>
+            <span class="r-tag">POI 去重</span>
+            <span class="r-tag">数据驾驶舱</span>
+            <span class="r-tag">指标监控体系</span>
+          </div>
+        </article>
+
+        <article class="r-card tech-card tilt-card" data-accent="teal">
+          <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">04 / PROTOTYPING &amp; AGENT</span>
+          <h3>工程化原型与 AI 工具链</h3>
+          <p>了解 HTML / JavaScript / CSS，日常使用 Codex、Claude Code、Hermes 快速验证交互原型与 Agent 工作流（如独立开发 PMOS 演示版）。</p>
+          <div class="r-tags">
+            <span class="r-tag">HTML / JS / CSS</span>
+            <span class="r-tag">Codex</span>
+            <span class="r-tag">Claude Code</span>
+            <span class="r-tag">Hermes</span>
+            <span class="r-tag">DeepSeek Harness</span>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- 02 Projects & Portfolio -->
-    <section id="projects" class="section-block reveal">
+    <!-- Subpage Navigation Hub -->
+    <section class="section-block reveal">
       <div class="section-head">
-        <h2><span class="section-idx mono">02</span>核心项目与作品集 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Selected Works</span></h2>
-        <span class="section-sub">融合简历核心成果与个人作品集项目架构，点击「查看架构」展开详情</span>
+        <h2><span class="section-idx mono">02</span>分栏导览 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Explore</span></h2>
+        <span class="section-sub">工作经历、独立项目详情页与关于我已拆分为独立页面</span>
       </div>
       <hr class="section-rule" />
 
-      <div class="filter-tabs" role="tablist" aria-label="项目分类筛选">
-        <button type="button" class="filter-tab active" data-filter="all">全部项目</button>
-        <button type="button" class="filter-tab" data-filter="ai">AI 产品与评测</button>
-        <button type="button" class="filter-tab" data-filter="algo">算法与教育</button>
-        <button type="button" class="filter-tab" data-filter="agent">独立原型 & Agent</button>
-      </div>
-
-      <div class="projects-grid" id="projects-grid"></div>
-    </section>
-
-    <!-- 03 Education & Personal Edge -->
-    <section id="education" class="section-block reveal">
-      <div class="section-head">
-        <h2><span class="section-idx mono">03</span>教育背景与个人特色 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Education & Craft</span></h2>
-      </div>
-      <hr class="section-rule" />
-
-      <div class="two-col">
-        <div class="edu-card">
-          <div class="edu-item">
-            <div class="edu-school">华中科技大学 · 工商管理硕士（MBA）</div>
-            <div class="edu-meta mono">2022.09 – 2026.09 ｜ 已毕业</div>
+      <div class="grid-3">
+        <a class="r-card nav-hub-card" href="./experience.html" data-accent="terracotta">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">EXPERIENCE · 2018–2026</span>
+            <h3>工作经历</h3>
+            <p style="margin-top:8px;">从教育数字化运营、顺丰算法产品到 BestCEM AI / SaaS 产品经理的完整职业脉络与业务战绩。</p>
           </div>
-          <div class="edu-item">
-            <div class="edu-school">中南财经政法大学 · 管理科学本科</div>
-            <div class="edu-meta mono">2014.09 – 2018.07</div>
+          <div class="nav-hub-foot">
+            <span>查看 5 段工作经历</span>
+            <span class="card-arrow">↗</span>
           </div>
-        </div>
+        </a>
 
-        <div class="feature-card">
-          <h3>把工作难题做成可操作的原型</h3>
-          <p>
-            习惯用工具与工程思维解决产品协同痛点：为解决需求文档与原型版本不一致的问题，独立设计并开发了 <strong>PMOS 演示版</strong>——修改一份文档后可查看哪些原型受影响，再由人决定是否同步。
-          </p>
-          <div class="exp-tags" style="margin-top:0;padding-top:12px;">
-            <span class="mini-tag">多轮对话 & RAG</span>
-            <span class="mini-tag">评测集与失败样本分析</span>
-            <span class="mini-tag">Python / SQL / HTML / JS</span>
-            <span class="mini-tag">Codex / Claude Code / Hermes</span>
-            <span class="mini-tag">带教 20+ 实习生</span>
+        <a class="r-card nav-hub-card" href="./projects.html" data-accent="cobalt">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">PROJECTS · 6 CASE STUDIES</span>
+            <h3>项目展示</h3>
+            <p style="margin-top:8px;">包含 BestCEM AI 访谈、PMOS 工作台、WIFI 指纹定位、华师小雅及 Agent 矩阵，每个项目均有独立详情页。</p>
           </div>
-        </div>
+          <div class="nav-hub-foot" style="color:var(--cobalt);">
+            <span>进入项目详情矩阵</span>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="r-card nav-hub-card" href="./about.html" data-accent="teal">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">ABOUT · EDUCATION &amp; CRAFT</span>
+            <h3>关于我 &amp; 教育背景</h3>
+            <p style="margin-top:8px;">华中大 MBA、中南财大本科、ENTP 产品观、个人原型实践、专利成果与生活切片。</p>
+          </div>
+          <div class="nav-hub-foot" style="color:var(--teal);">
+            <span>了解教育与个人特色</span>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
       </div>
     </section>
 
     <footer>
-      <div>© 2026 余磊（简一 · Wy） · 独立简历子站 <span class="mono">/resume</span></div>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
       <div class="footer-links">
-        <a href="https://clawrere.io/" target="_blank" rel="noopener">个人主站</a>
-        <a href="https://clawrere.io/portfolio/" target="_blank" rel="noopener">完整作品集</a>
-        <a href="https://clawrere.io/effects/" target="_blank" rel="noopener">Web 动效实验</a>
-        <a href="https://github.com/ClawRere" target="_blank" rel="noopener">GitHub</a>
+        <a href="./experience.html">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
-  <!-- Floating Webcam Gesture Panel (loaded on demand) -->
-  <aside class="gesture-panel" id="gesture-panel" aria-label="摄像头手势控制调试窗">
-    <div class="gesture-panel-head">
-      <strong>✋ 手势控制（本地识别）</strong>
-      <button type="button" id="close-gesture-btn" style="color:#9CA3AF;font-size:15px;" aria-label="关闭手势控制">✕</button>
-    </div>
-    <div class="gesture-video-wrap">
-      <video id="gesture-video" autoplay playsinline muted></video>
-      <canvas id="gesture-canvas"></canvas>
-    </div>
-    <div class="gesture-status" id="gesture-status">
-      正在初始化 MediaPipe 手势模型...
-    </div>
-  </aside>
-
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <span class="project-badge mono" id="modal-badge">AI PRODUCT</span>
-          <h3 id="modal-title" style="font-size:22px;margin-top:8px;"></h3>
-        </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="关闭弹窗">✕</button>
-      </div>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (() => {
-      // 1. Toast helper & Copy contact
-      const toastEl = document.getElementById('toast');
-      let toastTimer;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-      }
-
-      document.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const val = btn.dataset.copy;
-          try {
-            await navigator.clipboard.writeText(val);
-            showToast('已复制：' + val);
-          } catch {
-            showToast('联系方式：' + val);
-          }
-        });
-      });
-
-      document.getElementById('print-btn').addEventListener('click', () => window.print());
-
-      // 2. Scroll Reveal
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach(el => io.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add('is-visible'));
-      }
-
-      // 3. Experience Timeline Data & Interactive Switching
-      const experiences = [
-        {
-          date: '2024.09 – 至今',
-          company: '上海众言网络科技有限公司｜倍市得 BestCEM',
-          role: 'AI 产品经理 / SaaS 产品经理',
-          bullets: [
-            '负责问卷、客户旅程、行动工单、品牌体验官、企业管理及系统商后台等核心业务线；设计 AI 生成问卷、客户旅程、工单处理建议与推荐话术，主导 AI 访谈主持人从设计到上线，目前已有 20+ 家企业使用。',
-            '持续推进 SaaS 产品迭代，累计上线或升级 200+ 个功能点，常态交付节奏为每周 1–5 个；负责需求分析、PRD/原型、研发协同与上线验收。',
-            '支持 CHANEL、麦当劳、国寿、华润、LV 等 50+ 家中大型客户的定制功能需求，协调产品、研发、测试及项目团队推进交付。',
-            '专利成果 3 项（1 项已授权、2 项已公开）；累计面试、培训及带教实习生 20+ 人，日常管理 5–8 名产品与测试实习生。'
-          ],
-          tags: ['AI 访谈主持人', '20+ 企业客户', '200+ SaaS 迭代', '50+ 大客户交付', '3 项专利']
-        },
-        {
-          date: '2024.06 – 2024.09',
-          company: '华师小雅智能教学平台｜武汉华大国数',
-          role: 'AI 产品经理',
-          bullets: [
-            '参与高校 AI 助教的方案规划与小雅平台功能升级，将教学场景需求整理为产品方案，并为功能验证建立测试数据集。',
-            '参与制定数据收集、评价标准和使用规范，建立 AI 产品评价体系，为功能升级前后的效果检查提供统一依据。'
-          ],
-          tags: ['高校 AI 助教', '测试数据集', 'AI 评价体系', '效果验收']
-        },
-        {
-          date: '2021.04 – 2024.02',
-          company: '丰图科技（深圳）有限公司｜顺丰全资子公司',
-          role: '算法产品经理',
-          bullets: [
-            '负责地址匹配、搜索评价及 WIFI 指纹定位产品，定义准确率、识别率等核心指标，编写 Python 脚本评测结果，协同算法及业务团队验收；WIFI 项目材料记录定位准确率 95%、到访识别率 90%+。',
-            '设计 POI/地址去重方案并优化处理流程；材料记录入库重复率降低 60%、挂接效率提升 10%。'
-          ],
-          tags: ['WIFI 指纹定位', '定位准确率 95%', '到访识别 90%+', 'Python 评测', 'POI 去重']
-        },
-        {
-          date: '2020.10 – 2021.03',
-          company: '叽里呱啦文化传播（上海）有限公司',
-          role: '数据分析师',
-          bullets: [
-            '为武汉业务团队建立日、周、月监控指标，分析业务人员画像、过程指标和转介绍链路，累计输出 100+ 份日报、周报及月报。',
-            '通过指标拆解协助业务整体提升销售额 5%；结合用户使用数据支持绘本板块调整，并通过业务团队协作推动转介绍链路优化。'
-          ],
-          tags: ['指标体系', '100+ 份报告', '销售额提升 5%', '转介绍链路优化']
-        },
-        {
-          date: '2018.07 – 2020.08',
-          company: '武汉天喻教育科技有限公司',
-          role: '产品运营 / 数据分析',
-          bullets: [
-            '负责活动工具及学生学习产品运营，协调学校、教师与出版社完成需求确认、上线部署和复盘；累计支持全国教育活动 300+ 次，参与人数超过 200 万。',
-            '参与浙江省寒假公益课堂，约 30 万人参与；参与建设武汉空中课堂，搭建分析看板驾驶舱，并用 Python 简化数据采集及固定报告生成。'
-          ],
-          tags: ['300+ 教育活动', '200 万+ 参与', '武汉空中课堂', 'Python 自动化']
-        }
-      ];
-
-      const timelineList = document.getElementById('timeline-list');
-      const expDetail = document.getElementById('exp-detail');
-      let activeExp = 0;
-
-      function renderExperience(idx) {
-        activeExp = idx;
-        timelineList.innerHTML = experiences.map((item, i) => `
-          <button type="button" class="timeline-item ${i === idx ? 'active' : ''}" data-exp-idx="${i}">
-            <div class="tl-date mono">${item.date}</div>
-            <div class="tl-company">${item.company}</div>
-            <div class="tl-role">${item.role}</div>
-          </button>
-        `).join('');
-
-        const cur = experiences[idx];
-        expDetail.innerHTML = `
-          <div class="exp-detail-head">
-            <div>
-              <h3>${cur.company}</h3>
-              <div class="exp-sub">${cur.role}</div>
-            </div>
-            <span class="project-badge mono">${cur.date}</span>
-          </div>
-          <ul class="exp-bullets">
-            ${cur.bullets.map(b => `<li>${b}</li>`).join('')}
-          </ul>
-          <div class="exp-tags">
-            ${cur.tags.map(t => `<span class="mini-tag">${t}</span>`).join('')}
-          </div>
-        `;
-
-        timelineList.querySelectorAll('.timeline-item').forEach(btn => {
-          btn.addEventListener('click', () => renderExperience(Number(btn.dataset.expIdx)));
-        });
-      }
-      renderExperience(0);
-
-      // 4. Projects & Portfolio Showcase
-      const projects = [
-        {
-          id: 'bestcem-ai',
-          num: '01',
-          category: 'ai',
-          accent: 'jade',
-          badge: 'AI 产品 · 已上线',
-          title: 'BestCEM AI 访谈主持人',
-          desc: '将深度访谈拆解为大纲确认、在线主持、基于回答动态追问与访后分析，设计话题偏离约束与原文溯源机制。',
-          metric: '已上线商用 · 目前已有 20+ 家企业使用',
-          architecture: '以“研究项目”为主线连接研究人员、受访者、AI 主持人、逐轮原始记录与分析报告。遵循“研究方案由人确定、访谈过程由 AI 辅助执行、研究结论由人审核”的分工。',
-          flow: '创建研究项目与大纲 → 发布访谈 → 受访者参与 → 按回答动态追问 → 形成记录与小结 → 跨访谈归纳主题 → 复核结论与原话溯源。',
-          links: []
-        },
-        {
-          id: 'pmos',
-          num: '02',
-          category: 'agent',
-          accent: 'terracotta',
-          badge: '独立原型 · 在线可玩',
-          title: 'PMOS｜AI 产品经理工作台',
-          desc: '为解决需求文档与原型版本不一致痛点而独立设计开发：修改某份文档后可查看哪些原型受影响，再由人决定是否同步。',
-          metric: '把“修改权限”与“影响告知”交还给人，避免无声覆盖',
-          architecture: '以项目为容器，组织“需求对话—阶段结论—产品成果—修订记录—影响提示”五层关系，严格区分讨论内容、已确认决策与待验证假设。',
-          flow: '建立项目 → 围绕目标讨论 → 查看阶段成果 → 定向修改某份成果 → 查看关联影响范围 → 选择同步方式 → 回看版本基线。',
-          links: [{ label: 'PMOS 在线演示', url: 'https://pmos-portfolio-demo.pages.dev/' }]
-        },
-        {
-          id: 'wifi',
-          num: '03',
-          category: 'algo',
-          accent: 'cobalt',
-          badge: '算法产品 · 顺丰丰图',
-          title: 'WIFI 指纹定位与到访识别',
-          desc: '结合配送轨迹与周边网络特征判断配送员是否实际到达客户现场，负责识别方案、业务规则与多维度指标评测。',
-          metric: '定位准确率约 95% · 到访识别率 90%+',
-          architecture: '将履约任务、位置轨迹、网络特征与业务规则放入同一判断链路；区分“定位是否准确”与“到访是否识别正确”，争议样本回流评测优化。',
-          flow: '定义到访判定口径 → 组织位置与网络证据 → 输出识别结果 → Python 抽样评测 → 分析误判场景 → 迭代规则验证。',
-          links: []
-        },
-        {
-          id: 'xiaoya',
-          num: '04',
-          category: 'ai',
-          accent: 'jade',
-          badge: 'AI 助教 · 评测体系',
-          title: '华师小雅智能教学平台',
-          desc: '围绕高校 AI 助教功能升级规划教学场景方案，建立 AI 产品测试数据集、评价标准与使用规范。',
-          metric: '建立 AI 评价体系，保障功能升级前后的可复核效果',
-          architecture: '从教师与学生真实教学任务拆解交互要求与可评价表现维度，通过标准测试样本集持续复核生成质量。',
-          flow: '收集教学场景 → 明确功能目标 → 设计使用流程 → 建立测试样本与评价口径 → 对照发现问题 → 推动升级。',
-          links: []
-        },
-        {
-          id: 'edu-digital',
-          num: '05',
-          category: 'algo',
-          accent: 'amber',
-          badge: '教育数字化 · 30万+参与',
-          title: '之江汇公益课堂 & 武汉空中课堂',
-          desc: '负责浙江省寒暑假公益课堂策划、名师学校邀约与产品落地；参与武汉空中课堂建设，搭建分析驾驶舱并用 Python 自动化出报。',
-          metric: '公益课堂约 30 万人参与 · 空中课堂交付 15+ 份分析材料',
-          architecture: '形成“教学使用—数据观察—问题定位—运营支持”闭环，以活动页面与数据看板串联多方资源按同一时间表协同交付。',
-          flow: '明确教学组织需求 → 设计活动/平台路径 → 协调名师学校资源 → 搭建分析看板 → Python 自动化输出复盘材料。',
-          links: [
-            { label: '暑假公益课堂', url: 'https://show.zjer.cn/cams/home/index/static-index?platformCode=330000&g=h' },
-            { label: '浙江寒假活动', url: 'https://show.zjer.cn/cams/home/index/static?time=20191227&g=h' }
-          ]
-        },
-        {
-          id: 'agent-lab',
-          num: '06',
-          category: 'agent',
-          accent: 'cobalt',
-          badge: '开源实践 · Agent 矩阵',
-          title: '独立产品与 Agent 实践矩阵',
-          desc: '涵盖日报记录台、飞书 Agent 桥接、Persona Sync 记忆同步、人格测试实验室、易理九宫及 Web 动效实验区。',
-          metric: '多个开源原型与独立交互实验持续迭代中',
-          architecture: '围绕真实个人与团队效率场景（工作复盘、群聊唤醒、多端记忆快照、轻量测评与策略博弈），坚持“可控合并、明确触发、可回溯”设计原则。',
-          flow: '从自身高频痛点出发 → 拆解最小闭环 → 借助 Codex / Claude Code 快速原型验证 → 开源沉淀至 GitHub。',
-          links: [
-            { label: '日报记录台', url: 'https://github.com/ClawRere/daily-report-workbench' },
-            { label: '飞书 Agent 桥接', url: 'https://github.com/ClawRere/feishu-agent-bridge' },
-            { label: 'Persona Sync', url: 'https://github.com/ClawRere/persona-sync-skill' },
-            { label: '易理九宫', url: 'https://github.com/ClawRere/yili-jiugong' }
-          ]
-        }
-      ];
-
-      const projectsGrid = document.getElementById('projects-grid');
-      function renderProjects(filter) {
-        const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
-        projectsGrid.innerHTML = list.map(p => `
-          <article class="project-card" data-accent="${p.accent}">
-            <div>
-              <div class="project-top">
-                <span class="project-num mono">PROJECT / ${p.num}</span>
-                <span class="project-badge">${p.badge}</span>
-              </div>
-              <h3 style="margin-top:10px;">${p.title}</h3>
-              <p class="project-desc" style="margin-top:8px;">${p.desc}</p>
-            </div>
-            <div>
-              <div class="project-metric">${p.metric}</div>
-              <div class="project-actions" style="margin-top:14px;">
-                <button type="button" class="detail-trigger" data-project-id="${p.id}">查看逻辑架构 →</button>
-                ${p.links[0] ? `<a class="ext-link" href="${p.links[0].url}" target="_blank" rel="noopener">${p.links[0].label} <span>↗</span></a>` : ''}
-              </div>
-            </div>
-          </article>
-        `).join('');
-
-        projectsGrid.querySelectorAll('.detail-trigger').forEach(btn => {
-          btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
-        });
-      }
-      renderProjects('all');
-
-      document.querySelectorAll('.filter-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          renderProjects(tab.dataset.filter);
-        });
-      });
-
-      // Modal logic
-      const modal = document.getElementById('project-modal');
-      const modalTitle = document.getElementById('modal-title');
-      const modalBadge = document.getElementById('modal-badge');
-      const modalBody = document.getElementById('modal-body');
-
-      function openProjectModal(id) {
-        const p = projects.find(x => x.id === id);
-        if (!p) return;
-        modalBadge.textContent = p.badge;
-        modalTitle.textContent = p.title;
-        modalBody.innerHTML = `
-          <div class="modal-section">
-            <h4>项目概述</h4>
-            <p>${p.desc}</p>
-          </div>
-          <div class="modal-section">
-            <h4>逻辑架构</h4>
-            <p>${p.architecture}</p>
-          </div>
-          <div class="modal-section">
-            <h4>核心流程</h4>
-            <p>${p.flow}</p>
-          </div>
-          <div class="modal-section">
-            <h4>关键结果</h4>
-            <p><strong>${p.metric}</strong></p>
-          </div>
-          ${p.links.length ? `
-            <div class="modal-section">
-              <h4>公开入口</h4>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
-                ${p.links.map(l => `<a class="btn-pill" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}
-              </div>
-            </div>
-          ` : ''}
-        `;
-        modal.classList.add('open');
-      }
-      document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
-
-      // IP Companion click interaction
-      const ipStates = ['陪伴模式 · 欢迎翻阅简历', '思考模式 · RAG & 评测中', '灵感模式 · PMOS 原型构建中'];
-      let ipIdx = 0;
-      document.getElementById('ip-dock').addEventListener('click', (e) => {
-        e.stopPropagation();
-        ipIdx = (ipIdx + 1) % ipStates.length;
-        document.getElementById('ip-status-text').textContent = ipStates[ipIdx];
-      });
-
-      // 5. Interactive 3D Skill Cloud Sphere (inspired by babeat.online)
-      const stage = document.getElementById('sphere-stage');
-      const fusionToast = document.getElementById('fusion-toast');
-      const skillsData = [
-        { label: 'AI 访谈主持人', cat: 'ai' },
-        { label: '多轮对话', cat: 'ai' },
-        { label: 'Prompt 设计', cat: 'ai' },
-        { label: 'RAG 知识检索', cat: 'ai' },
-        { label: 'AI 评价体系', cat: 'ai' },
-        { label: '测试数据集', cat: 'ai' },
-        { label: '原文溯源', cat: 'ai' },
-        { label: 'SaaS 架构迭代', cat: 'product' },
-        { label: 'PRD / 原型', cat: 'product' },
-        { label: '客户旅程', cat: 'product' },
-        { label: '行动工单', cat: 'product' },
-        { label: 'PMOS 工作台', cat: 'product' },
-        { label: '大客户定制', cat: 'product' },
-        { label: 'Python', cat: 'tech' },
-        { label: 'SQL', cat: 'tech' },
-        { label: 'Codex', cat: 'tech' },
-        { label: 'Claude Code', cat: 'tech' },
-        { label: 'Hermes', cat: 'tech' },
-        { label: 'HTML / JS / CSS', cat: 'tech' },
-        { label: 'WIFI 指纹定位', cat: 'data' },
-        { label: 'POI 去重', cat: 'data' },
-        { label: '数据分析看板', cat: 'data' },
-        { label: '失败样本分析', cat: 'data' },
-        { label: '3 项专利', cat: 'product' }
-      ];
-
-      const nodes = [];
-      const N = skillsData.length;
-      const radius = 142;
-
-      skillsData.forEach((item, i) => {
-        const phi = Math.acos(-1 + (2 * i + 1) / N);
-        const theta = Math.sqrt(N * Math.PI) * phi;
-        const el = document.createElement('button');
-        el.type = 'button';
-        el.className = 'skill-node';
-        el.dataset.cat = item.cat;
-        el.textContent = item.label;
-        stage.appendChild(el);
-
-        const node = {
-          el,
-          label: item.label,
-          cat: item.cat,
-          bx: Math.cos(theta) * Math.sin(phi),
-          by: Math.sin(theta) * Math.sin(phi),
-          bz: Math.cos(phi),
-          ox: 0,
-          oy: 0,
-          vx: 0,
-          vy: 0,
-          px: 0,
-          py: 0,
-          dragging: false
-        };
-
-        // Individual pill drag & fling for fusion
-        el.addEventListener('pointerdown', (e) => {
-          e.stopPropagation();
-          node.dragging = true;
-          el.setPointerCapture(e.pointerId);
-          node.lastX = e.clientX;
-          node.lastY = e.clientY;
-        });
-        el.addEventListener('pointermove', (e) => {
-          if (!node.dragging) return;
-          const dx = e.clientX - node.lastX;
-          const dy = e.clientY - node.lastY;
-          node.ox += dx;
-          node.oy += dy;
-          node.vx = dx * 0.85;
-          node.vy = dy * 0.85;
-          node.lastX = e.clientX;
-          node.lastY = e.clientY;
-        });
-        el.addEventListener('pointerup', () => {
-          if (!node.dragging) return;
-          node.dragging = false;
-          // Check collision with other nodes
-          for (const other of nodes) {
-            if (other === node) continue;
-            const dist = Math.hypot((node.px + node.ox) - (other.px + other.ox), (node.py + node.oy) - (other.py + other.oy));
-            if (dist < 62) {
-              node.el.classList.add('fused');
-              other.el.classList.add('fused');
-              fusionToast.textContent = `✨ 技能共振：${node.label} × ${other.label}`;
-              setTimeout(() => {
-                node.el.classList.remove('fused');
-                other.el.classList.remove('fused');
-              }, 1400);
-              break;
-            }
-          }
-        });
-
-        nodes.push(node);
-      });
-
-      let rotX = 0.25;
-      let rotY = 0;
-      let velX = 0.0022;
-      let velY = 0.0045;
-      let stageDragging = false;
-      let lastStageX = 0;
-      let lastStageY = 0;
-
-      stage.addEventListener('pointerdown', (e) => {
-        if (e.target !== stage) return;
-        stageDragging = true;
-        lastStageX = e.clientX;
-        lastStageY = e.clientY;
-      });
-      window.addEventListener('pointermove', (e) => {
-        if (!stageDragging) return;
-        const dx = e.clientX - lastStageX;
-        const dy = e.clientY - lastStageY;
-        velY = dx * 0.0045;
-        velX = -dy * 0.0045;
-        rotY += velY;
-        rotX += velX;
-        lastStageX = e.clientX;
-        lastStageY = e.clientY;
-      });
-      window.addEventListener('pointerup', () => { stageDragging = false; });
-
-      document.getElementById('reset-sphere-btn').addEventListener('click', () => {
-        rotX = 0.25;
-        rotY = 0;
-        velX = 0.0022;
-        velY = 0.0045;
-        nodes.forEach(n => { n.ox = 0; n.oy = 0; n.vx = 0; n.vy = 0; });
-        fusionToast.textContent = '视角已重置';
-      });
-
-      function animateSphere() {
-        if (!stageDragging) {
-          rotY += velY;
-          rotX += velX;
-          velY = velY * 0.96 + 0.0032 * 0.04;
-          velX = velX * 0.96 + 0.0010 * 0.04;
-        }
-
-        const sinX = Math.sin(rotX), cosX = Math.cos(rotX);
-        const sinY = Math.sin(rotY), cosY = Math.cos(rotY);
-
-        for (const n of nodes) {
-          // Rotate Y then X
-          const x1 = n.bx * cosY - n.bz * sinY;
-          const z1 = n.bz * cosY + n.bx * sinY;
-          const y2 = n.by * cosX - z1 * sinX;
-          const z2 = z1 * cosX + n.by * sinX;
-
-          if (!n.dragging) {
-            n.ox += n.vx;
-            n.oy += n.vy;
-            n.vx *= 0.88;
-            n.vy *= 0.88;
-            n.ox *= 0.92;
-            n.oy *= 0.92;
-          }
-
-          const depth = (z2 + 1.4) / 2.4; // ~0.16..1.0
-          const scale = 0.68 + depth * 0.48;
-          n.px = x1 * radius;
-          n.py = y2 * radius * 0.82;
-
-          n.el.style.transform = `translate3d(calc(-50% + ${(n.px + n.ox).toFixed(1)}px), calc(-50% + ${(n.py + n.oy).toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
-          n.el.style.opacity = (0.35 + depth * 0.65).toFixed(2);
-          n.el.style.zIndex = Math.round(depth * 100);
-        }
-        requestAnimationFrame(animateSphere);
-      }
-      animateSphere();
-
-      // 6. Optional On-Demand MediaPipe Hand Gesture Recognition
-      const gestureBtn = document.getElementById('gesture-toggle-btn');
-      const gesturePanel = document.getElementById('gesture-panel');
-      const closeGestureBtn = document.getElementById('close-gesture-btn');
-      const videoEl = document.getElementById('gesture-video');
-      const canvasEl = document.getElementById('gesture-canvas');
-      const gestureStatus = document.getElementById('gesture-status');
-
-      let gestureRunning = false;
-      let handLandmarker = null;
-      let mediaStream = null;
-      let prevPalmX = null;
-      let prevPalmY = null;
-      let rafGesture = null;
-
-      async function stopGestureMode() {
-        gestureRunning = false;
-        if (rafGesture) cancelAnimationFrame(rafGesture);
-        if (mediaStream) {
-          mediaStream.getTracks().forEach(t => t.stop());
-          mediaStream = null;
-        }
-        gesturePanel.classList.remove('active');
-        gestureBtn.classList.remove('jade-active');
-        prevPalmX = null;
-        prevPalmY = null;
-      }
-
-      async function startGestureMode() {
-        gesturePanel.classList.add('active');
-        gestureBtn.classList.add('jade-active');
-        gestureStatus.innerHTML = '正在请求摄像头权限并加载 MediaPipe 模型...<br><span style="opacity:.7">仅本地浏览器推理，不上传画面</span>';
-
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
-          videoEl.srcObject = mediaStream;
-          await videoEl.play();
-
-          if (!handLandmarker) {
-            const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
-            const filesetResolver = await vision.FilesetResolver.forVisionTasks(
-              'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
-            );
-            handLandmarker = await vision.HandLandmarker.createFromOptions(filesetResolver, {
-              baseOptions: {
-                modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
-                delegate: 'GPU'
-              },
-              runningMode: 'VIDEO',
-              numHands: 1
-            });
-          }
-
-          gestureRunning = true;
-          gestureStatus.innerHTML = '<strong>手势已就绪</strong> · 左右挥手旋转 3D 技能球';
-          const ctx = canvasEl.getContext('2d');
-
-          const detectLoop = () => {
-            if (!gestureRunning) return;
-            if (videoEl.readyState >= 2) {
-              canvasEl.width = videoEl.videoWidth || 320;
-              canvasEl.height = videoEl.videoHeight || 240;
-              const results = handLandmarker.detectForVideo(videoEl, performance.now());
-              ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
-
-              if (results.landmarks && results.landmarks.length > 0) {
-                const lm = results.landmarks[0];
-                // Draw key landmarks
-                ctx.fillStyle = '#2DD4BF';
-                for (const pt of lm) {
-                  ctx.beginPath();
-                  ctx.arc(pt.x * canvasEl.width, pt.y * canvasEl.height, 3, 0, Math.PI * 2);
-                  ctx.fill();
-                }
-                // Palm center (#9 middle finger MCP)
-                const palm = lm[9];
-                if (prevPalmX !== null) {
-                  const dx = palm.x - prevPalmX;
-                  const dy = palm.y - prevPalmY;
-                  velY = -dx * 0.45;
-                  velX = dy * 0.35;
-                }
-                prevPalmX = palm.x;
-                prevPalmY = palm.y;
-                gestureStatus.innerHTML = '<strong>已检测到手掌</strong> · 挥手带动技能球旋转';
-              } else {
-                prevPalmX = null;
-                prevPalmY = null;
-                gestureStatus.innerHTML = '未检测到手部 · 请将手掌置于镜头前';
-              }
-            }
-            rafGesture = requestAnimationFrame(detectLoop);
-          };
-          detectLoop();
-        } catch (err) {
-          gestureStatus.innerHTML = '<strong style="color:#FDBA74;">无法开启摄像头或模型加载受限</strong><br>可继续用鼠标/触控拖拽 3D 技能球';
-          showToast('手势模式未开启，请检查摄像头权限');
-        }
-      }
-
-      gestureBtn.addEventListener('click', () => {
-        if (gestureRunning || gesturePanel.classList.contains('active')) {
-          stopGestureMode();
-        } else {
-          startGestureMode();
-        }
-      });
-      closeGestureBtn.addEventListener('click', stopGestureMode);
-    })();
-  </script>
+  <script src="./assets/resume.js"></script>
 </body>
 </html>

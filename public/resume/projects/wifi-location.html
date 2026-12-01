@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WIFI 指纹定位与到访识别 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+    .flow-step strong { display: block; font-size: 11px; color: var(--teal); margin-bottom: 4px; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html" class="active">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono">
+      <a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>WIFI 指纹定位与到访识别</span>
+    </div>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 03 · 顺丰丰图科技算法产品</span>
+      <h1 class="case-title serif">WIFI 指纹定位与到访识别</h1>
+      <p class="case-lead">
+        面向物流履约场景的算法产品，为“配送员是否实际到达客户现场”提供更可靠的判断依据，减少只依赖单一轨迹点或人工判定的误差。
+      </p>
+      <div class="r-tags" style="margin-top:16px;">
+        <span class="r-tag">定位准确率 ~95%</span>
+        <span class="r-tag">到访识别率 90%+</span>
+        <span class="r-tag">Python 评测脚本</span>
+        <span class="r-tag">POI / 地址去重</span>
+      </div>
+    </section>
+
+    <section class="grid-2 reveal">
+      <article class="r-card" data-accent="teal">
+        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">多源证据融合链路</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          将履约任务、位置轨迹、周边网络特征与业务规则放在同一判断链路中：先确定任务时间与目标地点，再比对轨迹与网络定位提供的证据，随后由业务规则处理证据不足、信号冲突与异常场景，争议样本回流评测优化。
+        </p>
+      </article>
+
+      <article class="r-card" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / METRICS SEPARATION</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">双指标口径拆解</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          在评测阶段严格区分“<strong>定位是否准确</strong>”与“<strong>到访是否识别正确</strong>”，避免用单一算法指标替代业务结果。编写 Python 脚本进行抽样评测，推动定位准确率达约 <strong>95%</strong>、到访识别率达 <strong>90% 以上</strong>。
+        </p>
+      </article>
+    </section>
+
+    <section class="section-block reveal">
+      <div class="r-card" data-accent="gold">
+        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">03 / RELATED OPTIMIZATION</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">配套 POI / 地址去重与挂接优化</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          同期负责地址匹配与搜索评价产品，设计 POI/地址去重方案并优化处理流程，使材料记录中的入库重复率降低 <strong>60%</strong>、挂接效率提升 <strong>10%</strong>。
+        </p>
+      </div>
+    </section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="./pmos.html">← 上一个：PMOS 工作台</a>
+      <a class="r-btn primary" href="./xiaoya-ai.html">下一个：华师小雅智能教学平台 →</a>
+    </div>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js"></script>
+</body>
+</html>

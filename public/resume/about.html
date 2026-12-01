@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于我 — 余磊简历</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/resume.css" />
+  <style>
+    .about-hero {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--terracotta);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .avatar-box {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease-out); }
+    .avatar-box:hover img { transform: scale(1.06) rotate(2deg); }
+    .edu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .edu-row + .edu-row { border-top: 1px dashed var(--line); }
+    .edu-school-wrap { display: flex; align-items: center; gap: 10px; }
+    .edu-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 2px;
+    }
+    .slice-card {
+      position: relative;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      display: block;
+    }
+    .slice-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .slice-card:hover img { transform: scale(1.08); }
+    .slice-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 18, 15, 0.86) 0%, rgba(20, 18, 15, 0.25) 55%, transparent 100%);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFDF7;
+    }
+    .slice-tag {
+      align-self: flex-start;
+      font-size: 10.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 18, 15, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    @media (max-width: 720px) {
+      .about-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">Y</span>
+        <span>
+          <span class="brand-name">余 磊</span>
+          <span class="brand-sub mono">AI &amp; SaaS Product Manager</span>
+        </span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="./index.html">首页</a>
+        <a href="./experience.html">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html" class="active">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono">
+      <a href="./index.html">首页</a> <span>/</span> <span>关于我</span>
+    </div>
+
+    <!-- About Hero (Inspired by main site about.astro) -->
+    <section class="about-hero tilt-card rise-in">
+      <div class="avatar-box">
+        <img
+          src="https://q1.qlogo.cn/g?b=qq&nk=2472919073&s=640"
+          alt="余磊"
+          onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop'"
+        />
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="role-pill">ENTP · 辩论家</span>
+          <span class="mono" style="font-size:12px;color:var(--muted);">1997 · 中国 · 武汉</span>
+        </div>
+        <h1 class="serif" style="font-size:32px;font-weight:700;margin-bottom:8px;">你好，我是余磊</h1>
+        <p style="font-size:15px;color:var(--ink-soft);line-height:1.8;">
+          充满好奇，保持理性 · 源于热爱而去感受。作为一名 <span class="highlight-sweep">AI 产品经理与业余原型创作者</span>，习惯把复杂概念与工作痛点拆解成清晰、可验证、可操作的系统。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <a class="r-btn" href="./projects/pmos.html">了解 PMOS 工作台 →</a>
+          <a class="r-btn" href="https://paipai.ldddd.eu.org/" target="_blank" rel="noopener">🐱 探望小猫派派 ↗</a>
+          <button type="button" class="r-btn" data-copy="945223572@qq.com">✉️ 复制邮箱</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Personal Edge -->
+    <section class="section-block reveal">
+      <div class="section-head">
+        <h2><span class="section-idx mono">01</span>教育背景与个人特色 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Education &amp; Edge</span></h2>
+      </div>
+      <hr class="section-rule" />
+
+      <div class="grid-2">
+        <div class="r-card tilt-card" data-accent="terracotta">
+          <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">EDUCATION</span>
+          <h3 style="font-size:18px;margin:8px 0 12px;">教育经历 · 武汉双校足迹</h3>
+          <div class="edu-row">
+            <div class="edu-school-wrap">
+              <img class="edu-logo" src="/img/logo-hust.png" alt="华中科技大学" onerror="this.style.display='none'" />
+              <div>
+                <strong>华中科技大学</strong>
+                <div style="font-size:13px;color:var(--muted);">工商管理硕士（MBA）</div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:12px;color:var(--muted);">2022.09 – 2026.09｜已毕业</span>
+          </div>
+          <div class="edu-row">
+            <div class="edu-school-wrap">
+              <img class="edu-logo" src="/img/logo-zuel.png" alt="中南财经政法大学" onerror="this.style.display='none'" />
+              <div>
+                <strong>中南财经政法大学</strong>
+                <div style="font-size:13px;color:var(--muted);">管理科学本科</div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:12px;color:var(--muted);">2014.09 – 2018.07</span>
+          </div>
+        </div>
+
+        <div class="r-card tilt-card" data-accent="cobalt">
+          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">PERSONAL CRAFT</span>
+          <h3 style="font-size:18px;margin:8px 0 12px;">把工作难题做成可操作原型</h3>
+          <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.75;margin-bottom:14px;">
+            为解决需求文档与原型版本不一致的协同痛点，独立设计并开发了 <strong>PMOS 演示版</strong>：修改一份文档后，可以查看哪些原型受影响，再由人决定是否同步。同时拥有 <strong>3 项发明专利</strong>，累计面试与带教 <strong>20+ 名实习生</strong>。
+          </p>
+          <div class="r-tags">
+            <span class="r-tag">5W1H 深度拆解</span>
+            <span class="r-tag">假设 vs 事实分层</span>
+            <span class="r-tag">Codex / Claude Code</span>
+            <span class="r-tag">Python / SQL</span>
+            <span class="r-tag">3 项发明专利</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Life & Interests (from main site about.astro) -->
+    <section class="section-block reveal">
+      <div class="section-head">
+        <h2><span class="section-idx mono">02</span>生活切片与热爱 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Life &amp; Interests</span></h2>
+        <span class="section-sub">工作之外的兴趣与灵感来源</span>
+      </div>
+      <hr class="section-rule" />
+
+      <div class="grid-4">
+        <a class="slice-card tilt-card" href="https://paipai.ldddd.eu.org/" target="_blank" rel="noopener">
+          <img src="/img/paipai.webp" alt="小猫派派" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&fit=crop'" />
+          <div class="slice-overlay">
+            <span class="slice-tag mono">🐱 我的小猫 · 派派</span>
+            <div>
+              <strong style="font-size:14px;">派派的专属小站</strong>
+              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">paipai.ldddd.eu.org ↗</p>
+            </div>
+          </div>
+        </a>
+
+        <div class="slice-card tilt-card">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=700&auto=format&fit=crop" alt="英雄联盟" loading="lazy" />
+          <div class="slice-overlay">
+            <span class="slice-tag mono">🎮 游戏 · 英雄联盟</span>
+            <div>
+              <strong style="font-size:14px;">团队配合与战术博弈</strong>
+              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">召唤师峡谷的热血对局</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slice-card tilt-card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=700&auto=format&fit=crop" alt="夏目友人帐" loading="lazy" />
+          <div class="slice-overlay">
+            <span class="slice-tag mono">🍃 番剧 · 夏目友人帐</span>
+            <div>
+              <strong style="font-size:14px;">温柔以待世界万物</strong>
+              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">治愈系日常与人情羁绊</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slice-card tilt-card">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=700&auto=format&fit=crop" alt="武汉" loading="lazy" />
+          <div class="slice-overlay">
+            <span class="slice-tag mono">📍 坐标 · 武汉</span>
+            <div>
+              <strong style="font-size:14px;">江城烟火与双校时光</strong>
+              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">中南财大 → 华中科大</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="./index.html">首页</a>
+        <a href="./experience.html">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/resume.js"></script>
+</body>
+</html>

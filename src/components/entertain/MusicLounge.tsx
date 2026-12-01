@@ -15,9 +15,20 @@ import {
   ToggleRight,
   Sparkles,
   ChevronRight,
+  Search,
+  X,
+  UserCheck,
+  UserPlus,
+  Lock,
+  LogOut,
 } from 'lucide-react';
 import { NETEASE_PLAYLISTS } from '@/lib/musicStore';
-import { musicPlayerEngine, type UnifiedMusicState } from '@/lib/musicPlayerEngine';
+import {
+  musicPlayerEngine,
+  type UnifiedMusicState,
+  type MusicPlatform,
+} from '@/lib/musicPlayerEngine';
+import { searchSongs, type SongItem } from '@/lib/musicCatalog';
 import { ImmersiveVisualizer } from '@/components/entertain/ImmersiveVisualizer';
 
 function formatTime(sec: number): string {
@@ -36,6 +47,19 @@ export const MusicLounge: React.FC = () => {
   const [bottomOpen, setBottomOpen] = useState(true);
   const [bottomPinned, setBottomPinned] = useState(false);
   const [showOfficialOutchain, setShowOfficialOutchain] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<SongItem[] | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
+
+  const [showAccountModal, setShowAccountModal] = useState(false);
+  const [activePlatform, setActivePlatform] = useState<MusicPlatform>('qq');
+  const [accUid, setAccUid] = useState('');
+  const [accNickname, setAccNickname] = useState('');
+  const [accPlaylistId, setAccPlaylistId] = useState('');
+  const [accCookie, setAccCookie] = useState('');
+  const [accStatusMsg, setAccStatusMsg] = useState('');
+  const [accLoading, setAccLoading] = useState(false);
+
   const drawerHoverRef = useRef(false);
   const bottomHoverRef = useRef(false);
 
@@ -240,7 +264,48 @@ export const MusicLounge: React.FC = () => {
   };
 
   const activePlaylistName =
-    NETEASE_PLAYLISTS.find((p) => p.id === music.playlistId)?.name || '精选歌单';
+    NETEASE_PLAYLISTS.find((p) => p.id === music.playlistId)?.name ||
+    (music.playlistId.startsWith('qq:') ? 'QQ 音乐歌单' : '精选歌单');
+
+  const connectedCount = Object.values(music.accounts).filter(Boolean).length;
+
+  // Debounced song search (local + online NetEase / QQ Music)
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      setSearchResults(null);
+      setIsSearching(false);
+      return;
+    }
+    setIsSearching(true);
+    const t = setTimeout(async () => {
+      const res = await searchSongs(q, !!music.accounts.qq);
+      setSearchResults(res);
+      setIsSearching(false);
+    }, 350);
+    return () => clearTimeout(t);
+  }, [searchQuery, music.accounts.qq]);
+
+  const handleConnectAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!accUid.trim() && !accPlaylistId.trim()) {
+      setAccStatusMsg('请填写账号 ID / QQ号 或歌单 ID');
+      return;
+    }
+    setAccLoading(true);
+    setAccStatusMsg('');
+    const res = await musicPlayerEngine.connectAccount({
+      platform: activePlatform,
+      uid: accUid.trim() || accPlaylistId.trim(),
+      nickname: accNickname.trim(),
+      cookie: accCookie.trim(),
+      playlistId: accPlaylistId.trim(),
+    });
+    setAccLoading(false);
+    setAccStatusMsg(res.msg);
+  };
+
+  const displayedSongs = searchResults !== null ? searchResults : music.songs;
 
   return (
     <div
@@ -322,6 +387,19 @@ export const MusicLounge: React.FC = () => {
           <div className="flex items-center gap-1">
             <button
               type="button"
+              onClick={() => setShowAccountModal(true)}
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] transition-all ${
+                connectedCount > 0
+                  ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
+                  : 'bg-white/[0.04] border-white/10 text-white/70 hover:bg-white/10 hover:text-white'
+              }`}
+              title="连接 QQ 音乐 / 网易云 / 波点音乐账号（仅本浏览器本地存储）"
+            >
+              {connectedCount > 0 ? <UserCheck className="w-3 h-3" /> : <UserPlus className="w-3 h-3" />}
+              <span>账号</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setDrawerPinned((p) => !p)}
               className={`p-1.5 rounded-lg border text-xs transition-all ${
                 drawerPinned
@@ -343,7 +421,31 @@ export const MusicLounge: React.FC = () => {
           </div>
         </div>
 
-        {/* Body: Collapsible Playlists Column (Left) + Song Queue (Right) */}
+        {/* Search Input inside Left Drawer */}
+        <div className="px-3 py-2 border-b border-white/8 shrink-0">
+          <div className="relative flex items-center">
+            <Search className="w-3.5 h-3.5 text-white/40 absolute left-2.5 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="搜索歌曲 / 歌手（网易云 · QQ音乐）"
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 focus:border-white/35 text-xs text-white placeholder:text-white/35 focus:outline-none transition-colors !cursor-text"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2 text-white/45 hover:text-white"
+                title="清空搜索"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Body: Collapsible Playlists Column (Left) + Song Queue / Search Results (Right) */}
         <div className="flex-1 flex min-h-0">
           {/* Collapsible Playlists Column */}
           <div
@@ -373,31 +475,44 @@ export const MusicLounge: React.FC = () => {
             })}
           </div>
 
-          {/* Song Queue Column (Dark, No Index Numbers, Border on Selected) */}
+          {/* Song Queue / Search Results Column (Dark, No Index Numbers, Border on Selected) */}
           <div className="flex-1 overflow-y-auto p-2 space-y-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {music.songs.map((song, idx) => {
-              const active = song.id === music.activeSong.id;
-              return (
-                <button
-                  key={`${song.id}-${idx}`}
-                  type="button"
-                  onClick={() => musicPlayerEngine.playSong(song)}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all duration-200 ${
-                    active
-                      ? 'bg-white/12 border-white/45 text-white shadow-sm'
-                      : 'bg-transparent border-transparent text-white/65 hover:bg-white/10 hover:border-white/30 hover:text-white hover:translate-x-1'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="text-xs font-medium truncate">{song.name}</div>
-                    <div className="text-[10px] text-white/40 truncate mt-0.5">{song.artist}</div>
-                  </div>
-                  {active && music.isPlaying && (
-                    <span className="text-xs text-white/80 animate-pulse shrink-0">♫</span>
-                  )}
-                </button>
-              );
-            })}
+            {isSearching ? (
+              <div className="py-8 text-center text-xs text-white/45">正在搜索全网曲库...</div>
+            ) : displayedSongs.length === 0 ? (
+              <div className="py-8 text-center text-xs text-white/45">未找到匹配歌曲</div>
+            ) : (
+              displayedSongs.map((song, idx) => {
+                const active = song.id === music.activeSong.id;
+                return (
+                  <button
+                    key={`${song.source || 'ne'}-${song.id}-${idx}`}
+                    type="button"
+                    onClick={() => musicPlayerEngine.playSong(song)}
+                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all duration-200 ${
+                      active
+                        ? 'bg-white/12 border-white/45 text-white shadow-sm'
+                        : 'bg-transparent border-transparent text-white/65 hover:bg-white/10 hover:border-white/30 hover:text-white hover:translate-x-1'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium truncate flex items-center gap-1.5">
+                        <span className="truncate">{song.name}</span>
+                        {searchResults !== null && (
+                          <span className="px-1 py-0.2 rounded text-[9px] bg-white/10 text-white/60 shrink-0">
+                            {song.source === 'tencent' ? 'QQ' : '网易'}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[10px] text-white/40 truncate mt-0.5">{song.artist}</div>
+                    </div>
+                    {active && music.isPlaying && (
+                      <span className="text-xs text-white/80 animate-pulse shrink-0">♫</span>
+                    )}
+                  </button>
+                );
+              })
+            )}
           </div>
         </div>
       </aside>
@@ -620,6 +735,17 @@ export const MusicLounge: React.FC = () => {
             >
               {bottomPinned ? <Pin className="w-3.5 h-3.5" /> : <PinOff className="w-3.5 h-3.5" />}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowAccountModal(true)}
+              className={`p-1.5 rounded-full transition-colors ${
+                connectedCount > 0 ? 'text-emerald-300 bg-emerald-500/15' : 'text-white/55 hover:text-white hover:bg-white/10'
+              }`}
+              title="QQ音乐 / 网易云 / 波点音乐账号"
+            >
+              {connectedCount > 0 ? <UserCheck className="w-3.5 h-3.5" /> : <UserPlus className="w-3.5 h-3.5" />}
+            </button>
           </div>
 
           {/* Right: Time */}
@@ -628,6 +754,194 @@ export const MusicLounge: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Multi-Platform Music Account Modal (QQ音乐 / 网易云音乐 / 波点音乐 · 仅本浏览器本地存储) */}
+      {showAccountModal && (
+        <div
+          onClick={() => setShowAccountModal(false)}
+          className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 !cursor-auto [&_*]:!cursor-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-3xl border border-white/15 bg-[#0e1018] text-white p-5 sm:p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-base font-bold flex items-center gap-2">
+                  <span>多平台音乐账号 · 数据中心</span>
+                </h3>
+                <p className="text-[11px] text-emerald-300/85 flex items-center gap-1 mt-1">
+                  <Lock className="w-3 h-3 shrink-0" />
+                  <span>仅保存在当前浏览器本地 (localStorage)，绝不同步给其他人</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAccountModal(false)}
+                className="p-1.5 rounded-full bg-white/8 hover:bg-white/15 text-white/70 hover:text-white !cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Platform Tabs */}
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: 'qq', label: 'QQ 音乐' },
+                  { id: 'netease', label: '网易云音乐' },
+                  { id: 'bodian', label: '波点音乐' },
+                ] as const
+              ).map((tab) => {
+                const isConnected = !!music.accounts[tab.id];
+                const isActive = activePlatform === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setActivePlatform(tab.id);
+                      setAccStatusMsg('');
+                    }}
+                    className={`py-2 px-3 rounded-xl border text-xs font-medium flex items-center justify-center gap-1.5 transition-all !cursor-pointer ${
+                      isActive
+                        ? 'bg-white/14 border-white/40 text-white'
+                        : 'bg-white/[0.04] border-white/10 text-white/60 hover:text-white'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    {isConnected && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Connected Account Data View OR Login Form */}
+            {music.accounts[activePlatform] ? (
+              <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold truncate">
+                      {music.accounts[activePlatform]!.nickname}
+                    </div>
+                    <div className="text-[11px] font-mono text-white/45 mt-0.5">
+                      账号/UID：{music.accounts[activePlatform]!.uid} · 连接于{' '}
+                      {music.accounts[activePlatform]!.connectedAt}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => musicPlayerEngine.disconnectAccount(activePlatform)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs text-rose-200 shrink-0 !cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>退出</span>
+                  </button>
+                </div>
+
+                {/* Account Playlists Data */}
+                <div className="pt-2 border-t border-white/8 space-y-2">
+                  <div className="text-[11px] font-mono text-white/50">
+                    账号内同步歌单 ({music.accounts[activePlatform]!.playlists.length})
+                  </div>
+                  {music.accounts[activePlatform]!.playlists.length > 0 ? (
+                    <div className="max-h-44 overflow-y-auto space-y-1.5 pr-1">
+                      {music.accounts[activePlatform]!.playlists.map((pl) => (
+                        <button
+                          key={pl.id}
+                          type="button"
+                          onClick={async () => {
+                            await musicPlayerEngine.loadAccountPlaylist(pl);
+                            setDrawerOpen(true);
+                            setShowAccountModal(false);
+                          }}
+                          className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/8 hover:border-white/30 text-left transition-all !cursor-pointer"
+                        >
+                          <span className="text-xs font-medium truncate">{pl.name}</span>
+                          <span className="text-[10px] font-mono text-white/45 shrink-0 ml-2">
+                            {pl.count ? `${pl.count} 首 · ` : ''}点击载入
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-xs text-white/45 py-2">
+                      暂无公开歌单记录，可直接通过左侧搜索框搜播曲库。
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleConnectAccount} className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] text-white/55 mb-1">
+                      {activePlatform === 'qq'
+                        ? 'QQ 号 / 音乐账号'
+                        : activePlatform === 'netease'
+                        ? '网易云 UID'
+                        : '波点音乐账号 / ID'}
+                    </label>
+                    <input
+                      type="text"
+                      value={accUid}
+                      onChange={(e) => setAccUid(e.target.value)}
+                      placeholder={activePlatform === 'netease' ? '例如：32953014' : '输入账号或 QQ 号'}
+                      className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-white/55 mb-1">昵称备注（可选）</label>
+                    <input
+                      type="text"
+                      value={accNickname}
+                      onChange={(e) => setAccNickname(e.target.value)}
+                      placeholder="仅本地展示"
+                      className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] text-white/55 mb-1">歌单 ID（可选，自动读取歌单歌曲）</label>
+                  <input
+                    type="text"
+                    value={accPlaylistId}
+                    onChange={(e) => setAccPlaylistId(e.target.value)}
+                    placeholder="填入歌单数字 ID 即可同步其歌曲清单"
+                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] text-white/55 mb-1">Cookie（可选 · 仅存本浏览器）</label>
+                  <input
+                    type="password"
+                    value={accCookie}
+                    onChange={(e) => setAccCookie(e.target.value)}
+                    placeholder="可选粘贴 Cookie 用于本地记录"
+                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
+                  />
+                </div>
+
+                {accStatusMsg && (
+                  <div className="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-3 py-2">
+                    {accStatusMsg}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={accLoading}
+                  className="w-full py-2.5 rounded-xl bg-white text-zinc-950 font-semibold text-xs hover:bg-white/90 transition-colors disabled:opacity-50 !cursor-pointer"
+                >
+                  {accLoading ? '正在读取账号数据...' : '连接并查看账号内数据（仅本地保存）'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

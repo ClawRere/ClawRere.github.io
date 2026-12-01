@@ -4,6 +4,8 @@ export interface SongItem {
   artist: string;
   accent: string;
   lrcUrl?: string;
+  source?: 'netease' | 'tencent';
+  playUrl?: string;
 }
 
 export interface LyricLine {
@@ -104,7 +106,23 @@ export async function fetchPlaylistSongs(playlistId: string): Promise<SongItem[]
   return fallback;
 }
 
-export async function resolveSongAudioById(songId: string): Promise<string> {
+export async function resolveSongAudioById(songId: string, source: 'netease' | 'tencent' = 'netease', playUrl?: string): Promise<string> {
+  if (playUrl && /^https?:\/\//.test(playUrl)) {
+    return playUrl.replace(/^http:\/\//, 'https://');
+  }
+  if (source === 'tencent') {
+    const qqApis = [
+      `https://api.i-meto.com/meting/api?server=tencent&type=url&id=${songId}`,
+      `https://api.injahow.cn/meting/?server=tencent&type=url&id=${songId}`,
+    ];
+    for (const u of qqApis) {
+      try {
+        const res = await fetch(u);
+        if (res.ok && res.url && res.url !== u) return res.url;
+      } catch {}
+    }
+    return `https://api.i-meto.com/meting/api?server=tencent&type=url&id=${songId}`;
+  }
   try {
     const res = await fetch(`https://neteaseapi.iyu6.com/match?id=${songId}`);
     if (res.ok) {
@@ -118,9 +136,11 @@ export async function resolveSongAudioById(songId: string): Promise<string> {
 }
 
 export async function fetchSongLyrics(song: SongItem): Promise<LyricLine[]> {
+  const srv = song.source === 'tencent' ? 'tencent' : 'netease';
   const urls = [
     song.lrcUrl,
-    `https://api.injahow.cn/meting/?type=lrc&id=${song.id}`,
+    `https://api.i-meto.com/meting/api?server=${srv}&type=lrc&id=${song.id}`,
+    `https://api.injahow.cn/meting/?server=${srv}&type=lrc&id=${song.id}`,
   ].filter(Boolean) as string[];
   for (const u of urls) {
     try {
@@ -135,4 +155,120 @@ export async function fetchSongLyrics(song: SongItem): Promise<LyricLine[]> {
     { time: 0, text: `${song.name} - ${song.artist}` },
     { time: 6, text: '纯音乐 / 沉浸聆听中 ♪' },
   ];
+}
+
+export async function fetchQQPlaylistSongs(playlistId: string): Promise<SongItem[]> {
+  const apis = [
+    `https://api.i-meto.com/meting/api?server=tencent&type=playlist&id=${playlistId}`,
+    `https://api.injahow.cn/meting/?server=tencent&type=playlist&id=${playlistId}`,
+  ];
+  for (const api of apis) {
+    try {
+      const res = await fetch(api);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data.slice(0, 30).map((t: any, i: number) => ({
+          id: String(t.id || t.songmid || i),
+          name: String(t.title || t.name || '未知曲目'),
+          artist: String(t.author || t.artist || 'QQ音乐'),
+          accent: ACCENTS[i % ACCENTS.length],
+          lrcUrl: typeof t.lrc === 'string' ? t.lrc.replace(/^http:\/\//, 'https://') : undefined,
+          playUrl: typeof t.url === 'string' ? t.url.replace(/^http:\/\//, 'https://') : undefined,
+          source: 'tencent' as const,
+        }));
+      }
+    } catch {}
+  }
+  return [];
+}
+
+export async function searchSongs(keyword: string, preferQQ = false): Promise<SongItem[]> {
+  const q = keyword.trim();
+  if (!q) return [];
+
+  // 1. Instant local match across all built-in playlists
+  const localMap = new Map<string, SongItem>();
+  for (const list of Object.values(PLAYLIST_SONGS_MAP)) {
+    for (const s of list) {
+      if (s.name.toLowerCase().includes(q.toLowerCase()) || s.artist.toLowerCase().includes(q.toLowerCase())) {
+        localMap.set(`${s.source || 'netease'}-${s.id}`, s);
+      }
+    }
+  }
+
+  // 2. Online search (NetEase + QQ Music via Meting)
+  const servers: ('netease' | 'tencent')[] = preferQQ ? ['tencent', 'netease'] : ['netease', 'tencent'];
+  const remoteResults: SongItem[] = [];
+
+  for (const srv of servers) {
+    const apis = [
+      `https://api.i-meto.com/meting/api?server=${srv}&type=search&id=${encodeURIComponent(q)}`,
+      `https://api.injahow.cn/meting/?server=${srv}&type=search&id=${encodeURIComponent(q)}`,
+    ];
+    for (const api of apis) {
+      try {
+        const res = await fetch(api);
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          data.slice(0, 15).forEach((t: any, i: number) => {
+            const urlStr = String(t.url || '');
+            const idMatch = urlStr.match(/[?&]id=([^&]+)/);
+            const id = String(t.id || (idMatch ? idMatch[1] : '') || `${srv}-${i}`);
+            remoteResults.push({
+              id,
+              name: String(t.title || t.name || '未知曲目'),
+              artist: String(t.author || t.artist || (srv === 'tencent' ? 'QQ音乐' : '网易云')),
+              accent: ACCENTS[i % ACCENTS.length],
+              lrcUrl: typeof t.lrc === 'string' ? t.lrc.replace(/^http:\/\//, 'https://') : undefined,
+              playUrl: urlStr ? urlStr.replace(/^http:\/\//, 'https://') : undefined,
+              source: srv,
+            });
+          });
+          break;
+        }
+      } catch {}
+    }
+  }
+
+  const merged = new Map<string, SongItem>(localMap);
+  for (const r of remoteResults) {
+    const key = `${r.source || 'netease'}-${r.id}`;
+    if (!merged.has(key)) merged.set(key, r);
+  }
+  return Array.from(merged.values());
+}
+
+export interface UserPlaylistSummary {
+  id: string;
+  name: string;
+  count?: number;
+  source: 'netease' | 'tencent';
+}
+
+export async function fetchNetEaseUserPlaylists(uid: string): Promise<UserPlaylistSummary[]> {
+  const clean = uid.trim();
+  if (!clean) return [];
+  const apis = [
+    `https://neteaseapi.iyu6.com/user/playlist?uid=${encodeURIComponent(clean)}`,
+    `https://api.i-meto.com/meting/api?server=netease&type=user&id=${encodeURIComponent(clean)}`,
+  ];
+  for (const api of apis) {
+    try {
+      const res = await fetch(api);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const arr = Array.isArray(data) ? data : Array.isArray(data?.playlist) ? data.playlist : [];
+      if (arr.length > 0) {
+        return arr.slice(0, 15).map((p: any) => ({
+          id: String(p.id || ''),
+          name: String(p.name || '未命名歌单'),
+          count: typeof p.trackCount === 'number' ? p.trackCount : undefined,
+          source: 'netease' as const,
+        })).filter((p: UserPlaylistSummary) => p.id);
+      }
+    } catch {}
+  }
+  return [];
 }

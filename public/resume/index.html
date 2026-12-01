@@ -11,93 +11,275 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/resume.css" />
   <style>
-    .hero-panel {
+    /* Hero Split Layout */
+    .hero-stage {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 30px;
       align-items: center;
-      padding: 18px 0 36px;
+      padding: 16px 0 36px;
     }
-    .hero-name-row {
+    .hero-kicker {
       display: flex;
-      align-items: baseline;
-      gap: 14px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
-      margin: 14px 0 12px;
+      margin-bottom: 16px;
     }
-    .hero-name {
-      font-size: clamp(38px, 5vw, 54px);
+    .hero-title {
+      font-size: clamp(34px, 4.4vw, 50px);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.1;
+      line-height: 1.18;
+      margin-bottom: 14px;
     }
-    .hero-en {
-      font-size: clamp(20px, 2.5vw, 25px);
-      font-style: italic;
-      color: var(--muted);
+    .typewriter-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--terracotta);
+      background: rgba(217, 79, 34, 0.08);
+      border: 1px solid rgba(217, 79, 34, 0.2);
+      padding: 5px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
     }
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: var(--terracotta);
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
     .hero-lead {
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--ink-soft);
       line-height: 1.85;
-      max-width: 610px;
       margin-bottom: 22px;
+      max-width: 540px;
     }
-    .contact-bar {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      align-items: center;
     }
-    .hero-aside-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--terracotta);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
+
+    /* Interactive Technical Blueprint Stage (Dark Contrast Editorial Panel) */
+    .blueprint-stage {
+      position: relative;
+      background: #1F1B16;
+      color: #FFFDF7;
+      border-radius: 22px;
+      padding: 22px;
+      border: 1px solid rgba(255, 253, 247, 0.12);
+      box-shadow: 0 24px 56px rgba(31, 27, 22, 0.22);
+      overflow: hidden;
     }
-    .aside-kicker {
+    .blueprint-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 253, 247, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 253, 247, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    .bp-head {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bp-serial {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--terracotta);
-      margin-bottom: 12px;
+      color: rgba(255, 253, 247, 0.55);
+      letter-spacing: 0.08em;
     }
-    .aside-quote {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.65;
+    .bp-tabs {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 16px;
-      color: var(--ink);
     }
-    .aside-meta {
+    .bp-tab {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      color: rgba(255, 253, 247, 0.65);
+      background: rgba(255, 253, 247, 0.06);
+      border: 1px solid rgba(255, 253, 247, 0.1);
+      transition: all 0.22s var(--ease-out);
+    }
+    .bp-tab:hover { color: #FFFDF7; border-color: rgba(255, 253, 247, 0.3); }
+    .bp-tab.active {
+      background: var(--terracotta);
+      color: #FFFDF7;
+      border-color: var(--terracotta);
+    }
+
+    .bp-nodes {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bp-node {
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(255, 253, 247, 0.05);
+      border: 1px solid rgba(255, 253, 247, 0.12);
+      transition: all 0.22s var(--ease-out);
+    }
+    .bp-node:hover {
+      background: rgba(255, 253, 247, 0.1);
+      transform: translateY(-2px);
+    }
+    .bp-node.active {
+      background: rgba(217, 79, 34, 0.18);
+      border-color: var(--terracotta);
+    }
+    .bp-node span {
+      display: block;
+      font-size: 10px;
+      color: #FDBA74;
+      margin-bottom: 3px;
+    }
+    .bp-node strong { font-size: 13px; color: #FFFDF7; }
+
+    .bp-inspector {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 253, 247, 0.1);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: rgba(255, 253, 247, 0.86);
+      line-height: 1.65;
+      min-height: 76px;
+    }
+    .bp-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: rgba(255, 253, 247, 0.55);
+    }
+    .bp-foot a { color: #2DD4BF; font-weight: 600; }
+    .bp-foot a:hover { text-decoration: underline; }
+
+    /* Parallax Giant Watermark Strip */
+    .watermark-strip {
+      overflow: hidden;
+      margin: 26px -24px 8px;
+      padding: 8px 0;
+      user-select: none;
+      pointer-events: none;
+    }
+    .watermark-text {
+      white-space: nowrap;
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(31, 27, 22, 0.14);
+      will-change: transform;
+    }
+
+    /* Asymmetric 12-Col Bento Technical Showcase */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .bento-dark {
+      background: #1F1B16;
+      color: #FFFDF7;
+      border-color: rgba(31, 27, 22, 0.9);
+      border-top-color: var(--terracotta);
+    }
+    .bento-dark p { color: rgba(255, 253, 247, 0.75); }
+    .bento-dark .r-tag {
+      background: rgba(255, 253, 247, 0.08);
+      border-color: rgba(255, 253, 247, 0.16);
+      color: #FFFDF7;
+    }
+
+    /* Brand Marquee inside SaaS card */
+    .marquee-wrap {
+      overflow: hidden;
+      margin: 14px 0;
+      padding: 8px 0;
       border-top: 1px dashed var(--line);
-      padding-top: 14px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .giant-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .giant-metric {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .giant-metric strong { display: block; font-size: 22px; color: var(--cobalt); }
+    .giant-metric span { font-size: 11px; color: var(--muted); }
+
+    .terminal-rows {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
+      gap: 6px;
     }
-    .aside-meta div { display: flex; justify-content: space-between; gap: 10px; }
-    .aside-meta strong { color: var(--ink); }
+    .terminal-rows div { display: flex; justify-content: space-between; gap: 10px; }
+    .terminal-rows code { color: var(--teal); font-weight: 700; }
 
-    .stat-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 20px;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
-    }
-    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .stat-card strong { display: block; font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.2; }
-    .stat-card span { font-size: 12.5px; color: var(--muted); }
-
-    .tech-card h3 { font-size: 17px; font-weight: 700; margin: 10px 0 8px; }
-    .tech-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.7; }
     .nav-hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .nav-hub-card h3 { font-size: 19px; font-weight: 700; margin-top: 8px; }
-    .nav-hub-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
     .nav-hub-foot {
       display: flex;
       justify-content: space-between;
@@ -109,8 +291,9 @@
       border-top: 1px dashed var(--line);
     }
 
-    @media (max-width: 860px) {
-      .hero-panel { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .hero-stage { grid-template-columns: 1fr; }
+      .span-7, .span-5 { grid-column: span 12; }
     }
   </style>
 </head>
@@ -142,124 +325,156 @@
   </header>
 
   <main class="container">
-    <!-- Hero -->
-    <section class="hero-panel">
+    <!-- Hero Split: Positioning + Interactive Technical Blueprint -->
+    <section class="hero-stage">
       <div>
-        <div class="rise-in" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="hero-kicker rise-in">
           <span class="role-pill">AI 产品经理 / SaaS 产品经理</span>
-          <span class="mono" style="font-size:12px;color:var(--muted);">武汉 · 6年+产品与数据经验</span>
+          <span class="mono" style="font-size:12px;color:var(--muted);">武汉 · 华中科大 MBA</span>
         </div>
 
-        <div class="hero-name-row rise-in delay-1">
-          <h1 class="hero-name serif">余 磊</h1>
-          <span class="hero-en serif">Yu Lei</span>
+        <h1 class="hero-title serif rise-in delay-1">
+          把技术能力，<br />做成可核查的产品系统。
+        </h1>
+
+        <div class="typewriter-line mono rise-in delay-2">
+          <span>FOCUS //</span>
+          <span id="typewriter-target">AI 访谈主持人</span>
+          <span class="caret" aria-hidden="true"></span>
         </div>
 
         <p class="hero-lead rise-in delay-2">
-          华中科技大学 MBA，现任倍市得 BestCEM AI / SaaS 产品经理。主导 <span class="highlight-sweep">AI 访谈主持人</span> 从设计到上线（已服务 <span class="highlight-sweep">20+ 家企业</span>），累计推进 SaaS <strong>200+ 功能迭代</strong>，支撑 CHANEL、LV、麦当劳等 <strong>50+ 中大型客户</strong>；习惯把复杂工作难题做成可操作原型。
+          现任 BestCEM AI / SaaS 产品经理，主导 <span class="highlight-sweep">AI 访谈主持人</span> 从 0 到 1 上线（<span class="highlight-sweep">20+ 企业使用</span>），推进 SaaS <strong>200+ 功能迭代</strong>并服务 <strong>50+ 中大型客户</strong>；习惯把复杂业务痛点做成可操作原型。
         </p>
 
-        <div class="contact-bar rise-in delay-3">
+        <div class="hero-actions rise-in delay-3">
+          <a class="r-btn primary" href="./projects.html">浏览 6 个项目详情 →</a>
           <button type="button" class="r-btn" data-copy="15347058845">📞 <span class="mono">15347058845</span></button>
           <button type="button" class="r-btn" data-copy="945223572@qq.com">✉️ <span class="mono">945223572@qq.com</span></button>
-          <a class="r-btn" href="./projects.html">浏览项目作品 →</a>
         </div>
       </div>
 
-      <aside class="hero-aside-card tilt-card rise-in delay-2" data-parallax="-0.04">
-        <div class="aside-kicker mono">CORE PROFILE / 2026</div>
-        <p class="aside-quote">
-          “把研究方案、规则约束与人工确认放进系统，让 AI 能力真正转化为可核查、可复用的业务结果。”
-        </p>
-        <div class="aside-meta">
-          <div><span>当前职位</span><strong>BestCEM AI / SaaS PM</strong></div>
-          <div><span>硕士学历</span><strong>华中科技大学 MBA</strong></div>
-          <div><span>本科学历</span><strong>中南财经政法大学</strong></div>
-          <div><span>专利成果</span><strong>3 项（1 授权 / 2 公开）</strong></div>
+      <!-- Interactive Technical Blueprint Stage -->
+      <aside class="blueprint-stage tilt-card rise-in delay-2" data-parallax="-0.03" aria-label="交互式技术架构蓝图">
+        <div class="bp-head">
+          <span class="mono" style="font-size:11.5px;color:#2DD4BF;font-weight:700;">● LIVE ARCHITECTURE BLUEPRINT</span>
+          <span class="bp-serial mono">YL / 026 · BUILD. EVAL. SHIP</span>
+        </div>
+
+        <div class="bp-tabs" role="tablist">
+          <button type="button" class="bp-tab active" data-bp="interview">01 AI 访谈</button>
+          <button type="button" class="bp-tab" data-bp="pmos">02 PMOS 链</button>
+          <button type="button" class="bp-tab" data-bp="evals">03 评测闭环</button>
+          <button type="button" class="bp-tab" data-bp="algo">04 算法指标</button>
+        </div>
+
+        <div class="bp-nodes" id="bp-nodes"></div>
+        <div class="bp-inspector" id="bp-inspector"></div>
+
+        <div class="bp-foot">
+          <span class="mono" id="bp-metric">20+ ENTERPRISES IN PRODUCTION</span>
+          <a id="bp-link" href="./projects/bestcem-ai.html">查看完整项目详情 →</a>
         </div>
       </aside>
     </section>
 
-    <!-- Key Metrics -->
-    <section class="reveal" style="margin-top:12px;">
-      <div class="grid-4">
-        <div class="stat-card">
-          <strong class="mono">20+</strong>
-          <span>AI 访谈已上线企业客户</span>
-        </div>
-        <div class="stat-card">
-          <strong class="mono">200+</strong>
-          <span>SaaS 功能上线与升级</span>
-        </div>
-        <div class="stat-card">
-          <strong class="mono">95%</strong>
-          <span>WIFI 指纹定位准确率</span>
-        </div>
-        <div class="stat-card">
-          <strong class="mono">50+</strong>
-          <span>中大型标杆客户定制交付</span>
-        </div>
+    <!-- Parallax Watermark -->
+    <div class="watermark-strip" aria-hidden="true">
+      <div class="watermark-text mono" data-parallax="-0.08">
+        AI PRODUCT · SAAS ARCHITECTURE · EVALS · PROTOTYPING · ALGO METRICS ·
       </div>
-    </section>
+    </div>
 
-    <!-- Technical & Product Capabilities Showcase -->
+    <!-- Asymmetric Bento Technical Showcase -->
     <section class="section-block reveal">
       <div class="section-head">
-        <h2><span class="section-idx mono">01</span>技术与能力展示 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Technical Stack</span></h2>
-        <span class="section-sub">从 AI 评测闭环、SaaS 产品架构到原型工程实现</span>
+        <h2><span class="section-idx mono">01</span>技术展示与核心架构 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Technical Bento</span></h2>
+        <span class="section-sub">从 AI 评测闭环、SaaS 复杂交付到算法与原型工程实现</span>
       </div>
       <hr class="section-rule" />
 
-      <div class="grid-2">
-        <article class="r-card tech-card tilt-card" data-accent="terracotta">
-          <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / AI PRODUCT &amp; EVALS</span>
-          <h3>AI 产品设计与评测闭环</h3>
-          <p>覆盖多轮对话、Prompt 约束、RAG 知识检索与人工确认机制；擅长建立测试数据集与评价标准，通过 Badcase 失败样本分析推动模型与流程迭代。</p>
+      <div class="bento-grid">
+        <!-- Bento 1: Dark Contrast AI Card -->
+        <article class="r-card bento-dark span-7 tilt-card" data-accent="terracotta">
+          <span class="mono" style="font-size:11.5px;color:#FDBA74;font-weight:700;">01 / AI PRODUCT &amp; EVALS ARCHITECTURE</span>
+          <h3 style="font-size:20px;margin:10px 0 8px;">AI 产品设计与可信评测闭环</h3>
+          <p style="font-size:13.5px;line-height:1.75;margin-bottom:16px;">
+            覆盖多轮对话、Prompt 约束、RAG 知识检索与人工确认机制。在 BestCEM 与华师小雅项目中，建立标准化测试数据集与 Rubric 评价口径，通过失败样本分析推动模型与流程迭代，确保每个 AI 结论可溯源、可复核。
+          </p>
           <div class="r-tags">
             <span class="r-tag">多轮对话控制</span>
-            <span class="r-tag">Prompt Engineering</span>
-            <span class="r-tag">RAG 检索</span>
-            <span class="r-tag">AI 评测集</span>
+            <span class="r-tag">话题偏离约束</span>
             <span class="r-tag">原文溯源</span>
+            <span class="r-tag">测试数据集</span>
+            <span class="r-tag">Badcase 归因</span>
           </div>
         </article>
 
-        <article class="r-card tech-card tilt-card" data-accent="cobalt">
-          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / SAAS &amp; ENTERPRISE</span>
-          <h3>SaaS 业务架构与大客户交付</h3>
-          <p>负责问卷、客户旅程、行动工单、品牌体验官与系统商后台等复杂业务线；保持每周 1–5 个高频迭代节奏，协同研发与测试保障大客户定制交付。</p>
+        <!-- Bento 2: SaaS & Marquee Card -->
+        <article class="r-card span-5 tilt-card" data-accent="gold">
+          <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">02 / SAAS &amp; ENTERPRISE</span>
+          <h3 style="font-size:19px;margin:10px 0 6px;">SaaS 高频迭代与大客户交付</h3>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">
+            负责问卷、客户旅程、行动工单与系统商后台，累计上线 <strong>200+ 功能点</strong>（每周 1–5 个），带教 20+ 实习生。
+          </p>
+          <div class="marquee-wrap" aria-label="服务客户示例">
+            <div class="marquee-track mono">
+              <span>CHANEL</span><span>·</span>
+              <span>LV</span><span>·</span>
+              <span>麦当劳</span><span>·</span>
+              <span>中国人寿</span><span>·</span>
+              <span>华润</span><span>·</span>
+              <span>20+ AI 访谈企业</span><span>·</span>
+              <span>CHANEL</span><span>·</span>
+              <span>LV</span><span>·</span>
+              <span>麦当劳</span><span>·</span>
+              <span>中国人寿</span><span>·</span>
+              <span>华润</span><span>·</span>
+              <span>20+ AI 访谈企业</span>
+            </div>
+          </div>
           <div class="r-tags">
-            <span class="r-tag">客户旅程</span>
-            <span class="r-tag">行动工单</span>
-            <span class="r-tag">PRD / 原型</span>
-            <span class="r-tag">企业级权限</span>
-            <span class="r-tag">带教 20+ 实习生</span>
+            <span class="r-tag">200+ 迭代</span>
+            <span class="r-tag">50+ 标杆客户</span>
+            <span class="r-tag">3 项发明专利</span>
           </div>
         </article>
 
-        <article class="r-card tech-card tilt-card" data-accent="gold">
-          <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">03 / ALGO &amp; DATA</span>
-          <h3>算法指标定义与数据分析</h3>
-          <p>在顺丰丰图负责地址匹配、搜索评价与 WIFI 指纹定位产品，定义准确率与到访识别率口径，编写 Python 脚本评测结果并推进规则优化。</p>
+        <!-- Bento 3: Algo Metrics -->
+        <article class="r-card span-5 tilt-card" data-accent="cobalt">
+          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">03 / ALGO &amp; DATA METRICS</span>
+          <h3 style="font-size:19px;margin:10px 0 6px;">算法指标定义与数据驱动</h3>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">
+            顺丰丰图期间负责地址匹配、搜索评价与 WIFI 指纹定位，编写 Python 脚本评测准确率与到访识别率。
+          </p>
+          <div class="giant-metrics mono">
+            <div class="giant-metric"><strong>95%</strong><span>定位准确率</span></div>
+            <div class="giant-metric"><strong>90%+</strong><span>到访识别率</span></div>
+            <div class="giant-metric"><strong>-60%</strong><span>入库重复率</span></div>
+          </div>
           <div class="r-tags">
-            <span class="r-tag">Python 评测脚本</span>
-            <span class="r-tag">SQL / Excel</span>
+            <span class="r-tag">Python 评测</span>
             <span class="r-tag">POI 去重</span>
-            <span class="r-tag">数据驾驶舱</span>
-            <span class="r-tag">指标监控体系</span>
+            <span class="r-tag">SQL / Excel</span>
           </div>
         </article>
 
-        <article class="r-card tech-card tilt-card" data-accent="teal">
-          <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">04 / PROTOTYPING &amp; AGENT</span>
-          <h3>工程化原型与 AI 工具链</h3>
-          <p>了解 HTML / JavaScript / CSS，日常使用 Codex、Claude Code、Hermes 快速验证交互原型与 Agent 工作流（如独立开发 PMOS 演示版）。</p>
+        <!-- Bento 4: Prototyping Terminal -->
+        <article class="r-card span-7 tilt-card" data-accent="teal">
+          <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">04 / PROTOTYPING &amp; AI TOOLING</span>
+          <h3 style="font-size:19px;margin:10px 0 6px;">工程化原型与 AI 共创工具链</h3>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">
+            习惯把工作痛点做成可操作原型：独立设计开发 <strong>PMOS 演示版</strong>，解决需求文档与原型版本不一致问题。
+          </p>
+          <div class="terminal-rows mono">
+            <div><span>$ ai-coding</span><code>Codex · Claude Code · Hermes · DeepSeek Harness</code></div>
+            <div><span>$ web-stack</span><code>HTML5 · JavaScript · CSS3 · 滚动视差 &amp; 交互实验</code></div>
+            <div><span>$ data-eval</span><code>Python · SQL · 自动化报告 &amp; 评测脚本</code></div>
+          </div>
           <div class="r-tags">
-            <span class="r-tag">HTML / JS / CSS</span>
-            <span class="r-tag">Codex</span>
-            <span class="r-tag">Claude Code</span>
-            <span class="r-tag">Hermes</span>
-            <span class="r-tag">DeepSeek Harness</span>
+            <span class="r-tag">PMOS 工作台</span>
+            <span class="r-tag">飞书 Agent 桥接</span>
+            <span class="r-tag">Persona Sync</span>
           </div>
         </article>
       </div>
@@ -277,11 +492,11 @@
         <a class="r-card nav-hub-card" href="./experience.html" data-accent="terracotta">
           <div>
             <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">EXPERIENCE · 2018–2026</span>
-            <h3>工作经历</h3>
-            <p style="margin-top:8px;">从教育数字化运营、顺丰算法产品到 BestCEM AI / SaaS 产品经理的完整职业脉络与业务战绩。</p>
+            <h3 style="font-size:19px;margin-top:8px;">工作经历</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">5 段职业经历详述：业务背景、核心职责、协同规模与量化结果。</p>
           </div>
           <div class="nav-hub-foot">
-            <span>查看 5 段工作经历</span>
+            <span>查看完整履历</span>
             <span class="card-arrow">↗</span>
           </div>
         </a>
@@ -289,11 +504,11 @@
         <a class="r-card nav-hub-card" href="./projects.html" data-accent="cobalt">
           <div>
             <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">PROJECTS · 6 CASE STUDIES</span>
-            <h3>项目展示</h3>
-            <p style="margin-top:8px;">包含 BestCEM AI 访谈、PMOS 工作台、WIFI 指纹定位、华师小雅及 Agent 矩阵，每个项目均有独立详情页。</p>
+            <h3 style="font-size:19px;margin-top:8px;">项目展示（独立详情页）</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">每个核心项目均有独立页面，完整呈现逻辑架构、核心流程与线上入口。</p>
           </div>
           <div class="nav-hub-foot" style="color:var(--cobalt);">
-            <span>进入项目详情矩阵</span>
+            <span>进入项目矩阵</span>
             <span class="card-arrow">↗</span>
           </div>
         </a>
@@ -301,8 +516,8 @@
         <a class="r-card nav-hub-card" href="./about.html" data-accent="teal">
           <div>
             <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">ABOUT · EDUCATION &amp; CRAFT</span>
-            <h3>关于我 &amp; 教育背景</h3>
-            <p style="margin-top:8px;">华中大 MBA、中南财大本科、ENTP 产品观、个人原型实践、专利成果与生活切片。</p>
+            <h3 style="font-size:19px;margin-top:8px;">关于我 &amp; 教育背景</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">华中大 MBA、中南财大本科、ENTP 产品观、专利成果与生活切片。</p>
           </div>
           <div class="nav-hub-foot" style="color:var(--teal);">
             <span>了解教育与个人特色</span>
@@ -325,5 +540,112 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./assets/resume.js"></script>
+  <script>
+    (() => {
+      // Typewriter cycling focus
+      const target = document.getElementById('typewriter-target');
+      const phrases = ['AI 访谈主持人', 'PMOS 需求影响分析', 'AI 评测集与 Rubric', 'WIFI 指纹定位算法'];
+      let pIdx = 0, cIdx = phrases[0].length, deleting = false;
+      setInterval(() => {
+        const word = phrases[pIdx];
+        if (!deleting) {
+          if (cIdx < word.length) {
+            cIdx++;
+            target.textContent = word.slice(0, cIdx);
+          } else {
+            setTimeout(() => { deleting = true; }, 1400);
+          }
+        } else {
+          if (cIdx > 0) {
+            cIdx--;
+            target.textContent = word.slice(0, cIdx);
+          } else {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+          }
+        }
+      }, 95);
+
+      // Interactive Blueprint Stage
+      const blueprints = {
+        interview: {
+          metric: '20+ ENTERPRISES IN PRODUCTION',
+          link: './projects/bestcem-ai.html',
+          nodes: [
+            { tag: '01 OUTLINE', title: '研究大纲确认', desc: '研究人员定义研究目标、样本范围与大纲，支持采纳或微调 AI 生成大纲，也可导入线下笔录/录音。' },
+            { tag: '02 PROBING', title: '按回答动态追问', desc: 'AI 主持人根据受访者上下文进行深度追问，挖掘真实原因而非机械走完题库。' },
+            { tag: '03 GUARDRAIL', title: '话题偏离约束', desc: '当对话偏离研究主题时触发温和拉回机制，确保每场访谈产出的信息密度与可用性。' },
+            { tag: '04 TRACEABILITY', title: '结论原文溯源', desc: '每条 AI 归纳结论均可一键回看受访者原始表达，由研究人员审核后再写入正式报告。' }
+          ]
+        },
+        pmos: {
+          metric: '5-LAYER TRACEABLE WORKSPACE',
+          link: './projects/pmos.html',
+          nodes: [
+            { tag: '01 CONTEXT', title: '需求对话沉淀', desc: '把分散讨论结构化为“需求对话—阶段结论—产品成果”，区分已确认决策与待验证假设。' },
+            { tag: '02 TARGETED EDIT', title: '定向修改成果', desc: '每次修改先锁定目标文档或原型，避免一次对话把其他已确认内容无声覆盖。' },
+            { tag: '03 IMPACT SCAN', title: '关联影响扫描', desc: '自动识别本次文档改动波及哪些原型页面与前置结论，并生成清晰的影响范围提示。' },
+            { tag: '04 HUMAN SYNC', title: '人工决定同步', desc: '把修改权限与同步选择权交还产品经理，支持版本基线与修订历史回溯。' }
+          ]
+        },
+        evals: {
+          metric: 'RUBRIC-DRIVEN AI EVALUATION',
+          link: './projects/xiaoya-ai.html',
+          nodes: [
+            { tag: '01 SCENARIO', title: '真实场景拆解', desc: '从高校 AI 助教或企业用研任务出发，拆解教师/学生与业务方的核心交互边界。' },
+            { tag: '02 DATASET', title: '测试数据集构建', desc: '制定数据收集与样本使用规范，将高频与边缘场景固化为标准回归测试集。' },
+            { tag: '03 RUBRIC', title: '统一评价口径', desc: '明确不同输出结果的评分维度与验收标准，避免主观“感觉不错”式验收。' },
+            { tag: '04 ITERATION', title: '失败样本归因', desc: '对 Badcase 进行聚类分析，定位是 Prompt、检索还是规则问题并推动定向迭代。' }
+          ]
+        },
+        algo: {
+          metric: '95% ACCURACY · 90%+ VISIT RECOGNITION',
+          link: './projects/wifi-location.html',
+          nodes: [
+            { tag: '01 SIGNALS', title: '轨迹 × 网络特征', desc: '融合履约任务时间地点、GPS 轨迹与周边 WIFI 指纹特征，提供多源位置证据。' },
+            { tag: '02 RULES', title: '冲突与异常处理', desc: '通过业务规则处理证据不足、信号漂移与复杂楼宇场景，降低单一轨迹点误判。' },
+            { tag: '03 METRICS', title: '双口径指标拆分', desc: '严格区分“定位准确率（95%）”与“到访识别率（90%+）”，并用 Python 脚本抽样评测。' },
+            { tag: '04 DEDUP', title: 'POI 地址去重', desc: '优化多源地址处理流程，使材料记录入库重复率降低 60%、挂接效率提升 10%。' }
+          ]
+        }
+      };
+
+      const nodesEl = document.getElementById('bp-nodes');
+      const inspectorEl = document.getElementById('bp-inspector');
+      const metricEl = document.getElementById('bp-metric');
+      const linkEl = document.getElementById('bp-link');
+      let curBp = 'interview';
+      let curNode = 0;
+
+      function renderBlueprint(key, nodeIdx = 0) {
+        curBp = key;
+        curNode = nodeIdx;
+        const bp = blueprints[key];
+        nodesEl.innerHTML = bp.nodes.map((n, i) => `
+          <button type="button" class="bp-node ${i === nodeIdx ? 'active' : ''}" data-node-idx="${i}">
+            <span class="mono">${n.tag}</span>
+            <strong>${n.title}</strong>
+          </button>
+        `).join('');
+        inspectorEl.textContent = bp.nodes[nodeIdx].desc;
+        metricEl.textContent = bp.metric;
+        linkEl.href = bp.link;
+
+        nodesEl.querySelectorAll('.bp-node').forEach(btn => {
+          btn.addEventListener('click', () => renderBlueprint(curBp, Number(btn.dataset.nodeIdx)));
+        });
+      }
+
+      document.querySelectorAll('.bp-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.bp-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderBlueprint(tab.dataset.bp, 0);
+        });
+      });
+
+      renderBlueprint('interview', 0);
+    })();
+  </script>
 </body>
 </html>

@@ -81,7 +81,41 @@
     printBtn.addEventListener('click', () => window.print());
   }
 
-  // 6. Floating Bottom-Right IP Companion (hover only, reserved for future AI)
+  // 6. Topbar Scroll State, Progress Bar & Live Wuhan Clock
+  const topbar = document.querySelector('.topbar');
+  const topbarInner = document.querySelector('.topbar-inner');
+  if (topbar && topbarInner) {
+    const progressEl = document.createElement('div');
+    progressEl.className = 'scroll-progress';
+    topbarInner.appendChild(progressEl);
+
+    const actionsEl = topbarInner.querySelector('.topbar-actions');
+    if (actionsEl && !actionsEl.querySelector('.topbar-clock')) {
+      const clockEl = document.createElement('span');
+      clockEl.className = 'topbar-clock mono';
+      const updateClock = () => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        clockEl.innerHTML = `<span class="pulse-dot-sm"></span>WHN ${hh}:${mm}`;
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+      actionsEl.insertBefore(clockEl, actionsEl.firstChild);
+    }
+
+    const updateScrollUI = () => {
+      const y = window.scrollY || 0;
+      topbar.classList.toggle('scrolled', y > 24);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+      progressEl.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+  }
+
+  // 7. Floating Bottom-Right IP Companion (hover only, reserved for future AI)
   if (!document.querySelector('.ip-fab')) {
     const ipFab = document.createElement('div');
     ipFab.className = 'ip-fab';

@@ -21,6 +21,8 @@ import {
   UserPlus,
   Lock,
   LogOut,
+  QrCode,
+  ExternalLink,
 } from 'lucide-react';
 import { NETEASE_PLAYLISTS } from '@/lib/musicStore';
 import {
@@ -55,8 +57,6 @@ export const MusicLounge: React.FC = () => {
   const [activePlatform, setActivePlatform] = useState<MusicPlatform>('qq');
   const [accUid, setAccUid] = useState('');
   const [accNickname, setAccNickname] = useState('');
-  const [accPlaylistId, setAccPlaylistId] = useState('');
-  const [accCookie, setAccCookie] = useState('');
   const [accStatusMsg, setAccStatusMsg] = useState('');
   const [accLoading, setAccLoading] = useState(false);
 
@@ -288,18 +288,16 @@ export const MusicLounge: React.FC = () => {
 
   const handleConnectAccount = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!accUid.trim() && !accPlaylistId.trim()) {
-      setAccStatusMsg('请填写账号 ID / QQ号 或歌单 ID');
+    if (!accUid.trim()) {
+      setAccStatusMsg('请填写账号 ID / QQ 号');
       return;
     }
     setAccLoading(true);
     setAccStatusMsg('');
     const res = await musicPlayerEngine.connectAccount({
       platform: activePlatform,
-      uid: accUid.trim() || accPlaylistId.trim(),
+      uid: accUid.trim(),
       nickname: accNickname.trim(),
-      cookie: accCookie.trim(),
-      playlistId: accPlaylistId.trim(),
     });
     setAccLoading(false);
     setAccStatusMsg(res.msg);
@@ -755,14 +753,12 @@ export const MusicLounge: React.FC = () => {
         </div>
       </div>
 
-      {/* Multi-Platform Music Account Modal (QQ音乐 / 网易云音乐 / 波点音乐 · 仅本浏览器本地存储) */}
+      {/* Multi-Platform Music Account Modal (QQ音乐 / 网易云音乐 / 波点音乐 · 点击空白处不关闭) */}
       {showAccountModal && (
         <div
-          onClick={() => setShowAccountModal(false)}
           className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 !cursor-auto [&_*]:!cursor-auto"
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             className="w-full max-w-lg rounded-3xl border border-white/15 bg-[#0e1018] text-white p-5 sm:p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-start justify-between gap-3">
@@ -873,20 +869,68 @@ export const MusicLounge: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleConnectAccount} className="space-y-3">
+                {/* QR Code Scan + Official Platform Login Jump */}
+                <div className="flex items-center gap-4 p-3 rounded-2xl border border-white/10 bg-white/[0.03]">
+                  <div className="w-24 h-24 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(
+                        activePlatform === 'qq'
+                          ? 'https://y.qq.com/'
+                          : activePlatform === 'netease'
+                          ? 'https://music.163.com/#/login'
+                          : 'https://bodian.kuwo.cn/'
+                      )}`}
+                      alt="扫码登录二维码"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-2">
+                    <div className="text-xs font-semibold flex items-center gap-1.5 text-white/90">
+                      <QrCode className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                      <span>
+                        {activePlatform === 'qq'
+                          ? 'QQ 音乐扫码 / 跳转登录'
+                          : activePlatform === 'netease'
+                          ? '网易云音乐扫码 / 跳转登录'
+                          : '波点音乐扫码 / 跳转登录'}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-white/50 leading-relaxed">
+                      手机扫码或点击下方按钮前往官方登录，登录态仅保存在当前浏览器，并在下方填入账号 ID 自动获取歌单。
+                    </p>
+                    <a
+                      href={
+                        activePlatform === 'qq'
+                          ? 'https://y.qq.com/'
+                          : activePlatform === 'netease'
+                          ? 'https://music.163.com/#/login'
+                          : 'https://bodian.kuwo.cn/'
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 text-[11px] font-medium text-white transition-colors !cursor-pointer"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      <span>前往官方平台登录</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Account UID Auto-Discovery (No manual Cookie or Playlist ID) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
                     <label className="block text-[11px] text-white/55 mb-1">
                       {activePlatform === 'qq'
-                        ? 'QQ 号 / 音乐账号'
+                        ? 'QQ 号 / 音乐账号 *'
                         : activePlatform === 'netease'
-                        ? '网易云 UID'
-                        : '波点音乐账号 / ID'}
+                        ? '网易云 UID *'
+                        : '波点音乐账号 / ID *'}
                     </label>
                     <input
                       type="text"
                       value={accUid}
                       onChange={(e) => setAccUid(e.target.value)}
-                      placeholder={activePlatform === 'netease' ? '例如：32953014' : '输入账号或 QQ 号'}
+                      placeholder={activePlatform === 'netease' ? '例如：32953014' : '输入账号 ID 自动识别歌单'}
                       className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
                     />
                   </div>
@@ -902,41 +946,28 @@ export const MusicLounge: React.FC = () => {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] text-white/55 mb-1">歌单 ID（可选，自动读取歌单歌曲）</label>
-                  <input
-                    type="text"
-                    value={accPlaylistId}
-                    onChange={(e) => setAccPlaylistId(e.target.value)}
-                    placeholder="填入歌单数字 ID 即可同步其歌曲清单"
-                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] text-white/55 mb-1">Cookie（可选 · 仅存本浏览器）</label>
-                  <input
-                    type="password"
-                    value={accCookie}
-                    onChange={(e) => setAccCookie(e.target.value)}
-                    placeholder="可选粘贴 Cookie 用于本地记录"
-                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
-                  />
-                </div>
-
                 {accStatusMsg && (
                   <div className="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-3 py-2">
                     {accStatusMsg}
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={accLoading}
-                  className="w-full py-2.5 rounded-xl bg-white text-zinc-950 font-semibold text-xs hover:bg-white/90 transition-colors disabled:opacity-50 !cursor-pointer"
-                >
-                  {accLoading ? '正在读取账号数据...' : '连接并查看账号内数据（仅本地保存）'}
-                </button>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowAccountModal(false)}
+                    className="px-4 py-2.5 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-medium text-white/80 transition-colors !cursor-pointer"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={accLoading}
+                    className="flex-1 py-2.5 rounded-xl bg-white text-zinc-950 font-semibold text-xs hover:bg-white/90 transition-colors disabled:opacity-50 !cursor-pointer"
+                  >
+                    {accLoading ? '正在自动识别账号歌单...' : '登录并自动获取账号歌单（仅本地保存）'}
+                  </button>
+                </div>
               </form>
             )}
           </div>

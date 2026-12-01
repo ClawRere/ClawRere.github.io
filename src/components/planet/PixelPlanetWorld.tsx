@@ -895,11 +895,9 @@ export const PixelPlanetWorld: React.FC = () => {
       {/* Minecraft-Style Character Selection Modal (Default: Cat) */}
       {showSkinModal && (
         <div
-          onClick={() => setShowSkinModal(false)}
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             className="w-full max-w-2xl rounded-3xl bg-[#181a20] border-2 border-white/20 p-5 sm:p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between">

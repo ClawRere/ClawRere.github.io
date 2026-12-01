@@ -381,7 +381,6 @@ export const EffectsShowcase: React.FC = () => {
       {/* 4. Add / Store Effect Modal (no dark backdrop, click outside to close) */}
       {showAddModal && (
         <div
-          onClick={(e) => { if (e.target === e.currentTarget) setShowAddModal(false); }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-transparent backdrop-blur-[2px]"
         >
           <form
@@ -441,7 +440,6 @@ export const EffectsShowcase: React.FC = () => {
       {/* 5. Live Interactive Modal Player (no dark backdrop, click outside or Esc to close immediately) */}
       {activeModalEffect && (
         <div
-          onClick={(e) => { if (e.target === e.currentTarget) setActiveModalEffect(null); }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-transparent backdrop-blur-[2px]"
         >
           <div className="relative w-full max-w-4xl h-[85vh] rounded-3xl glass overflow-hidden border border-charcoal-500/20 dark:border-white/20 shadow-2xl flex flex-col bg-cream-50 dark:bg-[#1c1f2b]">

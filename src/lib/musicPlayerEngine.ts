@@ -324,27 +324,28 @@ class MusicPlayerEngine {
   }): Promise<{ ok: boolean; msg: string; playlists: UserPlaylistSummary[] }> {
     this.ensureInit();
     const { platform, uid, nickname, cookie, playlistId } = params;
+    // Extract numeric ID if user pasted a NetEase or QQ Music share URL
+    const rawInput = (playlistId || uid || '').trim();
+    const idMatch = rawInput.match(/[?&]id=(\d+)/) || rawInput.match(/playlist\/(\d+)/) || rawInput.match(/^(\d{5,})$/);
+    const extractedId = idMatch ? idMatch[1] : rawInput;
+
     let playlists: UserPlaylistSummary[] = [];
 
-    if (platform === 'netease' && uid.trim()) {
-      playlists = await fetchNetEaseUserPlaylists(uid.trim());
-    }
-    if (playlistId && /^\d+$/.test(playlistId.trim())) {
-      const pid = playlistId.trim();
-      const src = platform === 'qq' ? 'tencent' : 'netease';
-      if (!playlists.some((p) => p.id === pid)) {
-        playlists.unshift({ id: pid, name: `指定歌单 (${pid})`, source: src });
+    if (platform === 'netease' && extractedId) {
+      playlists = await fetchNetEaseUserPlaylists(extractedId);
+      // Zero-backend fallback: if UID playlist list is blocked, check if extractedId is a public playlist ID directly
+      if (playlists.length === 0 && /^\d+$/.test(extractedId)) {
+        const directSongs = await fetchPlaylistSongs(extractedId);
+        if (directSongs.length > 0 && rawInput.includes('playlist')) {
+          playlists = [{ id: extractedId, name: `同步歌单 (${extractedId})`, count: directSongs.length, source: 'netease' }];
+          this.emit({ playlistId: extractedId, songs: directSongs });
+        }
       }
-      if (platform === 'qq') {
-        const qqSongs = await fetchQQPlaylistSongs(pid);
-        if (qqSongs.length > 0) {
-          this.emit({ playlistId: `qq:${pid}`, songs: qqSongs });
-        }
-      } else {
-        const neSongs = await fetchPlaylistSongs(pid);
-        if (neSongs.length > 0) {
-          this.emit({ playlistId: pid, songs: neSongs });
-        }
+    } else if (platform === 'qq' && /^\d+$/.test(extractedId)) {
+      const qqSongs = await fetchQQPlaylistSongs(extractedId);
+      if (qqSongs.length > 0) {
+        playlists = [{ id: extractedId, name: `QQ 同步歌单 (${extractedId})`, count: qqSongs.length, source: 'tencent' }];
+        this.emit({ playlistId: `qq:${extractedId}`, songs: qqSongs });
       }
     }
 

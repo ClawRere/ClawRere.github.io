@@ -283,9 +283,10 @@ export const MusicLounge: React.FC = () => {
     tiltY.set(e.clientY / window.innerHeight - 0.5);
     if (e.clientX <= 28) revealDrawer();
     if (window.innerHeight - e.clientY <= 48) revealBottom();
-    const inMidBand = Math.abs(my - rect.height / 2) <= 135;
-    setNearLeftMid(inMidBand && mx >= 40 && mx <= 280);
-    setNearRightMid(inMidBand && rect.width - mx <= 260);
+    const inMidBand = Math.abs(my - rect.height / 2) <= 160;
+    const centerX = rect.width / 2;
+    setNearLeftMid(inMidBand && mx >= centerX - 460 && mx <= centerX - 160);
+    setNearRightMid(inMidBand && mx >= centerX + 160 && mx <= centerX + 460);
   };
 
   const activePlaylistName =
@@ -401,9 +402,7 @@ export const MusicLounge: React.FC = () => {
 
   return (
     <div
-      onClick={() => {
-        if (music.isPlaying) musicPlayerEngine.togglePlay();
-      }}
+      onClick={() => musicPlayerEngine.togglePlay()}
       onMouseMove={handleStageMouseMove}
       onMouseLeave={() => {
         mouseRef.current.active = false;
@@ -419,6 +418,22 @@ export const MusicLounge: React.FC = () => {
     >
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+
+      {/* Top-Right Mode Switch: 歌词模式 / 沉浸模式 */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute top-5 right-5 z-30"
+      >
+        <button
+          type="button"
+          onClick={() => setDisplayMode((m) => (m === 'lyrics' ? 'immersive' : 'lyrics'))}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-xs font-medium text-white/90 shadow-lg transition-all"
+          title={displayMode === 'lyrics' ? '切换沉浸模式' : '切换歌词模式'}
+        >
+          <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+          <span>{displayMode === 'lyrics' ? '沉浸模式' : '歌词模式'}</span>
+        </button>
+      </div>
 
       {/* Right-Side Expanded Account Drawer (triggered from Left / Bottom Account button) */}
       {activeAccount && topAccountOpen === 'side' && (
@@ -727,41 +742,91 @@ export const MusicLounge: React.FC = () => {
         <div className="flex-1 w-full flex items-center justify-center min-h-0">
           {!showOfficialOutchain ? (
             displayMode === 'lyrics' ? (
-              <motion.div
-                style={{
-                  rotateX,
-                  rotateY,
-                  transformPerspective: 900,
-                  transformStyle: 'preserve-3d',
-                }}
-                className="w-full max-w-3xl"
-              >
-                <div
-                  ref={lyricsBoxRef}
-                  className="w-full h-[58vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-6 py-24 space-y-5 text-center"
-                >
-                  {music.lyrics.map((line, i) => {
-                    const isActive = i === activeLyricIdx;
-                    return (
-                      <div
-                        key={`${line.time}-${i}`}
-                        ref={isActive ? activeLineRef : undefined}
-                        onClick={(e) => {
-                        e.stopPropagation();
-                        musicPlayerEngine.seek(line.time);
-                      }}
-                        className={`transition-all duration-300 ${
-                          isActive
-                            ? 'text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.65)] scale-[1.03]'
-                            : 'text-base sm:text-xl font-medium text-white/30 hover:text-white/65'
-                        }`}
-                      >
-                        {line.text}
+              <div className="relative w-full max-w-3xl flex items-center justify-center">
+                {/* Prev Song Button hugging left side of lyrics */}
+                {prevSong && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    onMouseEnter={() => setNearLeftMid(true)}
+                    className={`hidden sm:flex absolute left-2 sm:-left-6 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
+                      nearLeftMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 -translate-x-2 pointer-events-none'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => musicPlayerEngine.playOffset(-1)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl shadow-xl transition-all max-w-[165px]"
+                      title={`上一曲：${prevSong.name}`}
+                    >
+                      <SkipBack className="w-3.5 h-3.5 text-white/80 shrink-0" />
+                      <div className="min-w-0 text-left">
+                        <div className="text-[10px] font-mono text-white/45">上一曲</div>
+                        <div className="text-xs font-medium text-white/90 truncate">{prevSong.name}</div>
                       </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
+                    </button>
+                  </div>
+                )}
+
+                <motion.div
+                  style={{
+                    rotateX,
+                    rotateY,
+                    transformPerspective: 900,
+                    transformStyle: 'preserve-3d',
+                  }}
+                  className="w-full"
+                >
+                  <div
+                    ref={lyricsBoxRef}
+                    className="w-full h-[58vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-6 py-24 space-y-5 text-center"
+                  >
+                    {music.lyrics.map((line, i) => {
+                      const isActive = i === activeLyricIdx;
+                      return (
+                        <div
+                          key={`${line.time}-${i}`}
+                          ref={isActive ? activeLineRef : undefined}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            musicPlayerEngine.seek(line.time);
+                          }}
+                          className={`transition-all duration-300 ${
+                            isActive
+                              ? 'text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.65)] scale-[1.03]'
+                              : 'text-base sm:text-xl font-medium text-white/30 hover:text-white/65'
+                          }`}
+                        >
+                          {line.text}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+
+                {/* Next Song Button hugging right side of lyrics */}
+                {nextSong && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    onMouseEnter={() => setNearRightMid(true)}
+                    className={`hidden sm:flex absolute right-2 sm:-right-6 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
+                      nearRightMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-2 pointer-events-none'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => musicPlayerEngine.playOffset(1)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl shadow-xl transition-all max-w-[165px]"
+                      title={`下一曲：${nextSong.name}`}
+                    >
+                      <div className="min-w-0 text-right">
+                        <div className="text-[10px] font-mono text-white/45">下一曲</div>
+                        <div className="text-xs font-medium text-white/90 truncate">{nextSong.name}</div>
+                      </div>
+                      <SkipForward className="w-3.5 h-3.5 text-white/80 shrink-0" />
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
               <ImmersiveVisualizer
                 isPlaying={music.isPlaying}
@@ -786,54 +851,6 @@ export const MusicLounge: React.FC = () => {
           )}
         </div>
       </div>
-
-      {/* Left-Middle Proximity Prev-Song Button (Inward, Lyrics Mode) */}
-      {displayMode === 'lyrics' && !showOfficialOutchain && prevSong && !drawerOpen && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          onMouseEnter={() => setNearLeftMid(true)}
-          className={`hidden sm:flex absolute left-14 sm:left-24 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
-            nearLeftMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 -translate-x-3 pointer-events-none'
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => musicPlayerEngine.playOffset(-1)}
-            className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl shadow-xl transition-all max-w-[180px]"
-            title={`上一曲：${prevSong.name}`}
-          >
-            <SkipBack className="w-3.5 h-3.5 text-white/80 shrink-0" />
-            <div className="min-w-0 text-left">
-              <div className="text-[10px] font-mono text-white/45">上一曲</div>
-              <div className="text-xs font-medium text-white/90 truncate">{prevSong.name}</div>
-            </div>
-          </button>
-        </div>
-      )}
-
-      {/* Right-Middle Proximity Next-Song Button (Inward, Lyrics Mode) */}
-      {displayMode === 'lyrics' && !showOfficialOutchain && nextSong && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          onMouseEnter={() => setNearRightMid(true)}
-          className={`hidden sm:flex absolute right-14 sm:right-24 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
-            nearRightMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-3 pointer-events-none'
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => musicPlayerEngine.playOffset(1)}
-            className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl shadow-xl transition-all max-w-[180px]"
-            title={`下一曲：${nextSong.name}`}
-          >
-            <div className="min-w-0 text-right">
-              <div className="text-[10px] font-mono text-white/45">下一曲</div>
-              <div className="text-xs font-medium text-white/90 truncate">{nextSong.name}</div>
-            </div>
-            <SkipForward className="w-3.5 h-3.5 text-white/80 shrink-0" />
-          </button>
-        </div>
-      )}
 
       {/* Bottom-Edge Docked Handle: > 控制台 */}
       {!bottomOpen && !bottomPinned && (
@@ -1181,16 +1198,20 @@ export const MusicLounge: React.FC = () => {
                   <div>
                     <label className="block text-[11px] text-white/55 mb-1">
                       {activePlatform === 'qq'
-                        ? 'QQ 号 / 音乐账号 *'
+                        ? 'QQ 号 / 歌单链接或 ID *'
                         : activePlatform === 'netease'
-                        ? '网易云 UID *'
-                        : '波点音乐账号 / ID *'}
+                        ? '网易云 UID / 歌单链接或 ID *'
+                        : '波点音乐账号 / 歌单 ID *'}
                     </label>
                     <input
                       type="text"
                       value={accUid}
                       onChange={(e) => setAccUid(e.target.value)}
-                      placeholder={activePlatform === 'netease' ? '例如：32953014' : '输入账号 ID 自动识别歌单'}
+                      placeholder={
+                        activePlatform === 'netease'
+                          ? '输入 UID 或粘贴歌单分享链接'
+                          : '输入账号或粘贴歌单链接'
+                      }
                       className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs text-white focus:outline-none focus:border-white/40 !cursor-text"
                     />
                   </div>

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export type VisualStyle = 'solar' | 'planet' | 'flame' | 'butterfly' | 'particles';
-export type PlanetType = 'moon' | 'mars' | 'neptune' | 'venus';
+export type VisualStyle = 'solar' | 'flame' | 'butterfly' | 'particles';
 
 interface ImmersiveVisualizerProps {
   isPlaying: boolean;
@@ -9,20 +8,12 @@ interface ImmersiveVisualizerProps {
   onTogglePlay: () => void;
 }
 
-const PLANETS: { id: PlanetType; label: string; base: string; dark: string; glow: string }[] = [
-  { id: 'moon', label: '月球', base: '#e2e8f0', dark: '#475569', glow: 'rgba(226,232,240,0.35)' },
-  { id: 'mars', label: '火星', base: '#e07a5f', dark: '#6b2d1f', glow: 'rgba(224,122,95,0.35)' },
-  { id: 'neptune', label: '海王星', base: '#60a5fa', dark: '#1e3a8a', glow: 'rgba(96,165,250,0.35)' },
-  { id: 'venus', label: '金星', base: '#fcd34d', dark: '#92400e', glow: 'rgba(252,211,77,0.35)' },
-];
-
 export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
   isPlaying,
   currentLyric,
   onTogglePlay,
 }) => {
   const [style, setStyle] = useState<VisualStyle>('solar');
-  const [planet, setPlanet] = useState<PlanetType>('moon');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playingRef = useRef(isPlaying);
   playingRef.current = isPlaying;
@@ -87,7 +78,8 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
     const drawButterfly = (x: number, y: number, sz: number, ang: number, flap: number, alpha: number) => {
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate(ang + Math.PI / 2);
+      // Align butterfly head (-y) with clockwise orbital tangent (-sin(ang), cos(ang))
+      ctx.rotate(ang + Math.PI);
       const wingScale = 0.45 + 0.55 * Math.abs(Math.sin(flap));
       ctx.fillStyle = `rgba(235, 245, 255, ${alpha.toFixed(2)})`;
       ctx.shadowColor = 'rgba(200, 225, 255, 0.85)';
@@ -110,59 +102,7 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
       rot += playing ? 0.012 : 0.004;
       ctx.clearRect(0, 0, size, size);
 
-      if (style === 'planet') {
-        const cfg = PLANETS.find((p) => p.id === planet) || PLANETS[0];
-
-        // Outer soft halo
-        ctx.save();
-        ctx.shadowColor = cfg.glow;
-        ctx.shadowBlur = playing ? 36 : 20;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        const grad = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.32, R * 0.1, cx, cy, R);
-        grad.addColorStop(0, cfg.base);
-        grad.addColorStop(0.65, cfg.dark);
-        grad.addColorStop(1, '#090b10');
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-
-        // Clip to sphere for rotating surface craters / bands
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        ctx.clip();
-
-        if (planet === 'neptune' || planet === 'venus') {
-          for (let b = -3; b <= 3; b++) {
-            const by = cy + b * 22 + Math.sin(rot * 1.5 + b) * 4;
-            ctx.fillStyle = 'rgba(255,255,255,0.06)';
-            ctx.fillRect(cx - R, by, R * 2, 8);
-          }
-        }
-
-        for (const c of craters) {
-          const lon = c.lon + rot;
-          const vis = Math.cos(lon);
-          if (vis > -0.1) {
-            const px = cx + Math.sin(lon) * Math.cos(c.lat) * R * 0.92;
-            const py = cy + Math.sin(c.lat) * R * 0.92;
-            ctx.beginPath();
-            ctx.ellipse(px, py, c.r * Math.max(0.2, vis), c.r * 0.82, 0, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(10, 14, 24, ${(c.shade * Math.max(0.1, vis)).toFixed(3)})`;
-            ctx.fill();
-          }
-        }
-
-        // Terminator shadow
-        const shadow = ctx.createLinearGradient(cx - R, cy, cx + R, cy + R * 0.4);
-        shadow.addColorStop(0, 'rgba(0,0,0,0)');
-        shadow.addColorStop(0.65, 'rgba(0,0,0,0.25)');
-        shadow.addColorStop(1, 'rgba(0,0,0,0.82)');
-        ctx.fillStyle = shadow;
-        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-        ctx.restore();
-      } else if (style === 'flame') {
+      if (style === 'flame') {
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (const f of flames) {
@@ -218,7 +158,7 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [style, planet]);
+  }, [style]);
 
   return (
     <div className="relative w-full h-full flex flex-col items-center justify-center px-6 overflow-hidden">
@@ -260,7 +200,6 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
         <div className="flex flex-col gap-1.5 p-1.5 rounded-2xl border border-white/12 bg-[#0a0c13]/80 backdrop-blur-xl">
           {[
             { id: 'solar' as const, label: '太阳系' },
-            { id: 'planet' as const, label: '星球' },
             { id: 'flame' as const, label: '火焰光环' },
             { id: 'butterfly' as const, label: '蝴蝶光环' },
             { id: 'particles' as const, label: '粒子光环' },
@@ -279,26 +218,6 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
             </button>
           ))}
         </div>
-
-        {/* Sub-switcher for different planets when in Planet mode */}
-        {style === 'planet' && (
-          <div className="flex flex-col gap-1 p-1.5 rounded-2xl border border-white/10 bg-[#0a0c13]/75 backdrop-blur-xl">
-            {PLANETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPlanet(p.id)}
-                className={`px-2.5 py-1 rounded-lg text-[10px] transition-all border ${
-                  planet === p.id
-                    ? 'bg-white/14 border-white/35 text-white'
-                    : 'bg-transparent border-transparent text-white/50 hover:text-white'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   );

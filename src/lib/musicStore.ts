@@ -8,9 +8,11 @@ export interface Track {
 export const NETEASE_PLAYLISTS = [
   { id: '711502311', name: '专注轻音乐', desc: '默认推荐 · I Still Want Your Love' },
   { id: '9333187603', name: '免费精选歌单', desc: '全曲目免费可播' },
-  { id: '2884035', name: '网易原创榜', desc: '独立原创免费热曲' },
-  { id: '901594222', name: '磊大大私藏', desc: '原博客经典歌单' },
-  { id: '3778678', name: '网易云热歌榜', desc: '每周热门流行' },
+  { id: '2884035', name: '免费原创歌曲榜', desc: '独立原创免费热曲' },
+  { id: '3779629', name: '免费新歌速递', desc: '全网免费新歌精选' },
+  { id: '19723756', name: '免费飙升热歌', desc: '每日免费热门单曲' },
+  { id: '901594222', name: '免费私人珍藏', desc: '原博客经典免费歌单' },
+  { id: '3778678', name: '免费流行热歌榜', desc: '每周免费流行榜' },
 ];
 
 export const DEFAULT_PLAYLIST_ID = '711502311';

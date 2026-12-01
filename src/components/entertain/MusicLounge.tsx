@@ -66,7 +66,11 @@ export const MusicLounge: React.FC = () => {
   const [accStatusMsg, setAccStatusMsg] = useState('');
   const [accLoading, setAccLoading] = useState(false);
   const [topAccountOpen, setTopAccountOpen] = useState<'none' | 'down' | 'side'>('none');
+  const [nearLeftMid, setNearLeftMid] = useState(false);
   const [nearRightMid, setNearRightMid] = useState(false);
+  const searchActiveRef = useRef(false);
+  const searchFocusedRef = useRef(false);
+  searchActiveRef.current = searchQuery.trim().length > 0;
 
   const [qrSession, setQrSession] = useState<QRSession | null>(null);
   const [qrStatusText, setQrStatusText] = useState('');
@@ -247,9 +251,13 @@ export const MusicLounge: React.FC = () => {
 
   const scheduleHideDrawer = () => {
     drawerHoverRef.current = false;
-    if (drawerPinned) return;
+    if (drawerPinned || searchActiveRef.current || searchFocusedRef.current) return;
     if (drawerTimerRef.current) clearTimeout(drawerTimerRef.current);
-    drawerTimerRef.current = setTimeout(() => setDrawerOpen(false), 450);
+    drawerTimerRef.current = setTimeout(() => {
+      if (!searchActiveRef.current && !searchFocusedRef.current) {
+        setDrawerOpen(false);
+      }
+    }, 450);
   };
 
   const revealBottom = () => {
@@ -275,7 +283,9 @@ export const MusicLounge: React.FC = () => {
     tiltY.set(e.clientY / window.innerHeight - 0.5);
     if (e.clientX <= 28) revealDrawer();
     if (window.innerHeight - e.clientY <= 48) revealBottom();
-    setNearRightMid(rect.width - mx <= 210 && Math.abs(my - rect.height / 2) <= 130);
+    const inMidBand = Math.abs(my - rect.height / 2) <= 135;
+    setNearLeftMid(inMidBand && mx >= 40 && mx <= 280);
+    setNearRightMid(inMidBand && rect.width - mx <= 260);
   };
 
   const activePlaylistName =
@@ -286,10 +296,17 @@ export const MusicLounge: React.FC = () => {
     music.accounts.qq || music.accounts.netease || music.accounts.bodian || null;
   const connectedCount = activeAccount ? 1 : 0;
 
-  const currentIdx = music.songs.findIndex((s) => s.id === music.activeSong.id);
+  const activeQueue = music.playQueue.length > 0 ? music.playQueue : music.songs;
+  const currentIdx = activeQueue.findIndex(
+    (s) => s.id === music.activeSong.id && (s.source || 'netease') === (music.activeSong.source || 'netease')
+  );
+  const prevSong =
+    activeQueue.length > 0
+      ? activeQueue[(Math.max(0, currentIdx) - 1 + activeQueue.length) % activeQueue.length]
+      : null;
   const nextSong =
-    music.songs.length > 0
-      ? music.songs[(Math.max(0, currentIdx) + 1) % music.songs.length]
+    activeQueue.length > 0
+      ? activeQueue[(Math.max(0, currentIdx) + 1) % activeQueue.length]
       : null;
 
   // Real QR Code login session & polling when Account Modal is open for NetEase
@@ -391,6 +408,7 @@ export const MusicLounge: React.FC = () => {
       onMouseLeave={() => {
         mouseRef.current.active = false;
         setCursorPos((c) => ({ ...c, visible: false }));
+        setNearLeftMid(false);
         setNearRightMid(false);
         tiltX.set(0);
         tiltY.set(0);
@@ -402,111 +420,7 @@ export const MusicLounge: React.FC = () => {
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      {/* Top-Right Account Info (Expandable downwards from top OR sideways from right) */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="absolute top-4 right-4 sm:right-6 z-30 flex flex-col items-end gap-2"
-      >
-        <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0a0c13]/85 backdrop-blur-xl px-3 py-1.5 shadow-lg">
-          <button
-            type="button"
-            onClick={() => {
-              if (!activeAccount) setShowAccountModal(true);
-              else setTopAccountOpen((v) => (v === 'down' ? 'none' : 'down'));
-            }}
-            className="inline-flex items-center gap-1.5 text-xs text-white/85 hover:text-white transition-colors"
-            title={activeAccount ? '向下展开账号信息' : '点击登录音乐账号'}
-          >
-            {activeAccount ? (
-              <>
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span className="max-w-[110px] truncate font-medium">
-                  {activeAccount.platform === 'qq'
-                    ? 'QQ'
-                    : activeAccount.platform === 'netease'
-                    ? '网易'
-                    : '波点'}{' '}
-                  · {activeAccount.nickname}
-                </span>
-              </>
-            ) : (
-              <>
-                <UserPlus className="w-3.5 h-3.5 text-white/65" />
-                <span>登录账号</span>
-              </>
-            )}
-          </button>
-
-          {activeAccount && (
-            <button
-              type="button"
-              onClick={() => setTopAccountOpen((v) => (v === 'side' ? 'none' : 'side'))}
-              className="pl-1.5 border-l border-white/15 text-white/60 hover:text-white transition-colors"
-              title="右侧展开账号数据"
-            >
-              <ChevronRight
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  topAccountOpen === 'side' ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-          )}
-        </div>
-
-        {/* Top-Downward Expanded Account Panel */}
-        {activeAccount && topAccountOpen === 'down' && (
-          <div className="w-64 rounded-2xl border border-white/15 bg-[#0b0d14]/95 backdrop-blur-2xl p-3.5 shadow-2xl space-y-2.5 text-left">
-            <div className="flex items-center justify-between">
-              <div className="min-w-0">
-                <div className="text-xs font-semibold truncate">{activeAccount.nickname}</div>
-                <div className="text-[10px] font-mono text-white/45 truncate">UID: {activeAccount.uid}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  musicPlayerEngine.disconnectAccount(activeAccount.platform);
-                  setTopAccountOpen('none');
-                }}
-                className="text-[11px] text-rose-300 hover:text-rose-200 px-2 py-1 rounded-lg bg-rose-500/15"
-              >
-                退出
-              </button>
-            </div>
-            <div className="space-y-1 max-h-40 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              {activeAccount.playlists.length > 0 ? (
-                activeAccount.playlists.map((pl) => (
-                  <button
-                    key={pl.id}
-                    type="button"
-                    onClick={async () => {
-                      await musicPlayerEngine.loadAccountPlaylist(pl);
-                      setDrawerOpen(true);
-                      setTopAccountOpen('none');
-                    }}
-                    className="w-full text-left px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/12 border border-white/8 text-xs truncate transition-colors"
-                  >
-                    {pl.name}
-                  </button>
-                ))
-              ) : (
-                <div className="text-[11px] text-white/45">暂无同步歌单，可用左侧搜索搜歌</div>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setTopAccountOpen('none');
-                setShowAccountModal(true);
-              }}
-              className="w-full py-1.5 rounded-xl bg-white/8 hover:bg-white/15 text-[11px] text-white/80 transition-colors"
-            >
-              管理 / 切换唯一账号
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Right-Side Expanded Account Drawer */}
+      {/* Right-Side Expanded Account Drawer (triggered from Left / Bottom Account button) */}
       {activeAccount && topAccountOpen === 'side' && (
         <aside
           onClick={(e) => e.stopPropagation()}
@@ -681,6 +595,13 @@ export const MusicLounge: React.FC = () => {
             <input
               type="text"
               value={searchQuery}
+              onFocus={() => {
+                searchFocusedRef.current = true;
+                revealDrawer();
+              }}
+              onBlur={() => {
+                searchFocusedRef.current = false;
+              }}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索歌曲 / 歌手（网易云 · QQ音乐）"
               className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 focus:border-white/35 text-xs text-white placeholder:text-white/35 focus:outline-none transition-colors !cursor-text"
@@ -728,43 +649,56 @@ export const MusicLounge: React.FC = () => {
             })}
           </div>
 
-          {/* Song Queue / Search Results Column (Dark, No Index Numbers, Border on Selected) */}
-          <div className="flex-1 overflow-y-auto p-2 space-y-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          {/* Song Queue / Search Results Column (Smooth transition on playlist switch) */}
+          <div className="flex-1 overflow-y-auto p-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {isSearching ? (
               <div className="py-8 text-center text-xs text-white/45">正在搜索全网曲库...</div>
             ) : displayedSongs.length === 0 ? (
               <div className="py-8 text-center text-xs text-white/45">未找到匹配歌曲</div>
             ) : (
-              displayedSongs.map((song, idx) => {
-                const active = song.id === music.activeSong.id;
-                return (
-                  <button
-                    key={`${song.source || 'ne'}-${song.id}-${idx}`}
-                    type="button"
-                    onClick={() => musicPlayerEngine.playSong(song)}
-                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all duration-200 ${
-                      active
-                        ? 'bg-white/12 border-white/45 text-white shadow-sm'
-                        : 'bg-transparent border-transparent text-white/65 hover:bg-white/10 hover:border-white/30 hover:text-white hover:translate-x-1'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium truncate flex items-center gap-1.5">
-                        <span className="truncate">{song.name}</span>
-                        {searchResults !== null && (
-                          <span className="px-1 py-0.2 rounded text-[9px] bg-white/10 text-white/60 shrink-0">
-                            {song.source === 'tencent' ? 'QQ' : '网易'}
-                          </span>
-                        )}
+              <motion.div
+                key={searchResults !== null ? `search-${searchQuery}` : music.playlistId}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, ease: 'easeOut' }}
+                className="space-y-1"
+              >
+                {displayedSongs.map((song, idx) => {
+                  const active = song.id === music.activeSong.id;
+                  return (
+                    <button
+                      key={`${song.source || 'ne'}-${song.id}-${idx}`}
+                      type="button"
+                      onClick={() =>
+                        musicPlayerEngine.playSong(
+                          song,
+                          searchResults !== null ? searchResults : undefined
+                        )
+                      }
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all duration-200 ${
+                        active
+                          ? 'bg-white/12 border-white/45 text-white shadow-sm'
+                          : 'bg-transparent border-transparent text-white/65 hover:bg-white/10 hover:border-white/30 hover:text-white hover:translate-x-1'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium truncate flex items-center gap-1.5">
+                          <span className="truncate">{song.name}</span>
+                          {searchResults !== null && (
+                            <span className="px-1 py-0.2 rounded text-[9px] bg-white/10 text-white/60 shrink-0">
+                              {song.source === 'tencent' ? 'QQ' : '网易'}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[10px] text-white/40 truncate mt-0.5">{song.artist}</div>
                       </div>
-                      <div className="text-[10px] text-white/40 truncate mt-0.5">{song.artist}</div>
-                    </div>
-                    {active && music.isPlaying && (
-                      <span className="text-xs text-white/80 animate-pulse shrink-0">♫</span>
-                    )}
-                  </button>
-                );
-              })
+                      {active && music.isPlaying && (
+                        <span className="text-xs text-white/80 animate-pulse shrink-0">♫</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </motion.div>
             )}
           </div>
         </div>
@@ -853,12 +787,36 @@ export const MusicLounge: React.FC = () => {
         </div>
       </div>
 
-      {/* Right-Middle Proximity Next-Song Button (Lyrics Mode) */}
+      {/* Left-Middle Proximity Prev-Song Button (Inward, Lyrics Mode) */}
+      {displayMode === 'lyrics' && !showOfficialOutchain && prevSong && !drawerOpen && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          onMouseEnter={() => setNearLeftMid(true)}
+          className={`hidden sm:flex absolute left-14 sm:left-24 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
+            nearLeftMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 -translate-x-3 pointer-events-none'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => musicPlayerEngine.playOffset(-1)}
+            className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl shadow-xl transition-all max-w-[180px]"
+            title={`上一曲：${prevSong.name}`}
+          >
+            <SkipBack className="w-3.5 h-3.5 text-white/80 shrink-0" />
+            <div className="min-w-0 text-left">
+              <div className="text-[10px] font-mono text-white/45">上一曲</div>
+              <div className="text-xs font-medium text-white/90 truncate">{prevSong.name}</div>
+            </div>
+          </button>
+        </div>
+      )}
+
+      {/* Right-Middle Proximity Next-Song Button (Inward, Lyrics Mode) */}
       {displayMode === 'lyrics' && !showOfficialOutchain && nextSong && (
         <div
           onClick={(e) => e.stopPropagation()}
           onMouseEnter={() => setNearRightMid(true)}
-          className={`hidden sm:flex absolute right-5 sm:right-8 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
+          className={`hidden sm:flex absolute right-14 sm:right-24 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
             nearRightMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-3 pointer-events-none'
           }`}
         >

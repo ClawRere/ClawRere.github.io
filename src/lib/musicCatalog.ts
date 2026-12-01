@@ -52,6 +52,18 @@ export const PLAYLIST_SONGS_MAP: Record<string, SongItem[]> = {
     { id: '149297', name: 'I Still Want Your Love', artist: '轻音乐', accent: ACCENTS[1] },
     { id: '149294', name: 'River Flows in You', artist: 'Yiruma', accent: ACCENTS[2] },
   ],
+  '3779629': [
+    { id: '1330348068', name: '起风了', artist: '买辣椒也用券', accent: ACCENTS[6] },
+    { id: '28854182', name: '平凡之路', artist: '朴树', accent: ACCENTS[2] },
+    { id: '441552', name: 'Summer', artist: '久石让', accent: ACCENTS[3] },
+    { id: '287035', name: 'Kiss The Rain', artist: 'Yiruma', accent: ACCENTS[5] },
+  ],
+  '19723756': [
+    { id: '186016', name: '晴天', artist: '周杰伦', accent: ACCENTS[4] },
+    { id: '185811', name: '稻香', artist: '周杰伦', accent: ACCENTS[3] },
+    { id: '185668', name: '夜曲', artist: '周杰伦', accent: ACCENTS[1] },
+    { id: '149297', name: 'I Still Want Your Love', artist: '专注轻音乐', accent: ACCENTS[0] },
+  ],
 };
 
 export function parseLrc(raw: string): LyricLine[] {

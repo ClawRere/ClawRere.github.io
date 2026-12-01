@@ -26,6 +26,7 @@ export interface MusicAccountRecord {
 export interface UnifiedMusicState {
   playlistId: string;
   songs: SongItem[];
+  playQueue: SongItem[];
   activeSong: SongItem;
   audioUrl: string;
   lyrics: LyricLine[];
@@ -55,6 +56,7 @@ class MusicPlayerEngine {
   public state: UnifiedMusicState = {
     playlistId: DEFAULT_PL,
     songs: DEFAULT_SONGS,
+    playQueue: DEFAULT_SONGS,
     activeSong: DEFAULT_SONG,
     audioUrl: '',
     lyrics: [{ time: 0, text: '轻点曲目即刻聆听 ♪' }],
@@ -123,6 +125,7 @@ class MusicPlayerEngine {
         ...this.state,
         playlistId: initPl,
         songs: initSongs,
+        playQueue: initSongs,
         activeSong: initSongs[0] || DEFAULT_SONG,
         volume: initialVol,
         accounts: savedAccounts,
@@ -197,11 +200,12 @@ class MusicPlayerEngine {
     }
   }
 
-  public async playSong(song: SongItem) {
+  public async playSong(song: SongItem, queueOverride?: SongItem[]) {
     this.ensureInit();
     this.clearTimers();
     const seq = ++this.playRequestSeq;
-    this.emit({ activeSong: song, errorMsg: '' });
+    const nextQueue = queueOverride && queueOverride.length > 0 ? queueOverride : this.state.songs;
+    this.emit({ activeSong: song, playQueue: nextQueue, errorMsg: '' });
 
     // 30s timeout watchdog: if track fails to start within 30s, auto-skip to next
     this.watchdogTimer = setTimeout(() => {
@@ -274,11 +278,12 @@ class MusicPlayerEngine {
 
   public playOffset(delta: number) {
     this.ensureInit();
-    const { songs, activeSong } = this.state;
-    if (songs.length === 0) return;
-    const idx = songs.findIndex((s) => s.id === activeSong.id);
-    const nextIdx = (idx + delta + songs.length) % songs.length;
-    this.playSong(songs[nextIdx]);
+    const { playQueue, songs, activeSong } = this.state;
+    const queue = playQueue.length > 0 ? playQueue : songs;
+    if (queue.length === 0) return;
+    const idx = queue.findIndex((s) => s.id === activeSong.id && (s.source || 'netease') === (activeSong.source || 'netease'));
+    const nextIdx = (idx + delta + queue.length) % queue.length;
+    this.playSong(queue[nextIdx], queue);
   }
 
   public setVolume(val: number) {

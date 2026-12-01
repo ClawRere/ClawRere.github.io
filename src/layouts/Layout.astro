@@ -272,14 +272,14 @@ const entertainItems = [
       />
     </div>
 
-    <!-- TOP NAVIGATION BAR (auto-hides on music page and pushes page down on reveal for 3s) -->
+    <!-- TOP NAVIGATION BAR (auto-hides on music page as smooth overlay, no layout jump) -->
     <header
       id="site-header"
       data-home={currentPath === '/' ? 'true' : 'false'}
       data-autohide={isMusicPage ? 'true' : 'false'}
-      class={`z-40 transition-all duration-300 ${
+      class={`z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isMusicPage
-          ? 'relative shrink-0 h-14 opacity-100 pointer-events-auto overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10'
+          ? 'fixed top-0 left-0 right-0 translate-y-0 opacity-100 pointer-events-auto bg-zinc-950/90 backdrop-blur-xl border-b border-white/10'
           : currentPath === '/'
             ? 'fixed top-0 left-0 right-0 at-home-top bg-gradient-to-b from-black/25 to-transparent'
             : 'fixed top-0 left-0 right-0 bg-transparent'
@@ -527,15 +527,15 @@ const entertainItems = [
           var hdr = document.getElementById('site-header');
           if (!hdr || hdr.dataset.autohide !== 'true') return;
           if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
-          hdr.classList.remove('h-0', 'opacity-0', 'pointer-events-none');
-          hdr.classList.add('h-14', 'opacity-100', 'pointer-events-auto');
+          hdr.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          hdr.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
         }
         function hideAutoHeaderNow() {
           if (isMobileView() || headerHovering) return;
           var hdr = document.getElementById('site-header');
           if (!hdr || hdr.dataset.autohide !== 'true') return;
-          hdr.classList.add('h-0', 'opacity-0', 'pointer-events-none');
-          hdr.classList.remove('h-14', 'opacity-100', 'pointer-events-auto');
+          hdr.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          hdr.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
         }
         function scheduleHideAutoHeader(delay) {
           if (isMobileView()) return;

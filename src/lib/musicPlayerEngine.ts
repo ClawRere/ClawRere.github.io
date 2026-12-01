@@ -2,26 +2,11 @@ import { NETEASE_PLAYLISTS } from '@/lib/musicStore';
 import {
   PLAYLIST_SONGS_MAP,
   fetchPlaylistSongs,
-  fetchQQPlaylistSongs,
-  fetchNetEaseUserPlaylists,
   resolveSongAudioById,
   fetchSongLyrics,
   type SongItem,
   type LyricLine,
-  type UserPlaylistSummary,
 } from '@/lib/musicCatalog';
-
-export type MusicPlatform = 'qq' | 'netease' | 'bodian';
-
-export interface MusicAccountRecord {
-  platform: MusicPlatform;
-  uid: string;
-  nickname: string;
-  cookie?: string;
-  playlistId?: string;
-  playlists: UserPlaylistSummary[];
-  connectedAt: string;
-}
 
 export interface UnifiedMusicState {
   playlistId: string;
@@ -36,7 +21,6 @@ export interface UnifiedMusicState {
   volume: number;
   isMuted: boolean;
   errorMsg: string;
-  accounts: Record<MusicPlatform, MusicAccountRecord | null>;
 }
 
 type Listener = (state: UnifiedMusicState) => void;
@@ -66,7 +50,6 @@ class MusicPlayerEngine {
     volume: 0.3,
     isMuted: false,
     errorMsg: '',
-    accounts: { qq: null, netease: null, bodian: null },
   };
 
   private clearTimers() {
@@ -98,15 +81,6 @@ class MusicPlayerEngine {
     const initialVol = savedVol !== null ? Math.max(0, Math.min(1, Number(savedVol))) : 0.3;
     const savedPl = localStorage.getItem('larry_netease_playlist_id');
     const initPl = savedPl && NETEASE_PLAYLISTS.some((p) => p.id === savedPl) ? savedPl : DEFAULT_PL;
-    let savedAccounts: Record<MusicPlatform, MusicAccountRecord | null> = {
-      qq: null,
-      netease: null,
-      bodian: null,
-    };
-    try {
-      const rawAcc = localStorage.getItem('larry_music_accounts');
-      if (rawAcc) savedAccounts = { ...savedAccounts, ...JSON.parse(rawAcc) };
-    } catch {}
 
     if (win.__larryUnifiedAudio instanceof HTMLAudioElement) {
       this.audio = win.__larryUnifiedAudio;
@@ -128,7 +102,6 @@ class MusicPlayerEngine {
         playQueue: initSongs,
         activeSong: initSongs[0] || DEFAULT_SONG,
         volume: initialVol,
-        accounts: savedAccounts,
       };
       win.__larryUnifiedState = this.state;
       this.selectPlaylist(initPl);
@@ -312,88 +285,6 @@ class MusicPlayerEngine {
     if (this.audio && isFinite(time)) {
       this.audio.currentTime = time;
       this.emit({ currentTime: time });
-    }
-  }
-
-  public async connectAccount(params: {
-    platform: MusicPlatform;
-    uid: string;
-    nickname?: string;
-    cookie?: string;
-    playlistId?: string;
-  }): Promise<{ ok: boolean; msg: string; playlists: UserPlaylistSummary[] }> {
-    this.ensureInit();
-    const { platform, uid, nickname, cookie, playlistId } = params;
-    // Extract numeric ID if user pasted a NetEase or QQ Music share URL
-    const rawInput = (playlistId || uid || '').trim();
-    const idMatch = rawInput.match(/[?&]id=(\d+)/) || rawInput.match(/playlist\/(\d+)/) || rawInput.match(/^(\d{5,})$/);
-    const extractedId = idMatch ? idMatch[1] : rawInput;
-
-    let playlists: UserPlaylistSummary[] = [];
-
-    if (platform === 'netease' && extractedId) {
-      playlists = await fetchNetEaseUserPlaylists(extractedId);
-      // Zero-backend fallback: if UID playlist list is blocked, check if extractedId is a public playlist ID directly
-      if (playlists.length === 0 && /^\d+$/.test(extractedId)) {
-        const directSongs = await fetchPlaylistSongs(extractedId);
-        if (directSongs.length > 0 && rawInput.includes('playlist')) {
-          playlists = [{ id: extractedId, name: `同步歌单 (${extractedId})`, count: directSongs.length, source: 'netease' }];
-          this.emit({ playlistId: extractedId, songs: directSongs });
-        }
-      }
-    } else if (platform === 'qq' && /^\d+$/.test(extractedId)) {
-      const qqSongs = await fetchQQPlaylistSongs(extractedId);
-      if (qqSongs.length > 0) {
-        playlists = [{ id: extractedId, name: `QQ 同步歌单 (${extractedId})`, count: qqSongs.length, source: 'tencent' }];
-        this.emit({ playlistId: `qq:${extractedId}`, songs: qqSongs });
-      }
-    }
-
-    const record: MusicAccountRecord = {
-      platform,
-      uid: uid.trim(),
-      nickname: nickname?.trim() || `${platform.toUpperCase()} 用户 ${uid.trim()}`,
-      cookie: cookie?.trim() || undefined,
-      playlistId: playlistId?.trim() || undefined,
-      playlists,
-      connectedAt: new Date().toLocaleString('zh-CN'),
-    };
-
-    // Only allow one platform account logged in at a time
-    const nextAccounts: Record<MusicPlatform, MusicAccountRecord | null> = {
-      qq: null,
-      netease: null,
-      bodian: null,
-      [platform]: record,
-    };
-    localStorage.setItem('larry_music_accounts', JSON.stringify(nextAccounts));
-    this.emit({ accounts: nextAccounts });
-
-    return {
-      ok: true,
-      playlists,
-      msg:
-        playlists.length > 0
-          ? `已连接并读取 ${playlists.length} 个歌单（仅保存在本浏览器）`
-          : '账号记录已保存在本浏览器，可直接搜索歌曲或填入歌单 ID 读取',
-    };
-  }
-
-  public disconnectAccount(platform: MusicPlatform) {
-    this.ensureInit();
-    const nextAccounts = { ...this.state.accounts, [platform]: null };
-    localStorage.setItem('larry_music_accounts', JSON.stringify(nextAccounts));
-    this.emit({ accounts: nextAccounts });
-  }
-
-  public async loadAccountPlaylist(pl: UserPlaylistSummary) {
-    this.ensureInit();
-    if (pl.source === 'tencent') {
-      const list = await fetchQQPlaylistSongs(pl.id);
-      if (list.length > 0) this.emit({ playlistId: `qq:${pl.id}`, songs: list });
-    } else {
-      const list = await fetchPlaylistSongs(pl.id);
-      if (list.length > 0) this.emit({ playlistId: pl.id, songs: list });
     }
   }
 }

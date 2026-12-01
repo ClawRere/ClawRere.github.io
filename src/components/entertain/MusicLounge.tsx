@@ -17,6 +17,8 @@ import {
   ChevronRight,
   Search,
   X,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import { NETEASE_PLAYLISTS } from '@/lib/musicStore';
 import { musicPlayerEngine, type UnifiedMusicState } from '@/lib/musicPlayerEngine';
@@ -45,6 +47,7 @@ export const MusicLounge: React.FC = () => {
   const [nearLeftMid, setNearLeftMid] = useState(false);
   const [nearRightMid, setNearRightMid] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const drawerHoverRef = useRef(false);
   const bottomHoverRef = useRef(false);
@@ -99,7 +102,9 @@ export const MusicLounge: React.FC = () => {
       const vis = (e as CustomEvent<boolean>).detail;
       setHeaderVisible(!!vis);
     };
+    const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
     window.addEventListener('music-header-visibility', onHeaderVis);
+    document.addEventListener('fullscreenchange', onFsChange);
 
     const introTimer = setTimeout(() => {
       if (!drawerHoverRef.current && !searchActiveRef.current) setDrawerOpen(false);
@@ -110,6 +115,7 @@ export const MusicLounge: React.FC = () => {
     return () => {
       clearTimeout(introTimer);
       window.removeEventListener('music-header-visibility', onHeaderVis);
+      document.removeEventListener('fullscreenchange', onFsChange);
       unsub();
     };
   }, []);
@@ -337,12 +343,10 @@ export const MusicLounge: React.FC = () => {
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      {/* Top-Right Mode Switch: 歌词模式 / 沉浸模式 (shifts down gently when top navbar is visible) */}
+      {/* Mode Switch + Icon-Only Fullscreen Button (Always below navbar band so never covered or jumped) */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`absolute right-5 z-30 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          headerVisible ? 'top-16' : 'top-5'
-        }`}
+        className="absolute top-16 right-5 z-30 flex items-center gap-2"
       >
         <button
           type="button"
@@ -352,6 +356,22 @@ export const MusicLounge: React.FC = () => {
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-300" />
           <span>{displayMode === 'lyrics' ? '沉浸模式' : '歌词模式'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen?.().catch(() => {});
+            } else {
+              document.exitFullscreen?.().catch(() => {});
+            }
+          }}
+          className="p-2 rounded-full border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-white/85 hover:text-white shadow-lg transition-all duration-300"
+          title={isFullscreen ? '退出全屏' : '全屏'}
+          aria-label={isFullscreen ? '退出全屏' : '全屏'}
+        >
+          {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
         </button>
       </div>
 
@@ -401,12 +421,12 @@ export const MusicLounge: React.FC = () => {
         <span>歌单</span>
       </div>
 
-      {/* Left Floating Dark Card (overlays gently without shifting center stage) */}
+      {/* Left Floating Dark Card (Always below top navbar band so never overlapped) */}
       <aside
         onClick={(e) => e.stopPropagation()}
         onMouseEnter={() => revealDrawer(true)}
         onMouseLeave={scheduleHideDrawer}
-        className={`absolute left-4 sm:left-6 top-6 bottom-20 z-30 rounded-2xl border border-white/15 bg-[#0a0c13]/92 backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute left-4 sm:left-6 top-16 bottom-20 z-30 rounded-2xl border border-white/15 bg-[#0a0c13]/92 backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           showPlaylists ? 'w-[340px] sm:w-[400px]' : 'w-[240px] sm:w-[270px]'
         } ${
           drawerOpen
@@ -570,12 +590,8 @@ export const MusicLounge: React.FC = () => {
         </div>
       </aside>
 
-      {/* Main Center Stage (Fixed at center, top title avoids header overlap smoothly) */}
-      <div
-        className={`relative z-10 h-full w-full flex flex-col items-center justify-between pb-20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          headerVisible ? 'pt-16' : 'pt-5'
-        }`}
-      >
+      {/* Main Center Stage (Fixed below navbar band, zero overlap and zero jump) */}
+      <div className="relative z-10 h-full w-full flex flex-col items-center justify-between pt-16 pb-20">
         {/* Top Always-Visible Song Title & Artist */}
         <div className="text-center pointer-events-none px-4 max-w-md w-full shrink-0">
           <h1 className="text-lg sm:text-xl font-semibold tracking-wide text-white/95 truncate">
@@ -684,7 +700,6 @@ export const MusicLounge: React.FC = () => {
               <ImmersiveVisualizer
                 isPlaying={music.isPlaying}
                 currentLyric={music.lyrics[activeLyricIdx]?.text || music.activeSong.name}
-                onTogglePlay={() => musicPlayerEngine.togglePlay()}
               />
             )
           ) : (

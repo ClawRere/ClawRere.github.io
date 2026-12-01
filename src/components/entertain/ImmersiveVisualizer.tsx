@@ -5,13 +5,11 @@ export type VisualStyle = 'solar' | 'flame' | 'butterfly' | 'particles';
 interface ImmersiveVisualizerProps {
   isPlaying: boolean;
   currentLyric: string;
-  onTogglePlay: () => void;
 }
 
 export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
   isPlaying,
   currentLyric,
-  onTogglePlay,
 }) => {
   const [style, setStyle] = useState<VisualStyle>('solar');
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -162,11 +160,10 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
 
   return (
     <div className="relative w-full h-full flex flex-col items-center justify-center px-6 overflow-hidden">
-      {/* Center Rotating Planet / Fullscreen Solar System / Pure Ring */}
+      {/* Center Fullscreen Solar System / Pure Ring (clicks pass straight to stage togglePlay) */}
       {style === 'solar' ? (
         <div
-          onClick={onTogglePlay}
-          className="absolute inset-0 flex items-center justify-center overflow-hidden"
+          className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none"
         >
           <iframe
             src="/effects/solar_animation/widget.html"
@@ -176,8 +173,8 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
           />
         </div>
       ) : (
-        <div onClick={onTogglePlay} className="relative flex items-center justify-center">
-          <canvas ref={canvasRef} className="w-[290px] h-[290px] sm:w-[340px] sm:h-[340px]" />
+        <div className="relative flex items-center justify-center pointer-events-none">
+          <canvas ref={canvasRef} className="w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] pointer-events-none" />
         </div>
       )}
 

@@ -30,7 +30,13 @@ import {
   type UnifiedMusicState,
   type MusicPlatform,
 } from '@/lib/musicPlayerEngine';
-import { searchSongs, type SongItem } from '@/lib/musicCatalog';
+import {
+  createNetEaseQRSession,
+  checkNetEaseQRStatus,
+  searchSongs,
+  type SongItem,
+  type QRSession,
+} from '@/lib/musicCatalog';
 import { ImmersiveVisualizer } from '@/components/entertain/ImmersiveVisualizer';
 
 function formatTime(sec: number): string {
@@ -59,6 +65,12 @@ export const MusicLounge: React.FC = () => {
   const [accNickname, setAccNickname] = useState('');
   const [accStatusMsg, setAccStatusMsg] = useState('');
   const [accLoading, setAccLoading] = useState(false);
+  const [topAccountOpen, setTopAccountOpen] = useState<'none' | 'down' | 'side'>('none');
+  const [nearRightMid, setNearRightMid] = useState(false);
+
+  const [qrSession, setQrSession] = useState<QRSession | null>(null);
+  const [qrStatusText, setQrStatusText] = useState('');
+  const [customQrApi, setCustomQrApi] = useState('');
 
   const drawerHoverRef = useRef(false);
   const bottomHoverRef = useRef(false);
@@ -255,19 +267,84 @@ export const MusicLounge: React.FC = () => {
 
   const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    mouseRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true };
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    mouseRef.current = { x: mx, y: my, active: true };
     setCursorPos({ x: e.clientX, y: e.clientY, visible: true });
     tiltX.set(e.clientX / window.innerWidth - 0.5);
     tiltY.set(e.clientY / window.innerHeight - 0.5);
     if (e.clientX <= 28) revealDrawer();
     if (window.innerHeight - e.clientY <= 48) revealBottom();
+    setNearRightMid(rect.width - mx <= 210 && Math.abs(my - rect.height / 2) <= 130);
   };
 
   const activePlaylistName =
     NETEASE_PLAYLISTS.find((p) => p.id === music.playlistId)?.name ||
     (music.playlistId.startsWith('qq:') ? 'QQ 音乐歌单' : '精选歌单');
 
-  const connectedCount = Object.values(music.accounts).filter(Boolean).length;
+  const activeAccount =
+    music.accounts.qq || music.accounts.netease || music.accounts.bodian || null;
+  const connectedCount = activeAccount ? 1 : 0;
+
+  const currentIdx = music.songs.findIndex((s) => s.id === music.activeSong.id);
+  const nextSong =
+    music.songs.length > 0
+      ? music.songs[(Math.max(0, currentIdx) + 1) % music.songs.length]
+      : null;
+
+  // Real QR Code login session & polling when Account Modal is open for NetEase
+  useEffect(() => {
+    if (!showAccountModal || activeAccount || activePlatform !== 'netease') {
+      setQrSession(null);
+      setQrStatusText('');
+      return;
+    }
+    let cancelled = false;
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
+
+    const initQR = async () => {
+      setQrStatusText('正在生成授权二维码...');
+      const session = await createNetEaseQRSession(customQrApi);
+      if (cancelled) return;
+      if (!session) {
+        setQrSession(null);
+        setQrStatusText('公共扫码接口暂不可达，可使用下方官方跳转或 UID 一键同步');
+        return;
+      }
+      setQrSession(session);
+      setQrStatusText('请使用网易云音乐 App 扫码授权（已登录 App 可直接确认）');
+
+      pollTimer = setInterval(async () => {
+        if (cancelled) return;
+        const st = await checkNetEaseQRStatus(session);
+        if (cancelled) return;
+        if (st.code === 800) {
+          setQrStatusText('二维码已过期，请点击刷新');
+          if (pollTimer) clearInterval(pollTimer);
+        } else if (st.code === 801) {
+          setQrStatusText('等待手机 App 扫码...');
+        } else if (st.code === 802) {
+          setQrStatusText('已扫码，请在手机端点击「确认登录」');
+        } else if (st.code === 803) {
+          if (pollTimer) clearInterval(pollTimer);
+          setQrStatusText('授权成功！正在获取账号歌单...');
+          await musicPlayerEngine.connectAccount({
+            platform: 'netease',
+            uid: st.uid || 'netease-qr',
+            nickname: st.nickname || '网易云扫码用户',
+            cookie: st.cookie,
+          });
+          setShowAccountModal(false);
+        }
+      }, 2200);
+    };
+
+    initQR();
+    return () => {
+      cancelled = true;
+      if (pollTimer) clearInterval(pollTimer);
+    };
+  }, [showAccountModal, activePlatform, activeAccount, customQrApi]);
 
   // Debounced song search (local + online NetEase / QQ Music)
   useEffect(() => {
@@ -307,10 +384,14 @@ export const MusicLounge: React.FC = () => {
 
   return (
     <div
+      onClick={() => {
+        if (music.isPlaying) musicPlayerEngine.togglePlay();
+      }}
       onMouseMove={handleStageMouseMove}
       onMouseLeave={() => {
         mouseRef.current.active = false;
         setCursorPos((c) => ({ ...c, visible: false }));
+        setNearRightMid(false);
         tiltX.set(0);
         tiltY.set(0);
         scheduleHideDrawer();
@@ -320,6 +401,176 @@ export const MusicLounge: React.FC = () => {
     >
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+
+      {/* Top-Right Account Info (Expandable downwards from top OR sideways from right) */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute top-4 right-4 sm:right-6 z-30 flex flex-col items-end gap-2"
+      >
+        <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0a0c13]/85 backdrop-blur-xl px-3 py-1.5 shadow-lg">
+          <button
+            type="button"
+            onClick={() => {
+              if (!activeAccount) setShowAccountModal(true);
+              else setTopAccountOpen((v) => (v === 'down' ? 'none' : 'down'));
+            }}
+            className="inline-flex items-center gap-1.5 text-xs text-white/85 hover:text-white transition-colors"
+            title={activeAccount ? '向下展开账号信息' : '点击登录音乐账号'}
+          >
+            {activeAccount ? (
+              <>
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="max-w-[110px] truncate font-medium">
+                  {activeAccount.platform === 'qq'
+                    ? 'QQ'
+                    : activeAccount.platform === 'netease'
+                    ? '网易'
+                    : '波点'}{' '}
+                  · {activeAccount.nickname}
+                </span>
+              </>
+            ) : (
+              <>
+                <UserPlus className="w-3.5 h-3.5 text-white/65" />
+                <span>登录账号</span>
+              </>
+            )}
+          </button>
+
+          {activeAccount && (
+            <button
+              type="button"
+              onClick={() => setTopAccountOpen((v) => (v === 'side' ? 'none' : 'side'))}
+              className="pl-1.5 border-l border-white/15 text-white/60 hover:text-white transition-colors"
+              title="右侧展开账号数据"
+            >
+              <ChevronRight
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  topAccountOpen === 'side' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          )}
+        </div>
+
+        {/* Top-Downward Expanded Account Panel */}
+        {activeAccount && topAccountOpen === 'down' && (
+          <div className="w-64 rounded-2xl border border-white/15 bg-[#0b0d14]/95 backdrop-blur-2xl p-3.5 shadow-2xl space-y-2.5 text-left">
+            <div className="flex items-center justify-between">
+              <div className="min-w-0">
+                <div className="text-xs font-semibold truncate">{activeAccount.nickname}</div>
+                <div className="text-[10px] font-mono text-white/45 truncate">UID: {activeAccount.uid}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  musicPlayerEngine.disconnectAccount(activeAccount.platform);
+                  setTopAccountOpen('none');
+                }}
+                className="text-[11px] text-rose-300 hover:text-rose-200 px-2 py-1 rounded-lg bg-rose-500/15"
+              >
+                退出
+              </button>
+            </div>
+            <div className="space-y-1 max-h-40 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+              {activeAccount.playlists.length > 0 ? (
+                activeAccount.playlists.map((pl) => (
+                  <button
+                    key={pl.id}
+                    type="button"
+                    onClick={async () => {
+                      await musicPlayerEngine.loadAccountPlaylist(pl);
+                      setDrawerOpen(true);
+                      setTopAccountOpen('none');
+                    }}
+                    className="w-full text-left px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/12 border border-white/8 text-xs truncate transition-colors"
+                  >
+                    {pl.name}
+                  </button>
+                ))
+              ) : (
+                <div className="text-[11px] text-white/45">暂无同步歌单，可用左侧搜索搜歌</div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setTopAccountOpen('none');
+                setShowAccountModal(true);
+              }}
+              className="w-full py-1.5 rounded-xl bg-white/8 hover:bg-white/15 text-[11px] text-white/80 transition-colors"
+            >
+              管理 / 切换唯一账号
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Right-Side Expanded Account Drawer */}
+      {activeAccount && topAccountOpen === 'side' && (
+        <aside
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-16 right-4 sm:right-6 bottom-24 w-64 z-30 rounded-2xl border border-white/15 bg-[#0b0d14]/95 backdrop-blur-2xl p-4 shadow-2xl flex flex-col gap-3"
+        >
+          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold truncate">{activeAccount.nickname}</div>
+              <div className="text-[10px] font-mono text-emerald-300/80 truncate">仅本浏览器本地存储</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setTopAccountOpen('none')}
+              className="p-1 rounded-full hover:bg-white/10 text-white/60 hover:text-white"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            {activeAccount.playlists.length > 0 ? (
+              activeAccount.playlists.map((pl) => (
+                <button
+                  key={pl.id}
+                  type="button"
+                  onClick={async () => {
+                    await musicPlayerEngine.loadAccountPlaylist(pl);
+                    setDrawerOpen(true);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/8 hover:border-white/30 text-xs transition-all"
+                >
+                  <div className="truncate font-medium">{pl.name}</div>
+                  {pl.count !== undefined && (
+                    <div className="text-[10px] text-white/40 mt-0.5">{pl.count} 首</div>
+                  )}
+                </button>
+              ))
+            ) : (
+              <div className="text-xs text-white/45 py-4 text-center">暂无公开歌单</div>
+            )}
+          </div>
+          <div className="flex gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              onClick={() => {
+                setTopAccountOpen('none');
+                setShowAccountModal(true);
+              }}
+              className="flex-1 py-1.5 rounded-xl bg-white/10 hover:bg-white/18 text-[11px]"
+            >
+              切换账号
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                musicPlayerEngine.disconnectAccount(activeAccount.platform);
+                setTopAccountOpen('none');
+              }}
+              className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-[11px]"
+            >
+              退出
+            </button>
+          </div>
+        </aside>
+      )}
 
       {/* Floating Music-Note Cursor (OS mouse hidden everywhere on desktop) */}
       {cursorPos.visible && (
@@ -342,8 +593,11 @@ export const MusicLounge: React.FC = () => {
       {/* Left-Edge Docked Handle: > 歌单 */}
       {!drawerOpen && (
         <div
+          onClick={(e) => {
+            e.stopPropagation();
+            revealDrawer();
+          }}
           onMouseEnter={revealDrawer}
-          onClick={revealDrawer}
           className="absolute left-2 top-1/2 -translate-y-1/2 z-30 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/80 backdrop-blur-md transition-all"
           title="移入或点击展开歌单"
         >
@@ -354,6 +608,7 @@ export const MusicLounge: React.FC = () => {
 
       {/* Left Floating Dark Card: Collapsible 歌单 (Left) + 歌曲清单队列 (Right) */}
       <aside
+        onClick={(e) => e.stopPropagation()}
         onMouseEnter={revealDrawer}
         onMouseLeave={scheduleHideDrawer}
         className={`absolute left-4 sm:left-6 top-6 bottom-20 z-30 rounded-2xl border border-white/15 bg-[#0a0c13]/92 backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden transition-all duration-300 ease-out ${
@@ -557,7 +812,10 @@ export const MusicLounge: React.FC = () => {
                       <div
                         key={`${line.time}-${i}`}
                         ref={isActive ? activeLineRef : undefined}
-                        onClick={() => musicPlayerEngine.seek(line.time)}
+                        onClick={(e) => {
+                        e.stopPropagation();
+                        musicPlayerEngine.seek(line.time);
+                      }}
                         className={`transition-all duration-300 ${
                           isActive
                             ? 'text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_0_22px_rgba(255,255,255,0.65)] scale-[1.03]'
@@ -595,11 +853,38 @@ export const MusicLounge: React.FC = () => {
         </div>
       </div>
 
+      {/* Right-Middle Proximity Next-Song Button (Lyrics Mode) */}
+      {displayMode === 'lyrics' && !showOfficialOutchain && nextSong && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          onMouseEnter={() => setNearRightMid(true)}
+          className={`hidden sm:flex absolute right-5 sm:right-8 top-1/2 -translate-y-1/2 z-20 transition-all duration-300 ${
+            nearRightMid ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-3 pointer-events-none'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => musicPlayerEngine.playOffset(1)}
+            className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl shadow-xl transition-all max-w-[180px]"
+            title={`下一曲：${nextSong.name}`}
+          >
+            <div className="min-w-0 text-right">
+              <div className="text-[10px] font-mono text-white/45">下一曲</div>
+              <div className="text-xs font-medium text-white/90 truncate">{nextSong.name}</div>
+            </div>
+            <SkipForward className="w-3.5 h-3.5 text-white/80 shrink-0" />
+          </button>
+        </div>
+      )}
+
       {/* Bottom-Edge Docked Handle: > 控制台 */}
       {!bottomOpen && !bottomPinned && (
         <div
+          onClick={(e) => {
+            e.stopPropagation();
+            revealBottom();
+          }}
           onMouseEnter={revealBottom}
-          onClick={revealBottom}
           className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/80 backdrop-blur-md transition-all"
           title="移入或点击展开控制台"
         >
@@ -610,6 +895,7 @@ export const MusicLounge: React.FC = () => {
 
       {/* Bottom Floating Pill Dock (Auto-docks & hides to bottom edge) */}
       <div
+        onClick={(e) => e.stopPropagation()}
         onMouseEnter={revealBottom}
         onMouseLeave={scheduleHideBottom}
         className={`absolute bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-3xl transition-all duration-300 ${
@@ -753,9 +1039,10 @@ export const MusicLounge: React.FC = () => {
         </div>
       </div>
 
-      {/* Multi-Platform Music Account Modal (QQ音乐 / 网易云音乐 / 波点音乐 · 点击空白处不关闭) */}
+      {/* Multi-Platform Music Account Modal (仅允许登录一类账号 · 点击空白处不关闭) */}
       {showAccountModal && (
         <div
+          onClick={(e) => e.stopPropagation()}
           className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 !cursor-auto [&_*]:!cursor-auto"
         >
           <div
@@ -764,11 +1051,11 @@ export const MusicLounge: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold flex items-center gap-2">
-                  <span>多平台音乐账号 · 数据中心</span>
+                  <span>音乐账号 · 数据中心</span>
                 </h3>
                 <p className="text-[11px] text-emerald-300/85 flex items-center gap-1 mt-1">
                   <Lock className="w-3 h-3 shrink-0" />
-                  <span>仅保存在当前浏览器本地 (localStorage)，绝不同步给其他人</span>
+                  <span>仅允许登录一类账号 · 仅保存在当前浏览器本地，绝不同步他人</span>
                 </p>
               </div>
               <button
@@ -869,50 +1156,65 @@ export const MusicLounge: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleConnectAccount} className="space-y-3">
-                {/* QR Code Scan + Official Platform Login Jump */}
+                {/* Real App-Auth QR Code Scan + Official Platform Login Jump */}
                 <div className="flex items-center gap-4 p-3 rounded-2xl border border-white/10 bg-white/[0.03]">
                   <div className="w-24 h-24 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(
-                        activePlatform === 'qq'
+                        activePlatform === 'netease' && qrSession
+                          ? qrSession.qrUrl
+                          : activePlatform === 'qq'
                           ? 'https://y.qq.com/'
                           : activePlatform === 'netease'
-                          ? 'https://music.163.com/#/login'
+                          ? 'https://music.163.com/login'
                           : 'https://bodian.kuwo.cn/'
                       )}`}
-                      alt="扫码登录二维码"
+                      alt="App 授权扫码登录"
                       className="w-full h-full object-contain"
                     />
                   </div>
-                  <div className="flex-1 min-w-0 space-y-2">
+                  <div className="flex-1 min-w-0 space-y-1.5">
                     <div className="text-xs font-semibold flex items-center gap-1.5 text-white/90">
                       <QrCode className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                       <span>
                         {activePlatform === 'qq'
-                          ? 'QQ 音乐扫码 / 跳转登录'
+                          ? 'QQ 音乐 App 扫码直接授权'
                           : activePlatform === 'netease'
-                          ? '网易云音乐扫码 / 跳转登录'
-                          : '波点音乐扫码 / 跳转登录'}
+                          ? '网易云 App 扫码直接授权'
+                          : '波点音乐 App 扫码直接授权'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-white/50 leading-relaxed">
-                      手机扫码或点击下方按钮前往官方登录，登录态仅保存在当前浏览器，并在下方填入账号 ID 自动获取歌单。
+                    <p className="text-[11px] text-white/55 leading-relaxed">
+                      {activePlatform === 'netease' && qrStatusText
+                        ? qrStatusText
+                        : '手机端已登录对应 App 时，扫码即可直接确认授权（无需重输密码）。'}
                     </p>
-                    <a
-                      href={
-                        activePlatform === 'qq'
-                          ? 'https://y.qq.com/'
-                          : activePlatform === 'netease'
-                          ? 'https://music.163.com/#/login'
-                          : 'https://bodian.kuwo.cn/'
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 text-[11px] font-medium text-white transition-colors !cursor-pointer"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                      <span>前往官方平台登录</span>
-                    </a>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      <a
+                        href={
+                          activePlatform === 'qq'
+                            ? 'https://y.qq.com/'
+                            : activePlatform === 'netease'
+                            ? 'https://music.163.com/#/login'
+                            : 'https://bodian.kuwo.cn/'
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 text-[11px] font-medium text-white transition-colors !cursor-pointer"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        <span>跳转平台登录</span>
+                      </a>
+                      {activePlatform === 'netease' && (
+                        <input
+                          type="text"
+                          value={customQrApi}
+                          onChange={(e) => setCustomQrApi(e.target.value)}
+                          placeholder="可选 Mineradio API 地址"
+                          className="px-2 py-1 rounded-lg bg-white/[0.05] border border-white/12 text-[10px] text-white w-36 focus:outline-none !cursor-text"
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
 

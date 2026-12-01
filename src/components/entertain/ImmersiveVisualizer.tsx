@@ -253,7 +253,10 @@ export const ImmersiveVisualizer: React.FC<ImmersiveVisualizerProps> = ({
       </div>
 
       {/* Right-Side Minimal Style & Planet Switcher */}
-      <div className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col items-end gap-2">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col items-end gap-2"
+      >
         <div className="flex flex-col gap-1.5 p-1.5 rounded-2xl border border-white/12 bg-[#0a0c13]/80 backdrop-blur-xl">
           {[
             { id: 'solar' as const, label: '太阳系' },

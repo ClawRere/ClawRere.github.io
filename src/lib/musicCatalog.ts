@@ -272,3 +272,70 @@ export async function fetchNetEaseUserPlaylists(uid: string): Promise<UserPlayli
   }
   return [];
 }
+
+export interface QRSession {
+  key: string;
+  qrUrl: string;
+  apiBase: string;
+}
+
+export async function createNetEaseQRSession(customApiBase?: string): Promise<QRSession | null> {
+  const bases = [
+    customApiBase?.trim().replace(/\/$/, ''),
+    'https://netease-cloud-music-api-beta-lyart.vercel.app',
+    'https://apis.netstart.cn/music',
+  ].filter(Boolean) as string[];
+
+  for (const base of bases) {
+    try {
+      const res = await fetch(`${base}/login/qr/key?timestamp=${Date.now()}`);
+      if (!res.ok) continue;
+      const json = await res.json();
+      const key = json?.data?.unikey || json?.unikey;
+      if (key) {
+        return {
+          key,
+          qrUrl: `https://music.163.com/login?codekey=${encodeURIComponent(key)}`,
+          apiBase: base,
+        };
+      }
+    } catch {}
+  }
+  return null;
+}
+
+export async function checkNetEaseQRStatus(
+  session: QRSession
+): Promise<{ code: number; cookie?: string; nickname?: string; uid?: string }> {
+  try {
+    const res = await fetch(
+      `${session.apiBase}/login/qr/check?key=${encodeURIComponent(session.key)}&timestamp=${Date.now()}`
+    );
+    if (!res.ok) return { code: -1 };
+    const json = await res.json();
+    const code = Number(json?.code ?? -1);
+    const cookie = typeof json?.cookie === 'string' ? json.cookie : undefined;
+    let uid: string | undefined;
+    let nickname: string | undefined;
+    if (code === 803 && cookie) {
+      try {
+        const statusRes = await fetch(
+          `${session.apiBase}/login/status?timestamp=${Date.now()}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cookie }),
+          }
+        );
+        if (statusRes.ok) {
+          const st = await statusRes.json();
+          uid = st?.data?.account?.id ? String(st.data.account.id) : undefined;
+          nickname = st?.data?.profile?.nickname || undefined;
+        }
+      } catch {}
+    }
+    return { code, cookie, uid, nickname };
+  } catch {
+    return { code: -1 };
+  }
+}

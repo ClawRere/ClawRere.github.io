@@ -353,7 +353,13 @@ class MusicPlayerEngine {
       connectedAt: new Date().toLocaleString('zh-CN'),
     };
 
-    const nextAccounts = { ...this.state.accounts, [platform]: record };
+    // Only allow one platform account logged in at a time
+    const nextAccounts: Record<MusicPlatform, MusicAccountRecord | null> = {
+      qq: null,
+      netease: null,
+      bodian: null,
+      [platform]: record,
+    };
     localStorage.setItem('larry_music_accounts', JSON.stringify(nextAccounts));
     this.emit({ accounts: nextAccounts });
 

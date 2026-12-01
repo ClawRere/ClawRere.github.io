@@ -529,6 +529,7 @@ const entertainItems = [
           if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
           hdr.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
           hdr.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+          window.dispatchEvent(new CustomEvent('music-header-visibility', { detail: true }));
         }
         function hideAutoHeaderNow() {
           if (isMobileView() || headerHovering) return;
@@ -536,6 +537,7 @@ const entertainItems = [
           if (!hdr || hdr.dataset.autohide !== 'true') return;
           hdr.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
           hdr.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+          window.dispatchEvent(new CustomEvent('music-header-visibility', { detail: false }));
         }
         function scheduleHideAutoHeader(delay) {
           if (isMobileView()) return;

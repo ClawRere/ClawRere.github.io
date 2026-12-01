@@ -44,6 +44,7 @@ export const MusicLounge: React.FC = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [nearLeftMid, setNearLeftMid] = useState(false);
   const [nearRightMid, setNearRightMid] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
 
   const drawerHoverRef = useRef(false);
   const bottomHoverRef = useRef(false);
@@ -91,15 +92,24 @@ export const MusicLounge: React.FC = () => {
     if (isMobile) {
       setBottomPinned(true);
       setBottomOpen(true);
+      setHeaderVisible(true);
     }
+
+    const onHeaderVis = (e: Event) => {
+      const vis = (e as CustomEvent<boolean>).detail;
+      setHeaderVisible(!!vis);
+    };
+    window.addEventListener('music-header-visibility', onHeaderVis);
 
     const introTimer = setTimeout(() => {
       if (!drawerHoverRef.current && !searchActiveRef.current) setDrawerOpen(false);
       if (!isMobile && !bottomHoverRef.current) setBottomOpen(false);
+      if (!isMobile) setHeaderVisible(false);
     }, 1000);
 
     return () => {
       clearTimeout(introTimer);
+      window.removeEventListener('music-header-visibility', onHeaderVis);
       unsub();
     };
   }, []);
@@ -327,10 +337,12 @@ export const MusicLounge: React.FC = () => {
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      {/* Top-Right Mode Switch: 歌词模式 / 沉浸模式 */}
+      {/* Top-Right Mode Switch: 歌词模式 / 沉浸模式 (shifts down gently when top navbar is visible) */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="absolute top-5 right-5 z-30"
+        className={`absolute right-5 z-30 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          headerVisible ? 'top-16' : 'top-5'
+        }`}
       >
         <button
           type="button"
@@ -361,7 +373,16 @@ export const MusicLounge: React.FC = () => {
         </div>
       )}
 
-      {/* Left-Edge Docked Handle: > 歌单 (gentle hover-intent or click) */}
+      {/* Left-Edge Full-Height Gentle Hover Strip (160ms intent) + > 歌单 Pill */}
+      {!drawerOpen && (
+        <div
+          onMouseEnter={() => revealDrawer(false)}
+          onMouseLeave={() => {
+            if (drawerIntentRef.current) clearTimeout(drawerIntentRef.current);
+          }}
+          className="absolute left-0 top-16 bottom-16 w-6 z-30"
+        />
+      )}
       <div
         onClick={(e) => {
           e.stopPropagation();
@@ -374,7 +395,7 @@ export const MusicLounge: React.FC = () => {
         className={`absolute left-3 top-1/2 -translate-y-1/2 z-30 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/80 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           drawerOpen ? 'opacity-0 -translate-x-4 pointer-events-none' : 'opacity-100 translate-x-0'
         }`}
-        title="点击或悬停展开歌单"
+        title="移入左边缘或点击展开歌单"
       >
         <ChevronRight className="w-3.5 h-3.5" />
         <span>歌单</span>
@@ -549,8 +570,12 @@ export const MusicLounge: React.FC = () => {
         </div>
       </aside>
 
-      {/* Main Center Stage (Fixed at center, never jumps horizontally) */}
-      <div className="relative z-10 h-full w-full flex flex-col items-center justify-between pt-5 pb-20">
+      {/* Main Center Stage (Fixed at center, top title avoids header overlap smoothly) */}
+      <div
+        className={`relative z-10 h-full w-full flex flex-col items-center justify-between pb-20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          headerVisible ? 'pt-16' : 'pt-5'
+        }`}
+      >
         {/* Top Always-Visible Song Title & Artist */}
         <div className="text-center pointer-events-none px-4 max-w-md w-full shrink-0">
           <h1 className="text-lg sm:text-xl font-semibold tracking-wide text-white/95 truncate">
@@ -680,7 +705,16 @@ export const MusicLounge: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom-Edge Docked Handle: ^ 控制台 (gentle hover-intent or click) */}
+      {/* Bottom-Edge Full-Width Gentle Hover Strip (160ms intent) + ^ 控制台 Pill */}
+      {!bottomOpen && !bottomPinned && (
+        <div
+          onMouseEnter={() => revealBottom(false)}
+          onMouseLeave={() => {
+            if (bottomIntentRef.current) clearTimeout(bottomIntentRef.current);
+          }}
+          className="absolute bottom-0 left-16 right-16 h-6 z-30"
+        />
+      )}
       <div
         onClick={(e) => {
           e.stopPropagation();
@@ -693,7 +727,7 @@ export const MusicLounge: React.FC = () => {
         className={`absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/80 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           bottomOpen || bottomPinned ? 'opacity-0 translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0'
         }`}
-        title="点击或悬停展开控制台"
+        title="移入底边缘或点击展开控制台"
       >
         <ChevronRight className="w-3.5 h-3.5 -rotate-90" />
         <span>控制台</span>

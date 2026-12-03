@@ -121,7 +121,7 @@
       padding-top: 8px;
     }
 
-    /* 2. 01 知识沉淀：角钉卡片册（可点击角钉或展开按钮平铺，悬停不放大不跳动） */
+    /* 2. 01 知识沉淀：真·角钉固定点展开卡片册 + 烫金花纹高亮（无纯黑卡片） */
     .know-toolbar {
       display: flex;
       justify-content: space-between;
@@ -133,43 +133,53 @@
       display: grid;
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       gap: 24px;
-      align-items: start;
+      align-items: center;
     }
     @media (max-width: 860px) { .know-shell { grid-template-columns: 1fr; } }
 
     .know-booklet {
       position: relative;
-      min-height: 290px;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 16px;
+    }
+    .know-booklet.is-spread {
+      display: block;
+      padding-left: 0;
     }
     .know-pin {
       position: absolute;
-      left: 12px;
-      top: 12px;
-      z-index: 25;
-      width: 24px;
-      height: 24px;
+      left: 11px;
+      top: 11px;
+      z-index: 30;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #F6D57A, #C28E0E 70%, #8A6205);
-      border: 2px solid #FFFDF7;
-      box-shadow: 0 3px 8px rgba(31, 27, 22, 0.25);
+      background: radial-gradient(circle at 38% 35%, #C85A3B, #9A341B 75%, #6F2210);
+      border: 1.5px solid rgba(255, 253, 247, 0.85);
+      box-shadow: 0 2px 6px rgba(31, 27, 22, 0.22);
       cursor: pointer;
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease;
     }
-    .know-pin:hover { transform: scale(1.12); }
+    .know-pin:hover { transform: scale(1.1); }
     .know-pin::after {
       content: "";
       position: absolute;
-      inset: 6px;
+      inset: 5px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 253, 247, 0.7);
+      border: 1px dashed rgba(253, 230, 178, 0.65);
     }
 
     .know-list {
       position: relative;
-      height: 280px;
-      transition: height 0.38s ease;
+      width: 296px;
+      height: 176px;
+      transition: width 0.35s ease, height 0.35s ease;
     }
     .know-booklet.is-spread .know-list {
+      width: 100%;
       height: auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -179,7 +189,7 @@
 
     .know-item {
       text-align: left;
-      padding: 13px 14px 13px 36px;
+      padding: 14px 15px 14px 36px;
       border-radius: 14px;
       background: var(--paper);
       border: 1px solid var(--line);
@@ -194,9 +204,9 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 290px;
-      min-height: 158px;
-      transform-origin: 24px 24px;
+      width: 296px;
+      height: 172px;
+      transform-origin: 22px 22px;
       box-shadow: var(--shadow-sm);
     }
     .know-booklet.is-spread .know-item {
@@ -205,14 +215,19 @@
       transform: none !important;
       z-index: 1 !important;
     }
-    /* 悬停时不放大卡片、不位移，避免大小高低跳动 */
+    /* 悬停时不放大卡片、不位移 */
     .know-item:hover {
-      border-color: var(--terracotta);
+      border-color: var(--gold);
     }
+    /* 烫金花纹 + 细金线边缘风格（无纯黑卡片） */
     .know-item.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFDF7;
+      background:
+        radial-gradient(circle at 92% 16%, rgba(194, 142, 14, 0.14) 0, rgba(194, 142, 14, 0) 42%),
+        repeating-linear-gradient(135deg, rgba(194, 142, 14, 0.045) 0 1px, transparent 1px 9px),
+        linear-gradient(145deg, #FFFDF7 0%, #FBF2DD 100%);
+      border: 1.5px solid #C28E0E;
+      box-shadow: inset 0 0 0 1px rgba(194, 142, 14, 0.28), 0 8px 18px rgba(194, 142, 14, 0.12);
+      color: var(--ink);
     }
     .know-item-top {
       display: flex;
@@ -222,11 +237,11 @@
       font-family: var(--mono);
       color: var(--muted);
     }
-    .know-item.active .know-item-top { color: #FDBA74; }
+    .know-item.active .know-item-top { color: #9C6E06; font-weight: 700; }
     .know-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .know-item strong { font-size: 13.5px; line-height: 1.35; }
     .know-item small { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-    .know-item.active small { color: #D7CFC0; }
+    .know-item.active small { color: var(--ink-soft); }
 
     .know-detail {
       background: var(--paper);
@@ -363,6 +378,20 @@
       transform: translateY(4px) rotate(-2deg) scale(1);
     }
 
+    /* 右侧 98% 0% 原点纯旋转 + 右侧虚线连接线（类似木板标题线） */
+    .tear-card::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 62%;
+      bottom: 14px;
+      width: 2px;
+      border-right: 2px dashed rgba(217, 79, 34, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .tear-card.is-torn::after { opacity: 1; }
     .tear-stub {
       position: relative;
       z-index: 1;
@@ -595,8 +624,9 @@
 
       <div class="know-shell">
         <div class="know-booklet" id="know-booklet">
-          <button type="button" class="know-pin" id="know-pin" aria-label="点击角钉展开或收拢卡片册" title="点击角钉展开 / 收拢"></button>
-          <div class="know-list" id="know-list"></div>
+          <div class="know-list" id="know-list">
+            <button type="button" class="know-pin" id="know-pin" aria-label="点击火漆钉展开或收拢卡片册" title="点击展开 / 收拢"></button>
+          </div>
         </div>
 
         <aside class="know-detail" id="know-detail">
@@ -922,10 +952,9 @@
             el.style.zIndex = '';
           } else {
             const rel = (i - activeKnowIdx + knowItemEls.length) % knowItemEls.length;
-            const deg = rel * 3.2;
-            const tx = rel * 5;
-            const ty = rel * 4;
-            el.style.transform = `translate(${tx}px, ${ty}px) rotate(${deg}deg)`;
+            const deg = rel * 3.8;
+            // 严格围绕左上角固定钉点 (22px, 22px) 旋转，不做位移
+            el.style.transform = `rotate(${deg}deg)`;
             el.style.zIndex = String(knowItemEls.length - rel);
           }
         });
@@ -938,12 +967,12 @@
         if (knowModeLabel) {
           knowModeLabel.textContent = spread
             ? '已平铺全部 8 项知识卡片 · 点击「收拢」或角钉还原'
-            : '已收拢为角钉卡片册 · 点击角钉或「展开」平铺';
+            : '已收拢为角钉卡片册 · 点击火漆钉或「展开」平铺';
         }
         applyBookletFan();
       }
 
-      if (knowPin) knowPin.addEventListener('click', toggleBooklet);
+      if (knowPin) knowPin.addEventListener('click', (e) => { e.stopPropagation(); toggleBooklet(); });
       if (knowToggleBtn) knowToggleBtn.addEventListener('click', toggleBooklet);
 
       function selectKnow(idx) {
@@ -963,12 +992,13 @@
       }
 
       if (knowList) {
+        const totalKnow = String(knowledgeNodes.length).padStart(2, '0');
         knowledgeNodes.forEach((item, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `know-item${i === 0 ? ' active' : ''}`;
           btn.innerHTML = `
-            <div class="know-item-top"><span>${item.idx}</span><i class="know-dot" style="background:${item.color};"></i></div>
+            <div class="know-item-top"><span>${item.idx} / ${totalKnow}</span><i class="know-dot" style="background:${item.color};"></i></div>
             <strong>${item.short}</strong>
             <small>${item.sub}</small>
           `;

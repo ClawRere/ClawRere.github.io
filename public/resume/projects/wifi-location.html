@@ -8,16 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/resume.css" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
   <style>
     .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
     .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
-    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
-    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
-    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
-    .flow-step strong { display: block; font-size: 11px; color: var(--teal); margin-bottom: 4px; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tab-chip { font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); transition: all 0.2s; }
+    .tab-chip.active { background: var(--teal); color: #FFFDF7; border-color: var(--teal); }
     .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
   </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="parallax-bg" data-parallax="0.12"></div>
@@ -36,7 +38,7 @@
         <a href="../about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
@@ -50,43 +52,173 @@
       <span class="role-pill">PROJECT 03 · 顺丰丰图科技算法产品</span>
       <h1 class="case-title serif">WIFI 指纹定位与到访识别</h1>
       <p class="case-lead">
-        面向物流履约场景的算法产品，为“配送员是否实际到达客户现场”提供更可靠的判断依据，减少只依赖单一轨迹点或人工判定的误差。
+        面向物流履约场景的算法产品：结合配送轨迹与周边网络特征判断配送员是否实际到达客户现场，负责识别方案、双口径指标定义与 Python 抽样评测。
       </p>
       <div class="r-tags" style="margin-top:16px;">
         <span class="r-tag">定位准确率 ~95%</span>
         <span class="r-tag">到访识别率 90%+</span>
+        <span class="r-tag">POI 重复率降 60%</span>
         <span class="r-tag">Python 评测脚本</span>
-        <span class="r-tag">POI / 地址去重</span>
       </div>
     </section>
 
-    <section class="grid-2 reveal">
-      <article class="r-card" data-accent="teal">
-        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">多源证据融合链路</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          将履约任务、位置轨迹、周边网络特征与业务规则放在同一判断链路中：先确定任务时间与目标地点，再比对轨迹与网络定位提供的证据，随后由业务规则处理证据不足、信号冲突与异常场景，争议样本回流评测优化。
-        </p>
-      </article>
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">把定位证据转成可复核的履约判断</h2><div class="story-grid"><article><h3>我的职责</h3><p>负责业务需求、产品方案、评测指标与效果验证，协调算法、数据和业务团队推进应用，并使用 Python 支持抽样评测。</p></article><article><h3>要解决的问题</h3><p>轨迹点靠近收货位置，并不一定证明已经到达现场；复杂楼宇、信号冲突与证据不足还会影响业务判断。</p></article><article><h3>核心产品判断</h3><p>将定位准确性与到访识别分开评价，联合任务、轨迹、网络特征和业务规则，保留异常与争议样本的复核路径。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
 
+    <!-- UI Mockup Screenshot -->
+    <section id="case-demo" class="reveal" style="margin-bottom:26px;">
+      <div class="mockup-frame">
+        <div class="mockup-chrome mono">
+          <div class="mockup-dots"><i></i><i></i><i></i></div>
+          <span>SF Fengtu · WIFI 指纹定位与到访识别评测看板</span>
+          <span>95% ACCURACY</span>
+        </div>
+        <div class="mockup-body">
+          <svg viewBox="0 0 880 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="880" height="280" rx="12" fill="#FFFDF7"/>
+            <rect x="20" y="20" width="260" height="240" rx="10" fill="#1F1B16"/>
+            <text x="38" y="48" fill="#2DD4BF" font-size="12" font-weight="700">MULTI-SIGNAL FUSION</text>
+            <rect x="38" y="68" width="224" height="44" rx="8" fill="#2B2620"/>
+            <text x="50" y="94" fill="#FFFDF7" font-size="12">GPS 轨迹围栏：距离目标 38m</text>
+            <rect x="38" y="124" width="224" height="44" rx="8" fill="#2B2620"/>
+            <text x="50" y="150" fill="#FDBA74" font-size="12">WIFI BSSID 匹配度：94.2%</text>
+            <rect x="38" y="180" width="224" height="58" rx="8" fill="#0F766E"/>
+            <text x="50" y="206" fill="#FFFDF7" font-size="12" font-weight="700">判定结果：已实际到访 ✓</text>
+            <text x="50" y="224" fill="#CCFBF1" font-size="10.5">双口径验证通过 · 置信度 0.96</text>
+
+            <rect x="300" y="20" width="560" height="240" rx="10" fill="#F6F1E7" stroke="#E3DCCC"/>
+            <text x="322" y="48" fill="#1F1B16" font-size="13" font-weight="700">Python 抽样评测与 POI 治理指标</text>
+            <rect x="322" y="70" width="160" height="106" rx="10" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="340" y="114" fill="#15695E" font-size="28" font-weight="700">95%</text>
+            <text x="340" y="142" fill="#6E6559" font-size="12">WIFI 定位准确率</text>
+            <rect x="500" y="70" width="160" height="106" rx="10" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="518" y="114" fill="#2547C8" font-size="28" font-weight="700">90%+</text>
+            <text x="518" y="142" fill="#6E6559" font-size="12">履约到访识别率</text>
+            <rect x="678" y="70" width="160" height="106" rx="10" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="696" y="114" fill="#D94F22" font-size="28" font-weight="700">-60%</text>
+            <text x="696" y="142" fill="#6E6559" font-size="12">POI 入库重复率</text>
+            <rect x="322" y="192" width="516" height="46" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="338" y="220" fill="#1F1B16" font-size="12">争议样本自动回流 Python 评测脚本 → 迭代业务规则（挂接效率 +10%）</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desensitized Mobile Prototype + Signal Chart -->
+    <section class="reveal" style="margin-bottom:26px;">
+      <div class="proto-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <svg viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="260" height="440" fill="#FFFDF7"/>
+              <rect x="0" y="0" width="260" height="52" fill="#15695E"/>
+              <text x="18" y="32" fill="#FFFDF7" font-size="13" font-weight="700">履约端 · 到访核验原型</text>
+              <rect x="16" y="68" width="228" height="140" rx="12" fill="#F6F1E7" stroke="#E3DCCC"/>
+              <circle cx="130" cy="138" r="46" fill="#2DD4BF" fill-opacity="0.16" stroke="#15695E" stroke-dasharray="4 3"/>
+              <circle cx="130" cy="138" r="8" fill="#15695E"/>
+              <text x="86" y="198" fill="#15695E" font-size="10.5" font-weight="700">WIFI 指纹围栏已命中</text>
+              <rect x="16" y="222" width="228" height="76" rx="12" fill="#FFFFFF" stroke="#E3DCCC"/>
+              <text x="28" y="246" fill="#1F1B16" font-size="11.5" font-weight="700">任务单 #DL-8821（脱敏）</text>
+              <text x="28" y="266" fill="#6E6559" font-size="11">轨迹偏差：38m · 信号匹配：94.2%</text>
+              <text x="28" y="284" fill="#15695E" font-size="11" font-weight="700">系统判定：已到达目标楼宇 ✓</text>
+              <rect x="16" y="314" width="228" height="42" rx="10" fill="#1F1B16"/>
+              <text x="82" y="340" fill="#FFFDF7" font-size="12" font-weight="700">确认签收上报</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">EVALUATION CHART · 算法与治理指标曲线</span>
+            <h3 style="font-size:18px;margin:8px 0 6px;">双口径评测与 POI 去重治理效果</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">通过 Python 抽样评测与业务规则迭代，显著提升楼宇到访识别率并降低重复入库率。</p>
+          </div>
+          <svg viewBox="0 0 540 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="540" height="240" rx="12" fill="#F6F1E7"/>
+            <line x1="50" y1="190" x2="500" y2="190" stroke="#D1C8B4"/>
+            <line x1="50" y1="40" x2="50" y2="190" stroke="#D1C8B4"/>
+            <rect x="90" y="54" width="64" height="136" rx="6" fill="#15695E"/>
+            <text x="104" y="46" fill="#15695E" font-size="12" font-weight="700">95%</text>
+            <text x="86" y="210" fill="#6E6559" font-size="11">定位准确率</text>
+
+            <rect x="210" y="64" width="64" height="126" rx="6" fill="#2547C8"/>
+            <text x="222" y="56" fill="#2547C8" font-size="12" font-weight="700">90%+</text>
+            <text x="206" y="210" fill="#6E6559" font-size="11">到访识别率</text>
+
+            <rect x="330" y="106" width="64" height="84" rx="6" fill="#D94F22"/>
+            <text x="342" y="98" fill="#D94F22" font-size="12" font-weight="700">-60%</text>
+            <text x="322" y="210" fill="#6E6559" font-size="11">POI 重复率</text>
+
+            <rect x="430" y="156" width="54" height="34" rx="6" fill="#C28E0E"/>
+            <text x="438" y="148" fill="#C28E0E" font-size="12" font-weight="700">+10%</text>
+            <text x="424" y="210" fill="#6E6559" font-size="11">挂接效率</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scenario Switcher -->
+    <section class="reveal">
+      <article class="r-card" data-accent="teal">
+        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">INTERACTIVE SCENARIOS · 异常场景规则决策</span>
+        <h2 style="font-size:19px;margin:8px 0 6px;">切换履约场景，查看多源信号与业务规则如何协同判断</h2>
+        <div class="tab-row">
+          <button type="button" class="tab-chip active" data-sc="normal">正常履约到达</button>
+          <button type="button" class="tab-chip" data-sc="drift">GPS 漂移冲突</button>
+          <button type="button" class="tab-chip" data-sc="indoor">写字楼弱信号</button>
+          <button type="button" class="tab-chip" data-sc="dedup">POI 地址去重治理</button>
+        </div>
+        <div id="sc-panel" style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.75;"></div>
+      </article>
+    </section>
+
+    <section class="section-block grid-2 reveal">
       <article class="r-card" data-accent="cobalt">
-        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / METRICS SEPARATION</span>
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">01 / METRICS SEPARATION</span>
         <h2 style="font-size:18px;margin:8px 0 10px;">双指标口径拆解</h2>
         <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          在评测阶段严格区分“<strong>定位是否准确</strong>”与“<strong>到访是否识别正确</strong>”，避免用单一算法指标替代业务结果。编写 Python 脚本进行抽样评测，推动定位准确率达约 <strong>95%</strong>、到访识别率达 <strong>90% 以上</strong>。
+          严格区分“<strong>定位是否准确</strong>”与“<strong>到访是否识别正确</strong>”，避免用单一算法指标替代业务结果。编写 Python 脚本抽样评测，项目材料记录定位准确率约 <strong>95%</strong>、到访识别率 <strong>90% 以上</strong>。
+        </p>
+      </article>
+
+      <article class="r-card" data-accent="gold">
+        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">02 / POI DEDUPLICATION</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">地址匹配与去重优化</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          设计 POI / 地址去重方案并优化处理流程，使材料记录中的入库重复率降低 <strong>60%</strong>、挂接效率提升 <strong>10%</strong>。
         </p>
       </article>
     </section>
 
-    <section class="section-block reveal">
-      <div class="r-card" data-accent="gold">
-        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">03 / RELATED OPTIMIZATION</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">配套 POI / 地址去重与挂接优化</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          同期负责地址匹配与搜索评价产品，设计 POI/地址去重方案并优化处理流程，使材料记录中的入库重复率降低 <strong>60%</strong>、挂接效率提升 <strong>10%</strong>。
-        </p>
-      </div>
-    </section>
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>定义到访</h3><p>确定目标地点、任务时段与业务口径。</p></li><li><h3>组织证据</h3><p>汇集轨迹和网络特征，标记缺失与冲突。</p></li><li><h3>识别与复核</h3><p>输出判断，证据不足和异常场景进入复核。</p></li><li><h3>评测与反馈</h3><p>分别观察定位与到访指标，争议样本回流优化。</p></li></ol><div class="case-decision"><details><summary>为什么需要两类指标？</summary><p>定位准确只说明位置证据的表现，到访识别还受任务、时间与规则影响。两者分开才能定位实际问题。</p></details><details><summary>为什么需要证据不足状态？</summary><p>信号缺失不等于未到访。展示待核验路径能避免把不确定性隐藏在一个确定结论里。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>多源信号融合定位架构</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">GPS 轨迹</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">WIFI 指纹</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">规则仲裁</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ 争议样本回流评测</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>算法指标拆解思维导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">定位准确率：95%（特征匹配）</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">到访识别率：90%+（业务规则）</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">POI 治理：入库重复率降低 60%</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-metrics reveal" id="case-outcome"><div class="story-kicker">04 / ALGO &amp; DELIVERY METRICS</div><h2>算法精度与物流履约口径的真实对齐</h2><div class="outcome-kpis"><div class="outcome-kpi"><strong>95%</strong><span>WIFI 指纹定位准确率</span></div><div class="outcome-kpi"><strong>90%+</strong><span>配送员到访识别率</span></div><div class="outcome-kpi"><strong>-60%</strong><span>POI 入库重复率（挂接 +10%）</span></div></div><div class="outcome-grid"><div><h3>关键方法论</h3><p>严格区分“定位是否准确”与“到访是否识别正确”，编写 Python 抽样评测脚本，并将争议样本回流规则迭代。</p></div><div><h3>脱敏边界</h3><p>页面中履约任务单号与信号数据已做脱敏重构，指标口径以历史项目验收材料为准。</p></div></div></section>
 
     <div class="case-pager">
       <a class="r-btn" href="./pmos.html">← 上一个：PMOS 工作台</a>
@@ -99,12 +231,34 @@
         <a href="../index.html">首页</a>
         <a href="../experience.html">工作经历</a>
         <a href="../about.html">关于我</a>
+        <a href="../ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/resume.js"></script>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const scs = {
+        normal: '<strong>场景：正常履约到达</strong><br/>GPS 轨迹进入目标围栏 + 周边 WIFI 指纹匹配历史基准特征 → 业务规则直接判定「已到访」，置信度高。',
+        drift: '<strong>场景：高楼区 GPS 漂移冲突</strong><br/>单一 GPS 点漂移至马路对面，但周边 WIFI BSSID 集合与目标楼宇高度一致 → 采信网络指纹证据并修正轨迹误判。',
+        indoor: '<strong>场景：地下室 / 室内弱信号</strong><br/>瞬时信号缺失时，结合任务时间窗与前后连续轨迹点进行状态补全；无法确认的争议样本自动回流至 Python 评测集。',
+        dedup: '<strong>场景：多源 POI / 地址入库去重</strong><br/>对相似名称、坐标邻近与别名表达建立清洗规则，推动入库重复率降低 60%、地址挂接效率提升 10%。'
+      };
+      const panel = document.getElementById('sc-panel');
+      const render = (k) => { panel.innerHTML = scs[k]; };
+      document.querySelectorAll('[data-sc]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-sc]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          render(b.dataset.sc);
+        });
+      });
+      render('normal');
+    })();
+  </script>
+  <script src="../assets/case-studies.js"></script>
 </body>
 </html>

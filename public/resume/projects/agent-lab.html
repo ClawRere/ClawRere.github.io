@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>独立产品与 Agent 实践矩阵 — 项目详情 | 余磊</title>
+  <title>AI 应用与独立 Agent 实践矩阵 — 项目详情 | 余磊</title>
   <meta name="theme-color" content="#F6F1E7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/resume.css" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
   <style>
     .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
     .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
-    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
     .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
   </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="parallax-bg" data-parallax="0.12"></div>
@@ -33,26 +34,36 @@
         <a href="../about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <div class="breadcrumb mono">
-      <a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>独立产品与 Agent 实践矩阵</span>
+      <a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>AI 应用与 Agent 实践矩阵</span>
     </div>
 
     <section class="case-hero rise-in">
-      <span class="role-pill">PROJECT 06 · 独立产品与开源实验</span>
-      <h1 class="case-title serif">独立产品与 Agent 实践矩阵</h1>
-      <p class="case-lead">
-        从自身高频工作与探索需求出发，借助 Codex / Claude Code 快速将想法落地为可复用的产品原型与开源项目。
+      <span class="role-pill">PROJECT 06 · AI 内容创作 × 独立 Agent 实验</span>
+      <h1 class="case-title serif" data-en="AI Applications &amp; Independent Agent Matrix">AI 应用与独立 Agent 实践矩阵</h1>
+      <p class="case-lead" data-en="Hands-on AI applications spanning WeChat Official Account writing, AI video production, and open-source Agent workflows.">
+        除企业级 SaaS 落地外，持续将 AI 应用于实际创作与效率工作流：包括 AI 驱动的公众号创作、AI 视频创作，以及多个开源 Agent 原型项目。
       </p>
     </section>
 
+    <section class="reveal" style="margin-bottom:22px;">
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">AI CONTENT &amp; VIDEO WORKFLOWS</span>
+        <h2 style="font-size:19px;margin:8px 0 8px;"><a href="./ai-content-video.html">AI 驱动的公众号创作 &amp; AI 视频创作 →</a></h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.75;">
+          围绕选题洞察、结构化大纲、风格化长文润色与分镜脚本生成，构建可复用的 AI 内容与视频创作工作流，将业务理解与多模态工具结合，提升内容产出稳定性与传播效率。
+        </p>
+      </article>
+    </section>
+
     <section class="grid-2 reveal">
-      <a class="r-card" data-accent="terracotta" href="https://github.com/ClawRere/daily-report-workbench" target="_blank" rel="noopener">
+      <a class="r-card" data-accent="terracotta" href="./daily-report.html">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">WORKBENCH</span>
           <span class="card-arrow">↗</span>
@@ -61,7 +72,7 @@
         <p style="font-size:13.5px;color:var(--muted);">以“日期—项目—事项”组织日常工作，支持一句话录入、状态管理、周期汇总与 AI 辅助复盘。</p>
       </a>
 
-      <a class="r-card" data-accent="cobalt" href="https://github.com/ClawRere/feishu-agent-bridge" target="_blank" rel="noopener">
+      <a class="r-card" data-accent="cobalt" href="./feishu-agent.html">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">TEAM AGENT</span>
           <span class="card-arrow">↗</span>
@@ -70,7 +81,7 @@
         <p style="font-size:13.5px;color:var(--muted);">在飞书群聊中通过明确提及唤起 AI 助手处理任务并回传原会话，避免普通聊天误触发。</p>
       </a>
 
-      <a class="r-card" data-accent="teal" href="https://github.com/ClawRere/persona-sync-skill" target="_blank" rel="noopener">
+      <a class="r-card" data-accent="teal" href="./persona-sync.html">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">MEMORY SYNC</span>
           <span class="card-arrow">↗</span>
@@ -79,7 +90,7 @@
         <p style="font-size:13.5px;color:var(--muted);">将长期身份设定、阶段记忆与快照分离管理，支持多端比较与人工确认式可控合并。</p>
       </a>
 
-      <a class="r-card" data-accent="gold" href="https://github.com/ClawRere/personality-test-lab" target="_blank" rel="noopener">
+      <a class="r-card" data-accent="gold" href="./personality-lab.html">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">QUIZ &amp; GAME</span>
           <span class="card-arrow">↗</span>
@@ -89,6 +100,7 @@
       </a>
     </section>
 
+    <p style="margin-top:22px;"><a class="r-btn" href="./yili-jiugong.html">体验易理九宫简化回合原型 →</a></p>
     <div class="case-pager">
       <a class="r-btn" href="./edu-digital.html">← 上一个：之江汇 &amp; 武汉空中课堂</a>
       <a class="r-btn primary" href="../projects.html">返回全部项目列表 →</a>
@@ -100,12 +112,13 @@
         <a href="../index.html">首页</a>
         <a href="../experience.html">工作经历</a>
         <a href="../about.html">关于我</a>
+        <a href="../ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/resume.js"></script>
+  <script src="../assets/resume.js?v=20261203a"></script>
 </body>
 </html>

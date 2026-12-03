@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>产品设计工作流 Skill — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(26px, 3.8vw, 38px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 780px; line-height: 1.8; }
+    .std-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    @media (max-width: 760px) { .std-grid { grid-template-columns: 1fr; } }
+    .std-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .std-card strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 5px; }
+    .std-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.68; }
+    .route-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .route-table th, .route-table td {
+      padding: 10px 12px;
+      border-bottom: 1px dashed var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .route-table th { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html" class="active">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn" id="lang-toggle">EN / 中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a class="breadcrumb-back" href="../projects.html" aria-label="返回项目展示">←</a>
+      <div class="breadcrumb-trail mono">
+        <a href="../index.html">首页</a>
+        <span>/</span>
+        <a href="../projects.html">项目展示</a>
+        <span>/</span>
+        <span>产品设计工作流 Skill</span>
+      </div>
+    </nav>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">AGENT SKILL · 个人方法论工程化作品</span>
+      <h1 class="case-title serif">产品设计工作流 Skill</h1>
+      <p class="case-lead">
+        将个人沉淀的产品设计交付方式封装为 AI 助手可直接调用的标准化技能包（含核心规范、7 份专项参考手册、3 套文档骨架与目录校验工具）：从真实业务场景出发，把需求梳理、设计方案、可操作原型、完整 PRD 与验收证据串成同一条可核查交付链。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <span class="r-tag">可操作原型 + 完整 PRD</span>
+        <span class="r-tag">8 条交付硬标准</span>
+        <span class="r-tag">失败状态与异常恢复</span>
+        <span class="r-tag">事实/假设/待决策隔离</span>
+      </div>
+    </section>
+
+    <section class="case-story reveal" id="case-overview">
+      <div class="story-kicker">01 / 背景与定位</div>
+      <h2>把隐性产品经验写成 AI 可执行的交付契约</h2>
+      <div class="story-grid">
+        <article>
+          <h3>为什么做这个 Skill</h3>
+          <p>通用大模型写 PRD 常常只有抽象口号、漏掉异常/无权限/超时状态，或者原型和文档口径打架。需要把资深 PM 的评审习惯固化成机器可遵循的规则。</p>
+        </article>
+        <article>
+          <h3>适用边界</h3>
+          <p>不绑定具体行业、公司或技术框架，覆盖普通软件、移动应用、后台、数据产品及 AI 产品；支持完整设计、单补 PRD、单做原型、改现有功能、AI 评测与只读评审。</p>
+        </article>
+        <article>
+          <h3>核心约束原则</h3>
+          <p>明确适用优先级（用户明确指令 &gt; 既有规则 &gt; 通用标准 &gt; 可选模板）；严禁虚构指标、静默删需求或用“成功提示”替代真实演示结果。</p>
+        </article>
+      </div>
+      <nav class="case-jump" aria-label="案例阅读路径">
+        <a href="#case-overview">背景与定位</a>
+        <a href="#case-diagrams">架构与导图 ↓</a>
+        <a href="#case-standards">8 条交付标准 ↓</a>
+        <a href="#case-outcome">工程成果 ↓</a>
+      </nav>
+    </section>
+
+    <section id="case-diagrams" class="reveal" style="margin-bottom:28px;">
+      <div class="section-head">
+        <h2><span class="section-idx mono">02</span>工作流架构与知识拓扑 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Workflow &amp; Mind Map</span></h2>
+      </div>
+      <hr class="section-rule" />
+      <div class="diagram-grid">
+        <article class="diagram-card">
+          <div class="diagram-head">
+            <span class="mono">01 · 交付链路</span>
+            <strong>端到端产品设计交付流</strong>
+          </div>
+          <svg viewBox="0 0 560 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="560" height="210" rx="12" fill="#FFFDF7"/>
+            <rect x="14" y="24" width="110" height="58" rx="10" fill="#F6F1E7" stroke="#D94F22" stroke-width="1.8"/>
+            <text x="69" y="48" text-anchor="middle" fill="#D94F22" font-size="11.5" font-weight="700">01 输入吸收</text>
+            <text x="69" y="66" text-anchor="middle" fill="#1F1B16" font-size="10">资料 / 原型 / 规则</text>
+
+            <path d="M126 53 L148 53" stroke="#1F1B16" stroke-width="1.8"/>
+
+            <rect x="150" y="24" width="110" height="58" rx="10" fill="#F6F1E7" stroke="#2547C8" stroke-width="1.8"/>
+            <text x="205" y="48" text-anchor="middle" fill="#2547C8" font-size="11.5" font-weight="700">02 路由分诊</text>
+            <text x="205" y="66" text-anchor="middle" fill="#1F1B16" font-size="10">6 类请求按需加载</text>
+
+            <path d="M262 53 L284 53" stroke="#1F1B16" stroke-width="1.8"/>
+
+            <rect x="286" y="24" width="126" height="58" rx="10" fill="rgba(21,105,94,0.08)" stroke="#15695E" stroke-width="1.8"/>
+            <text x="349" y="48" text-anchor="middle" fill="#15695E" font-size="11.5" font-weight="700">03 原型与文档咬合</text>
+            <text x="349" y="66" text-anchor="middle" fill="#1F1B16" font-size="10">字段/状态/异常/文案</text>
+
+            <path d="M414 53 L434 53" stroke="#1F1B16" stroke-width="1.8"/>
+
+            <rect x="436" y="24" width="110" height="58" rx="10" fill="#1F1B16"/>
+            <text x="491" y="48" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">04 验收与证据</text>
+            <text x="491" y="66" text-anchor="middle" fill="#CFC6B2" font-size="10">实测记录 + 模拟边界</text>
+
+            <rect x="14" y="114" width="532" height="72" rx="10" fill="#F6F1E7" stroke="#E3DCCC"/>
+            <text x="28" y="136" fill="#D94F22" font-size="11" font-weight="700">适用优先级顺序</text>
+            <text x="28" y="158" fill="#1F1B16" font-size="11.5">用户明确要求与纠正 → 当前产品已确认规则 → 通用交付标准 → 可选模板</text>
+            <text x="28" y="176" fill="#6D6659" font-size="10.5">内置长文档目录自动同步与锚点校验机制，确保多人协作一致</text>
+          </svg>
+        </article>
+
+        <article class="diagram-card">
+          <div class="diagram-head">
+            <span class="mono">02 · 能力拓扑</span>
+            <strong>模块拆解思维导图</strong>
+          </div>
+          <svg viewBox="0 0 560 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="560" height="210" rx="12" fill="#FFFDF7"/>
+            <rect x="16" y="76" width="142" height="56" rx="28" fill="#1F1B16"/>
+            <text x="87" y="101" text-anchor="middle" fill="#FFFDF7" font-size="12" font-weight="700">产品设计工作流</text>
+            <text x="87" y="119" text-anchor="middle" fill="#FDBA74" font-size="11" font-weight="700">标准化技能体系</text>
+
+            <path d="M158 104 C194 104, 194 35, 228 35" stroke="#D94F22" stroke-width="1.8"/>
+            <path d="M158 104 C194 104, 194 81, 228 81" stroke="#2547C8" stroke-width="1.8"/>
+            <path d="M158 104 C194 104, 194 127, 228 127" stroke="#15695E" stroke-width="1.8"/>
+            <path d="M158 104 C194 104, 194 173, 228 173" stroke="#C28E0E" stroke-width="1.8"/>
+
+            <rect x="228" y="17" width="314" height="36" rx="9" fill="#F6F1E7" stroke="#D94F22"/>
+            <text x="244" y="39" fill="#1F1B16" font-size="12" font-weight="700">核心规范手册 · 交付标准、设计流程与 PRD 写法</text>
+
+            <rect x="228" y="63" width="314" height="36" rx="9" fill="#F6F1E7" stroke="#2547C8"/>
+            <text x="244" y="85" fill="#1F1B16" font-size="12" font-weight="700">专项规则 · 原型图示规范与 AI 行为评测契约</text>
+
+            <rect x="228" y="109" width="314" height="36" rx="9" fill="#F6F1E7" stroke="#15695E"/>
+            <text x="244" y="131" fill="#1F1B16" font-size="12" font-weight="700">结构化骨架 · PRD、验收方案与研发预演模板</text>
+
+            <rect x="228" y="155" width="314" height="36" rx="9" fill="#F6F1E7" stroke="#C28E0E"/>
+            <text x="244" y="177" fill="#1F1B16" font-size="12" font-weight="700">辅助脚本 · 长文档二级/三级目录自动同步检查</text>
+          </svg>
+        </article>
+      </div>
+    </section>
+
+    <section id="case-standards" class="reveal" style="margin-bottom:28px;">
+      <div class="section-head">
+        <h2><span class="section-idx mono">03</span>8 条交付硬标准 &amp; 请求路由 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Core Standards</span></h2>
+      </div>
+      <hr class="section-rule" />
+      <div class="std-grid">
+        <div class="std-card"><strong>1. 先说清问题和方案</strong><p>写清谁在什么情况下、通过哪个入口解决什么问题，说明本期范围、非目标、上下游与重要取舍。</p></div>
+        <div class="std-card"><strong>2. 设计落到具体页面和操作</strong><p>页面、弹窗、抽屉、字段来源/默认值/校验条件、按钮前置与去向全部显式写明。</p></div>
+        <div class="std-card"><strong>3. 流程包括失败和恢复</strong><p>业务状态与请求状态分离，覆盖空、加载、无权限、超时、部分成功、并发与未保存离开。</p></div>
+        <div class="std-card"><strong>4. 提示写出实际内容</strong><p>关键错误、确认与结果未知消息必须写明触发时机、准确文案、展示位置与下一步动作。</p></div>
+        <div class="std-card"><strong>5. 原型能操作并看见结果</strong><p>核心操作改变对应对象或演示状态，拒绝只用“保存成功”提示敷衍交互结果。</p></div>
+        <div class="std-card"><strong>6. 原型与完整 PRD 配套一致</strong><p>名称、字段、规则、状态、数据口径双向一致；未实现需求保留并标明缺口。</p></div>
+        <div class="std-card"><strong>7. 视觉符合当前产品</strong><p>复用当前工程依据，检查中文长文本、密度与遮挡，不把工程调试字样塞进业务界面。</p></div>
+        <div class="std-card"><strong>8. 交付有证据和边界</strong><p>文档、构建、交互、视觉与真实业务验收分开记录，如实声明模拟数据与前端本地态。</p></div>
+      </div>
+
+      <article class="r-card" style="margin-top:16px;" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">按请求类型进入对应流程</span>
+        <table class="route-table">
+          <thead>
+            <tr><th>用户请求类型</th><th>交付范围与做法</th><th>配套调用模块</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>完整产品/功能设计</strong></td><td>需求梳理 → 设计方案 → 可操作原型 → 完整 PRD → 验收交付</td><td>设计流程 + 原型图示 + PRD 写法</td></tr>
+            <tr><td><strong>只写/补齐 PRD</strong></td><td>保留有效结构与决定，补全规格；有原型对照但不过度扩实现范围</td><td>PRD 写法规范</td></tr>
+            <tr><td><strong>只做可操作原型</strong></td><td>先有必要规格，完成交互与异常恢复并实测渲染</td><td>原型与图示规范</td></tr>
+            <tr><td><strong>修改现有功能</strong></td><td>写清原行为与新行为，同步受影响原型/PRD/验收，其余列待同步</td><td>设计流程变更规范</td></tr>
+            <tr><td><strong>验收方案或 AI 评测</strong></td><td>从明确需求版本派生用例；含 AI 时加入 AI 行为契约</td><td>验收与 AI 评测规范</td></tr>
+            <tr><td><strong>只读评审 / 研发预演</strong></td><td>输出具体位置、问题后果、证据、建议与待决策；不改源文档</td><td>评审与预演方法</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section id="case-outcome" class="reveal">
+      <div class="outcome-band" data-accent="teal">
+        <div class="outcome-head">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">04 / 沉淀成果与边界</span>
+            <h2 style="margin-top:4px;">沉淀成果与复用边界</h2>
+          </div>
+          <span class="r-tag">标准化 Agent 技能包</span>
+        </div>
+        <div class="outcome-metrics">
+          <div class="outcome-stat"><strong style="display:block;">8 条</strong><span>不可妥协的交付硬标准</span></div>
+          <div class="outcome-stat"><strong style="display:block;">6 类</strong><span>按需路由的产品设计任务流</span></div>
+          <div class="outcome-stat"><strong style="display:block;">7+3</strong><span>7 份中文规范手册 + 3 套骨架</span></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.75;margin-top:14px;">
+          该技能包已在日常 AI 编程助手环境中稳定使用，用于驱动复杂 B2B SaaS、AI 产品可操作原型与完整 PRD 的高效协同交付。
+        </p>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="项目切换">
+      <a class="r-btn" href="./pmos.html">← 上一个：PMOS 工作台</a>
+      <a class="r-btn primary" href="../projects.html">返回全部项目列表 →</a>
+    </nav>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js?v=20261203a"></script>
+</body>
+</html>

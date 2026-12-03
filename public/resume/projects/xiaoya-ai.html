@@ -8,16 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/resume.css" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
   <style>
     .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
     .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
-    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
-    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
-    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
-    .flow-step strong { display: block; font-size: 11px; color: var(--gold); margin-bottom: 4px; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tab-chip { font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); transition: all 0.2s; }
+    .tab-chip.active { background: var(--gold); color: #FFFDF7; border-color: var(--gold); }
     .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
   </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="parallax-bg" data-parallax="0.12"></div>
@@ -36,7 +38,7 @@
         <a href="../about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
@@ -48,48 +50,65 @@
 
     <section class="case-hero rise-in">
       <span class="role-pill">PROJECT 04 · 高等教育 AI 助教与评测</span>
-      <h1 class="case-title serif">华师小雅智能教学平台</h1>
-      <p class="case-lead">
+      <h1 class="case-title serif" data-en="CCNU Xiaoya Intelligent Teaching Platform">华师小雅智能教学平台</h1>
+      <p class="case-lead" data-en="Planned AI teaching assistant capabilities for higher education, establishing standardized test datasets and evaluation rubrics to verify teaching effectiveness.">
         围绕高校 AI 助教能力升级，把教学需求与验收标准一并纳入产品规划，通过一致的测试样本与评价口径判断功能是否真正适配教师与学生使用。
       </p>
       <div class="r-tags" style="margin-top:16px;">
         <span class="r-tag">高校 AI 助教</span>
         <span class="r-tag">测试数据集</span>
-        <span class="r-tag">评价体系</span>
+        <span class="r-tag">Rubric 评价体系</span>
         <span class="r-tag">回归验收</span>
       </div>
     </section>
 
-    <section class="grid-2 reveal">
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">把“回答得像”变成“教学可用”</h2><div class="story-grid"><article><h3>我的职责</h3><p>参与 AI 功能设计与升级，面向高校助教场景进行产品规划，建立测试数据集、评价标准与数据使用规范。</p></article><article><h3>要解决的问题</h3><p>同一个问题，答得正确不等于教得有效。需要同时考察知识准确性、引导方式与适用边界，避免只凭几次演示判断质量。</p></article><article><h3>核心产品判断</h3><p>把学生使用路径和评测路径放在一起：先明确教学任务，再定义可观察表现，让每次升级有一致的复核依据。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
+
+    <!-- UI Mockup Screenshot -->
+    <section class="case-workshop reveal" id="case-demo" data-case="xiaoya-ai"><div class="story-kicker">02 / TRY THE PRODUCT</div><h2 data-en="Explore the interactive prototype">用一次操作，理解这个设计</h2><p class="demo-caption" style="margin-bottom:20px">脱敏交互重构 · 虚构样例 · 仅用于展示产品思路</p><div class="proto-grid"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><span class="demo-label">INTERACTIVE PROTOTYPE</span><h3>先想一步，再看答案</h3><div class="demo-eyebrow">运筹学 · 课堂练习 / 示例</div><div class="demo-bubble user"><small>学生</small>线性规划的对偶问题应该从哪里开始？</div><div id="tutor-reply" class="demo-bubble" aria-live="polite"><small>AI 助教 · 预设引导</small>先找原问题中目标与约束的对应关系。你想从哪一步开始？</div><div class="demo-actions"><button type="button" class="demo-btn" data-action="tutor" data-value="hint">01 看思路提示</button><button type="button" class="demo-btn" data-action="tutor" data-value="next">02 我写好了，继续</button><button type="button" class="demo-btn" data-action="tutor" data-value="boundary">03 这个问题超出课程</button></div><p class="demo-caption">点击体验分步反馈。预设回复，不调用模型。</p></div></div><div class="chart-card"><span class="demo-eyebrow">DESIGN IN ACTION</span><h3>评测先定义标准，再观察变化</h3><p class="demo-caption">演示集：100 条虚构样本，两个示例版本。切换维度可比较不同错误类型，数值不代表项目实际成绩。</p><div class="demo-actions"><button type="button" class="demo-btn" data-action="eval" data-value="accuracy" aria-pressed="true">知识准确</button><button type="button" class="demo-btn" data-action="eval" data-value="pedagogy" aria-pressed="false">引导规范</button><button type="button" class="demo-btn" data-action="eval" data-value="boundary" aria-pressed="false">边界处理</button></div><div id="eval-chart" aria-live="polite"></div><div class="demo-panel"><h4>判断依据</h4><p id="eval-note">每条回答对照参考要点评分；保留未通过样本以便复核。</p></div><p class="demo-caption">可交付物：功能方案 / 测试样本 / 评分口径 / 问题记录。</p></div></div></section>
+
+    <section class="reveal">
       <article class="r-card" data-accent="gold">
-        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">场景拆解与评测前置</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          从真实教学任务出发，先识别教师授课与学生学习的差异化需求，再拆解为产品功能、交互规范与可评价表现维度。评测层通过测试数据集、评价标准和使用规范记录功能表现，问题反馈直接进入下一轮升级。
-        </p>
-      </article>
-
-      <article class="r-card" data-accent="terracotta">
-        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">02 / EVALUATION SYSTEM</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">可持续复核的评价体系</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          重点不是单次生成效果惊艳，而是明确测试数据如何收集、样本如何使用，以及不同结果按什么标准评价，让同一功能在版本升级前后拥有可对齐、可复核的客观依据。
-        </p>
-      </article>
-    </section>
-
-    <section class="section-block reveal">
-      <div class="r-card" data-accent="cobalt">
-        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">03 / CORE WORKFLOW</span>
-        <h2 style="font-size:18px;margin:8px 0 6px;">核心迭代流程</h2>
-        <div class="flow-steps">
-          <div class="flow-step"><strong class="mono">STEP 01</strong>收集高校教学真实场景诉求</div>
-          <div class="flow-step"><strong class="mono">STEP 02</strong>明确 AI 助教功能目标与交互规范</div>
-          <div class="flow-step"><strong class="mono">STEP 03</strong>建立标准测试样本集与评价口径</div>
-          <div class="flow-step"><strong class="mono">STEP 04</strong>对照评测结果定位 Badcase 并升级</div>
+        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">INTERACTIVE RUBRIC · AI 教学评测标准维度</span>
+        <h2 style="font-size:19px;margin:8px 0 6px;">切换评测维度，查看测试集与验收口径设计</h2>
+        <div class="tab-row">
+          <button type="button" class="tab-chip active" data-rubric="accuracy">教学准确性</button>
+          <button type="button" class="tab-chip" data-rubric="pedagogy">启发式引导</button>
+          <button type="button" class="tab-chip" data-rubric="safety">边界与规范</button>
         </div>
-      </div>
+        <div id="rubric-panel" style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.75;"></div>
+      </article>
     </section>
+
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>教学场景</h3><p>拆分概念解释、作业辅导等任务，明确本轮要验证的能力。</p></li><li><h3>样本与口径</h3><p>准备标准问题、参考要点和评分规则，保留样本来源。</p></li><li><h3>对照评测</h3><p>同一组样本比较版本差异，记录错误类型而非只看总分。</p></li><li><h3>问题回归</h3><p>把问题反馈到功能设计，升级后复核受影响样本。</p></li></ol><div class="case-decision"><details><summary>为什么采用启发式答题演示？</summary><p>将“直接给出答案”和“引导下一步”区别呈现，让评审者观察产品意图。这里的回复为预设示例，不代表真实模型能力。</p></details><details><summary>评测如何避免只追求平均分？</summary><p>用知识正确性、引导规范与边界控制分项观察；重要错误保留原题和回答，回归时逐条复核。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>高校 AI 助教评测闭环</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">教学场景</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">助教响应</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">Rubric 评测</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ Badcase 回归升级</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>教育 AI 质量保障导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">数据层：构建标准化课程测试集</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">引导层：启发式提示而非直接泄题</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">规范层：统一升级前后效果对比</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-editorial reveal" id="case-outcome"><div class="story-kicker">04 / EVALUATION OUTCOME</div><h2>先建评测尺子，再做 AI 助教升级</h2><div class="outcome-quote">“在教育场景里，单次回答惊艳远远不够，必须用标准化测试集与 Rubric 口径保障每次版本升级稳定可靠。”</div><div class="outcome-grid"><div><h3>核心交付物</h3><p>输出高校 AI 助教教学场景规划方案、标准化测试数据集、样本收集与使用规范以及多维度评价体系。</p></div><div><h3>验收闭环</h3><p>为功能升级前后的效果对比与 Badcase 回归提供了统一、可复核的客观依据。</p></div></div></section>
 
     <div class="case-pager">
       <a class="r-btn" href="./wifi-location.html">← 上一个：WIFI 指纹定位</a>
@@ -102,12 +121,33 @@
         <a href="../index.html">首页</a>
         <a href="../experience.html">工作经历</a>
         <a href="../about.html">关于我</a>
+        <a href="../ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/resume.js"></script>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const rubrics = {
+        accuracy: '<strong>维度 01：学科知识与课程大纲准确性</strong><br/>基于真实高校课程讲义构建标准测试集，核验 AI 助教回答是否紧扣当前章节知识点，避免跨学科幻觉或概念混淆。',
+        pedagogy: '<strong>维度 02：启发式教学而非直接给答案</strong><br/>在作业辅导样本中评测 AI 是否能先给出解题思路提示，再分步引导学生思考，记录“直接泄题”Badcase 并优化 Prompt。',
+        safety: '<strong>维度 03：数据收集与使用规范</strong><br/>制定测试样本脱敏、评分人员一致性校验以及版本升级前后效果对比规范，确保每次迭代均有量化回归依据。'
+      };
+      const panel = document.getElementById('rubric-panel');
+      const render = (k) => { panel.innerHTML = rubrics[k]; };
+      document.querySelectorAll('[data-rubric]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-rubric]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          render(b.dataset.rubric);
+        });
+      });
+      render('accuracy');
+    })();
+  </script>
+  <script src="../assets/case-studies.js"></script>
 </body>
 </html>

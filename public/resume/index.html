@@ -3,293 +3,401 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>余磊 · AI 产品经理 / SaaS 产品经理</title>
-  <meta name="description" content="余磊个人简历 — AI 产品经理 / SaaS 产品经理，专注 AI 访谈、评测体系、SaaS 架构与可操作原型。" />
+  <title>余磊（Yu Lei）— AI 产品经理 / SaaS 产品经理简历与作品集</title>
+  <meta name="description" content="余磊（Yu Lei），华中科技大学 MBA，AI 产品经理 / SaaS 产品经理。专注 AI 产品企业落地、CEM 跨行业解决方案、AI 内容与视频创作及可操作原型。" />
+  <meta name="keywords" content="余磊,AI产品经理,SaaS产品经理,CEM,AI访谈主持人,PMOS,AI评测,WIFI指纹定位,武汉产品经理" />
+  <meta name="author" content="余磊 (Yu Lei)" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://clawrere.github.io/resume/" />
+  <link rel="alternate" type="text/plain" title="AI Reading Guide (llms.txt)" href="https://clawrere.github.io/resume/llms.txt" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="余磊（Yu Lei）— AI 产品经理 / SaaS 产品经理" />
+  <meta property="og:description" content="深耕 CEM 跨行业 AI 企业落地，主导 AI 访谈主持人上线（20+ 企业使用），200+ SaaS 功能迭代，独立开发 PMOS 原型。" />
+  <meta property="og:url" content="https://clawrere.github.io/resume/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F6F1E7" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "余磊",
+        "alternateName": "Yu Lei",
+        "jobTitle": "AI 产品经理 / SaaS 产品经理",
+        "email": "mailto:lay945223572@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "武汉", "addressCountry": "CN" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "华中科技大学" },
+          { "@type": "CollegeOrUniversity", "name": "中南财经政法大学" }
+        ],
+        "url": "https://clawrere.github.io/resume/",
+        "sameAs": [
+          "https://clawrere.github.io/",
+          "https://github.com/ClawRere"
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
   <style>
-    /* Hero Split Layout */
     .hero-stage {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 30px;
       align-items: center;
-      padding: 16px 0 36px;
+      padding: 16px 0 28px;
     }
-    .hero-kicker {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .hero-title {
-      font-size: clamp(34px, 4.4vw, 50px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
-      margin-bottom: 14px;
-    }
-    .typewriter-line {
+    .hero-kicker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hero-title { font-size: clamp(34px, 4.4vw, 50px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; margin-bottom: 14px; }
+
+    /* FOCUS Typewriter Line */
+    .focus-typebar {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--terracotta);
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
       background: rgba(217, 79, 34, 0.08);
-      border: 1px solid rgba(217, 79, 34, 0.2);
-      padding: 5px 12px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      border: 1px solid rgba(217, 79, 34, 0.28);
+      margin-bottom: 14px;
+      min-height: 34px;
     }
-    .caret {
+    .focus-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+    .focus-typewriter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .type-cursor {
       display: inline-block;
       width: 2px;
-      height: 15px;
+      height: 14px;
       background: var(--terracotta);
-      animation: blink 1s steps(1) infinite;
+      animation: cursor-blink 0.85s steps(2, start) infinite;
     }
-    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
-    .hero-lead {
-      font-size: 15px;
-      color: var(--ink-soft);
-      line-height: 1.85;
-      margin-bottom: 22px;
-      max-width: 540px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .hero-lead { font-size: 15px; color: var(--ink-soft); line-height: 1.85; margin-bottom: 20px; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-    /* Interactive Technical Blueprint Stage (Dark Contrast Editorial Panel) */
-    .blueprint-stage {
-      position: relative;
-      background: #1F1B16;
-      color: #FFFDF7;
-      border-radius: 22px;
-      padding: 22px;
-      border: 1px solid rgba(255, 253, 247, 0.12);
-      box-shadow: 0 24px 56px rgba(31, 27, 22, 0.22);
-      overflow: hidden;
-    }
-    .blueprint-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 253, 247, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 253, 247, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      pointer-events: none;
-    }
-    .bp-head {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
+    /* Phone Verification Gate */
+    .phone-gate-form {
+      display: none;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .bp-serial {
-      font-size: 11px;
-      color: rgba(255, 253, 247, 0.55);
-      letter-spacing: 0.08em;
-    }
-    .bp-tabs {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 16px;
-    }
-    .bp-tab {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 11px;
+      background: var(--paper);
+      border: 1px solid var(--terracotta);
       border-radius: 999px;
-      color: rgba(255, 253, 247, 0.65);
-      background: rgba(255, 253, 247, 0.06);
-      border: 1px solid rgba(255, 253, 247, 0.1);
-      transition: all 0.22s var(--ease-out);
+      padding: 3px 4px 3px 12px;
+      box-shadow: var(--shadow-sm);
     }
-    .bp-tab:hover { color: #FFFDF7; border-color: rgba(255, 253, 247, 0.3); }
-    .bp-tab.active {
-      background: var(--terracotta);
-      color: #FFFDF7;
-      border-color: var(--terracotta);
+    .phone-gate-form.open { display: inline-flex; }
+    .phone-gate-form input {
+      width: 150px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      color: var(--ink);
     }
 
-    .bp-nodes {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+    /* Sticky Scroll Index Indicator */
+    .sticky-index {
+      position: fixed; left: 22px; bottom: 24px; z-index: 42;
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 253, 247, 0.92); color: var(--ink);
+      backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow-md); font-size: 12px;
     }
-    .bp-node {
-      text-align: left;
-      padding: 12px 13px;
-      border-radius: 12px;
-      background: rgba(255, 253, 247, 0.05);
-      border: 1px solid rgba(255, 253, 247, 0.12);
-      transition: all 0.22s var(--ease-out);
-    }
-    .bp-node:hover {
-      background: rgba(255, 253, 247, 0.1);
-      transform: translateY(-2px);
-    }
-    .bp-node.active {
-      background: rgba(217, 79, 34, 0.18);
-      border-color: var(--terracotta);
-    }
-    .bp-node span {
-      display: block;
-      font-size: 10px;
-      color: #FDBA74;
-      margin-bottom: 3px;
-    }
-    .bp-node strong { font-size: 13px; color: #FFFDF7; }
+    .sticky-index strong { color: var(--terracotta); }
+    @media (max-width: 720px) { .sticky-index { display: none; } }
 
-    .bp-inspector {
+    /* Auto-Rotating 3D AI Capability Sphere (Clean Editorial Style, No Heavy Shadows) */
+    .globe-stage {
       position: relative;
-      z-index: 2;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 253, 247, 0.1);
-      border-radius: 12px;
-      padding: 13px 15px;
-      font-size: 12.5px;
-      color: rgba(255, 253, 247, 0.86);
-      line-height: 1.65;
-      min-height: 76px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 18px 18px 14px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--terracotta);
+      overflow: hidden;
     }
-    .bp-foot {
-      position: relative;
-      z-index: 2;
+    .globe-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
-      font-size: 11.5px;
-      color: rgba(255, 253, 247, 0.55);
+      gap: 10px;
+      margin-bottom: 8px;
     }
-    .bp-foot a { color: #2DD4BF; font-weight: 600; }
-    .bp-foot a:hover { text-decoration: underline; }
-
-    /* Parallax Giant Watermark Strip */
-    .watermark-strip {
-      overflow: hidden;
-      margin: 26px -24px 8px;
-      padding: 8px 0;
+    .globe-viewport {
+      position: relative;
+      height: 296px;
+      border-radius: 14px;
+      background: transparent;
+      overflow: visible;
       user-select: none;
-      pointer-events: none;
+      touch-action: none;
+      cursor: grab;
     }
-    .watermark-text {
+    .globe-viewport.is-rotating { cursor: grabbing; }
+    .globe-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: #FFFDF7;
+      border: 1px solid rgba(31, 27, 22, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       white-space: nowrap;
-      font-size: clamp(34px, 5vw, 56px);
-      font-weight: 800;
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .globe-card.is-dragging { cursor: grabbing; border-color: var(--terracotta); background: #FFFFFF; }
+    .globe-card:hover, .globe-card.active {
+      border-color: var(--terracotta);
+      background: #FFFFFF;
+    }
+    .globe-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .globe-card strong {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .globe-card span {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .globe-foot {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--line);
+      background: var(--bg);
+      font-size: 11.5px;
+      color: var(--muted);
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    }
+    .globe-foot.is-drop-ready {
+      border-color: var(--terracotta);
+      background: rgba(217, 79, 34, 0.09);
+      color: var(--terracotta);
+    }
+    .globe-foot a { color: var(--cobalt); font-weight: 600; white-space: nowrap; }
+    .globe-foot a:hover { text-decoration: underline; }
       letter-spacing: 0.08em;
       color: transparent;
-      -webkit-text-stroke: 1px rgba(31, 27, 22, 0.14);
+      -webkit-text-stroke: 1px rgba(31, 27, 22, 0.16);
       will-change: transform;
     }
 
-    /* Asymmetric 12-Col Bento Technical Showcase */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
+    /* Works Deck: Solid Cards, No Heavy Perspective, Upward Scale Lift + ENTP-style Character Cutout */
+    .deck-shell { position: relative; display: flex; align-items: center; }
+    .deck-side-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 25;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255, 253, 247, 0.95); border: 1px solid rgba(31, 27, 22, 0.14);
+      box-shadow: var(--shadow-md); display: grid; place-items: center; font-size: 18px; color: var(--ink);
+      transition: transform 0.2s var(--ease-out), background 0.2s, border-color 0.2s;
     }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
+    .deck-side-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-50%) scale(1.06); }
+    .deck-side-btn.prev { left: 8px; }
+    .deck-side-btn.next { right: 8px; }
 
-    .bento-dark {
-      background: #1F1B16;
-      color: #FFFDF7;
-      border-color: rgba(31, 27, 22, 0.9);
-      border-top-color: var(--terracotta);
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow-x: hidden;
+      overflow-y: visible;
+      border-radius: 24px;
     }
-    .bento-dark p { color: rgba(255, 253, 247, 0.75); }
-    .bento-dark .r-tag {
-      background: rgba(255, 253, 247, 0.08);
-      border-color: rgba(255, 253, 247, 0.16);
-      color: #FFFDF7;
-    }
-
-    /* Brand Marquee inside SaaS card */
-    .marquee-wrap {
-      overflow: hidden;
-      margin: 14px 0;
-      padding: 8px 0;
-      border-top: 1px dashed var(--line);
-      border-bottom: 1px dashed var(--line);
-    }
-    .marquee-track {
-      display: flex;
-      gap: 18px;
-      width: max-content;
-      animation: marquee 18s linear infinite;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .giant-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .giant-metric {
-      background: var(--bg);
+    .deck-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(460px, calc(100% - 112px));
+      min-height: 400px;
+      margin-top: -200px;
+      margin-left: calc(min(460px, calc(100% - 112px)) / -2);
+      background: #FFFDF7;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .giant-metric strong { display: block; font-size: 22px; color: var(--cobalt); }
-    .giant-metric span { font-size: 11px; color: var(--muted); }
-
-    .terminal-rows {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      font-size: 12px;
+      border-top: 5px solid var(--terracotta);
+      border-radius: 22px;
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-    .terminal-rows div { display: flex; justify-content: space-between; gap: 10px; }
-    .terminal-rows code { color: var(--teal); font-weight: 700; }
-
-    .nav-hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .nav-hub-foot {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--terracotta);
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
+      gap: 16px;
+      overflow: visible;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+      will-change: transform, opacity;
     }
+    /* Per-theme decorative motifs & animations (all 6 animated) */
+    .card-motif {
+      position: absolute;
+      right: 20px;
+      top: 52px;
+      width: 96px;
+      height: 48px;
+      pointer-events: none;
+      opacity: 0.82;
+      transition: opacity 0.25s, transform 0.3s var(--ease-out);
+    }
+    .deck-card.is-center:hover .card-motif { opacity: 1; transform: scale(1.08); }
+    .wave-bar { transform-box: fill-box; transform-origin: bottom; animation: wavePulse 1.3s ease-in-out infinite; }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.35s; }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    .radar-ring { transform-box: fill-box; transform-origin: center; animation: radarPing 2.2s ease-out infinite; }
+    .radar-ring.r2 { animation-delay: 1.1s; }
+    @keyframes radarPing { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
+    .node-dot { transform-box: fill-box; transform-origin: center; animation: nodePulse 2s ease-in-out infinite; }
+    .node-dot:nth-child(3) { animation-delay: 0.5s; }
+    .node-dot:nth-child(4) { animation-delay: 1s; }
+    @keyframes nodePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.32); } }
+    .rubric-fill { transform-box: fill-box; transform-origin: left; animation: rubricPulse 2.4s ease-in-out infinite; }
+    .rubric-fill.f2 { animation-delay: 0.4s; }
+    .rubric-fill.f3 { animation-delay: 0.8s; }
+    @keyframes rubricPulse { 0%, 100% { transform: scaleX(0.88); } 50% { transform: scaleX(1.06); } }
+    .bar-col { transform-box: fill-box; transform-origin: bottom; animation: wavePulse 1.8s ease-in-out infinite; }
+    .bar-col.b2 { animation-delay: 0.3s; }
+    .bar-col.b3 { animation-delay: 0.6s; }
+    .film-play { transform-box: fill-box; transform-origin: center; animation: nodePulse 1.8s ease-in-out infinite; }
+    .deck-card[data-theme="grid"] { background-image: radial-gradient(rgba(37, 71, 200, 0.08) 1px, transparent 1px); background-size: 16px 16px; }
+    .deck-card[data-theme="warm"] { background-image: linear-gradient(135deg, rgba(217, 79, 34, 0.05) 0%, transparent 55%); }
+    .deck-card[data-theme="signal"] { background-image: linear-gradient(135deg, rgba(21, 105, 94, 0.05) 0%, transparent 55%); }
+    .deck-card[data-theme="film"] { background-image: linear-gradient(135deg, rgba(37, 71, 200, 0.04) 0%, rgba(253, 186, 116, 0.09) 100%); }
+    .deck-card[data-accent="cobalt"] { border-top-color: var(--cobalt); }
+    .deck-card[data-accent="teal"] { border-top-color: var(--teal); }
+    .deck-card[data-accent="gold"] { border-top-color: var(--gold); }
+    .deck-card.is-center {
+      cursor: default;
+      box-shadow: 0 28px 64px rgba(31, 27, 22, 0.16);
+    }
+    .deck-card-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow: visible;
+    }
+    .char-cutout {
+      width: 122px;
+      height: 156px;
+      flex-shrink: 0;
+      margin: 6px 0 -10px -24px;
+      position: relative;
+      z-index: 12;
+      filter: drop-shadow(0 14px 18px rgba(31, 27, 22, 0.16));
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .char-part {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .deck-card h3 { font-size: 18.5px; font-weight: 700; margin-top: 6px; }
+    .deck-card p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 6px; }
+    .deck-metric { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-soft); }
+    .deck-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+
+    .deck-meta-bar { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
+    .deck-dots { display: flex; gap: 6px; align-items: center; }
+    .deck-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: all 0.25s var(--ease-out); }
+    .deck-dot.active { width: 24px; background: var(--terracotta); }
+
+    /* Philosophy & Mind-Map Motion Cards */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .bento-warm { background: #FAF5EB; border-color: var(--line); }
+
+    .flowline-svg { width: 100%; height: auto; margin: 12px 0; display: block; overflow: visible; }
+    .flow-dash {
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.6s linear infinite;
+      transition: stroke 0.25s, stroke-width 0.25s;
+    }
+    .phil-line {
+      transition: stroke 0.25s, stroke-width 0.25s, filter 0.25s;
+    }
+    .phil-line:hover,
+    .r-card:hover .flow-dash {
+      stroke-width: 2.8;
+      animation-duration: 0.75s;
+    }
+    .phil-node {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .phil-node:hover {
+      transform: translateY(-3px) scale(1.05);
+      filter: drop-shadow(0 6px 10px rgba(31, 27, 22, 0.12));
+    }
+    .phil-node:hover rect {
+      stroke: var(--terracotta);
+      stroke-width: 2;
+    }
+    .phil-tip {
+      font-size: 12px;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -28; } }
+
+    .marquee-wrap { overflow: hidden; margin: 14px 0; padding: 8px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+    .marquee-track { display: flex; gap: 18px; width: max-content; animation: marquee 18s linear infinite; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .giant-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .giant-metric { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+    .giant-metric strong { display: block; font-size: 22px; color: var(--cobalt); }
+    .giant-metric span { font-size: 11px; color: var(--muted); }
 
     @media (max-width: 900px) {
       .hero-stage { grid-template-columns: 1fr; }
@@ -310,220 +418,205 @@
           <span class="brand-sub mono">AI &amp; SaaS Product Manager</span>
         </span>
       </a>
-
       <nav class="r-nav" aria-label="简历导航">
         <a href="./index.html" class="active">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
         <a href="./about.html">关于我</a>
       </nav>
-
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
 
+  <div class="sticky-index mono" id="sticky-index" aria-live="polite">
+    <strong id="sticky-num">01 / 03</strong>
+    <span id="sticky-label">架构蓝图</span>
+  </div>
+
   <main class="container">
-    <!-- Hero Split: Positioning + Interactive Technical Blueprint -->
-    <section class="hero-stage">
+    <!-- Section 01: Hero Split + FOCUS Theme Switcher + Phone Gate -->
+    <section class="hero-stage" data-scroll-section data-idx="01 / 03" data-label="架构蓝图">
       <div>
         <div class="hero-kicker rise-in">
           <span class="role-pill">AI 产品经理 / SaaS 产品经理</span>
           <span class="mono" style="font-size:12px;color:var(--muted);">武汉 · 华中科大 MBA</span>
         </div>
 
-        <h1 class="hero-title serif rise-in delay-1">
+        <h1 class="hero-title serif rise-in delay-1" data-en="Turning AI Capabilities into&lt;br /&gt;Verifiable Enterprise Systems.">
           把技术能力，<br />做成可核查的产品系统。
         </h1>
 
-        <div class="typewriter-line mono rise-in delay-2">
-          <span>FOCUS //</span>
-          <span id="typewriter-target">AI 访谈主持人</span>
-          <span class="caret" aria-hidden="true"></span>
+        <div class="focus-typebar rise-in delay-2" aria-label="核心关注主题">
+          <span class="focus-label mono">FOCUS //</span>
+          <span class="focus-typewriter" id="focus-typewriter">AI产品企业落地</span>
+          <span class="type-cursor" aria-hidden="true"></span>
         </div>
 
-        <p class="hero-lead rise-in delay-2">
-          现任 BestCEM AI / SaaS 产品经理，主导 <span class="highlight-sweep">AI 访谈主持人</span> 从 0 到 1 上线（<span class="highlight-sweep">20+ 企业使用</span>），推进 SaaS <strong>200+ 功能迭代</strong>并服务 <strong>50+ 中大型客户</strong>；习惯把复杂业务痛点做成可操作原型。
+        <p class="hero-lead rise-in delay-2" id="focus-lead">
+          深耕 <span class="highlight-sweep">AI 产品企业落地</span> 与 <span class="highlight-sweep">CEM 客户体验管理</span>，服务消费、服饰、汽车、教育等 50+ 头部企业；兼具 <strong>AI 公众号与视频内容创作</strong> 及 <strong>端到端可操作原型交付</strong> 能力，把前沿大模型做成可核查的业务系统。
         </p>
 
         <div class="hero-actions rise-in delay-3">
-          <a class="r-btn primary" href="./projects.html">浏览 6 个项目详情 →</a>
-          <button type="button" class="r-btn" data-copy="15347058845">📞 <span class="mono">15347058845</span></button>
-          <button type="button" class="r-btn" data-copy="945223572@qq.com">✉️ <span class="mono">945223572@qq.com</span></button>
+          <a class="r-btn primary" href="./projects.html">浏览 13 个项目详情 →</a>
+          <button type="button" class="r-btn" id="phone-gate-btn">🔒 验证查看手机号</button>
+          <form class="phone-gate-form" id="phone-gate-form">
+            <input type="tel" id="visitor-phone" maxlength="11" placeholder="输入您的手机号查看" aria-label="输入您的手机号以解锁查看" />
+            <button type="submit" class="r-btn primary" style="min-height:30px;padding:4px 12px;font-size:12px;">确认</button>
+          </form>
+          <button type="button" class="r-btn" data-copy="lay945223572@gmail.com">✉️ <span class="mono">lay945223572@gmail.com</span></button>
         </div>
       </div>
 
-      <!-- Interactive Technical Blueprint Stage -->
-      <aside class="blueprint-stage tilt-card rise-in delay-2" data-parallax="-0.03" aria-label="交互式技术架构蓝图">
-        <div class="bp-head">
-          <span class="mono" style="font-size:11.5px;color:#2DD4BF;font-weight:700;">● LIVE ARCHITECTURE BLUEPRINT</span>
-          <span class="bp-serial mono">YL / 026 · BUILD. EVAL. SHIP</span>
+      <aside class="globe-stage rise-in delay-2" aria-label="可拖拽 3D AI 产品能力空间">
+        <div class="globe-head">
+          <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">● AI PM CAPABILITY CLOUD</span>
+          <button type="button" id="globe-reset" class="mono" style="font-size:11px;color:var(--muted);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;">↻ 复位</button>
         </div>
-
-        <div class="bp-tabs" role="tablist">
-          <button type="button" class="bp-tab active" data-bp="interview">01 AI 访谈</button>
-          <button type="button" class="bp-tab" data-bp="pmos">02 PMOS 链</button>
-          <button type="button" class="bp-tab" data-bp="evals">03 评测闭环</button>
-          <button type="button" class="bp-tab" data-bp="algo">04 算法指标</button>
-        </div>
-
-        <div class="bp-nodes" id="bp-nodes"></div>
-        <div class="bp-inspector" id="bp-inspector"></div>
-
-        <div class="bp-foot">
-          <span class="mono" id="bp-metric">20+ ENTERPRISES IN PRODUCTION</span>
-          <a id="bp-link" href="./projects/bestcem-ai.html">查看完整项目详情 →</a>
+        <div class="globe-viewport" id="globe-viewport"></div>
+        <div class="globe-foot" id="globe-foot">
+          <span class="mono" id="globe-status">拖拽或点击卡片至此处，打开说明与相关实践</span>
+          <a id="globe-link" href="./about.html">能力体系 →</a>
         </div>
       </aside>
     </section>
 
-    <!-- Parallax Watermark -->
-    <div class="watermark-strip" aria-hidden="true">
-      <div class="watermark-text mono" data-parallax="-0.08">
-        AI PRODUCT · SAAS ARCHITECTURE · EVALS · PROTOTYPING · ALGO METRICS ·
-      </div>
-    </div>
-
-    <!-- Asymmetric Bento Technical Showcase -->
-    <section class="section-block reveal">
+    <!-- Section 02: 作品 / 项目集 (Character Cutouts, Upward Lift, No Heavy Transparency/Perspective) -->
+    <section class="section-block reveal" style="margin-top:18px;" data-scroll-section data-idx="02 / 03" data-label="作品/项目集">
       <div class="section-head">
-        <h2><span class="section-idx mono">01</span>技术展示与核心架构 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Technical Bento</span></h2>
-        <span class="section-sub">从 AI 评测闭环、SaaS 复杂交付到算法与原型工程实现</span>
+        <h2><span class="section-idx mono">01</span>作品 / 项目集 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Selected Works</span></h2>
+        <span class="section-sub">鼠标悬停卡片可与角色互动，点击左右箭头切换作品，点击「查看详情 →」进入独立项目页</span>
+      </div>
+      <hr class="section-rule" />
+
+      <div class="deck-shell">
+        <button type="button" class="deck-side-btn prev" id="deck-prev" aria-label="上一个项目卡片">‹</button>
+        <div class="deck-viewport" id="deck-viewport" aria-label="作品与项目集卡片"></div>
+        <button type="button" class="deck-side-btn next" id="deck-next" aria-label="下一个项目卡片">›</button>
+      </div>
+      <div class="deck-meta-bar">
+        <span class="mono" id="deck-counter" style="font-size:12px;color:var(--muted);">01 / 06</span>
+        <div class="deck-dots" id="deck-dots"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: Product Philosophy & Animated Flowlines / Mind-Maps -->
+    <section class="section-block reveal" data-scroll-section data-idx="03 / 03" data-label="产品理念">
+      <div class="section-head">
+        <h2><span class="section-idx mono">02</span>产品理念与方法论 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Product Philosophy</span></h2>
+        <span class="section-sub">流线逻辑与思维导图呈现 AI 边界、证据溯源、跨行业抽象与原型哲学</span>
       </div>
       <hr class="section-rule" />
 
       <div class="bento-grid">
-        <!-- Bento 1: Dark Contrast AI Card -->
-        <article class="r-card bento-dark span-7 tilt-card" data-accent="terracotta">
-          <span class="mono" style="font-size:11.5px;color:#FDBA74;font-weight:700;">01 / AI PRODUCT &amp; EVALS ARCHITECTURE</span>
-          <h3 style="font-size:20px;margin:10px 0 8px;">AI 产品设计与可信评测闭环</h3>
-          <p style="font-size:13.5px;line-height:1.75;margin-bottom:16px;">
-            覆盖多轮对话、Prompt 约束、RAG 知识检索与人工确认机制。在 BestCEM 与华师小雅项目中，建立标准化测试数据集与 Rubric 评价口径，通过失败样本分析推动模型与流程迭代，确保每个 AI 结论可溯源、可复核。
-          </p>
+        <!-- Philosophy 1: Interactive 4-Node Closed Loop -->
+        <article class="r-card bento-warm span-7" data-accent="terracotta">
+          <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / HUMAN-IN-THE-LOOP FLOW</span>
+          <h3 style="font-size:20px;margin:10px 0 6px;">方案由人定，过程由 AI 辅，结论由人审</h3>
+          <svg class="flowline-svg" viewBox="0 0 560 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M74 42 L190 42" stroke="#D94F22" stroke-width="2" class="flow-dash phil-line"/>
+            <path d="M294 42 L410 42" stroke="#15695E" stroke-width="2" class="flow-dash phil-line"/>
+            <path d="M480 66 C480 100, 74 100, 74 66" stroke="#2547C8" stroke-width="1.8" class="flow-dash phil-line"/>
+            <g class="phil-node" data-tip="01 人定目标：研究人员与业务专家先锁定问题边界、样本范围与大纲，避免 AI 盲目发散。">
+              <rect x="10" y="18" width="128" height="48" rx="12" fill="#FFFDF7" stroke="#D94F22" stroke-width="1.6"/>
+              <text x="74" y="47" text-anchor="middle" fill="#1F1B16" font-size="12" font-weight="700">1. 人定目标大纲</text>
+            </g>
+            <g class="phil-node" data-tip="02 AI 约束执行：在话题偏离约束与 Prompt 护栏内开展动态追问、结构化整理与多端执行。">
+              <rect x="190" y="18" width="136" height="48" rx="12" fill="#FFF7ED" stroke="#D94F22" stroke-width="1.6"/>
+              <text x="258" y="47" text-anchor="middle" fill="#D94F22" font-size="12" font-weight="700">2. AI 约束执行</text>
+            </g>
+            <g class="phil-node" data-tip="03 原文溯源审核：每一条 AI 结论都锚定原始回答与证据，由人复核后再写入正式产出。">
+              <rect x="382" y="18" width="166" height="48" rx="12" fill="#ECFDF5" stroke="#15695E" stroke-width="1.6"/>
+              <text x="465" y="47" text-anchor="middle" fill="#15695E" font-size="12" font-weight="700">3. 原文溯源审核</text>
+            </g>
+            <g class="phil-node" data-tip="04 Badcase 回流：失败样本自动进入回归测试数据集，驱动下一轮 Prompt 与产品规则迭代。">
+              <rect x="206" y="84" width="150" height="28" rx="14" fill="#EFF6FF" stroke="#2547C8" stroke-width="1.4"/>
+              <text x="281" y="102" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">↺ 失败样本回流迭代</text>
+            </g>
+          </svg>
+          <div class="phil-tip" id="tip-flow">💡 悬停上方任意节点或连线，查看对应环节的产品原则</div>
           <div class="r-tags">
-            <span class="r-tag">多轮对话控制</span>
-            <span class="r-tag">话题偏离约束</span>
-            <span class="r-tag">原文溯源</span>
-            <span class="r-tag">测试数据集</span>
-            <span class="r-tag">Badcase 归因</span>
+            <span class="r-tag">证据可溯源</span>
+            <span class="r-tag">可控修改边界</span>
+            <span class="r-tag">评测前置</span>
           </div>
         </article>
 
-        <!-- Bento 2: SaaS & Marquee Card -->
-        <article class="r-card span-5 tilt-card" data-accent="gold">
-          <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">02 / SAAS &amp; ENTERPRISE</span>
-          <h3 style="font-size:19px;margin:10px 0 6px;">SaaS 高频迭代与大客户交付</h3>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">
-            负责问卷、客户旅程、行动工单与系统商后台，累计上线 <strong>200+ 功能点</strong>（每周 1–5 个），带教 20+ 实习生。
-          </p>
-          <div class="marquee-wrap" aria-label="服务客户示例">
-            <div class="marquee-track mono">
-              <span>CHANEL</span><span>·</span>
-              <span>LV</span><span>·</span>
-              <span>麦当劳</span><span>·</span>
-              <span>中国人寿</span><span>·</span>
-              <span>华润</span><span>·</span>
-              <span>20+ AI 访谈企业</span><span>·</span>
-              <span>CHANEL</span><span>·</span>
-              <span>LV</span><span>·</span>
-              <span>麦当劳</span><span>·</span>
-              <span>中国人寿</span><span>·</span>
-              <span>华润</span><span>·</span>
-              <span>20+ AI 访谈企业</span>
-            </div>
-          </div>
+        <!-- Philosophy 2: Cross-industry Radial Hub -->
+        <article class="r-card span-5" data-accent="gold">
+          <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">02 / CROSS-INDUSTRY ABSTRACTION</span>
+          <h3 style="font-size:19px;margin:10px 0 6px;">从多元行业中提炼通用产品力</h3>
+          <svg class="flowline-svg" viewBox="0 0 360 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="180" y1="58" x2="58" y2="24" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <line x1="180" y1="58" x2="302" y2="24" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <line x1="180" y1="58" x2="58" y2="92" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <line x1="180" y1="58" x2="302" y2="92" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <g class="phil-node" data-tip="奢侈品与服饰：聚焦高净值客群体验追踪、试穿动线与 VIP 跟进话术。"><rect x="10" y="8" width="96" height="32" rx="8" fill="#FAF5EB" stroke="#C28E0E"/><text x="58" y="28" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">奢侈品 / 服饰</text></g>
+            <g class="phil-node" data-tip="汽车行业：串联试驾预约、交车仪式与售后维保跨门店体验。"><rect x="254" y="8" width="96" height="32" rx="8" fill="#FAF5EB" stroke="#C28E0E"/><text x="302" y="28" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">汽车全旅程</text></g>
+            <g class="phil-node" data-tip="快消与连锁：高频评价自动归因，快速转化为门店工单整改动作。"><rect x="10" y="76" width="96" height="32" rx="8" fill="#FAF5EB" stroke="#C28E0E"/><text x="58" y="96" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">快消 / 餐饮</text></g>
+            <g class="phil-node" data-tip="金融与教育：强合规要求下的人机协同与标准化教学评测。"><rect x="254" y="76" width="96" height="32" rx="8" fill="#FAF5EB" stroke="#C28E0E"/><text x="302" y="96" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">金融 / 教育</text></g>
+            <g class="phil-node" data-tip="在 50+ 行业客户中提炼共性：内部管理提效 × 顾客体验提升。"><rect x="122" y="38" width="116" height="40" rx="12" fill="#C28E0E"/><text x="180" y="62" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">CEM 核心中台</text></g>
+          </svg>
+          <div class="phil-tip" id="tip-ind">💡 悬停行业节点查看跨行业沉淀重点</div>
           <div class="r-tags">
-            <span class="r-tag">200+ 迭代</span>
-            <span class="r-tag">50+ 标杆客户</span>
-            <span class="r-tag">3 项发明专利</span>
+            <span class="r-tag">内部管理提效</span>
+            <span class="r-tag">顾客体验提升</span>
           </div>
         </article>
 
-        <!-- Bento 3: Algo Metrics -->
-        <article class="r-card span-5 tilt-card" data-accent="cobalt">
-          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">03 / ALGO &amp; DATA METRICS</span>
-          <h3 style="font-size:19px;margin:10px 0 6px;">算法指标定义与数据驱动</h3>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">
-            顺丰丰图期间负责地址匹配、搜索评价与 WIFI 指纹定位，编写 Python 脚本评测准确率与到访识别率。
+        <!-- Philosophy 3: Verifiable Metrics -->
+        <article class="r-card span-5" data-accent="cobalt">
+          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">03 / VERIFIABLE METRICS</span>
+          <h3 style="font-size:19px;margin:10px 0 6px;">用真实业务指标衡量算法与迭代</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;">
+            拒绝用单一模型指标替代业务价值，坚持把定位精度、到访识别与重复治理转化为可验证的业务收益。
           </p>
           <div class="giant-metrics mono">
-            <div class="giant-metric"><strong>95%</strong><span>定位准确率</span></div>
-            <div class="giant-metric"><strong>90%+</strong><span>到访识别率</span></div>
-            <div class="giant-metric"><strong>-60%</strong><span>入库重复率</span></div>
+            <div class="giant-metric phil-node"><strong data-count="95" data-suffix="%">95%</strong><span>定位准确率</span></div>
+            <div class="giant-metric phil-node"><strong data-count="90" data-suffix="%+">90%+</strong><span>到访识别率</span></div>
+            <div class="giant-metric phil-node"><strong data-count="60" data-prefix="-" data-suffix="%">-60%</strong><span>入库重复率</span></div>
           </div>
           <div class="r-tags">
-            <span class="r-tag">Python 评测</span>
-            <span class="r-tag">POI 去重</span>
-            <span class="r-tag">SQL / Excel</span>
+            <span class="r-tag">双口径评测</span>
+            <span class="r-tag">Python 抽样</span>
           </div>
         </article>
 
-        <!-- Bento 4: Prototyping Terminal -->
-        <article class="r-card span-7 tilt-card" data-accent="teal">
-          <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">04 / PROTOTYPING &amp; AI TOOLING</span>
-          <h3 style="font-size:19px;margin:10px 0 6px;">工程化原型与 AI 共创工具链</h3>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">
-            习惯把工作痛点做成可操作原型：独立设计开发 <strong>PMOS 演示版</strong>，解决需求文档与原型版本不一致问题。
-          </p>
-          <div class="terminal-rows mono">
-            <div><span>$ ai-coding</span><code>Codex · Claude Code · Hermes · DeepSeek Harness</code></div>
-            <div><span>$ web-stack</span><code>HTML5 · JavaScript · CSS3 · 滚动视差 &amp; 交互实验</code></div>
-            <div><span>$ data-eval</span><code>Python · SQL · 自动化报告 &amp; 评测脚本</code></div>
-          </div>
+        <!-- Philosophy 4: Interactive Mind-Map SVG -->
+        <article class="r-card bento-warm span-7" data-accent="teal">
+          <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">04 / MIND-MAP · PROTOTYPE OVER SLIDES</span>
+          <h3 style="font-size:19px;margin:10px 0 6px;">把工作难题做成可操作的原型</h3>
+          <svg class="flowline-svg" viewBox="0 0 560 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M138 56 C185 56, 185 20, 224 20" stroke="#15695E" stroke-width="1.8" class="flow-dash phil-line"/>
+            <path d="M138 56 L224 56" stroke="#2547C8" stroke-width="1.8" class="flow-dash phil-line"/>
+            <path d="M138 56 C185 56, 185 92, 224 92" stroke="#D94F22" stroke-width="1.8" class="flow-dash phil-line"/>
+            <path d="M384 20 C418 20, 418 56, 446 56" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <path d="M384 56 L446 56" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <path d="M384 92 C418 92, 418 56, 446 56" stroke="#E3DCCC" stroke-width="1.8" class="flow-dash phil-line"/>
+            <g class="phil-node" data-tip="起点：所有独立原型均来自真实高频工作痛点，而非为了写代码而写代码。">
+              <rect x="8" y="34" width="130" height="44" rx="22" fill="#15695E"/><text x="73" y="61" text-anchor="middle" fill="#FFFDF7" font-size="12" font-weight="700">真实业务痛点</text>
+            </g>
+            <g class="phil-node" data-tip="PMOS 工作台：解决文档与原型版本不一致，修改一处先扫描波及范围。">
+              <rect x="224" y="6" width="160" height="28" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="304" y="24" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">PMOS 影响扫描</text>
+            </g>
+            <g class="phil-node" data-tip="飞书 Agent 桥接：把 AI 接入团队群聊，明确 @ 提及才触发，避免噪声。">
+              <rect x="224" y="42" width="160" height="28" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="304" y="60" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">飞书 Agent 桥接</text>
+            </g>
+            <g class="phil-node" data-tip="Persona Sync：多端 AI 记忆快照与冲突人工确认，不静默覆盖。">
+              <rect x="224" y="78" width="160" height="28" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="304" y="96" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">Persona 记忆同步</text>
+            </g>
+            <g class="phil-node" data-tip="用 Codex / Claude Code 快速跑通最小可用原型，以实际交互验证假设。">
+              <rect x="446" y="34" width="106" height="44" rx="12" fill="#FFF7ED" stroke="#D94F22"/><text x="499" y="60" text-anchor="middle" fill="#D94F22" font-size="11.5" font-weight="700">原型验证闭环</text>
+            </g>
+          </svg>
+          <div class="phil-tip" id="tip-mind">💡 悬停思维导图分支，查看每个原型的真实切入点</div>
           <div class="r-tags">
-            <span class="r-tag">PMOS 工作台</span>
-            <span class="r-tag">飞书 Agent 桥接</span>
-            <span class="r-tag">Persona Sync</span>
+            <span class="r-tag">PMOS 演示版</span>
+            <span class="r-tag">3 项发明专利</span>
+            <span class="r-tag">带教 20+ 实习生</span>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- Subpage Navigation Hub -->
-    <section class="section-block reveal">
-      <div class="section-head">
-        <h2><span class="section-idx mono">02</span>分栏导览 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Explore</span></h2>
-        <span class="section-sub">工作经历、独立项目详情页与关于我已拆分为独立页面</span>
-      </div>
-      <hr class="section-rule" />
-
-      <div class="grid-3">
-        <a class="r-card nav-hub-card" href="./experience.html" data-accent="terracotta">
-          <div>
-            <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">EXPERIENCE · 2018–2026</span>
-            <h3 style="font-size:19px;margin-top:8px;">工作经历</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">5 段职业经历详述：业务背景、核心职责、协同规模与量化结果。</p>
-          </div>
-          <div class="nav-hub-foot">
-            <span>查看完整履历</span>
-            <span class="card-arrow">↗</span>
-          </div>
-        </a>
-
-        <a class="r-card nav-hub-card" href="./projects.html" data-accent="cobalt">
-          <div>
-            <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">PROJECTS · 6 CASE STUDIES</span>
-            <h3 style="font-size:19px;margin-top:8px;">项目展示（独立详情页）</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">每个核心项目均有独立页面，完整呈现逻辑架构、核心流程与线上入口。</p>
-          </div>
-          <div class="nav-hub-foot" style="color:var(--cobalt);">
-            <span>进入项目矩阵</span>
-            <span class="card-arrow">↗</span>
-          </div>
-        </a>
-
-        <a class="r-card nav-hub-card" href="./about.html" data-accent="teal">
-          <div>
-            <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">ABOUT · EDUCATION &amp; CRAFT</span>
-            <h3 style="font-size:19px;margin-top:8px;">关于我 &amp; 教育背景</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">华中大 MBA、中南财大本科、ENTP 产品观、专利成果与生活切片。</p>
-          </div>
-          <div class="nav-hub-foot" style="color:var(--teal);">
-            <span>了解教育与个人特色</span>
-            <span class="card-arrow">↗</span>
-          </div>
-        </a>
       </div>
     </section>
 
@@ -533,118 +626,411 @@
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
         <a href="./about.html">关于我</a>
+        <a href="./ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js"></script>
+  <script src="./assets/resume.js?v=20261203a"></script>
   <script>
     (() => {
-      // Typewriter cycling focus
-      const target = document.getElementById('typewriter-target');
-      const phrases = ['AI 访谈主持人', 'PMOS 需求影响分析', 'AI 评测集与 Rubric', 'WIFI 指纹定位算法'];
-      let pIdx = 0, cIdx = phrases[0].length, deleting = false;
-      setInterval(() => {
-        const word = phrases[pIdx];
-        if (!deleting) {
-          if (cIdx < word.length) {
-            cIdx++;
-            target.textContent = word.slice(0, cIdx);
-          } else {
-            setTimeout(() => { deleting = true; }, 1400);
-          }
-        } else {
-          if (cIdx > 0) {
-            cIdx--;
-            target.textContent = word.slice(0, cIdx);
-          } else {
-            deleting = false;
-            pIdx = (pIdx + 1) % phrases.length;
-          }
-        }
-      }, 95);
+      // 1. Phone Verification Gate (hidden until user enters their phone)
+      const phoneBtn = document.getElementById('phone-gate-btn');
+      const phoneForm = document.getElementById('phone-gate-form');
+      const phoneInput = document.getElementById('visitor-phone');
+      const realPhone = ['153', '4705', '8845'].join('');
 
-      // Interactive Blueprint Stage
-      const blueprints = {
-        interview: {
-          metric: '20+ ENTERPRISES IN PRODUCTION',
-          link: './projects/bestcem-ai.html',
-          nodes: [
-            { tag: '01 OUTLINE', title: '研究大纲确认', desc: '研究人员定义研究目标、样本范围与大纲，支持采纳或微调 AI 生成大纲，也可导入线下笔录/录音。' },
-            { tag: '02 PROBING', title: '按回答动态追问', desc: 'AI 主持人根据受访者上下文进行深度追问，挖掘真实原因而非机械走完题库。' },
-            { tag: '03 GUARDRAIL', title: '话题偏离约束', desc: '当对话偏离研究主题时触发温和拉回机制，确保每场访谈产出的信息密度与可用性。' },
-            { tag: '04 TRACEABILITY', title: '结论原文溯源', desc: '每条 AI 归纳结论均可一键回看受访者原始表达，由研究人员审核后再写入正式报告。' }
-          ]
-        },
-        pmos: {
-          metric: '5-LAYER TRACEABLE WORKSPACE',
-          link: './projects/pmos.html',
-          nodes: [
-            { tag: '01 CONTEXT', title: '需求对话沉淀', desc: '把分散讨论结构化为“需求对话—阶段结论—产品成果”，区分已确认决策与待验证假设。' },
-            { tag: '02 TARGETED EDIT', title: '定向修改成果', desc: '每次修改先锁定目标文档或原型，避免一次对话把其他已确认内容无声覆盖。' },
-            { tag: '03 IMPACT SCAN', title: '关联影响扫描', desc: '自动识别本次文档改动波及哪些原型页面与前置结论，并生成清晰的影响范围提示。' },
-            { tag: '04 HUMAN SYNC', title: '人工决定同步', desc: '把修改权限与同步选择权交还产品经理，支持版本基线与修订历史回溯。' }
-          ]
-        },
-        evals: {
-          metric: 'RUBRIC-DRIVEN AI EVALUATION',
-          link: './projects/xiaoya-ai.html',
-          nodes: [
-            { tag: '01 SCENARIO', title: '真实场景拆解', desc: '从高校 AI 助教或企业用研任务出发，拆解教师/学生与业务方的核心交互边界。' },
-            { tag: '02 DATASET', title: '测试数据集构建', desc: '制定数据收集与样本使用规范，将高频与边缘场景固化为标准回归测试集。' },
-            { tag: '03 RUBRIC', title: '统一评价口径', desc: '明确不同输出结果的评分维度与验收标准，避免主观“感觉不错”式验收。' },
-            { tag: '04 ITERATION', title: '失败样本归因', desc: '对 Badcase 进行聚类分析，定位是 Prompt、检索还是规则问题并推动定向迭代。' }
-          ]
-        },
-        algo: {
-          metric: '95% ACCURACY · 90%+ VISIT RECOGNITION',
-          link: './projects/wifi-location.html',
-          nodes: [
-            { tag: '01 SIGNALS', title: '轨迹 × 网络特征', desc: '融合履约任务时间地点、GPS 轨迹与周边 WIFI 指纹特征，提供多源位置证据。' },
-            { tag: '02 RULES', title: '冲突与异常处理', desc: '通过业务规则处理证据不足、信号漂移与复杂楼宇场景，降低单一轨迹点误判。' },
-            { tag: '03 METRICS', title: '双口径指标拆分', desc: '严格区分“定位准确率（95%）”与“到访识别率（90%+）”，并用 Python 脚本抽样评测。' },
-            { tag: '04 DEDUP', title: 'POI 地址去重', desc: '优化多源地址处理流程，使材料记录入库重复率降低 60%、挂接效率提升 10%。' }
-          ]
+      phoneBtn.addEventListener('click', async () => {
+        if (phoneBtn.dataset.unlocked === '1') {
+          try { await navigator.clipboard.writeText(realPhone); window.showResumeToast('已复制手机号：' + realPhone); }
+          catch { window.showResumeToast('手机号：' + realPhone); }
+          return;
         }
+        phoneBtn.style.display = 'none';
+        phoneForm.classList.add('open');
+        phoneInput.focus();
+      });
+
+      phoneForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = phoneInput.value.trim();
+        if (!/^1[3-9]\d{9}$/.test(val)) {
+          window.showResumeToast('请输入有效的 11 位手机号');
+          phoneInput.focus();
+          return;
+        }
+        phoneForm.classList.remove('open');
+        phoneBtn.style.display = 'inline-flex';
+        phoneBtn.dataset.unlocked = '1';
+        phoneBtn.innerHTML = `📞 <span class="mono">${realPhone}</span>`;
+        window.showResumeToast('验证成功，点击号码可一键复制');
+      });
+
+      // 2. FOCUS Typewriter Loop
+      const typeEl = document.getElementById('focus-typewriter');
+      const focusTopics = [
+        'AI产品企业落地 · B2B SaaS',
+        'CEM 跨行业客户体验管理',
+        'AI 公众号长文与视频创作',
+        '可操作原型与 Agent 工作流',
+        '评测闭环与算法指标工程化'
+      ];
+      if (typeEl) {
+        let topicIdx = 0;
+        let charIdx = focusTopics[0].length;
+        let deleting = false;
+        const tickType = () => {
+          const word = focusTopics[topicIdx];
+          if (!deleting) {
+            charIdx++;
+            typeEl.textContent = word.slice(0, charIdx);
+            if (charIdx >= word.length) {
+              deleting = true;
+              setTimeout(tickType, 1600);
+              return;
+            }
+            setTimeout(tickType, 75);
+          } else {
+            charIdx--;
+            typeEl.textContent = word.slice(0, Math.max(0, charIdx));
+            if (charIdx <= 0) {
+              deleting = false;
+              topicIdx = (topicIdx + 1) % focusTopics.length;
+              setTimeout(tickType, 320);
+              return;
+            }
+            setTimeout(tickType, 38);
+          }
+        };
+        setTimeout(() => { deleting = true; tickType(); }, 1800);
+      }
+
+      // 3. Sticky Scroll Section Index
+      const sections = document.querySelectorAll('[data-scroll-section]');
+      const stickyNum = document.getElementById('sticky-num');
+      const stickyLabel = document.getElementById('sticky-label');
+      if ('IntersectionObserver' in window && sections.length && stickyNum && stickyLabel) {
+        const secIO = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              stickyNum.textContent = entry.target.dataset.idx;
+              stickyLabel.textContent = entry.target.dataset.label;
+            }
+          });
+        }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 });
+        sections.forEach(s => secIO.observe(s));
+      }
+
+      // 4. Interactive 3D AI Capability Cloud (No wireframe, 45deg bottom-right -> top-left auto-rotation, drag globe & drag individual cards)
+      const globeViewport = document.getElementById('globe-viewport');
+      const globeFoot = document.getElementById('globe-foot');
+      const globeStatus = document.getElementById('globe-status');
+      const globeLink = document.getElementById('globe-link');
+      const globeReset = document.getElementById('globe-reset');
+
+      if (globeViewport) {
+        const capSpecs = [
+          { title: 'RAG 知识工程', tag: 'Context', color: '#D94F22', info: 'RAG 检索增强与引用溯源 · 让模型回答可核查', link: './about.html' },
+          { title: 'Evals 评测体系', tag: 'Rubric', color: '#2547C8', info: '标准评测集与 Rubric 口径 · 告别盲目调 Prompt', link: './projects/xiaoya-ai.html' },
+          { title: 'Agent 工作流', tag: 'Workflow', color: '#15695E', info: '任务拆解与 Human-in-the-Loop 可控协同', link: './projects/feishu-agent.html' },
+          { title: 'Prompt 工程', tag: 'System', color: '#C28E0E', info: '角色约束、动态追问与结构化输出契约', link: './projects/bestcem-ai.html' },
+          { title: 'Guardrails 护栏', tag: 'Safety', color: '#D94F22', info: '话题偏离检测、拒答边界与异常恢复机制', link: './projects/bestcem-ai.html' },
+          { title: '可操作原型', tag: 'PMOS', color: '#2547C8', info: '定向修改与影响扫描 · 用可跑原型对齐预期', link: './projects/pmos.html' },
+          { title: 'LLM Wiki', tag: 'Memory', color: '#15695E', info: '结构化 Wiki 节点沉淀与跨会话记忆同步', link: './projects/persona-sync.html' },
+          { title: 'NLP 意图识别', tag: 'Search', color: '#C28E0E', info: '地址搜索意图识别与多源 POI 语义去重', link: './projects/wifi-location.html' },
+          { title: 'GEO 空间定位', tag: 'LBS', color: '#D94F22', info: '楼栋单元楼层物理数据 + WIFI 指纹到户定位', link: './projects/wifi-location.html' },
+          { title: '多模态 AIGC', tag: 'Content', color: '#2547C8', info: 'AI 公众号长文与视频分镜自动化创作流', link: './projects/ai-content-video.html' },
+          { title: '指标双口径', tag: 'Metrics', color: '#15695E', info: '技术准确率与业务转化率拆解 + Python 抽样验证', link: './experience.html' },
+          { title: 'Skill 工程化', tag: 'Agent', color: '#C28E0E', info: 'yulei-product-design-workflow 交付标准 Skill', link: './projects/product-design-skill.html' }
+        ];
+
+        const total = capSpecs.length;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        const radius = 112;
+        let angleY = 0.3;
+        let angleX = 0.25;
+        let isHovered = false;
+        let dragMode = null; // 'globe' | 'card'
+        let activeCardNode = null;
+        let lastX = 0;
+        let lastY = 0;
+        let totalMove = 0;
+
+        const nodes = capSpecs.map((spec, i) => {
+          const y = 1 - (i / (total - 1)) * 2;
+          const rAtY = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i;
+          const x = Math.cos(theta) * rAtY;
+          const z = Math.sin(theta) * rAtY;
+
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'globe-card';
+          el.innerHTML = `<i class="globe-dot" style="background:${spec.color};"></i><strong>${spec.title}</strong><span>${spec.tag}</span>`;
+          const node = { ...spec, el, x, y, z, offsetX: 0, offsetY: 0 };
+
+          el.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            dragMode = 'card';
+            activeCardNode = node;
+            el.classList.add('is-dragging');
+            lastX = e.clientX;
+            lastY = e.clientY;
+            totalMove = 0;
+          });
+
+          globeViewport.appendChild(el);
+          return node;
+        });
+
+        globeViewport.addEventListener('pointerdown', (e) => {
+          if (e.target !== globeViewport) return;
+          dragMode = 'globe';
+          globeViewport.classList.add('is-rotating');
+          lastX = e.clientX;
+          lastY = e.clientY;
+          totalMove = 0;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!dragMode) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          totalMove += Math.hypot(dx, dy);
+          lastX = e.clientX;
+          lastY = e.clientY;
+
+          if (dragMode === 'globe') {
+            angleY -= dx * 0.0065;
+            angleX -= dy * 0.0065;
+          } else if (dragMode === 'card' && activeCardNode) {
+            activeCardNode.offsetX += dx;
+            activeCardNode.offsetY += dy;
+            if (globeFoot) {
+              const footRect = globeFoot.getBoundingClientRect();
+              const nearDrop = e.clientY >= footRect.top - 36;
+              globeFoot.classList.toggle('is-drop-ready', nearDrop);
+            }
+          }
+        });
+
+        const endDrag = (e) => {
+          if (!dragMode) return;
+          if (dragMode === 'card' && activeCardNode) {
+            const card = activeCardNode;
+            card.el.classList.remove('is-dragging');
+            let droppedInFoot = false;
+            if (globeFoot && e) {
+              const footRect = globeFoot.getBoundingClientRect();
+              droppedInFoot = e.clientY >= footRect.top - 36;
+              globeFoot.classList.remove('is-drop-ready');
+            }
+            // Snap back smoothly without altering default sphere position
+            card.offsetX = 0;
+            card.offsetY = 0;
+
+            if (totalMove < 5 || droppedInFoot) {
+              nodes.forEach(n => n.el.classList.remove('active'));
+              card.el.classList.add('active');
+              if (globeStatus) globeStatus.textContent = card.info;
+              if (globeLink) {
+                globeLink.href = card.link;
+                globeLink.textContent = `查看 ${card.title} →`;
+              }
+            }
+          }
+          globeViewport.classList.remove('is-rotating');
+          dragMode = null;
+          activeCardNode = null;
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        if (globeReset) {
+          globeReset.addEventListener('click', () => {
+            nodes.forEach(n => { n.offsetX = 0; n.offsetY = 0; n.el.classList.remove('active'); });
+            angleY = 0.3;
+            angleX = 0.25;
+            if (globeStatus) globeStatus.textContent = '已复位 · 拖拽空白处旋转整体，拖拽卡片移动位置';
+          });
+        }
+
+        globeViewport.addEventListener('mouseenter', () => { isHovered = true; });
+        globeViewport.addEventListener('mouseleave', () => { isHovered = false; });
+
+        const globeReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function renderGlobe() {
+          // 45-degree diagonal drift: bottom-right -> top-left (+angleY, +angleX), keeps rotating on hover
+          if (!dragMode && !globeReduceMotion) {
+            angleY += 0.0034;
+            angleX += 0.0034;
+          }
+          const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+          const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+
+          nodes.forEach(n => {
+            const x1 = n.x * cosY - n.z * sinY;
+            const z1 = n.z * cosY + n.x * sinY;
+            const y2 = n.y * cosX - z1 * sinX;
+            const z2 = z1 * cosX + n.y * sinX;
+
+            const depth = (z2 + 1) / 2;
+            const scale = 0.74 + depth * 0.32;
+            const opacity = 0.35 + depth * 0.65;
+            const px = x1 * radius + n.offsetX;
+            const py = y2 * (radius * 0.88) + n.offsetY;
+
+            n.el.style.zIndex = String(n.el.classList.contains('is-dragging') ? 200 : Math.round(depth * 100));
+            n.el.style.opacity = opacity.toFixed(2);
+            n.el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+          });
+
+          requestAnimationFrame(renderGlobe);
+        }
+
+        requestAnimationFrame(renderGlobe);
+      }
+
+      // 5. 作品 / 项目集 Deck with Multi-Part Characters (never blocking serial #) + Animated Motifs
+      const chars = {
+        host: `<svg class="char-cutout" viewBox="0 0 140 180" fill="none"><polygon points="70,168 30,158 110,158" fill="#1F1B16" opacity="0.14"/><polygon points="34,92 106,92 114,158 26,158" fill="#1F1B16"/><polygon points="56,92 84,92 74,116 66,116" fill="#D94F22"/><g class="char-part char-head"><polygon points="44,32 96,32 106,54 96,86 44,86 34,54" fill="#FDE6D2" stroke="#1F1B16" stroke-width="2.6" stroke-linejoin="round"/><polygon points="54,52 62,52 60,59 56,59" fill="#1F1B16"/><polygon points="78,52 86,52 84,59 80,59" fill="#1F1B16"/><path d="M62 71 L70 75 L78 71" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round"/></g><g class="char-part char-hat"><polygon points="38,40 48,18 92,18 102,40 84,32 56,32" fill="#1F1B16"/><path d="M30 56 L30 34 Q70 8 110 34 L110 56" stroke="#D94F22" stroke-width="4.5" stroke-linecap="round"/><polygon points="24,48 36,44 36,68 24,64" fill="#D94F22" stroke="#1F1B16" stroke-width="2"/><polygon points="116,48 104,44 104,68 116,64" fill="#D94F22" stroke="#1F1B16" stroke-width="2"/></g><g class="char-part char-prop"><polygon points="104,88 122,74 128,82 110,98" fill="#2DD4BF" stroke="#1F1B16" stroke-width="2"/><polygon points="122,64 134,72 126,82 116,74" fill="#1F1B16"/></g></svg>`,
+        pm: `<svg class="char-cutout" viewBox="0 0 140 180" fill="none"><polygon points="70,168 30,158 110,158" fill="#1F1B16" opacity="0.14"/><polygon points="32,92 108,92 116,158 24,158" fill="#2547C8"/><polygon points="58,92 82,92 70,124" fill="#FFFDF7"/><g class="char-part char-head"><polygon points="44,32 96,32 106,54 96,86 44,86 34,54" fill="#FDE6D2" stroke="#1F1B16" stroke-width="2.6" stroke-linejoin="round"/><polygon points="44,48 64,48 62,60 46,60" fill="#FFFDF7" stroke="#1F1B16" stroke-width="2.2"/><polygon points="76,48 96,48 94,60 78,60" fill="#FFFDF7" stroke="#1F1B16" stroke-width="2.2"/><line x1="64" y1="53" x2="76" y2="53" stroke="#1F1B16" stroke-width="2.2"/><path d="M62 72 L70 76 L78 72" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round"/></g><g class="char-part char-hat"><polygon points="38,38 50,14 96,20 104,38 78,28 52,32" fill="#1F1B16"/></g><g class="char-part char-prop"><polygon points="88,96 130,86 124,136 82,144" fill="#FFFDF7" stroke="#1F1B16" stroke-width="2.4"/><line x1="94" y1="108" x2="118" y2="103" stroke="#2547C8" stroke-width="2.4"/><line x1="92" y1="120" x2="114" y2="115" stroke="#D94F22" stroke-width="2.4"/></g></svg>`,
+        algo: `<svg class="char-cutout" viewBox="0 0 140 180" fill="none"><polygon points="70,168 30,158 110,158" fill="#1F1B16" opacity="0.14"/><polygon points="32,92 108,92 114,158 26,158" fill="#15695E"/><g class="char-part char-head"><polygon points="44,34 96,34 106,56 96,88 44,88 34,56" fill="#FDE6D2" stroke="#1F1B16" stroke-width="2.6" stroke-linejoin="round"/><polygon points="54,54 62,54 60,61 56,61" fill="#1F1B16"/><polygon points="78,54 86,54 84,61 80,61" fill="#1F1B16"/><path d="M62 73 L70 77 L78 73" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round"/></g><g class="char-part char-hat"><polygon points="34,42 46,16 94,16 108,42 122,42 114,48 34,46" fill="#15695E" stroke="#1F1B16" stroke-width="2.4" stroke-linejoin="round"/></g><g class="char-part char-prop"><polygon points="94,94 128,88 124,132 90,136" fill="#1F1B16"/><polygon points="100,100 120,97 118,122 98,125" fill="#2DD4BF"/></g></svg>`,
+        student: `<svg class="char-cutout" viewBox="0 0 140 180" fill="none"><polygon points="70,168 30,158 110,158" fill="#1F1B16" opacity="0.14"/><polygon points="34,94 106,94 114,158 26,158" fill="#C28E0E"/><g class="char-part char-head"><polygon points="44,36 96,36 106,58 96,88 44,88 34,58" fill="#FDE6D2" stroke="#1F1B16" stroke-width="2.6" stroke-linejoin="round"/><polygon points="54,56 62,56 60,63 56,63" fill="#1F1B16"/><polygon points="78,56 86,56 84,63 80,63" fill="#1F1B16"/><path d="M62 74 L70 78 L78 74" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round"/></g><g class="char-part char-hat"><polygon points="70,8 118,24 70,38 22,24" fill="#1F1B16"/><polygon points="48,30 92,30 90,42 50,42" fill="#2547C8" stroke="#1F1B16" stroke-width="2"/><line x1="112" y1="26" x2="114" y2="48" stroke="#D94F22" stroke-width="2.5"/></g><g class="char-part char-prop"><polygon points="16,96 56,90 60,136 20,142" fill="#FFFDF7" stroke="#1F1B16" stroke-width="2.4"/><line x1="24" y1="106" x2="48" y2="102" stroke="#C28E0E" stroke-width="2.4"/></g></svg>`,
+        teacher: `<svg class="char-cutout" viewBox="0 0 140 180" fill="none"><polygon points="70,168 30,158 110,158" fill="#1F1B16" opacity="0.14"/><polygon points="34,92 106,92 114,158 26,158" fill="#D94F22"/><polygon points="56,92 84,92 70,118" fill="#FFFDF7"/><g class="char-part char-head"><polygon points="44,32 96,32 106,54 96,86 44,86 34,54" fill="#FDE6D2" stroke="#1F1B16" stroke-width="2.6" stroke-linejoin="round"/><polygon points="54,52 62,52 60,59 56,59" fill="#1F1B16"/><polygon points="78,52 86,52 84,59 80,59" fill="#1F1B16"/><path d="M62 71 L70 75 L78 71" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round"/></g><g class="char-part char-hat"><polygon points="36,42 46,16 94,16 104,42 84,30 56,30" fill="#1F1B16"/></g><g class="char-part char-prop"><line x1="92" y1="118" x2="132" y2="62" stroke="#1F1B16" stroke-width="3.5" stroke-linecap="round"/><polygon points="128,56 136,60 132,68 124,64" fill="#2DD4BF"/></g></svg>`,
+        creator: `<svg class="char-cutout" viewBox="0 0 140 180" fill="none"><polygon points="70,168 30,158 110,158" fill="#1F1B16" opacity="0.14"/><polygon points="32,92 108,92 116,158 24,158" fill="#1F1B16"/><g class="char-part char-head"><polygon points="44,32 96,32 106,54 96,86 44,86 34,54" fill="#FDE6D2" stroke="#1F1B16" stroke-width="2.6" stroke-linejoin="round"/><polygon points="54,52 62,52 60,59 56,59" fill="#1F1B16"/><polygon points="78,52 86,52 84,59 80,59" fill="#1F1B16"/><path d="M62 71 L70 75 L78 71" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round"/></g><g class="char-part char-hat"><polygon points="38,38 56,14 102,22 98,40 70,30 48,36" fill="#2547C8" stroke="#1F1B16" stroke-width="2"/></g><g class="char-part char-prop"><polygon points="84,84 132,76 136,112 88,120" fill="#FDBA74" stroke="#1F1B16" stroke-width="2.4"/><polygon points="104,92 118,98 106,106" fill="#1F1B16"/></g></svg>`
       };
 
-      const nodesEl = document.getElementById('bp-nodes');
-      const inspectorEl = document.getElementById('bp-inspector');
-      const metricEl = document.getElementById('bp-metric');
-      const linkEl = document.getElementById('bp-link');
-      let curBp = 'interview';
-      let curNode = 0;
+      const motifs = {
+        wave: `<svg class="card-motif" viewBox="0 0 100 48" fill="none"><rect class="wave-bar" x="14" y="12" width="7" height="28" rx="3.5" fill="#D94F22"/><rect class="wave-bar" x="28" y="6" width="7" height="34" rx="3.5" fill="#FDBA74"/><rect class="wave-bar" x="42" y="10" width="7" height="30" rx="3.5" fill="#D94F22"/><rect class="wave-bar" x="56" y="4" width="7" height="36" rx="3.5" fill="#2DD4BF"/><rect class="wave-bar" x="70" y="14" width="7" height="26" rx="3.5" fill="#D94F22"/></svg>`,
+        nodes: `<svg class="card-motif" viewBox="0 0 100 48" fill="none"><path d="M16 24 L48 12 L84 24 L48 36 Z" stroke="#2547C8" stroke-width="1.6" class="flow-dash"/><circle class="node-dot" cx="16" cy="24" r="5" fill="#2547C8"/><circle class="node-dot" cx="48" cy="12" r="5" fill="#D94F22"/><circle class="node-dot" cx="84" cy="24" r="5" fill="#2DD4BF"/><circle class="node-dot" cx="48" cy="36" r="5" fill="#2547C8"/></svg>`,
+        radar: `<svg class="card-motif" viewBox="0 0 100 48" fill="none"><circle class="radar-ring" cx="68" cy="24" r="14" stroke="#15695E" stroke-width="1.6"/><circle class="radar-ring r2" cx="68" cy="24" r="14" stroke="#2DD4BF" stroke-width="1.6"/><circle cx="68" cy="24" r="5" fill="#15695E"/></svg>`,
+        rubric: `<svg class="card-motif" viewBox="0 0 100 48" fill="none"><rect x="20" y="10" width="66" height="8" rx="4" fill="#E3DCCC"/><rect class="rubric-fill" x="20" y="10" width="52" height="8" rx="4" fill="#C28E0E"/><rect x="20" y="24" width="66" height="8" rx="4" fill="#E3DCCC"/><rect class="rubric-fill f2" x="20" y="24" width="60" height="8" rx="4" fill="#2547C8"/><rect x="20" y="38" width="66" height="8" rx="4" fill="#E3DCCC"/><rect class="rubric-fill f3" x="20" y="38" width="44" height="8" rx="4" fill="#15695E"/></svg>`,
+        bars: `<svg class="card-motif" viewBox="0 0 100 48" fill="none"><rect class="bar-col" x="24" y="24" width="12" height="20" rx="3" fill="#FDBA74"/><rect class="bar-col b2" x="42" y="14" width="12" height="30" rx="3" fill="#D94F22"/><rect class="bar-col b3" x="60" y="6" width="12" height="38" rx="3" fill="#2547C8"/></svg>`,
+        film: `<svg class="card-motif" viewBox="0 0 100 48" fill="none"><rect x="18" y="8" width="68" height="32" rx="6" stroke="#2547C8" stroke-width="1.6" fill="#FFFDF7"/><line x1="18" y1="16" x2="86" y2="16" stroke="#E3DCCC" stroke-width="1.5" class="flow-dash"/><polygon class="film-play" points="48,22 60,28 48,34" fill="#D94F22"/></svg>`
+      };
 
-      function renderBlueprint(key, nodeIdx = 0) {
-        curBp = key;
-        curNode = nodeIdx;
-        const bp = blueprints[key];
-        nodesEl.innerHTML = bp.nodes.map((n, i) => `
-          <button type="button" class="bp-node ${i === nodeIdx ? 'active' : ''}" data-node-idx="${i}">
-            <span class="mono">${n.tag}</span>
-            <strong>${n.title}</strong>
-          </button>
-        `).join('');
-        inspectorEl.textContent = bp.nodes[nodeIdx].desc;
-        metricEl.textContent = bp.metric;
-        linkEl.href = bp.link;
+      const deckProjects = [
+        { num: '01', accent: 'terracotta', theme: 'warm', motif: motifs.wave, char: chars.host, badge: 'AI 访谈主持人', title: 'BestCEM AI 访谈主持人', desc: '跨消费、服饰、奢侈品、汽车、教育等行业落地 AI 用研，支持动态追问与原文溯源。', metric: '已上线商用 · 20+ 企业使用', url: './projects/bestcem-ai.html' },
+        { num: '02', accent: 'cobalt', theme: 'grid', motif: motifs.nodes, char: chars.pm, badge: '产品经理工作台', title: 'PMOS｜AI 产品经理工作台', desc: '修改文档后扫描受影响原型，再由人决定是否同步，解决文档与原型不一致痛点。', metric: '五层结构化关系 · 附在线演示', url: './projects/pmos.html' },
+        { num: '03', accent: 'teal', theme: 'signal', motif: motifs.radar, char: chars.algo, badge: '履约算法专家', title: 'WIFI 指纹定位与到访识别', desc: '结合配送轨迹与周边网络特征判断履约到访，编写 Python 脚本评测准确率。', metric: '定位准确率 95% · 到访识别 90%+', url: './projects/wifi-location.html' },
+        { num: '04', accent: 'gold', theme: 'warm', motif: motifs.rubric, char: chars.student, badge: '高校学生 / AI 助教', title: '华师小雅智能教学平台', desc: '围绕高校 AI 助教功能升级规划教学方案，建立标准测试数据集与评价体系。', metric: '标准化测试集与 AI 评价体系', url: './projects/xiaoya-ai.html' },
+        { num: '05', accent: 'terracotta', theme: 'warm', motif: motifs.bars, char: chars.teacher, badge: '在线讲师 / 运营', title: '之江汇公益课堂 & 武汉空中课堂', desc: '主导省级寒暑假公益课堂策划与协同交付；搭建武汉空中课堂数据驾驶舱。', metric: '公益课堂 30 万人参与 · 15+ 报告', url: './projects/edu-digital.html' },
+        { num: '06', accent: 'cobalt', theme: 'film', motif: motifs.film, char: chars.creator, badge: 'AI 内容与视频创作者', title: 'AI 驱动的公众号创作 & AI 视频创作', desc: '围绕选题洞察、风格长文润色与分镜脚本创作，构建可复用的多模态工作流。', metric: '全链路 AI 内容与视频创作实践', url: './projects/ai-content-video.html' },
+        { num: '07', accent: 'teal', theme: 'grid', motif: motifs.nodes, char: chars.pm, badge: 'Agent Skill · 方法论', title: '产品设计工作流 Skill', desc: '将个人产品设计交付标准封装为可执行技能包，串联可操作原型、完整 PRD 与验收证据。', metric: '8 条硬标准 · 6 类请求路由', url: './projects/product-design-skill.html' }
+      ];
 
-        nodesEl.querySelectorAll('.bp-node').forEach(btn => {
-          btn.addEventListener('click', () => renderBlueprint(curBp, Number(btn.dataset.nodeIdx)));
+      const deckViewport = document.getElementById('deck-viewport');
+      const deckDots = document.getElementById('deck-dots');
+      const deckCounter = document.getElementById('deck-counter');
+      let activeDeck = 0;
+
+      deckViewport.innerHTML = deckProjects.map((p, i) => `
+        <article class="deck-card" data-accent="${p.accent}" data-theme="${p.theme}" data-deck-idx="${i}">
+          ${p.motif}
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / ${p.num}</span>
+              <span class="r-tag" style="font-size:11px;">${p.badge}</span>
+            </div>
+            <div class="deck-card-body">
+              ${p.char}
+              <div style="padding-right:86px;">
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="deck-metric">${p.metric}</div>
+            <div class="deck-actions" style="margin-top:10px;">
+              <span class="mono" style="font-size:11px;color:var(--muted);">悬停人物变形 · 点击两侧切换</span>
+              <a class="r-btn primary deck-detail-link" href="${p.url}">查看详情 →</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      deckDots.innerHTML = deckProjects.map((_, i) => `<button type="button" class="deck-dot" data-dot-idx="${i}" aria-label="切换到第 ${i + 1} 个项目"></button>`).join('');
+
+      const cardEls = Array.from(deckViewport.querySelectorAll('.deck-card'));
+      const dotEls = Array.from(deckDots.querySelectorAll('.deck-dot'));
+
+      function updateDeck(idx) {
+        const total = deckProjects.length;
+        activeDeck = (idx + total) % total;
+        deckCounter.textContent = `0${activeDeck + 1} / 0${total}`;
+        dotEls.forEach((d, i) => d.classList.toggle('active', i === activeDeck));
+        cardEls.forEach((card, i) => {
+          let offset = i - activeDeck;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+          const abs = Math.abs(offset);
+          card.classList.toggle('is-center', offset === 0);
+          const charEl = card.querySelector('.char-cutout');
+          if (charEl) {
+            charEl.style.transform = '';
+            charEl.querySelectorAll('.char-part').forEach(pt => pt.style.transform = '');
+          }
+          if (offset === 0) {
+            card.style.transform = 'translate3d(0px, -12px, 0px) scale(1)';
+            card.style.opacity = '1'; card.style.zIndex = '10'; card.style.pointerEvents = 'auto';
+          } else if (abs === 1) {
+            card.style.transform = `translate3d(${offset * 240}px, 14px, 0px) scale(0.92)`;
+            card.style.opacity = '0.94'; card.style.zIndex = '6'; card.style.pointerEvents = 'auto';
+          } else if (abs === 2) {
+            card.style.transform = `translate3d(${offset * 280}px, 26px, 0px) scale(0.84)`;
+            card.style.opacity = '0.82'; card.style.zIndex = '3'; card.style.pointerEvents = 'auto';
+          } else {
+            card.style.transform = 'translate3d(0px, 32px, 0px) scale(0.75)';
+            card.style.opacity = '0'; card.style.zIndex = '1'; card.style.pointerEvents = 'none';
+          }
         });
       }
 
-      document.querySelectorAll('.bp-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.bp-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          renderBlueprint(tab.dataset.bp, 0);
+      // Independent mouse-reactive card + multi-part character (hat, head, prop) deformation
+      cardEls.forEach((card, i) => {
+        card.addEventListener('pointermove', (e) => {
+          if (i !== activeDeck) return;
+          const rect = card.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) translate3d(${(nx * 5).toFixed(1)}px, ${(-12 + ny * 5).toFixed(1)}px, 0px) rotateX(${(-ny * 4).toFixed(2)}deg) rotateY(${(nx * 5).toFixed(2)}deg) scale(1)`;
+          const hat = card.querySelector('.char-hat');
+          const head = card.querySelector('.char-head');
+          const prop = card.querySelector('.char-prop');
+          if (hat) hat.style.transform = `translate3d(${(nx * 8).toFixed(1)}px, ${(ny * 6 - 3).toFixed(1)}px, 0) rotate(${(nx * 10).toFixed(1)}deg)`;
+          if (head) head.style.transform = `translate3d(${(nx * 5).toFixed(1)}px, ${(ny * 4).toFixed(1)}px, 0) rotate(${(nx * 5).toFixed(1)}deg)`;
+          if (prop) prop.style.transform = `translate3d(${(nx * 12).toFixed(1)}px, ${(ny * 9 - 2).toFixed(1)}px, 0) rotate(${(-nx * 12).toFixed(1)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          if (i !== activeDeck) return;
+          card.style.transform = 'translate3d(0px, -12px, 0px) scale(1)';
+          card.querySelectorAll('.char-part').forEach(pt => pt.style.transform = '');
+        });
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.deck-detail-link')) return;
+          if (i !== activeDeck) updateDeck(i);
         });
       });
 
-      renderBlueprint('interview', 0);
+      dotEls.forEach((dot, i) => dot.addEventListener('click', () => updateDeck(i)));
+      document.getElementById('deck-prev').addEventListener('click', () => updateDeck(activeDeck - 1));
+      document.getElementById('deck-next').addEventListener('click', () => updateDeck(activeDeck + 1));
+      updateDeck(0);
+
+      // 6. Interactive Philosophy Node Hover Tips
+      document.querySelectorAll('.phil-node[data-tip]').forEach(node => {
+        const card = node.closest('.r-card');
+        const tipBox = card ? card.querySelector('.phil-tip') : null;
+        if (!tipBox) return;
+        node.addEventListener('mouseenter', () => {
+          tipBox.textContent = node.dataset.tip;
+        });
+      });
     })();
   </script>
 </body>

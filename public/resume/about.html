@@ -4,91 +4,488 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>关于我 — 余磊简历</title>
+  <meta name="description" content="关于余磊（AI 产品经理 / SaaS 产品经理）：层叠翻书产品哲学、AI PM 知识沉淀、个人成果、教育背景与工具栈。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://clawrere.github.io/resume/about.html" />
   <meta name="theme-color" content="#F6F1E7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
   <style>
     .about-hero {
       display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 28px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 36px;
       align-items: center;
+      margin-top: 16px;
+    }
+    @media (max-width: 860px) { .about-hero { grid-template-columns: 1fr; } }
+
+    .hover-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .morph-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-top: 4px solid var(--terracotta);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: transform 0.24s var(--ease-out), border-color 0.24s, background-color 0.24s, border-radius 0.24s;
     }
-    .avatar-box {
+    .morph-pill:hover {
+      transform: translateY(-2px) skewX(-3deg);
+      border-color: var(--terracotta);
+      background: rgba(217, 79, 34, 0.08);
+      border-radius: 10px;
+    }
+
+    /* 1. 窄版层叠翻书卡片：更大的错落间距，重合更少、层次更分明 */
+    .philosophy-deck {
       position: relative;
-      width: 152px;
-      height: 152px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-sm);
-    }
-    .avatar-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease-out); }
-    .avatar-box:hover img { transform: scale(1.06) rotate(2deg); }
-    .edu-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-    }
-    .edu-row + .edu-row { border-top: 1px dashed var(--line); }
-    .edu-school-wrap { display: flex; align-items: center; gap: 10px; }
-    .edu-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: contain;
-      background: #fff;
-      border: 1px solid var(--line);
-      padding: 2px;
-    }
-    .slice-card {
-      position: relative;
-      height: 220px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      display: block;
-    }
-    .slice-card img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s var(--ease-out);
+      max-width: 340px;
+      height: 218px;
+      margin: 34px auto 34px;
+      perspective: 1200px;
     }
-    .slice-card:hover img { transform: scale(1.08); }
-    .slice-overlay {
+    .phil-card {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(20, 18, 15, 0.86) 0%, rgba(20, 18, 15, 0.25) 55%, transparent 100%);
-      padding: 16px;
+      border-radius: 18px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      --tx: 0px;
+      --ty: 0px;
+      --rot: 0deg;
+      transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+    }
+    .phil-card[data-slot="0"] { --tx: 0px; --ty: 0px; --rot: 0deg; z-index: 3; }
+    .phil-card[data-slot="1"] { --tx: 48px; --ty: -28px; --rot: 4.2deg; z-index: 2; }
+    .phil-card[data-slot="2"] { --tx: -44px; --ty: 28px; --rot: -4.5deg; z-index: 1; }
+
+    .phil-card:hover {
+      z-index: 15 !important;
+      transform: translate(var(--tx), calc(var(--ty) - 3px)) rotate(var(--rot));
+    }
+    .phil-card.is-flipped {
+      z-index: 18 !important;
+      transform: translate(0px, 0px) rotateY(180deg);
+    }
+    .phil-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 18px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .phil-card[data-slot="1"] .phil-face { border-left-color: var(--cobalt); background: #FCF9F2; }
+    .phil-card[data-slot="2"] .phil-face { border-left-color: var(--teal); background: #F9F5EB; }
+    .phil-face.back {
+      transform: rotateY(180deg);
+      background: #FFFDF7;
+      border-left-color: var(--gold);
+    }
+    .phil-quote {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 600;
+      margin: 6px 0;
+    }
+    .phil-back-text { font-size: 13px; line-height: 1.75; color: var(--ink-soft); }
+    .phil-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+    }
+
+    /* 2. 01 知识沉淀：角钉卡片册（可点击角钉或展开按钮平铺，悬停不放大不跳动） */
+    .know-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .know-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .know-shell { grid-template-columns: 1fr; } }
+
+    .know-booklet {
+      position: relative;
+      min-height: 290px;
+    }
+    .know-pin {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 25;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F6D57A, #C28E0E 70%, #8A6205);
+      border: 2px solid #FFFDF7;
+      box-shadow: 0 3px 8px rgba(31, 27, 22, 0.25);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .know-pin:hover { transform: scale(1.12); }
+    .know-pin::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 253, 247, 0.7);
+    }
+
+    .know-list {
+      position: relative;
+      height: 280px;
+      transition: height 0.38s ease;
+    }
+    .know-booklet.is-spread .know-list {
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .know-booklet.is-spread .know-list { grid-template-columns: 1fr; } }
+
+    .know-item {
+      text-align: left;
+      padding: 13px 14px 13px 36px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, background-color 0.2s;
+    }
+    .know-booklet:not(.is-spread) .know-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 290px;
+      min-height: 158px;
+      transform-origin: 24px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .know-booklet.is-spread .know-item {
+      position: relative;
+      padding-left: 14px;
+      transform: none !important;
+      z-index: 1 !important;
+    }
+    /* 悬停时不放大卡片、不位移，避免大小高低跳动 */
+    .know-item:hover {
+      border-color: var(--terracotta);
+    }
+    .know-item.active {
+      background: var(--ink);
+      border-color: var(--ink);
       color: #FFFDF7;
     }
-    .slice-tag {
-      align-self: flex-start;
+    .know-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 10.5px;
-      padding: 4px 10px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .know-item.active .know-item-top { color: #FDBA74; }
+    .know-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .know-item strong { font-size: 13.5px; line-height: 1.35; }
+    .know-item small { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .know-item.active small { color: #D7CFC0; }
+
+    .know-detail {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--terracotta);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .know-pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .know-pipeline { grid-template-columns: 1fr; } }
+    .know-step {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+    .know-step b {
+      display: block;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      color: var(--terracotta);
+      margin-bottom: 3px;
+    }
+    .dna-detail-points { display: grid; gap: 10px; }
+    .dna-point {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+    .dna-point strong { display: block; color: var(--ink); margin-bottom: 3px; }
+
+    /* 3. 02 个人成果：左侧撕开、右侧严格保持连接 */
+    .tear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px) { .tear-grid { grid-template-columns: 1fr; } }
+
+    .tear-card {
+      position: relative;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tear-card.is-torn { transform: translateY(-3px); }
+    .tear-top {
+      position: relative;
+      z-index: 2;
+      padding: 18px 18px 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+    }
+    .tear-top h3 { font-size: 16.5px; margin: 6px 0 8px; }
+    .tear-top p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+
+    .tear-zone {
+      position: relative;
+      z-index: 3;
+      height: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-top: 1.5px dashed #C7BFA9;
+      user-select: none;
+      touch-action: none;
+    }
+    .tear-progress-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--tear-pct, 0%);
+      background: rgba(217, 79, 34, 0.14);
+      pointer-events: none;
+      transition: width 0.12s ease;
+    }
+    .tear-half { position: relative; z-index: 2; height: 100%; }
+    .tear-half.left {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%23D94F22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='6' r='3'/><circle cx='6' cy='18' r='3'/><line x1='20' y1='4' x2='8.12' y2='15.88'/><line x1='14.47' y1='14.48' x2='20' y2='20'/><line x1='8.12' y1='8.12' x2='12' y2='12'/></svg>") 12 12, pointer;
+    }
+    .tear-half.right {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%2315695E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='8' width='18' height='8' rx='2' fill='%23FFFDF7'/><line x1='7' y1='8' x2='7' y2='16'/><line x1='17' y1='8' x2='17' y2='16'/></svg>") 12 12, pointer;
+    }
+
+    .tear-pocket {
+      position: relative;
+      z-index: 4;
+      height: 0;
+      overflow: visible;
+    }
+    .tear-secret {
+      position: relative;
+      margin: -6px 26px 0 6px;
+      padding: 11px 13px;
+      border-radius: 4px 12px 12px 10px;
+      background: #FFF9E6;
+      border: 1px solid #E5C87B;
+      border-left: 4px solid var(--terracotta);
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.65;
+      box-shadow: 0 10px 20px rgba(31, 27, 22, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-14px) rotate(1deg) scale(0.95);
+      transition: transform 0.48s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.3s ease;
+    }
+    .tear-card.is-torn .tear-pocket { height: auto; }
+    .tear-card.is-torn .tear-secret {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(4px) rotate(-2deg) scale(1);
+    }
+
+    .tear-stub {
+      position: relative;
+      z-index: 1;
+      padding: 12px 18px 14px;
+      background: #FBF7EE;
+      border: 1px solid var(--line);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      transform-origin: 98% 0%;
+      transition: transform 0.5s cubic-bezier(0.22, 1.15, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .tear-stub::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 16px;
+      top: -6px;
+      height: 6px;
+      background: linear-gradient(135deg, #FBF7EE 50%, transparent 50%) 0 0 / 12px 6px repeat-x,
+                  linear-gradient(225deg, #FBF7EE 50%, transparent 50%) 0 0 / 12px 6px repeat-x;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .tear-card.is-torn .tear-stub {
+      transform: rotate(-8.5deg);
+      box-shadow: -4px 12px 20px rgba(31, 27, 22, 0.11);
+    }
+    .tear-card.is-torn .tear-stub::before { opacity: 1; }
+
+    .tear-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(20, 18, 15, 0.6);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--terracotta);
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    @media (max-width: 720px) {
-      .about-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .tear-btn:hover { background: var(--terracotta); color: #FFFDF7; border-color: var(--terracotta); }
+
+    /* 4. 03 教育背景：两张横向卡片 + 鼠标独立变形动效（图片与卡片分离变形） */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+      perspective: 1000px;
     }
+    @media (max-width: 720px) { .edu-grid { grid-template-columns: 1fr; } }
+
+    .edu-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--teal);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transform-style: preserve-3d;
+      transition: transform 0.24s var(--ease-out), border-color 0.22s, box-shadow 0.22s;
+      will-change: transform;
+    }
+    .edu-card:hover {
+      border-color: var(--teal);
+      box-shadow: var(--shadow-md);
+    }
+    .edu-card[data-accent="gold"] { border-top-color: var(--gold); }
+    .edu-card[data-accent="gold"]:hover { border-color: var(--gold); }
+
+    .edu-logo-wrap {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s;
+      will-change: transform;
+    }
+    .edu-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .edu-meta strong { display: block; font-size: 17.5px; color: var(--ink); }
+    .edu-meta .edu-deg { font-size: 13.5px; color: var(--ink-soft); margin: 4px 0; }
+    .edu-meta .edu-date { font-size: 11.5px; color: var(--teal); font-weight: 700; }
+    .edu-card[data-accent="gold"] .edu-date { color: var(--gold); }
+
+    /* 04 工具栈 */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 12px;
+    }
+    .tool-tile {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s, background-color 0.22s;
+    }
+    .tool-tile:hover {
+      transform: translateY(-3px) scale(1.02) rotate(-0.6deg);
+      border-color: var(--terracotta);
+      background: #FFFFFF;
+    }
+    .tool-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--bg); }
+    .tool-icon svg { width: 21px; height: 21px; }
+    .tool-tile strong { font-size: 12.5px; }
+    .tool-tile span { font-size: 11px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -111,144 +508,243 @@
         <a href="./about.html" class="active">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn" id="lang-toggle">EN / 中文</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="breadcrumb mono">
-      <a href="./index.html">首页</a> <span>/</span> <span>关于我</span>
-    </div>
-
-    <!-- About Hero (Inspired by main site about.astro) -->
-    <section class="about-hero tilt-card rise-in">
-      <div class="avatar-box">
-        <img
-          src="https://q1.qlogo.cn/g?b=qq&nk=2472919073&s=640"
-          alt="余磊"
-          onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop'"
-        />
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a class="breadcrumb-back" href="./index.html" aria-label="返回首页">←</a>
+      <div class="breadcrumb-trail mono">
+        <a href="./index.html">首页</a>
+        <span>/</span>
+        <span>关于我</span>
       </div>
+    </nav>
+
+    <section class="about-hero rise-in">
       <div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-          <span class="role-pill">ENTP · 辩论家</span>
-          <span class="mono" style="font-size:12px;color:var(--muted);">1997 · 中国 · 武汉</span>
-        </div>
-        <h1 class="serif" style="font-size:32px;font-weight:700;margin-bottom:8px;">你好，我是余磊</h1>
-        <p style="font-size:15px;color:var(--ink-soft);line-height:1.8;">
-          充满好奇，保持理性 · 源于热爱而去感受。作为一名 <span class="highlight-sweep">AI 产品经理与业余原型创作者</span>，习惯把复杂概念与工作痛点拆解成清晰、可验证、可操作的系统。
+        <h1 class="serif" style="font-size:34px;font-weight:700;margin-bottom:8px;">关于我 <span style="font-size:20px;color:var(--muted);font-weight:500;font-style:italic;">About</span></h1>
+        <p style="font-size:14.5px;color:var(--ink-soft);line-height:1.85;">
+          从运营、数据分析、位置算法走到 <span class="highlight-sweep">AI / SaaS 产品经理</span>，习惯把抽象的大模型能力拆解为 <span class="highlight-sweep">可核查的流程、评测口径与可操作原型</span>。相比空谈概念，更在意“数据怎么来、效果怎么验、异常怎么恢复、业务怎么算账”。
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-          <a class="r-btn" href="./projects/pmos.html">了解 PMOS 工作台 →</a>
-          <a class="r-btn" href="https://paipai.ldddd.eu.org/" target="_blank" rel="noopener">🐱 探望小猫派派 ↗</a>
-          <button type="button" class="r-btn" data-copy="945223572@qq.com">✉️ 复制邮箱</button>
+        <div class="hover-badges">
+          <span class="morph-pill">⚡ ENTP · 辩论家</span>
+          <span class="morph-pill">🧠 5 年+ AI / SaaS</span>
+          <span class="morph-pill">📜 3 项发明专利</span>
+          <span class="morph-pill">🎓 华中科技大学 MBA</span>
+          <span class="morph-pill">🤝 20+ 面试与带教</span>
         </div>
+      </div>
+
+      <div class="philosophy-deck" id="philosophy-deck" aria-label="产品哲学层叠卡片">
+        <article class="phil-card" data-slot="0">
+          <div class="phil-face front">
+            <span class="mono" style="font-size:11px;color:var(--terracotta);font-weight:700;">PHILOSOPHY 01 · 产品哲学</span>
+            <p class="phil-quote serif">「好的系统不是替人做决定，而是把<span class="highlight-sweep">代价、边界与退路</span>摆在台面上。」</p>
+            <div class="phil-foot"><span>点击翻页展开</span><span class="mono">01 / 03 ↻</span></div>
+          </div>
+          <div class="phil-face back">
+            <span class="mono" style="font-size:11px;color:var(--gold);font-weight:700;">INTERPRETATION · 展开说明</span>
+            <p class="phil-back-text">在 AI 参与决策的企业级场景中，可控性永远比“看起来很聪明”更重要——方案由人定、过程由 AI 辅、结论由人审，每次生成都附带原文溯源与人工回退入口。</p>
+            <div class="phil-foot"><span>再次点击翻回或切换</span><span class="mono">← FLIP</span></div>
+          </div>
+        </article>
+
+        <article class="phil-card" data-slot="1">
+          <div class="phil-face front">
+            <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">PHILOSOPHY 02 · 产品哲学</span>
+            <p class="phil-quote serif">「先定义什么叫<span class="highlight-sweep">“算对”</span>，再讨论模型有多聪明。」</p>
+            <div class="phil-foot"><span>悬停置顶 · 点击翻页</span><span class="mono">02 / 03 ↻</span></div>
+          </div>
+          <div class="phil-face back">
+            <span class="mono" style="font-size:11px;color:var(--gold);font-weight:700;">INTERPRETATION · 展开说明</span>
+            <p class="phil-back-text">把主观“感觉不错”翻译成黄金评测集、Rubric 口径与业务双指标（如算法定位准确率 vs 业务到访识别率），才算真正跨过从 Demo 到生产的门槛。</p>
+            <div class="phil-foot"><span>再次点击翻回或切换</span><span class="mono">← FLIP</span></div>
+          </div>
+        </article>
+
+        <article class="phil-card" data-slot="2">
+          <div class="phil-face front">
+            <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">PHILOSOPHY 03 · 产品哲学</span>
+            <p class="phil-quote serif">「把不确定的直觉收敛成<span class="highlight-sweep">可核查的结构</span>，把重复判断交还给工具。」</p>
+            <div class="phil-foot"><span>悬停置顶 · 点击翻页</span><span class="mono">03 / 03 ↻</span></div>
+          </div>
+          <div class="phil-face back">
+            <span class="mono" style="font-size:11px;color:var(--gold);font-weight:700;">INTERPRETATION · 展开说明</span>
+            <p class="phil-back-text">需求变更时，系统必须明确告知改了哪里、波及哪些关联原型与前置结论；文档、流程与验证证据之间永远保留可追溯链路。</p>
+            <div class="phil-foot"><span>再次点击翻回或切换</span><span class="mono">← FLIP</span></div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Education & Personal Edge -->
-    <section class="section-block reveal">
+    <!-- 01 知识沉淀：角钉卡片册（可点击角钉或展开按钮平铺） -->
+    <section class="section-block reveal" id="knowledge-section">
       <div class="section-head">
-        <h2><span class="section-idx mono">01</span>教育背景与个人特色 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Education &amp; Edge</span></h2>
+        <h2><span class="section-idx mono">01</span>知识沉淀 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Knowledge &amp; Practice</span></h2>
+        <span class="section-sub">点击左上角铜钉或「展开」按钮可平铺全部卡片，选中任意卡片在右侧查看详情</span>
       </div>
       <hr class="section-rule" />
 
-      <div class="grid-2">
-        <div class="r-card tilt-card" data-accent="terracotta">
-          <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">EDUCATION</span>
-          <h3 style="font-size:18px;margin:8px 0 12px;">教育经历 · 武汉双校足迹</h3>
-          <div class="edu-row">
-            <div class="edu-school-wrap">
-              <img class="edu-logo" src="/img/logo-hust.png" alt="华中科技大学" onerror="this.style.display='none'" />
-              <div>
-                <strong>华中科技大学</strong>
-                <div style="font-size:13px;color:var(--muted);">工商管理硕士（MBA）</div>
-              </div>
-            </div>
-            <span class="mono" style="font-size:12px;color:var(--muted);">2022.09 – 2026.09｜已毕业</span>
-          </div>
-          <div class="edu-row">
-            <div class="edu-school-wrap">
-              <img class="edu-logo" src="/img/logo-zuel.png" alt="中南财经政法大学" onerror="this.style.display='none'" />
-              <div>
-                <strong>中南财经政法大学</strong>
-                <div style="font-size:13px;color:var(--muted);">管理科学本科</div>
-              </div>
-            </div>
-            <span class="mono" style="font-size:12px;color:var(--muted);">2014.09 – 2018.07</span>
-          </div>
+      <div class="know-toolbar">
+        <span class="mono" style="font-size:11.5px;color:var(--muted);" id="know-mode-label">已收拢为角钉卡片册 · 点击角钉或「展开」平铺</span>
+        <button type="button" class="r-btn" id="know-toggle-btn">展开</button>
+      </div>
+
+      <div class="know-shell">
+        <div class="know-booklet" id="know-booklet">
+          <button type="button" class="know-pin" id="know-pin" aria-label="点击角钉展开或收拢卡片册" title="点击角钉展开 / 收拢"></button>
+          <div class="know-list" id="know-list"></div>
         </div>
 
-        <div class="r-card tilt-card" data-accent="cobalt">
-          <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">PERSONAL CRAFT</span>
-          <h3 style="font-size:18px;margin:8px 0 12px;">把工作难题做成可操作原型</h3>
-          <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.75;margin-bottom:14px;">
-            为解决需求文档与原型版本不一致的协同痛点，独立设计并开发了 <strong>PMOS 演示版</strong>：修改一份文档后，可以查看哪些原型受影响，再由人决定是否同步。同时拥有 <strong>3 项发明专利</strong>，累计面试与带教 <strong>20+ 名实习生</strong>。
-          </p>
-          <div class="r-tags">
-            <span class="r-tag">5W1H 深度拆解</span>
-            <span class="r-tag">假设 vs 事实分层</span>
-            <span class="r-tag">Codex / Claude Code</span>
-            <span class="r-tag">Python / SQL</span>
-            <span class="r-tag">3 项发明专利</span>
+        <aside class="know-detail" id="know-detail">
+          <div>
+            <span class="mono" id="know-tag" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / CONTEXT ENGINEERING</span>
+            <h3 id="know-title" style="font-size:21px;margin:6px 0 8px;">RAG 检索增强与 LLM Wiki 知识工程</h3>
+            <p id="know-lead" style="font-size:13.5px;color:var(--ink-soft);line-height:1.72;margin-bottom:14px;"></p>
+            <div class="know-pipeline" id="know-pipeline"></div>
+            <div class="dna-detail-points" id="know-points" style="margin-top:12px;"></div>
           </div>
-        </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;">
+            <span class="mono" style="color:var(--muted);" id="know-ref">TOPIC 01 / 08</span>
+            <a id="know-link" href="./projects/bestcem-ai.html" style="color:var(--cobalt);font-weight:700;">查看相关项目 ↗</a>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Life & Interests (from main site about.astro) -->
+    <!-- 02 个人成果：左侧撕开、右侧严格保持连接 -->
     <section class="section-block reveal">
       <div class="section-head">
-        <h2><span class="section-idx mono">02</span>生活切片与热爱 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Life &amp; Interests</span></h2>
-        <span class="section-sub">工作之外的兴趣与灵感来源</span>
+        <h2><span class="section-idx mono">02</span>个人成果 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Milestones &amp; Notes</span></h2>
       </div>
       <hr class="section-rule" />
 
-      <div class="grid-4">
-        <a class="slice-card tilt-card" href="https://paipai.ldddd.eu.org/" target="_blank" rel="noopener">
-          <img src="/img/paipai.webp" alt="小猫派派" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&fit=crop'" />
-          <div class="slice-overlay">
-            <span class="slice-tag mono">🐱 我的小猫 · 派派</span>
-            <div>
-              <strong style="font-size:14px;">派派的专属小站</strong>
-              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">paipai.ldddd.eu.org ↗</p>
+      <div class="tear-grid">
+        <article class="tear-card">
+          <div class="tear-top">
+            <span class="mono" style="font-size:11px;color:var(--terracotta);font-weight:700;">01 · CAREER PATH</span>
+            <h3>运营 → 数据 → 算法 → AI 产品</h3>
+            <p>做过一线运营、写过 Python 抽样评测、盯过算法双口径指标，因此做 AI 产品时天然关注 <span class="highlight-sweep">数据来源、效果验收与业务闭环</span>。</p>
+          </div>
+          <div class="tear-zone" data-tear-zone>
+            <div class="tear-progress-bar"></div>
+            <div class="tear-half left" aria-label="撕开"></div>
+            <div class="tear-half right" aria-label="粘回"></div>
+          </div>
+          <div class="tear-pocket">
+            <div class="tear-secret">
+              💡 跨界最大的收获是能同时听懂业务方“想要什么”、算法同学“卡在哪里”和研发同学“怎么稳妥落地”。
             </div>
           </div>
-        </a>
+          <div class="tear-stub">
+            <button type="button" class="tear-btn">✂️ 撕开</button>
+          </div>
+        </article>
 
-        <div class="slice-card tilt-card">
-          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=700&auto=format&fit=crop" alt="英雄联盟" loading="lazy" />
-          <div class="slice-overlay">
-            <span class="slice-tag mono">🎮 游戏 · 英雄联盟</span>
-            <div>
-              <strong style="font-size:14px;">团队配合与战术博弈</strong>
-              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">召唤师峡谷的热血对局</p>
+        <article class="tear-card">
+          <div class="tear-top">
+            <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">02 · PATENTS &amp; MENTORING</span>
+            <h3>3 项专利成果 &amp; 20+ 面试带教</h3>
+            <p>已沉淀 <span class="highlight-sweep">3 项发明专利（1 项授权 / 2 项公开）</span>；累计面试、培训及带教实习生 20+ 人，习惯把隐性经验写成可复用规范。</p>
+          </div>
+          <div class="tear-zone" data-tear-zone>
+            <div class="tear-progress-bar"></div>
+            <div class="tear-half left" aria-label="撕开"></div>
+            <div class="tear-half right" aria-label="粘回"></div>
+          </div>
+          <div class="tear-pocket">
+            <div class="tear-secret">
+              💡 带教时最强调两件事：一是自己先跑通最小闭环，二是每个判断都要能拿得出原始数据或用户原话。
             </div>
           </div>
-        </div>
+          <div class="tear-stub">
+            <button type="button" class="tear-btn">✂️ 撕开</button>
+          </div>
+        </article>
 
-        <div class="slice-card tilt-card">
-          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=700&auto=format&fit=crop" alt="夏目友人帐" loading="lazy" />
-          <div class="slice-overlay">
-            <span class="slice-tag mono">🍃 番剧 · 夏目友人帐</span>
-            <div>
-              <strong style="font-size:14px;">温柔以待世界万物</strong>
-              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">治愈系日常与人情羁绊</p>
+        <article class="tear-card">
+          <div class="tear-top">
+            <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">03 · BEYOND WORK</span>
+            <h3>AI 折腾、内容创作与 Skill 沉淀</h3>
+            <p>工作之外持续拆解最新 AI Agent、Stitch 设计工作流与多模态视频工具，并将产品交付标准沉淀为 <span class="highlight-sweep">标准化产品设计技能包</span>。</p>
+          </div>
+          <div class="tear-zone" data-tear-zone>
+            <div class="tear-progress-bar"></div>
+            <div class="tear-half left" aria-label="撕开"></div>
+            <div class="tear-half right" aria-label="粘回"></div>
+          </div>
+          <div class="tear-pocket">
+            <div class="tear-secret">
+              💡 相比追逐短期热点，更享受把高频重复工作流自动化、做成自己和团队都能长期使用的系统。
             </div>
           </div>
-        </div>
+          <div class="tear-stub">
+            <button type="button" class="tear-btn">✂️ 撕开</button>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <div class="slice-card tilt-card">
-          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=700&auto=format&fit=crop" alt="武汉" loading="lazy" />
-          <div class="slice-overlay">
-            <span class="slice-tag mono">📍 坐标 · 武汉</span>
-            <div>
-              <strong style="font-size:14px;">江城烟火与双校时光</strong>
-              <p style="font-size:11.5px;opacity:0.8;margin-top:3px;">中南财大 → 华中科大</p>
-            </div>
+    <!-- 03 教育背景：两张横向卡片 + 鼠标独立变形动效（图片与卡片分开变形） -->
+    <section class="section-block reveal" id="edu-section">
+      <div class="section-head">
+        <h2><span class="section-idx mono">03</span>教育背景 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">Education</span></h2>
+      </div>
+      <hr class="section-rule" />
+
+      <div class="edu-grid">
+        <article class="edu-card" data-edu-tilt data-accent="teal">
+          <div class="edu-logo-wrap">
+            <img class="edu-logo-img" src="../img/logo-zuel.png" alt="中南财经政法大学校徽" />
           </div>
-        </div>
+          <div class="edu-meta">
+            <span class="edu-date mono">2014.09 – 2018.07</span>
+            <strong>中南财经政法大学</strong>
+            <div class="edu-deg">管理科学 · 本科</div>
+          </div>
+        </article>
+
+        <article class="edu-card" data-edu-tilt data-accent="gold">
+          <div class="edu-logo-wrap">
+            <img class="edu-logo-img" src="../img/logo-hust.png" alt="华中科技大学校徽" />
+          </div>
+          <div class="edu-meta">
+            <span class="edu-date mono">2022.09 – 2026.09｜已毕业</span>
+            <strong>华中科技大学</strong>
+            <div class="edu-deg">工商管理硕士 · MBA</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 工具与技术栈（16 项） -->
+    <section class="section-block reveal">
+      <div class="section-head">
+        <h2><span class="section-idx mono">04</span>工具与技术栈 <span class="serif" style="font-size:17px;color:var(--muted);font-weight:500;">AI &amp; Product Tooling</span></h2>
+        <span class="section-sub">覆盖 AI Coding、UI 设计、Agent 编排、多模态内容、数据评测与工程协同</span>
+      </div>
+      <hr class="section-rule" />
+
+      <div class="tool-grid">
+        <div class="tool-tile"><div class="tool-icon" style="color:#D97757;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></div><strong>Claude / Code</strong><span>深度推理与原型共创</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#10A37F;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5a3.5 3.5 0 0 1 7 0c0 2-3.5 2.5-3.5 4.5M12 18h.01"/></svg></div><strong>ChatGPT / Codex</strong><span>工作流与代码生成</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#2547C8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-5-6-5M12 19h8"/></svg></div><strong>Cursor / Hermes</strong><span>AI 编程与终端 Agent</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#1A73E8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/></svg></div><strong>Gemini / AI Studio</strong><span>长上下文与多模态</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#D94F22;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg></div><strong>Google Stitch</strong><span>AI UI/UX 与 DESIGN.md</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#7C3AED;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><strong>Antigravity</strong><span>多 Agent 协同研发</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#F24E1E;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="6" height="6" rx="3"/><rect x="12" y="3" width="6" height="6" rx="3"/><rect x="6" y="9" width="6" height="6" rx="3"/><circle cx="15" cy="12" r="3"/><rect x="6" y="15" width="6" height="6" rx="3"/></svg></div><strong>Figma / Axure</strong><span>高保真交互与原型</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#15695E;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 7.5L15.5 16.5M18 6v4M16 8h4"/></svg></div><strong>Dify / Coze</strong><span>Workflow 与 RAG 编排</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#3776AB;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8V5a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-2a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-3"/><circle cx="10.5" cy="5.5" r="0.8" fill="currentColor"/><circle cx="13.5" cy="18.5" r="0.8" fill="currentColor"/></svg></div><strong>Python / SQL</strong><span>评测脚本与数据治理</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#00B69B;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5l8 5 8-5M4 5v10l8 5 8-5V5"/></svg></div><strong>飞书 / Notion</strong><span>PRD 协同与知识库</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#7C3AED;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><circle cx="12" cy="12" r="3"/></svg></div><strong>Obsidian / RAG</strong><span>个人第二大脑与检索</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#C83E67;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor"/></svg></div><strong>Runway / 可灵 AI</strong><span>AI 视频分镜与生成</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#C28E0E;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><strong>Midjourney / Flux</strong><span>视觉探索与概念出图</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#D94F22;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11.2L16.5 6.8M7.5 12.8L16.5 17.2"/></svg></div><strong>XMind / 幕布</strong><span>业务树状拆解与导图</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#FF6C37;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/><path d="M8 12h8M12 8v8"/></svg></div><strong>Postman / Apifox</strong><span>API 调试与接口契约</span></div>
+        <div class="tool-tile"><div class="tool-icon" style="color:#1F1B16;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div><strong>GitHub</strong><span>开源原型与版本管理</span></div>
       </div>
     </section>
 
@@ -258,12 +754,306 @@
         <a href="./index.html">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
+        <a href="./ai-guide.html">AI 阅读指南 (LLM Wiki)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js"></script>
+  <script src="./assets/resume.js?v=20261203a"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. 窄版层叠翻书卡片（无悬停抖动 bug）
+      const philCards = Array.from(document.querySelectorAll('#philosophy-deck .phil-card'));
+      philCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const wasFlipped = card.classList.contains('is-flipped');
+          if (!wasFlipped) {
+            philCards.forEach(c => c.classList.remove('is-flipped'));
+            card.classList.add('is-flipped');
+          } else {
+            card.classList.remove('is-flipped');
+            philCards.forEach(c => {
+              const cur = Number(c.dataset.slot);
+              c.dataset.slot = String((cur + 2) % 3);
+            });
+          }
+        });
+      });
+
+      // 2. 01 知识沉淀：紧凑双列矩阵 + 细节拆解台
+      const knowledgeNodes = [
+        {
+          idx: '01', tag: '01 / CONTEXT ENGINEERING', short: 'RAG & LLM Wiki', sub: '知识检索与原文溯源', color: '#D94F22',
+          title: 'RAG 检索增强与 LLM Wiki 知识工程',
+          lead: '企业业务规则和产品文档随版本快速演化，不能把全部动态知识塞进静态 Prompt，必须构建可检索、可溯源的 Wiki 节点体系。',
+          steps: [
+            { k: 'STEP 01 · 切片', v: '按业务模块与行业元数据切分知识单元' },
+            { k: 'STEP 02 · 检索', v: '混合召回 + 低置信度拒答边界兜底' },
+            { k: 'STEP 03 · 溯源', v: '每条 AI 结论一键回看原始表达' }
+          ],
+          points: [
+            { k: '节点切片与元数据标签', v: '按业务模块、版本、适用行业切分知识单元，回答时显式引用来源节点（如本站 llm.txt）。' },
+            { k: '原文溯源与拒答边界', v: '在 BestCEM AI 访谈中落地“结论一键回看受访者原话”，召回不足时主动提示边界。' }
+          ],
+          link: './projects/bestcem-ai.html', ref: 'TOPIC 01 / 08'
+        },
+        {
+          idx: '02', tag: '02 / EVALS & GUARDRAILS', short: 'Evals 评测闭环', sub: '黄金测试集与安全护栏', color: '#2547C8',
+          title: 'AI 评测体系（Evals）与安全护栏',
+          lead: '用标准化测试集与 Rubric 评分口径替代主观“感觉不错”，让每次 Prompt 或模型调整都有量化回归依据。',
+          steps: [
+            { k: 'STEP 01 · 数据集', v: '固化高频场景与边缘 Badcase 样本' },
+            { k: 'STEP 02 · Rubric', v: '制定准确性、追问深度与幻觉率口径' },
+            { k: 'STEP 03 · 护栏', v: '线上偏离检测与温和拉回机制' }
+          ],
+          points: [
+            { k: '黄金评测集 + Badcase 归因', v: '在华师小雅与 BestCEM 项目中建立高频与边缘回归集，按准确性、追问深度与幻觉率评分。' },
+            { k: '话题偏离检测与温和拉回', v: '当受访者跑题或触发敏感承诺时，护栏机制触发温和引导，保证信息密度与合规性。' }
+          ],
+          link: './projects/xiaoya-ai.html', ref: 'TOPIC 02 / 08'
+        },
+        {
+          idx: '03', tag: '03 / AGENTIC WORKFLOW', short: 'Agent 协同架构', sub: '定向修改与影响扫描', color: '#15695E',
+          title: 'Agentic Workflow 与人机协同断点',
+          lead: '企业级 AI 追求“可控性高于全自动幻觉”，关键写操作与发布动作必须保留人工确认与回退基线。',
+          steps: [
+            { k: 'STEP 01 · 定向锁定', v: '先锚定目标文档或原型，防静默覆盖' },
+            { k: 'STEP 02 · 影响扫描', v: '自动识别波及页面与前置结论' },
+            { k: 'STEP 03 · 人工确认', v: 'PM 拍板同步并保留版本回退基线' }
+          ],
+          points: [
+            { k: '定向修改与影响扫描', v: '自研 PMOS 工作台先锁定目标成果，再扫描波及的原型与前置结论，最后由 PM 拍板同步。' },
+            { k: '异步任务状态机', v: '显式区分空状态、执行中、超时、部分成功与取消恢复，在飞书 Agent 桥接中确保稳定交付。' }
+          ],
+          link: './projects/pmos.html', ref: 'TOPIC 03 / 08'
+        },
+        {
+          idx: '04', tag: '04 / PROTOTYPE & PRD', short: '可操作原型与 Skill', sub: '8 条硬标准与 6 类路由', color: '#C28E0E',
+          title: '可操作原型驱动完整 PRD 交付',
+          lead: '将个人设计标准封装为标准化技能包，用可交互原型与完整 PRD 双向咬合消除研发返工。',
+          steps: [
+            { k: 'STEP 01 · 路由分诊', v: '按完整设计/补PRD/原型/评审进入流' },
+            { k: 'STEP 02 · 双向咬合', v: '字段、校验、异常恢复与提示文案同步' },
+            { k: 'STEP 03 · 证据交付', v: '明确区分真实服务与前端模拟边界' }
+          ],
+          points: [
+            { k: '8 条不可妥协交付标准', v: '覆盖页面字段来源/默认值/校验、失败与异常恢复、准确提示文案及真实/模拟边界声明。' },
+            { k: '6 类请求按需路由', v: '支持完整设计、单补 PRD、单做原型、改现有功能、AI 评测方案与只读评审预演。' }
+          ],
+          link: './projects/product-design-skill.html', ref: 'TOPIC 04 / 08'
+        },
+        {
+          idx: '05', tag: '05 / B2B COMMERCIALIZATION', short: 'B2B AI 商业化', sub: '50+ 企业 CEM + AI 落地', color: '#D94F22',
+          title: 'CEM 行业方案与企业级 AI 商业化',
+          lead: '在众言/倍市得服务麦当劳、LV、Chanel、华润、小米等 50+ 企业，将定制需求抽象为可复用的 SaaS + AI 套件。',
+          steps: [
+            { k: 'STEP 01 · 痛点嵌入', v: 'AI 创建/样式/导入问卷与工单旅程' },
+            { k: 'STEP 02 · 行业抽象', v: '定制诉求沉淀为 SaaS 标准化模块' },
+            { k: 'STEP 03 · ROI 核算', v: '平衡 Token 成本与人工复核提效收益' }
+          ],
+          points: [
+            { k: '6 大 AI 辅助能力嵌入主流程', v: '落地 AI 创建/优化样式/导入问卷、AI 辅助工单处理、AI 生成客户旅程与 AI 仪表盘更新。' },
+            { k: 'Token 成本与人工复核平衡', v: '不盲目堆大模型，优先在高频高痛点环节引入 AI，确保企业客户算得清提效 ROI。' }
+          ],
+          link: './projects/industry-cxm.html', ref: 'TOPIC 05 / 08'
+        },
+        {
+          idx: '06', tag: '06 / PROMPT & STITCH', short: 'Prompt & UI 工程', sub: '结构化契约与多模态', color: '#2547C8',
+          title: 'Prompt 工程与 AI 原生界面设计',
+          lead: '结合结构化输出契约与 Google Stitch（DESIGN.md 规范）理念，让 AI 生成的文本、JSON 与界面保持稳定一致。',
+          steps: [
+            { k: 'STEP 01 · 角色锚定', v: '配置受访者语气与禁止越界清单' },
+            { k: 'STEP 02 · 设计令牌', v: '遵循 DESIGN.md 排版与色彩一致性' },
+            { k: 'STEP 03 · 多模态流', v: '串联 AI 公众号长文与视频分镜创作' }
+          ],
+          points: [
+            { k: '角色约束与 Few-Shot 锚定', v: '为不同行业受访者与教研角色配置动态追问策略与禁止越界清单。' },
+            { k: '视觉系统与真实边界', v: '遵循当前工程设计令牌与中文长文本规则，不把工程调试文字漏进业务界面。' }
+          ],
+          link: './projects/ai-content-video.html', ref: 'TOPIC 06 / 08'
+        },
+        {
+          idx: '07', tag: '07 / NLP & GEO ALGO', short: 'NLP 与空间定位', sub: 'ToB/ToG 双口径算法', color: '#15695E',
+          title: 'NLP 意图识别与 GEO 空间算法产品化',
+          lead: '在顺丰丰图科技负责 ToB/ToG 地图与楼层级定位，打通算法精度评估与政企/物流一线履约体验。',
+          steps: [
+            { k: 'STEP 01 · 多源信号', v: '融合轨迹、WIFI 指纹与 NLP 地址意图' },
+            { k: 'STEP 02 · 双口径评测', v: '拆分定位准确率 95% 与到访识别 90%+' },
+            { k: 'STEP 03 · 去重提效', v: 'POI 去重使入库重复率降低 60%' }
+          ],
+          points: [
+            { k: '双口径拆分与 Python 评测', v: '严格区分定位准确率（95%）与到访识别率（90%+），用抽样脚本验证稳定提升路径。' },
+            { k: '楼栋单元楼层物理数据', v: '服务顺丰派送管理与沈阳市消防所等政企报警人定位，POI 去重使入库重复率降低 60%。' }
+          ],
+          link: './projects/wifi-location.html', ref: 'TOPIC 07 / 08'
+        },
+        {
+          idx: '08', tag: '08 / DATA MONITORING', short: '全渠道数据闭环', sub: '监控看板与转化归因', color: '#C28E0E',
+          title: '全渠道数据监控与用户画像归因',
+          lead: '在叽里呱啦与天喻教育阶段夯实的数据功底，为如今设计 AI 指标口径与实验归因提供底层支撑。',
+          steps: [
+            { k: 'STEP 01 · 监控看板', v: '打通日/周/月业务与销售全渠道数据' },
+            { k: 'STEP 02 · 激励支撑', v: '准确核算员工薪资与奖金绩效口径' },
+            { k: 'STEP 03 · 画像促成', v: '用户画像分析直接助力销售额 +5%' }
+          ],
+          points: [
+            { k: '业务/销售监控与薪资支撑', v: '搭建 K8 平台日/周/月监控看板，既支撑员工薪资奖励核算，又通过画像分析提升成交率 5%。' },
+            { k: 'Python 自动化分析交付', v: '在 ToG 教育平台项目中用 Python 自动化产出 15+ 份驾驶舱报告，支撑 300+ 次大型活动。' }
+          ],
+          link: './experience.html', ref: 'TOPIC 08 / 08'
+        }
+      ];
+
+      const knowBooklet = document.getElementById('know-booklet');
+      const knowList = document.getElementById('know-list');
+      const knowPin = document.getElementById('know-pin');
+      const knowToggleBtn = document.getElementById('know-toggle-btn');
+      const knowModeLabel = document.getElementById('know-mode-label');
+      const knowItemEls = [];
+      let activeKnowIdx = 0;
+
+      function applyBookletFan() {
+        const isSpread = knowBooklet && knowBooklet.classList.contains('is-spread');
+        knowItemEls.forEach((el, i) => {
+          if (isSpread) {
+            el.style.transform = '';
+            el.style.zIndex = '';
+          } else {
+            const rel = (i - activeKnowIdx + knowItemEls.length) % knowItemEls.length;
+            const deg = rel * 3.2;
+            const tx = rel * 5;
+            const ty = rel * 4;
+            el.style.transform = `translate(${tx}px, ${ty}px) rotate(${deg}deg)`;
+            el.style.zIndex = String(knowItemEls.length - rel);
+          }
+        });
+      }
+
+      function toggleBooklet() {
+        if (!knowBooklet) return;
+        const spread = knowBooklet.classList.toggle('is-spread');
+        if (knowToggleBtn) knowToggleBtn.textContent = spread ? '收拢' : '展开';
+        if (knowModeLabel) {
+          knowModeLabel.textContent = spread
+            ? '已平铺全部 8 项知识卡片 · 点击「收拢」或角钉还原'
+            : '已收拢为角钉卡片册 · 点击角钉或「展开」平铺';
+        }
+        applyBookletFan();
+      }
+
+      if (knowPin) knowPin.addEventListener('click', toggleBooklet);
+      if (knowToggleBtn) knowToggleBtn.addEventListener('click', toggleBooklet);
+
+      function selectKnow(idx) {
+        activeKnowIdx = idx;
+        const item = knowledgeNodes[idx];
+        knowItemEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+        document.getElementById('know-tag').textContent = item.tag;
+        document.getElementById('know-title').textContent = item.title;
+        document.getElementById('know-lead').textContent = item.lead;
+        document.getElementById('know-ref').textContent = item.ref;
+        document.getElementById('know-link').href = item.link;
+        document.getElementById('know-pipeline').innerHTML = item.steps
+          .map(s => `<div class="know-step"><b>${s.k}</b>${s.v}</div>`).join('');
+        document.getElementById('know-points').innerHTML = item.points
+          .map(p => `<div class="dna-point"><strong>${p.k}</strong>${p.v}</div>`).join('');
+        applyBookletFan();
+      }
+
+      if (knowList) {
+        knowledgeNodes.forEach((item, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `know-item${i === 0 ? ' active' : ''}`;
+          btn.innerHTML = `
+            <div class="know-item-top"><span>${item.idx}</span><i class="know-dot" style="background:${item.color};"></i></div>
+            <strong>${item.short}</strong>
+            <small>${item.sub}</small>
+          `;
+          btn.addEventListener('click', () => {
+            if (knowBooklet && !knowBooklet.classList.contains('is-spread') && i === activeKnowIdx) {
+              selectKnow((i + 1) % knowledgeNodes.length);
+            } else {
+              selectKnow(i);
+            }
+          });
+          knowList.appendChild(btn);
+          knowItemEls.push(btn);
+        });
+        selectKnow(0);
+      }
+
+      // 3. 02 个人成果：左侧撕开、右侧连接
+      document.querySelectorAll('.tear-card').forEach(card => {
+        const zone = card.querySelector('[data-tear-zone]');
+        const bar = card.querySelector('.tear-progress-bar');
+        const btn = card.querySelector('.tear-btn');
+        if (!zone || !bar) return;
+
+        let swiping = false;
+        let startX = 0;
+
+        const setTorn = (torn) => {
+          card.classList.toggle('is-torn', torn);
+          bar.style.setProperty('--tear-pct', torn ? '100%' : '0%');
+          if (btn) btn.textContent = torn ? '↻ 粘回' : '✂️ 撕开';
+        };
+
+        if (btn) btn.addEventListener('click', () => setTorn(!card.classList.contains('is-torn')));
+
+        zone.addEventListener('pointerdown', (e) => {
+          swiping = true;
+          startX = e.clientX;
+          zone.setPointerCapture(e.pointerId);
+        });
+        zone.addEventListener('pointermove', (e) => {
+          if (!swiping) return;
+          const rect = zone.getBoundingClientRect();
+          const dx = e.clientX - startX;
+          if (!card.classList.contains('is-torn') && dx > 0) {
+            const pct = Math.min(100, (dx / (rect.width * 0.45)) * 100);
+            bar.style.setProperty('--tear-pct', `${pct.toFixed(0)}%`);
+            if (pct >= 75) { setTorn(true); swiping = false; }
+          } else if (card.classList.contains('is-torn') && dx < 0) {
+            const pct = Math.max(0, 100 - (Math.abs(dx) / (rect.width * 0.45)) * 100);
+            bar.style.setProperty('--tear-pct', `${pct.toFixed(0)}%`);
+            if (pct <= 25) { setTorn(false); swiping = false; }
+          }
+        });
+        const stopSwipe = (e) => {
+          if (!swiping) return;
+          swiping = false;
+          if (e && Math.abs(e.clientX - startX) < 6) {
+            const rect = zone.getBoundingClientRect();
+            setTorn((e.clientX - rect.left) < rect.width / 2);
+            return;
+          }
+          bar.style.setProperty('--tear-pct', card.classList.contains('is-torn') ? '100%' : '0%');
+        };
+        zone.addEventListener('pointerup', stopSwipe);
+        zone.addEventListener('pointercancel', stopSwipe);
+      });
+
+      // 4. 03 教育背景：两张横向卡片 + 图片与卡片分离变形动效
+      document.querySelectorAll('[data-edu-tilt]').forEach(card => {
+        const logoWrap = card.querySelector('.edu-logo-wrap');
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          card.style.transform = `perspective(900px) rotateX(${(-ny * 4.5).toFixed(2)}deg) rotateY(${(nx * 5.5).toFixed(2)}deg) translateY(-4px)`;
+          if (logoWrap) {
+            logoWrap.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0) scale(1.08) rotate(${(nx * 5).toFixed(1)}deg)`;
+          }
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          if (logoWrap) logoWrap.style.transform = '';
+        });
+      });
+    });
+  </script>
 </body>
 </html>

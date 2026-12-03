@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飞书 Agent 桥接 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html"><span class="brand-badge">Y</span><span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span></a>
+      <nav class="r-nav" aria-label="简历导航"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../projects.html" class="active">项目展示</a><a href="../about.html">关于我</a></nav>
+      <div class="topbar-actions"><button type="button" class="r-btn primary mono" id="lang-toggle">EN</button></div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb mono"><a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>飞书 Agent 桥接</span></div>
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 08 · 团队沟通场景 AI 接入方案</span>
+      <h1 class="case-title serif" data-en="Feishu Agent Bridge">飞书 Agent 桥接</h1>
+      <p class="case-lead" data-en="Integrates AI assistants directly into Feishu group chats via explicit @mentions, routing tasks and returning replies without disrupting normal team conversation.">
+        让 AI 助手能在团队已有的飞书群聊中被明确唤起、接收任务并回传结果，无需成员切换到独立工具；未被提及的普通聊天不触发处理，避免打扰与误响应。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <a class="r-btn primary" href="https://github.com/ClawRere/feishu-agent-bridge" target="_blank" rel="noopener">GitHub 项目主页 ↗</a>
+        <span class="r-tag">@提及触发</span><span class="r-tag">权限与审计边界</span><span class="r-tag">原会话回传</span>
+      </div>
+    </section>
+
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">让助手在被需要时进入团队会话</h2><div class="story-grid"><article><h3>我的职责</h3><p>梳理群聊与 AI 助手的交接流程，定义明确提及、任务路由、原会话回复与异常反馈的使用规则，形成可复用的接入方案。</p></article><article><h3>要解决的问题</h3><p>群聊里的普通讨论、明确指令和重复消息混在一起。如果助手对所有消息都响应，会增加噪声，也使任务状态难以追踪。</p></article><article><h3>核心产品判断</h3><p>把“明确提及”放在任务入口，区分不触发、可处理与失败待处理；让用户知道请求是否被接收。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
+
+    <section class="case-workshop reveal" id="case-demo" data-case="feishu-agent"><div class="story-kicker">02 / TRY THE PRODUCT</div><h2 data-en="Explore the interactive prototype">用一次操作，理解这个设计</h2><p class="demo-caption" style="margin-bottom:20px">脱敏交互重构 · 虚构样例 · 仅用于展示产品思路</p><div class="proto-grid"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><span class="demo-label">INTERACTIVE PROTOTYPE</span><h3>项目协作群 · 演示</h3><div class="demo-bubble"><small>同事 A</small>稍后讨论一下今天的需求。</div><div class="demo-bubble user"><small>同事 B</small>@助手 请整理本次评审待办。</div><div id="agent-reply" class="demo-bubble" aria-live="polite"><small>助手 · 等待模拟输入</small>只有明确提及并通过边界检查的消息才进入任务流程。</div><div class="demo-actions"><button type="button" class="demo-btn" data-action="agent" data-value="chat">发送普通聊天样例</button><button type="button" class="demo-btn primary" data-action="agent" data-value="mention">发送 @助手 任务</button><button type="button" class="demo-btn" data-action="agent" data-value="denied">模拟无权限请求</button><button type="button" class="demo-btn" data-action="agent" data-value="timeout">模拟处理超时</button></div><p class="demo-caption">只模拟本页消息，不接入真实群聊。</p></div></div><div class="chart-card"><span class="demo-eyebrow">DESIGN IN ACTION</span><h3>让每一种消息都有清晰去向</h3><p class="demo-caption">下方计数按你点击的虚构消息实时累计；不是线上触发率或拦截效果。</p><div id="agent-stats" class="demo-stats" aria-live="polite"></div><div id="agent-chart"></div><ul id="agent-log" class="demo-log" aria-label="模拟路由日志"></ul><button type="button" class="demo-btn" data-action="agent-reset" data-value="">清空演示计数</button><div class="demo-panel"><h4>需要分别验证的可靠性</h4><p>是否应触发、能否处理、是否完成、能否回到原会话，属于不同环节。本页展示状态设计，不以一个准确率替代整条链路。</p></div></div></div></section>
+
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>识别入口</h3><p>根据消息来源与明确提及识别是否进入任务流程。</p></li><li><h3>检查边界</h3><p>确定目标助手和可接收内容，避免普通聊天误触发。</p></li><li><h3>执行与回复</h3><p>处理任务并向原会话返回结果，保留任务对应关系。</p></li><li><h3>异常反馈</h3><p>失败或未完成时给出可见状态，便于人工查看处理。</p></li></ol><div class="case-decision"><details><summary>为什么不让助手监听所有聊天？</summary><p>明确提及提供清晰的操作意图。普通聊天不进入任务处理，减少无关响应，也让成员容易理解助手的参与边界。</p></details><details><summary>如何展示可靠性而不虚构准确率？</summary><p>用一组公开的虚构消息逐条展示路由结果和计数；这是规则演示，不将样例命中率宣称为线上触发准确率。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>飞书群聊 Agent 路由架构</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">群聊入口</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">@提及校验</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">任务路由</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ 原会话回传与重试</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>低噪声协作思维导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">触发边界：普通闲聊静默不打扰</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">权限隔离：校验群组与上下文范围</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">状态可见：接收/超时/失败明确反馈</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-engineering reveal" id="case-outcome"><div class="story-kicker">04 / ARCHITECTURE OUTCOME</div><h2 data-en="Boundary-first group chat integration">把“不打扰”做成默认规则的群聊接入方案</h2><div class="outcome-grid"><div><h3>核心交付物</h3><ul class="outcome-checklist"><li>明确提及（@助手）触发协议与普通闲聊静默拦截规范</li><li>群聊来源、指令意图与原会话回传映射表</li><li>超时/无权限异常状态反馈与人工重试机制</li></ul></div><div><h3>实际价值与延伸</h3><p>避免团队成员在飞书与外部 AI 工具之间反复切换，同时把“误触发噪声”和“权限越界”挡在任务入口之外。本页交互仅用于演示路由边界，不连接真实回调服务。</p></div></div></section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="./daily-report.html">← 上一个：日报记录台</a>
+      <a class="r-btn primary" href="./persona-sync.html">下一个：Persona Sync →</a>
+    </div>
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../about.html">关于我</a><a href="../ai-guide.html">AI 阅读指南 (GEO)</a><a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a></div>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script src="../assets/case-studies.js"></script>
+</body>
+</html>

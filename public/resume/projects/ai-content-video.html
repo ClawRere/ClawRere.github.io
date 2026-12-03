@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 驱动的公众号创作 &amp; AI 视频创作 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tab-chip { font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); transition: all 0.2s; }
+    .tab-chip.active { background: var(--terracotta); color: #FFFDF7; border-color: var(--terracotta); }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+    .flow-step strong { display: block; font-size: 11px; color: var(--terracotta); margin-bottom: 4px; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html"><span class="brand-badge">Y</span><span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span></a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../projects.html" class="active">项目展示</a><a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions"><button type="button" class="r-btn primary mono" id="lang-toggle">EN</button></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb mono"><a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>AI 公众号与视频创作</span></div>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 06 · AI 应用与多模态内容工作流</span>
+      <h1 class="case-title serif" data-en="AI-Driven WeChat Writing &amp; Video Creation">AI 驱动的公众号创作 &amp; AI 视频创作</h1>
+      <p class="case-lead" data-en="End-to-end multimodal AI content pipelines spanning topic insight, structured long-form WeChat writing, and AI storyboard video creation.">
+        将业务理解与多模态大模型能力结合，构建“选题洞察 → 结构化大纲 → 风格长文生成 → 分镜脚本与 AI 视频合成”的可复用内容生产流水线。
+      </p>
+      <div class="r-tags" style="margin-top:16px;">
+        <span class="r-tag">AI 公众号创作</span><span class="r-tag">AI 视频分镜</span><span class="r-tag">风格对齐 Prompt</span><span class="r-tag">多模态工作流</span>
+      </div>
+    </section>
+
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">把一次创作沉淀为可复用的工作流</h2><div class="story-grid"><article><h3>我的职责</h3><p>围绕个人内容实践组织选题、核验、长文、排版与分镜流程，持续调试 AI 工具与人工编辑之间的分工。</p></article><article><h3>要解决的问题</h3><p>AI 能生成很多内容，但事实、语气、图文节奏与镜头表达容易脱节。单次出稿的速度无法替代稳定的交付质量。</p></article><article><h3>核心产品判断</h3><p>将素材核验、内容表达、视觉制作与最终检查拆开。图文检查阅读节奏，视频先用分镜对齐画面目标和口播。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
+
+    <section class="case-workshop reveal" id="case-demo" data-case="ai-content-video"><div class="story-kicker">02 / TRY THE PRODUCT</div><h2 data-en="Explore the interactive prototype">用一次操作，理解这个设计</h2><p class="demo-caption" style="margin-bottom:20px">脱敏交互重构 · 虚构样例 · 仅用于展示产品思路</p><div class="proto-grid"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><span class="demo-label">INTERACTIVE PROTOTYPE</span><h3>一篇文章，两种阅读节奏</h3><div class="demo-actions"><button type="button" class="demo-btn" data-action="article" data-value="standard" aria-pressed="true">紧凑</button><button type="button" class="demo-btn" data-action="article" data-value="airy" aria-pressed="false">舒展</button></div><article id="article-preview" class="demo-article"><span class="demo-eyebrow">磊大大 · 创作样例</span><h4>把 AI 的回答，变成可以交付的成果</h4><p>写下需求只是开始。真正困难的是，下一次修改时，还能知道哪些决定已经确认。</p><blockquote>先把问题讲清楚，再选择工具。</blockquote><h4>01 留下判断的依据</h4><p>资料、假设与结论分别保存。这样回看一次修改时，才知道改变来自哪里。</p></article><p class="demo-caption">样例文章，仅演示移动端排版。</p></div></div><div class="chart-card"><span class="demo-eyebrow">DESIGN IN ACTION</span><h3>先看分镜，再决定如何制作</h3><div id="shot-stage" class="shot-stage" data-scene="0"><small id="shot-time">00:00 — 00:03 · SHOT 01</small><div class="shot-art" aria-hidden="true"><i></i><i></i><i></i></div><strong id="shot-title">信息散落，决策找不到</strong></div><div class="shot-timeline" aria-label="分镜选择"><button type="button" class="demo-btn" data-action="shot" data-value="0" aria-pressed="true">SHOT 01<br>00–03s</button><button type="button" class="demo-btn" data-action="shot" data-value="1" aria-pressed="false">SHOT 02<br>03–08s</button><button type="button" class="demo-btn" data-action="shot" data-value="2" aria-pressed="false">SHOT 03<br>08–14s</button><button type="button" class="demo-btn" data-action="shot" data-value="3" aria-pressed="false">SHOT 04<br>14–18s</button></div><div class="demo-panel" aria-live="polite"><h4>口播与镜头意图</h4><p id="shot-copy">“每一次讨论，都留下很多信息。” 镜头：散落的卡片缓慢进入画面，突出信息分散。</p></div><div class="demo-actions"><button type="button" class="demo-btn primary" data-action="shot-play" data-value="">顺序预演 18 秒</button></div><p class="demo-caption">原创 CSS 分镜预演，无音频、无视频生成；点击任意镜头可停止预演并切换。</p></div></div></section>
+
+    <section class="reveal">
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">INTERACTIVE PIPELINE · 切换创作模式</span>
+        <div class="tab-row">
+          <button type="button" class="tab-chip active" data-mode="wechat">AI 公众号长文工作流</button>
+          <button type="button" class="tab-chip" data-mode="video">AI 视频创作与分镜流</button>
+        </div>
+        <div id="mode-panel" style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.75;"></div>
+      </article>
+    </section>
+
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>素材与证据</h3><p>明确受众、主题和可用资料，核对关键说法与来源。</p></li><li><h3>结构与表达</h3><p>形成大纲、正文和标题候选，人工判断与润色。</p></li><li><h3>排版与分镜</h3><p>图文调整移动端节奏；视频拆解画面、动作和口播时长。</p></li><li><h3>检查与交付</h3><p>复核事实、预览版式、检查素材，再进入草稿或制作环节。</p></li></ol><div class="case-decision"><details><summary>为什么先做分镜再生成视频？</summary><p>先确认每个镜头需要传达的信息、动作和时长，减少只有视觉风格但缺少叙事目的的镜头。此处为分镜预演，不是生成视频成片。</p></details><details><summary>AI 与人的职责如何划分？</summary><p>AI 辅助提纲、表达候选与素材制作；事实判断、观点取舍、标题定稿和最终发布由人负责。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>AI 内容与视频生产架构</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">选题洞察</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">长文大纲</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">分镜合成</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ AB 标题与完读复盘</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>多模态创作思维导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">公众号流：去 AI 味口吻 + 事实核查</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">视频流：画面目标—镜头—口播节拍</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">复用沉淀：风格 Prompt 与分镜模板</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-editorial reveal" id="case-outcome"><div class="story-kicker">04 / CREATIVE OUTCOME</div><h2>把灵感生产变成可复用的多模态流水线</h2><div class="outcome-quote">“好的 AI 创作不是一键生成全文，而是用结构化约束把选题、逻辑骨架、去套话润色与视频分镜接成稳定工作流。”</div><div class="outcome-grid"><div><h3>公众号长文产出</h3><p>沉淀选题洞察、大纲生成与风格化润色 Prompt 模板，显著压缩初稿筹备时间并保持真实案例密度。</p></div><div><h3>AI 视频分镜落地</h3><p>将文章或产品卖点拆解为“画面目标—镜头动作—口播节拍”分镜表，实现低成本高表现力的演示视频产出。</p></div></div></section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="./edu-digital.html">← 上一个：之江汇 &amp; 武汉空中课堂</a>
+      <a class="r-btn primary" href="./daily-report.html">下一个：日报记录台 →</a>
+    </div>
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../about.html">关于我</a><a href="../ai-guide.html">AI 阅读指南 (GEO)</a><a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a></div>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const modes = {
+        wechat: '<strong>AI 驱动的公众号创作：</strong>从零散素材/行业观察出发，先用结构化 Prompt 生成逻辑骨架与真实案例锚点，再通过“去套话/人类口吻”二次润色与标题 AB 筛选，兼顾深度表达与阅读完读率。',
+        video: '<strong>AI 视频创作工作流：</strong>将文章或产品卖点拆解为“画面目标—镜头动作—口播节奏”分镜表，结合 AI 图像/视频生成工具与配音字幕工具，实现低成本高表现力的产品演示视频产出。'
+      };
+      const panel = document.getElementById('mode-panel');
+      const render = k => { panel.innerHTML = modes[k]; };
+      document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        render(b.dataset.mode);
+      }));
+      render('wechat');
+    })();
+  </script>
+  <script src="../assets/case-studies.js"></script>
+</body>
+</html>

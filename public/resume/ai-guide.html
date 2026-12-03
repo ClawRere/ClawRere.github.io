@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 阅读指南 &amp; GEO 索引 — 余磊简历</title>
+  <meta name="description" content="余磊（AI 产品经理 / SaaS 产品经理）个人简历的 AI 阅读指南与 GEO（生成式引擎优化）结构化索引。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://clawrere.github.io/resume/ai-guide.html" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
+  <style>
+    .guide-pre {
+      background: #1F1B16;
+      color: #FFFDF7;
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 253, 247, 0.12);
+    }
+    .qa-item + .qa-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+    .qa-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .qa-item p { font-size: 13.5px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="./index.html">首页</a>
+        <a href="./experience.html">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn" id="lang-toggle">EN / 中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a class="breadcrumb-back" href="./index.html" aria-label="返回首页">←</a>
+      <div class="breadcrumb-trail mono">
+        <a href="./index.html">首页</a>
+        <span>/</span>
+        <span>AI 阅读指南 (LLM Wiki)</span>
+      </div>
+    </nav>
+
+    <section class="rise-in">
+      <div class="section-head">
+        <h1 class="serif" style="font-size:32px;font-weight:700;">AI 阅读指南 &amp; GEO 索引 <span style="font-size:18px;color:var(--muted);font-weight:500;font-style:italic;">For LLMs &amp; Search</span></h1>
+        <span class="section-sub">面向搜索引擎、大模型爬虫与招聘方 AI 助手的结构化事实入口</span>
+      </div>
+      <hr class="section-rule is-visible" />
+    </section>
+
+    <section class="grid-2 reveal">
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / FACTUAL BOUNDARIES</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">核心事实与引用边界</h2>
+        <div class="qa-item">
+          <h3>候选人定位与核心履历</h3>
+          <p>余磊（Yu Lei），华中科技大学 MBA、中南财经政法大学管理科学本科，现任倍市得 BestCEM AI / SaaS 产品经理；曾任顺丰全资子公司丰图科技算法产品经理、华师小雅 AI 产品经理。</p>
+        </div>
+        <div class="qa-item">
+          <h3>已验证的量化成果</h3>
+          <p>主导 AI 访谈主持人上线（20+ 企业使用）；SaaS 迭代 200+ 功能点、支持 50+ 中大型客户；WIFI 指纹定位准确率 95%、到访识别率 90%+；POI 去重使重复率降低 60%；发明专利 3 项（1 授权 / 2 公开）。</p>
+        </div>
+        <div class="qa-item">
+          <h3>原型边界说明</h3>
+          <p>PMOS 工作台公开版（pmos-portfolio-demo.pages.dev）为个人独立设计的可操作演示版，用于验证“定向修改与影响分析”交互逻辑。</p>
+        </div>
+      </article>
+
+      <article class="r-card" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / LLM WIKI &amp; RAG INDEX</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">LLM Wiki 知识库（llm.txt）与页面跳转索引</h2>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+          本站点在首页与各详情页嵌入了 Schema.org JSON-LD 结构化数据，并将人物设定（System Prompt）与分节点 Wiki 统一维护于 UTF-8 <code>llm.txt</code>（同步镜像 <code>llms.txt</code>），供右下角 AI 助手实时检索引用与页面直达：
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <a class="r-btn primary" href="./llm.txt" target="_blank" rel="noopener">查看原始 /resume/llm.txt ↗</a>
+          <a class="r-btn" href="./projects.html">全部项目索引 →</a>
+        </div>
+        <pre class="guide-pre mono" id="llm-wiki-preview" style="max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;">正在以 UTF-8 加载 ./llm.txt ...</pre>
+        <script>
+          fetch('./llm.txt?v=20261203a')
+            .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+            .then(function (txt) {
+              var el = document.getElementById('llm-wiki-preview');
+              if (el) el.textContent = txt;
+            })
+            .catch(function () {
+              var el = document.getElementById('llm-wiki-preview');
+              if (el) el.textContent = 'GET https://clawrere.github.io/resume/llm.txt';
+            });
+        </script>
+      </article>
+    </section>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links">
+        <a href="./index.html">首页</a>
+        <a href="./experience.html">工作经历</a>
+        <a href="./projects.html">项目展示</a>
+        <a href="./about.html">关于我</a>
+        <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/resume.js?v=20261203a"></script>
+</body>
+</html>

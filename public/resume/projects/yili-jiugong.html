@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>易理九宫 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html"><span class="brand-badge">Y</span><span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span></a>
+      <nav class="r-nav" aria-label="简历导航"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../projects.html" class="active">项目展示</a><a href="../about.html">关于我</a></nav>
+      <div class="topbar-actions"><button type="button" class="r-btn primary mono" id="lang-toggle">EN</button></div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb mono"><a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>易理九宫</span></div>
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 11 · 策略博弈与交互原型</span>
+      <h1 class="case-title serif" data-en="Yili Jiugong Strategy Prototype">易理九宫</h1>
+      <p class="case-lead" data-en="A web strategy game prototype combining Bagua hexagram rules and card selection to validate a clear turn-based decision loop.">
+        结合卦象规则与卡牌选择的网页策略游戏原型：将抽象规则拆解为“开局生成棋盘与手牌 → 选牌形成行动 → 移动落点 → 状态结算 → 对手行动”的可观察、可操作回合循环。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <a class="r-btn primary" href="https://github.com/ClawRere/yili-jiugong" target="_blank" rel="noopener">GitHub 项目主页 ↗</a>
+        <span class="r-tag">九宫棋盘</span><span class="r-tag">卡牌行动</span><span class="r-tag">单机对抗</span>
+      </div>
+    </section>
+
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">把抽象规则变成看得懂的一回合</h2><div class="story-grid"><article><h3>我的职责</h3><p>将卦象、棋盘与卡牌等概念拆成可操作的回合结构，设计行动选择、位置变化、状态结算和结果反馈。</p></article><article><h3>要解决的问题</h3><p>规则多不等于有策略。玩家需要在行动前理解可选位置，在行动后知道状态为什么变化，才能形成下一轮决策。</p></article><article><h3>核心产品判断</h3><p>先验证“选牌—移动—结算—反馈”的最小循环，用明确的合法落点和行动日志解释状态变化。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
+
+    <section class="case-workshop reveal" id="case-demo" data-case="yili-jiugong"><div class="story-kicker">02 / TRY THE PRODUCT</div><h2 data-en="Explore the interactive prototype">用一次操作，理解这个设计</h2><p class="demo-caption" style="margin-bottom:20px">脱敏交互重构 · 虚构样例 · 仅用于展示产品思路</p><div class="mockup-frame"><div class="mockup-chrome mono"><div class="mockup-dots"><i></i><i></i><i></i></div><span>九宫回合实验 · 简化规则</span><span>PLAYABLE STUDY</span></div><div class="mockup-body"><div class="game-layout"><div><div id="game-board" class="game-board" aria-label="九宫棋盘"><button type="button" class="game-cell" data-action="move" data-value="0" aria-pressed="false" aria-label="巽宫"><span>巽宫</span><strong>◆</strong></button><button type="button" class="game-cell" data-action="move" data-value="1" aria-pressed="false" aria-label="离宫"><span>离宫</span><strong>◇</strong></button><button type="button" class="game-cell" data-action="move" data-value="2" aria-pressed="false" aria-label="坤宫"><span>坤宫</span><strong>◇</strong></button><button type="button" class="game-cell" data-action="move" data-value="3" aria-pressed="false" aria-label="震宫"><span>震宫</span><strong>◇</strong></button><button type="button" class="game-cell" data-action="move" data-value="4" aria-pressed="true" aria-label="中宫"><span>中宫</span><strong>●</strong></button><button type="button" class="game-cell" data-action="move" data-value="5" aria-pressed="false" aria-label="兑宫"><span>兑宫</span><strong>◇</strong></button><button type="button" class="game-cell" data-action="move" data-value="6" aria-pressed="false" aria-label="艮宫"><span>艮宫</span><strong>◇</strong></button><button type="button" class="game-cell" data-action="move" data-value="7" aria-pressed="false" aria-label="坎宫"><span>坎宫</span><strong>◇</strong></button><button type="button" class="game-cell" data-action="move" data-value="8" aria-pressed="false" aria-label="乾宫"><span>乾宫</span><strong>◇</strong></button></div><div class="game-hand" aria-label="选择手牌"><button type="button" class="demo-btn" data-action="card" data-value="move" aria-pressed="true">行 · 移动<small>相邻一格<br>落点 +1 分</small></button><button type="button" class="demo-btn" data-action="card" data-value="guard" aria-pressed="false">守 · 护盾<small>相邻一格<br>抵消本轮伤害</small></button><button type="button" class="demo-btn" data-action="card" data-value="leap" aria-pressed="false">跃 · 跨宫<small>任意其他空格<br>落点 +1 分</small></button></div></div><div class="chart-card"><span class="demo-eyebrow">TURN STATE</span><h3>先选牌，再点合法落点</h3><div id="game-stats" class="demo-stats" aria-live="polite"></div><div id="game-status" class="demo-status" role="status">从中宫出发，先选择卡牌再移动。</div><ul id="game-log" class="demo-log" aria-label="回合结算日志"></ul><button type="button" class="demo-btn primary" data-action="game-reset" data-value="">重新开局</button><p class="demo-caption">简化规则：玩家 ● 从中宫出发，每次合法落点 +1 分；对手 ◆ 每轮沿外圈推进一格，若与玩家同宫则造成 1 点伤害，“守”可抵消。生命 3 点，先达 4 分即胜，生命归零即败。无效移动不推进回合。</p></div></div></div></div><p class="demo-caption" style="margin-top:12px">这是作品集专用的回合交互实验，不复刻完整原作的卦象、战斗和天象系统。</p></section>
+
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>选择手牌</h3><p>先看卡牌提供的移动范围与状态效果。</p></li><li><h3>确认落点</h3><p>按当前规则展示合法位置，不允许无效移动。</p></li><li><h3>逐步结算</h3><p>先处理卡牌效果，再处理落点与对手反馈。</p></li><li><h3>判断终局</h3><p>达到目标或生命归零进入终局，允许重新开局。</p></li></ol><div class="case-decision"><details><summary>试玩为什么采用简化规则？</summary><p>本页只验证卡牌、位置和状态反馈，不复刻原项目完整战斗、卦象和天象系统。简化规则在棋盘旁公开，方便快速理解。</p></details><details><summary>如何避免点击后不知道发生了什么？</summary><p>日志逐条写出玩家移动、卡牌效果、对手行动和终局原因。无效操作不会推进回合，也不会消耗状态。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>九宫策略回合结算架构</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">开局发牌</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">选牌行动</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">移动结算</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ 对手AI与胜负判定</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>规则可视化思维导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">棋盘空间：九宫位置与通道约束</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">环境变量：卦象与天象影响倍率</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">即时反馈：格子高亮降低上手门槛</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-experiment reveal" id="case-outcome"><div class="story-kicker">04 / PROTOTYPE FINDINGS</div><h2>把抽象规则拆成可感知的回合决策</h2><div class="outcome-grid"><div><h3>玩法验证结论</h3><p>将卦象与天象变化转译为清晰的格子高亮与卡牌倍率提示，玩家无需背诵复杂规则书即可在 2 分钟内上手“选牌—移动—结算”核心循环。</p></div><div><h3>后续演进方向</h3><p>当前原型已验证单机回合制对抗与状态结算闭环；后续可扩展多套牌组构筑与更丰富的棋盘地形交互。</p></div></div></section>
+
+    <div class="case-pager">
+      <a class="r-btn" href="./personality-lab.html">← 上一个：人格测试实验室</a>
+      <a class="r-btn primary" href="../projects.html">返回全部 11 个项目 →</a>
+    </div>
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../about.html">关于我</a><a href="../ai-guide.html">AI 阅读指南 (GEO)</a><a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a></div>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script src="../assets/case-studies.js"></script>
+</body>
+</html>

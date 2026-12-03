@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行业定制客户体验管理解决方案 | 余磊作品集</title>
+  <meta name="description" content="面向消费、服饰、汽车与高端零售行业，设计客户体验管理闭环与可配置产品能力。跨行业方法总结与脱敏演示原型。" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
+  <style>
+    .cx-hero{padding:30px 0 26px;border-bottom:1px dashed var(--line);margin-bottom:30px}.cx-title{font-size:clamp(30px,5vw,48px);line-height:1.18;letter-spacing:-.04em;margin:12px 0}.cx-lead{max-width:800px;color:var(--ink-soft);line-height:1.9;font-size:15px}.cx-kicker{font:700 11px/1.5 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--teal)}
+    .cx-section{margin:38px 0}.cx-section h2{font-size:clamp(22px,3vw,29px);line-height:1.4;margin:8px 0 16px}.cx-sub{color:var(--muted);font-size:13.5px;line-height:1.8;max-width:820px}.cx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cx-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:17px}.cx-card h3{font-size:14px;margin:7px 0}.cx-card p{font-size:12.5px;line-height:1.8;color:var(--ink-soft)}.cx-num{font:700 11px "JetBrains Mono",monospace;color:var(--terracotta)}
+    .cx-flow{display:grid;grid-template-columns:repeat(7,minmax(100px,1fr));gap:8px;align-items:stretch;margin-top:18px}.cx-step{position:relative;border:1px solid var(--line);border-radius:12px;background:#fffdf7;padding:14px 12px;min-height:100px}.cx-step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:39px;z-index:2;color:var(--teal);font-weight:700}.cx-step strong{display:block;font-size:13px;margin:7px 0 4px}.cx-step small{color:var(--muted);font-size:10.5px;line-height:1.6;display:block}
+    .cx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.cx-tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;transition:all .2s}.cx-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.cx-industry{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.cx-feature{border-radius:16px;background:var(--ink);color:var(--paper);padding:22px}.cx-feature h3{font-size:20px;margin:8px 0}.cx-feature p{font-size:13px;line-height:1.85;color:#e2ddd2}.cx-feature .cx-kicker{color:#7fd2be}.cx-journey{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.cx-journey span{padding:7px 10px;border:1px solid #ffffff2b;border-radius:999px;font-size:11px}.cx-industry-side{display:grid;gap:12px}.cx-mini{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.cx-mini b{font-size:12px}.cx-mini p{font-size:12px;color:var(--ink-soft);line-height:1.7;margin:6px 0 0}
+    .cx-console{border:1px solid var(--line);border-radius:16px;background:#fffdf7;overflow:hidden;box-shadow:0 16px 40px #1f1b160d}.cx-console-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;background:#f0ecdf;border-bottom:1px solid var(--line)}.cx-console-head strong{font-size:13px}.cx-console-head span{font:10px "JetBrains Mono",monospace;color:var(--muted)}.cx-console-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);min-height:300px}.cx-list{padding:16px;border-right:1px solid var(--line)}.cx-list h3,.cx-detail h3{font-size:14px;margin:0 0 10px}.cx-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 10px;border:1px solid transparent;border-radius:10px;cursor:pointer}.cx-row:hover,.cx-row[aria-pressed="true"]{background:#f6f1e7;border-color:#e3dccc}.cx-dot{width:9px;height:9px;border-radius:50%;background:var(--terracotta)}.cx-dot.medium{background:#c28e0e}.cx-row b{font-size:11.5px;display:block}.cx-row small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.cx-priority{font-size:9px;padding:4px 7px;border-radius:999px;background:#f8e6dc;color:#8d351b;white-space:nowrap}.cx-priority.med{background:#f5efd7;color:#72550b}.cx-detail{padding:19px}.cx-detail-label{font:10px "JetBrains Mono",monospace;color:var(--teal)}.cx-detail blockquote{margin:10px 0;padding:12px;border-left:3px solid var(--terracotta);background:#f6f1e7;font-size:12px;line-height:1.8}.cx-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.cx-meta div{padding:9px;background:#f6f1e7;border-radius:8px}.cx-meta small{display:block;color:var(--muted);font-size:9px}.cx-meta b{font-size:11px}.cx-actions{display:flex;gap:8px;flex-wrap:wrap}.cx-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:10px}.cx-matrix{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}.cx-matrix th,.cx-matrix td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cx-matrix th{font-size:10px;color:var(--muted);background:#f6f1e7}.cx-matrix td:first-child{font-weight:700;white-space:nowrap}.cx-boundary{border-left:3px solid var(--gold);padding:12px 15px;background:#faf5e4;color:var(--ink-soft);font-size:12px;line-height:1.8;border-radius:0 10px 10px 0}.cx-pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:20px 0 5px;border-top:1px dashed var(--line);margin-top:40px;font-size:12px}
+    @media(max-width:850px){.cx-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.cx-step:nth-child(4):after{content:""}.cx-industry{grid-template-columns:1fr}.cx-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:620px){.cx-flow{grid-template-columns:1fr 1fr}.cx-step:nth-child(2n):after{content:""}.cx-grid{grid-template-columns:1fr}.cx-console-body{grid-template-columns:1fr}.cx-list{border-right:0;border-bottom:1px solid var(--line)}.cx-matrix{font-size:10.5px}.cx-matrix th,.cx-matrix td{padding:8px 6px}.cx-matrix td:first-child{white-space:normal}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div><div class="parallax-glow" data-parallax="-0.08"></div>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand-mark" href="../index.html"><span class="brand-badge">Y</span><span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span></a>
+    <nav class="r-nav" aria-label="简历导航"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../projects.html" class="active">项目展示</a><a href="../about.html">关于我</a></nav>
+    <div class="topbar-actions"><button type="button" class="r-btn primary mono" id="lang-toggle">EN</button></div>
+  </div></header>
+  <main class="container">
+    <div class="breadcrumb mono"><a href="../index.html">首页</a> <span>/</span> <a href="../projects.html">项目展示</a> <span>/</span> <span>行业定制客户体验管理解决方案</span></div>
+    <section class="cx-hero rise-in">
+      <span class="role-pill">CROSS-INDUSTRY CXM · SOLUTION DESIGN</span>
+      <h1 class="cx-title serif" data-en="Industry-tailored Customer Experience Management">行业定制客户体验管理解决方案</h1>
+      <p class="cx-lead">把不同行业的客户旅程、反馈分类、预警规则和服务责任，落到一条可追踪的体验改进闭环。共性平台能力保持复用，行业差异通过旅程、字段、规则、角色与指标配置承接。</p>
+      <div class="r-tags" style="margin-top:15px"><span class="r-tag">客户声音 VOC</span><span class="r-tag">体验闭环</span><span class="r-tag">行业配置</span><span class="r-tag">SaaS 定制交付</span></div>
+    </section>
+
+    <section class="case-story reveal" id="overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="From fragmented feedback to accountable improvement">从分散反馈到有责任人的改进动作</h2><div class="story-grid">
+      <article><h3>业务问题</h3><p>问卷、评价、热线、门店和售后反馈分散在不同渠道和部门；分类口径不一，重点问题难以快速定位，整改进展与客户反馈也容易断开。</p></article>
+      <article><h3>我的工作</h3><p>围绕多行业客户场景梳理共性需求与差异项，设计体验问题从进入、识别、分派、处理到验证复盘的流程，并规划对应的产品配置能力。</p></article>
+      <article><h3>产品判断</h3><p>行业定制不等于每家客户重做一套系统。将通用数据、工单和分析能力沉淀为平台底座，把旅程、标签、触发规则、责任角色与指标口径留给行业/企业配置。</p></article>
+    </div><nav class="case-jump" aria-label="案例阅读路径"><a href="#closed-loop">闭环流程 ↓</a><a href="#industries">行业差异 ↓</a><a href="#prototype">工作台原型 ↓</a><a href="#modules">产品能力与边界 ↓</a></nav></section>
+
+    <section class="cx-section reveal" id="closed-loop"><div class="cx-kicker">02 / CX OPERATING LOOP</div><h2 data-en="A visible, owned and reviewable loop">让每一条重要反馈都有去向</h2><p class="cx-sub">流程将顾客声音转成组织可以执行和检查的任务，并把验证结果带回经营改进。分类建议和优先级规则可辅助处理，涉及高风险或低置信度判断时进入人工复核。</p>
+      <div class="cx-flow" aria-label="客户体验闭环流程">
+        <div class="cx-step"><span class="cx-num">01</span><strong>听见反馈</strong><small>问卷、评价、热线、门店与售后</small></div>
+        <div class="cx-step"><span class="cx-num">02</span><strong>识别归类</strong><small>关联旅程、触点、对象与问题标签</small></div>
+        <div class="cx-step"><span class="cx-num">03</span><strong>判断优先级</strong><small>按影响、严重度和业务规则分级</small></div>
+        <div class="cx-step"><span class="cx-num">04</span><strong>分派责任</strong><small>明确负责人、协同方与处理时限</small></div>
+        <div class="cx-step"><span class="cx-num">05</span><strong>推动整改</strong><small>记录原因、行动计划和过程</small></div>
+        <div class="cx-step"><span class="cx-num">06</span><strong>验证结果</strong><small>复核、回访或观察后续体验</small></div>
+        <div class="cx-step"><span class="cx-num">07</span><strong>复盘改进</strong><small>看趋势、逾期与重复问题并优化</small></div>
+      </div>
+    </section>
+
+    <section class="cx-section reveal" id="industries"><div class="cx-kicker">03 / INDUSTRY CONFIGURATION</div><h2 data-en="One platform, different journeys">沿着行业旅程配置问题与处理方式</h2><p class="cx-sub">点击行业查看脱敏场景示例。切换只更新本页演示文案，不连接客户系统或真实业务数据。</p>
+      <div class="cx-tabs" role="group" aria-label="选择行业场景">
+        <button class="cx-tab" type="button" data-industry="consumer" aria-pressed="true">消费品 / 零售</button><button class="cx-tab" type="button" data-industry="apparel" aria-pressed="false">服饰</button><button class="cx-tab" type="button" data-industry="auto" aria-pressed="false">汽车</button><button class="cx-tab" type="button" data-industry="luxury" aria-pressed="false">高端零售</button>
+      </div>
+      <div class="cx-industry" aria-live="polite">
+        <article class="cx-feature"><span class="cx-kicker" id="ind-kicker">INDUSTRY SCENARIO · CONSUMER / RETAIL</span><h3 id="ind-title">多门店、多渠道的体验信号汇总</h3><p id="ind-desc">把商品、门店、区域与反馈触点关联，帮助运营团队发现重复问题，并明确需要跟进的业务责任方。</p><div class="cx-journey" id="ind-journey"><span>认知</span><span>购买</span><span>配送 / 到店</span><span>使用</span><span>复购</span></div></article>
+        <div class="cx-industry-side"><div class="cx-mini"><b>问题标签示例</b><p id="ind-tags">商品质量 · 缺货 · 促销理解 · 配送体验 · 门店服务</p></div><div class="cx-mini"><b>闭环着力点</b><p id="ind-focus">按商品与区域观察同类反馈，分派门店或商品运营整改，复盘问题是否重复发生。</p></div><div class="cx-mini"><b>可能参与角色</b><p id="ind-roles">客户体验团队 · 门店运营 · 商品团队 · 区域负责人</p></div></div>
+      </div>
+    </section>
+
+    <section class="cx-section reveal" id="prototype"><div class="cx-kicker">04 / INTERACTIVE PROTOTYPE</div><h2 data-en="VOC workbench and case handoff">VOC 工作台：从声音到行动工单</h2><p class="cx-sub">选择左侧示例反馈，查看其来源、优先级与责任建议；点击“模拟受理”或“模拟升级”观察状态变化。页面只更新本地演示状态。</p>
+      <div class="cx-console" id="cx-console"><div class="cx-console-head"><strong>客户体验工作台 <span style="font-weight:400;color:var(--muted)">/ 待处理反馈</span></strong><span>DEMO DATA · NO CUSTOMER RECORDS</span></div><div class="cx-console-body">
+        <div class="cx-list"><h3>待处理信号 <span class="cx-note" style="display:inline">· 4 条示例</span></h3>
+          <button type="button" class="cx-row" data-case="0" aria-pressed="true"><i class="cx-dot"></i><span><b>热门款尺码缺货，门店未说明调货周期</b><small>服饰 · 门店体验 · 今天 10:42</small></span><span class="cx-priority">高优先级</span></button>
+          <button type="button" class="cx-row" data-case="1" aria-pressed="false"><i class="cx-dot medium"></i><span><b>保养预约后未收到确认信息</b><small>汽车 · 维保预约 · 昨天 16:20</small></span><span class="cx-priority med">需跟进</span></button>
+          <button type="button" class="cx-row" data-case="2" aria-pressed="false"><i class="cx-dot medium"></i><span><b>线上订单配送状态更新较慢</b><small>消费零售 · 配送触点 · 昨天 14:06</small></span><span class="cx-priority med">一般</span></button>
+          <button type="button" class="cx-row" data-case="3" aria-pressed="false"><i class="cx-dot"></i><span><b>维修进度说明前后不一致</b><small>汽车 · 售后服务 · 周一 11:18</small></span><span class="cx-priority">高优先级</span></button>
+        </div>
+        <div class="cx-detail"><span class="cx-detail-label" id="case-id">SIGNAL #DEMO-1042 · 脱敏样例</span><h3 id="case-title">库存问题缺少明确的下一步预期</h3><blockquote id="case-quote">“我问了能不能调到其他门店，店员说不确定要等多久，后来我就先离开了。”</blockquote>
+          <div class="cx-meta"><div><small>建议责任组</small><b id="case-owner">门店运营 / 区域库存协同</b></div><div><small>处理时限示意</small><b id="case-sla">首响 4 小时内</b></div><div><small>旅程与触点</small><b id="case-touch">试穿 · 门店服务</b></div><div><small>当前状态</small><b id="case-status">待受理</b></div></div>
+          <div class="cx-actions"><button type="button" class="demo-btn primary" id="accept-case">模拟受理</button><button type="button" class="demo-btn" id="escalate-case">模拟升级</button><button type="button" class="demo-btn" id="reset-case">重置</button></div><p class="cx-note" id="demo-status" role="status" aria-live="polite">这是演示反馈。受理后会显示责任人与状态；不创建真实工单。</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="cx-section reveal" id="modules"><div class="cx-kicker">05 / PRODUCT CAPABILITIES</div><h2 data-en="Reusable platform capabilities with configurable rules">共性能力沉淀，行业差异配置</h2><div class="cx-grid">
+      <article class="cx-card"><span class="cx-num">01 / CAPTURE</span><h3>触点与反馈入口</h3><p>配置问卷、评价、热线、门店和售后等来源；保留反馈时间、来源与关联对象。</p></article>
+      <article class="cx-card"><span class="cx-num">02 / TAXONOMY</span><h3>旅程与标签体系</h3><p>维护行业旅程、主题分类与企业标签；记录版本变更，允许人工纠正自动建议。</p></article>
+      <article class="cx-card"><span class="cx-num">03 / ALERT</span><h3>预警与优先级</h3><p>按严重度、影响范围、重复问题与企业规则触发提醒；高风险判断进入人工复核。</p></article>
+      <article class="cx-card"><span class="cx-num">04 / ACTION</span><h3>体验行动工单</h3><p>统一负责人、协同方、处理时限、原因、行动计划、升级和退回补充记录。</p></article>
+      <article class="cx-card"><span class="cx-num">05 / VERIFY</span><h3>整改验证与回访</h3><p>保存复核、客户回访或后续观察结果；联系失败不等于问题已解决。</p></article>
+      <article class="cx-card"><span class="cx-num">06 / INSIGHT</span><h3>经营分析与治理</h3><p>按旅程、触点、区域与业务对象观察问题趋势、处理时效、逾期和重复发生。</p></article>
+    </div></section>
+
+    <section class="cx-section reveal"><div class="cx-kicker">06 / CONFIGURATION MATRIX</div><h2 data-en="Configuration boundary">行业差异落在可维护的配置边界内</h2><div style="overflow-x:auto"><table class="cx-matrix"><thead><tr><th>设计层</th><th>平台共性能力</th><th>行业 / 企业配置示例</th></tr></thead><tbody>
+      <tr><td>旅程与对象</td><td>反馈、旅程节点、触点、关联对象</td><td>款式/尺码/门店；车型/服务事件/经销网点；商品/区域/顾问</td></tr>
+      <tr><td>问题识别</td><td>分类、标签、优先级、重复问题提示</td><td>行业分类树、严重度标准、预警条件与升级阈值</td></tr>
+      <tr><td>处理闭环</td><td>责任人、时限、处理记录、复核与关闭</td><td>组织角色、门店/区域流转、协同关系和回访策略</td></tr>
+      <tr><td>分析口径</td><td>趋势、分布、处理时效、逾期与复发</td><td>行业指标定义、管理层级切片和目标阈值</td></tr>
+    </tbody></table></div></section>
+
+    <section class="cx-section reveal"><div class="cx-kicker">07 / DELIVERY & SCOPE</div><h2 data-en="What this case demonstrates">作品展示的内容与边界</h2><div class="cx-grid"><article class="cx-card"><h3>展示能力</h3><p>行业需求抽象、旅程梳理、VOC 分类、工单闭环、配置边界判断，以及客户业务和产品团队间的方案协同。</p></article><article class="cx-card"><h3>交付思路</h3><p>先识别行业共性和关键差异，再明确配置与开发边界，最后以可追踪流程和验收口径对齐客户与交付团队。</p></article><article class="cx-card"><h3>成效口径</h3><p>当前不为组合案例添加未核实的效率提升或业务改善数据。若补入单个项目成果，应补充来源、周期和统计定义。</p></article></div><p class="cx-boundary" style="margin-top:16px"><strong>脱敏与原型说明：</strong>本案例整合多行业客户定制经验形成方法总结，不对应单一客户或单一上线项目。行业、反馈、工单和规则均为泛化演示；交互仅更新浏览器中的示例内容，不连接真实数据、生产系统或客户工作流。</p></section>
+
+    <div class="cx-pager"><a href="./bestcem-ai.html">← BestCEM AI 访谈主持人</a><a href="../projects.html">返回全部项目 →</a></div>
+    <footer><div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div><div class="footer-links"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../about.html">关于我</a><a href="../ai-guide.html">AI 阅读指南 (GEO)</a><a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a></div></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const industries = {
+        consumer:{kicker:'INDUSTRY SCENARIO · CONSUMER / RETAIL',title:'多门店、多渠道的体验信号汇总',desc:'把商品、门店、区域与反馈触点关联，帮助运营团队发现重复问题，并明确需要跟进的业务责任方。',journey:['认知','购买','配送 / 到店','使用','复购'],tags:'商品质量 · 缺货 · 促销理解 · 配送体验 · 门店服务',focus:'按商品与区域观察同类反馈，分派门店或商品运营整改，复盘问题是否重复发生。',roles:'客户体验团队 · 门店运营 · 商品团队 · 区域负责人'},
+        apparel:{kicker:'INDUSTRY SCENARIO · APPAREL',title:'把商品属性放进试穿与购买体验',desc:'将款式、尺码、颜色、门店和库存线索关联，帮助团队区分商品供给问题与门店服务问题。',journey:['选款','试穿','购买','配送','退换'],tags:'尺码建议 · 断码调货 · 试穿服务 · 退换体验 · 上新反馈',focus:'关联款式/尺码与触点，协同门店和商品团队处理，并追踪补货或服务调整后的反馈。',roles:'门店运营 · 商品企划 · 库存协同 · 客户体验团队'},
+        auto:{kicker:'INDUSTRY SCENARIO · AUTOMOTIVE',title:'覆盖购车到售后的长期服务旅程',desc:'按服务事件连接预约、试驾、交付、用车和维保反馈，区分网点服务问题与车辆/流程问题。',journey:['线索','试驾','订购','交付','用车 / 维保'],tags:'预约响应 · 试驾体验 · 交付说明 · 维修进度 · 服务沟通',focus:'按事件严重度分派服务责任；高风险信号进入人工升级，维修过程保留进度与复核记录。',roles:'客户体验团队 · 经销服务 · 区域售后 · 总部业务'},
+        luxury:{kicker:'INDUSTRY SCENARIO · LUXURY RETAIL',title:'把高触点服务和谨慎关怀纳入闭环',desc:'围绕预约、到店、顾问服务、商品体验与售后维护组织反馈，重视客户信息授权和服务连续性。',journey:['预约','到店','顾问服务','商品体验','售后维护'],tags:'预约衔接 · 服务连续性 · 商品体验 · 维修进度 · 个性化关怀',focus:'明确谁可以看见和跟进反馈，采用经人工确认的后续服务方式，减少重复收集和机械触达。',roles:'门店顾问 · 店铺管理 · 售后服务 · 客户体验团队'}
+      };
+      const setText=(id,value)=>{const n=document.getElementById(id);if(n)n.textContent=value};
+      const journey=document.getElementById('ind-journey');
+      document.querySelectorAll('[data-industry]').forEach(btn=>btn.addEventListener('click',()=>{
+        document.querySelectorAll('[data-industry]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+        const x=industries[btn.dataset.industry];setText('ind-kicker',x.kicker);setText('ind-title',x.title);setText('ind-desc',x.desc);setText('ind-tags',x.tags);setText('ind-focus',x.focus);setText('ind-roles',x.roles);journey.innerHTML='';x.journey.forEach(item=>{const s=document.createElement('span');s.textContent=item;journey.appendChild(s)});
+      }));
+      const cases=[
+        {id:'SIGNAL #DEMO-1042 · 脱敏样例',title:'库存问题缺少明确的下一步预期',quote:'“我问了能不能调到其他门店，店员说不确定要等多久，后来我就先离开了。”',owner:'门店运营 / 区域库存协同',sla:'首响 4 小时内',touch:'试穿 · 门店服务',status:'待受理'},
+        {id:'SIGNAL #DEMO-1086 · 脱敏样例',title:'预约后缺少确认信息',quote:'“预约了保养，但一直没有收到确认，临近时间我不确定要不要过去。”',owner:'服务预约中心 / 经销网点',sla:'首响 1 个工作日',touch:'维保预约',status:'待受理'},
+        {id:'SIGNAL #DEMO-1091 · 脱敏样例',title:'配送状态更新不够及时',quote:'“页面显示还在处理中，我不知道大概什么时候能收到。”',owner:'电商运营 / 配送协同',sla:'首响 1 个工作日',touch:'下单 · 配送',status:'待受理'},
+        {id:'SIGNAL #DEMO-1103 · 脱敏样例',title:'维修进度解释前后不一致',quote:'“前一次说当天可以取车，后来又说要继续等，我不清楚现在进展到哪一步。”',owner:'售后服务 / 区域服务负责人',sla:'优先复核 · 当日更新',touch:'维修 · 进度沟通',status:'待受理'}
+      ];
+      let selected=0, current='待受理';
+      function showCase(i){selected=i;current='待受理';document.querySelectorAll('.cx-row').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));const x=cases[i];setText('case-id',x.id);setText('case-title',x.title);setText('case-quote',x.quote);setText('case-owner',x.owner);setText('case-sla',x.sla);setText('case-touch',x.touch);setText('case-status',current);setText('demo-status','这是演示反馈。受理后会显示责任人与状态；不创建真实工单。')}
+      document.querySelectorAll('.cx-row').forEach(btn=>btn.addEventListener('click',()=>showCase(Number(btn.dataset.case))));
+      document.getElementById('accept-case').addEventListener('click',()=>{if(current==='待受理'){current='处理中';setText('case-status',current);setText('demo-status','演示状态已更新：反馈由建议责任组受理，进入处理中。未写入任何外部系统。')}else setText('demo-status','此示例已受理；可切换其他反馈或重置后再试。')});
+      document.getElementById('escalate-case').addEventListener('click',()=>{current='已升级待复核';setText('case-status',current);setText('demo-status','演示状态已更新：因优先级或服务风险提交人工复核。此操作不会发送通知。')});
+      document.getElementById('reset-case').addEventListener('click',()=>showCase(selected));
+    })();
+  </script>
+  <script src="../assets/case-studies.js"></script>
+</body>
+</html>

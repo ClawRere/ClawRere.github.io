@@ -8,16 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/resume.css" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
   <style>
     .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
     .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
-    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
-    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
-    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
-    .flow-step strong { display: block; font-size: 11px; color: var(--cobalt); margin-bottom: 4px; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .sim-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg); margin-bottom: 8px; transition: all 0.2s;
+    }
+    .sim-btn.active { border-color: var(--cobalt); background: rgba(37, 71, 200, 0.08); }
+    .impact-box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .impact-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 8px; font-size: 13px;
+    }
+    .impact-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(217, 79, 34, 0.12); color: var(--terracotta); }
     .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+    @media (max-width: 720px) { .sim-grid { grid-template-columns: 1fr; } }
   </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="parallax-bg" data-parallax="0.12"></div>
@@ -36,7 +48,7 @@
         <a href="../about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
@@ -50,7 +62,7 @@
       <span class="role-pill">PROJECT 02 · 个人原型实践（在线可操作演示）</span>
       <h1 class="case-title serif">PMOS｜AI 产品经理工作台</h1>
       <p class="case-lead">
-        为解决日常产品工作中“讨论结束后重新整理文档”和“修改一处后其他关联原型不知是否受影响”的痛点，独立设计并开发的可操作工作台演示版。
+        习惯把自己的工作难题做成可操作原型：为解决“讨论结束后重新整理文档”和“修改一处后其他关联原型不知是否受影响”的协同痛点，独立设计并开发了 PMOS 演示版。
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <a class="r-btn primary" href="https://pmos-portfolio-demo.pages.dev/" target="_blank" rel="noopener">打开 PMOS 在线演示 ↗</a>
@@ -60,37 +72,169 @@
       </div>
     </section>
 
-    <section class="grid-2 reveal">
-      <article class="r-card" data-accent="cobalt">
-        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">五层结构化关系</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          以项目为容器，组织“<strong>需求对话 — 阶段结论 — 产品成果 — 修订记录 — 影响提示</strong>”五层关系。对话层记录需求与待确认问题；成果层承载文档与可操作原型；系统严格区分讨论内容、已确认决策与仍待验证的假设。
-        </p>
-      </article>
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">让需求修改有目标，让关联影响可见</h2><div class="story-grid"><article><h3>我的职责</h3><p>独立提出产品定位，设计项目工作台、成果管理、定向修改、影响提示和版本管理体验。</p></article><article><h3>要解决的问题</h3><p>一次需求变更会影响多份成果。如果系统不说明改了哪里、还影响哪里，已经确认的文档与原型容易失去一致性。</p></article><article><h3>核心产品判断</h3><p>以项目组织对话、阶段结论、成果、修订与影响提示。先锁定修改目标，再由使用者决定是否同步关联成果。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
 
-      <article class="r-card" data-accent="terracotta">
-        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">02 / HUMAN IN THE LOOP</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">可控修改与影响告知</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          每次修改先锁定目标成果，再主动提示哪些关联原型或文档可能受到影响，最后由产品经理决定是否同步、以及采用何种同步方式，避免 AI 一次修改无声覆盖其他已经确认的内容。
-        </p>
-      </article>
-    </section>
+    <!-- UI Mockup Screenshot -->
+    <section id="case-demo" class="reveal" style="margin-bottom:26px;">
+      <div class="mockup-frame">
+        <div class="mockup-chrome mono">
+          <div class="mockup-dots"><i></i><i></i><i></i></div>
+          <span>pmos-portfolio-demo.pages.dev · 工作台界面示意</span>
+          <span>5-LAYER WORKSPACE</span>
+        </div>
+        <div class="mockup-body">
+          <svg viewBox="0 0 880 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="880" height="320" rx="12" fill="#FFFDF7"/>
+            <rect x="16" y="16" width="240" height="288" rx="10" fill="#F6F1E7" stroke="#E3DCCC"/>
+            <text x="32" y="44" fill="#1F1B16" font-size="13" font-weight="700">需求对话与阶段结论</text>
+            <rect x="30" y="62" width="212" height="62" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="42" y="84" fill="#2547C8" font-size="11" font-weight="700">已确认决策 #D-04</text>
+            <text x="42" y="104" fill="#1F1B16" font-size="11.5">大纲修改后需人工确认再同步原型</text>
+            <rect x="30" y="136" width="212" height="62" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>
+            <text x="42" y="158" fill="#D94F22" font-size="11" font-weight="700">待验证假设 #H-02</text>
+            <text x="42" y="178" fill="#6E6559" font-size="11.5">多角色协作时是否需要锁表</text>
 
-    <section class="section-block reveal">
-      <div class="r-card" data-accent="teal">
-        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">03 / CORE WORKFLOW</span>
-        <h2 style="font-size:18px;margin:8px 0 6px;">核心操作路径</h2>
-        <div class="flow-steps">
-          <div class="flow-step"><strong class="mono">STEP 01</strong>建立项目并围绕产品目标持续对话</div>
-          <div class="flow-step"><strong class="mono">STEP 02</strong>沉淀阶段性结论并查看对应成果</div>
-          <div class="flow-step"><strong class="mono">STEP 03</strong>指定某份文档或原型做定向修改</div>
-          <div class="flow-step"><strong class="mono">STEP 04</strong>查看受影响的关联成果清单</div>
-          <div class="flow-step"><strong class="mono">STEP 05</strong>人工决定同步策略并回看版本基线</div>
+            <rect x="272" y="16" width="330" height="288" rx="10" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="290" y="44" fill="#1F1B16" font-size="13" font-weight="700">定向修改 · 《访谈大纲 PRD v1.3》</text>
+            <rect x="290" y="64" width="294" height="100" rx="8" fill="#F6F1E7"/>
+            <text x="304" y="88" fill="#1F1B16" font-size="12">- 新增：支持导入线下访谈录音转写</text>
+            <text x="304" y="110" fill="#D94F22" font-size="12" font-weight="700">+ 变更：权限校验新增项目管理员角色</text>
+            <text x="304" y="132" fill="#1F1B16" font-size="12">- 保留：受访者端免登录访问入口</text>
+            <rect x="290" y="182" width="294" height="104" rx="8" fill="#1F1B16"/>
+            <text x="306" y="206" fill="#2DD4BF" font-size="11.5" font-weight="700">影响范围扫描结果（2 项关联受影响）</text>
+            <text x="306" y="230" fill="#FFFDF7" font-size="11.5">1. 原型页《成员权限弹窗》→ [待同步]</text>
+            <text x="306" y="252" fill="#FFFDF7" font-size="11.5">2. 结论库《数据隔离规范》→ [待核对]</text>
+
+            <rect x="618" y="16" width="246" height="288" rx="10" fill="#F6F1E7" stroke="#E3DCCC"/>
+            <text x="634" y="44" fill="#1F1B16" font-size="13" font-weight="700">版本基线与修订记录</text>
+            <rect x="634" y="66" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#2547C8"/>
+            <text x="648" y="92" fill="#2547C8" font-size="12" font-weight="700">v1.3 · 当前基线（待确认）</text>
+            <rect x="634" y="122" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="648" y="148" fill="#6E6559" font-size="12">v1.2 · 已对齐全部原型</text>
+          </svg>
         </div>
       </div>
     </section>
+
+    <!-- Desensitized Mobile Companion + Architecture Chart -->
+    <section class="reveal" style="margin-bottom:26px;">
+      <div class="proto-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <svg viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="260" height="440" fill="#FFFDF7"/>
+              <rect x="0" y="0" width="260" height="52" fill="#2547C8"/>
+              <text x="18" y="32" fill="#FFFDF7" font-size="13" font-weight="700">PMOS · 变更确认提醒</text>
+              <rect x="16" y="72" width="228" height="92" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
+              <text x="28" y="96" fill="#D94F22" font-size="11" font-weight="700">⚠ 检测到文档定向修改</text>
+              <text x="28" y="118" fill="#1F1B16" font-size="11">《访谈大纲 PRD v1.3》权限变更</text>
+              <text x="28" y="138" fill="#6E6559" font-size="10.5">共波及 2 个原型页面与 1 条结论</text>
+              <rect x="16" y="180" width="228" height="118" rx="12" fill="#FFFFFF" stroke="#E3DCCC"/>
+              <text x="28" y="204" fill="#1F1B16" font-size="11.5" font-weight="700">待确认同步清单</text>
+              <text x="28" y="228" fill="#2547C8" font-size="11">☑ 原型：成员权限弹窗</text>
+              <text x="28" y="250" fill="#2547C8" font-size="11">☑ 结论：多角色隔离规范</text>
+              <text x="28" y="272" fill="#6E6559" font-size="11">☐ 原型：受访者端（无影响）</text>
+              <rect x="16" y="318" width="228" height="42" rx="10" fill="#1F1B16"/>
+              <text x="64" y="344" fill="#FFFDF7" font-size="12" font-weight="700">人工确认并生成新基线</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">5-LAYER GRAPH · 需求与原型一致性架构图</span>
+            <h3 style="font-size:18px;margin:8px 0 6px;">把修改权限与影响告知交还给人</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">从需求讨论到版本基线，每一层改动都有可追溯记录，杜绝 AI 静默覆盖已确认决策。</p>
+          </div>
+          <svg viewBox="0 0 540 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="540" height="240" rx="12" fill="#F6F1E7"/>
+            <rect x="24" y="34" width="140" height="54" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/><text x="44" y="66" fill="#1F1B16" font-size="12" font-weight="700">1. 需求对话</text>
+            <path d="M164 61 L194 61" stroke="#2547C8" stroke-width="2"/>
+            <rect x="194" y="34" width="140" height="54" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/><text x="214" y="66" fill="#1F1B16" font-size="12" font-weight="700">2. 阶段结论</text>
+            <path d="M334 61 L364 61" stroke="#2547C8" stroke-width="2"/>
+            <rect x="364" y="34" width="150" height="54" rx="8" fill="#2547C8"/><text x="386" y="66" fill="#FFFDF7" font-size="12" font-weight="700">3. 产品成果</text>
+
+            <rect x="104" y="138" width="160" height="58" rx="8" fill="#FFF7ED" stroke="#FED7AA"/><text x="122" y="172" fill="#D94F22" font-size="12" font-weight="700">4. 关联影响扫描</text>
+            <path d="M264 167 L304 167" stroke="#D94F22" stroke-width="2"/>
+            <rect x="304" y="138" width="170" height="58" rx="8" fill="#1F1B16"/><text x="322" y="172" fill="#2DD4BF" font-size="12" font-weight="700">5. 人工确认基线</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Impact Simulator -->
+    <section class="reveal">
+      <article class="r-card" data-accent="cobalt">
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">INTERACTIVE SIMULATOR · 定向修改与影响扫描</span>
+        <h2 style="font-size:19px;margin:8px 0 6px;">交互模拟：修改某份成果后，查看哪些关联原型受影响</h2>
+        <div class="sim-grid">
+          <div>
+            <button type="button" class="sim-btn active" data-sim="prd">
+              <strong style="font-size:13.5px;">改动 A：修改《访谈大纲 PRD》权限规则</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">点击模拟扫描关联影响 →</div>
+            </button>
+            <button type="button" class="sim-btn" data-sim="flow">
+              <strong style="font-size:13.5px;">改动 B：调整《状态流转图》追问上限</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">点击模拟扫描关联影响 →</div>
+            </button>
+            <button type="button" class="sim-btn" data-sim="ui">
+              <strong style="font-size:13.5px;">改动 C：更新《验收标准》导出格式</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">点击模拟扫描关联影响 →</div>
+            </button>
+          </div>
+          <div class="impact-box" id="impact-box"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block grid-2 reveal">
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / 5-LAYER ARCHITECTURE</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">五层结构化关系</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          以项目为容器，组织“<strong>需求对话 — 阶段结论 — 产品成果 — 修订记录 — 影响提示</strong>”五层关系，严格区分讨论内容、已确认决策与仍待验证的假设。
+        </p>
+      </article>
+
+      <article class="r-card" data-accent="teal">
+        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">02 / HUMAN CONTROL</span>
+        <h2 style="font-size:18px;margin:8px 0 10px;">避免无声覆盖</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
+          把“修改权限”与“影响告知”交还产品经理：每次改动只锁定目标成果，再由人决定是否同步关联原型与更新项目基线。
+        </p>
+      </article>
+    </section>
+
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>建立上下文</h3><p>项目容纳讨论、目标和待确认问题。</p></li><li><h3>沉淀成果</h3><p>把讨论转成文档、原型和明确决策。</p></li><li><h3>定向修改</h3><p>指定成果与修改范围，提示可能关联的影响。</p></li><li><h3>确认与回看</h3><p>由使用者选择同步方式，并查看修订和项目基线。</p></li></ol><div class="case-decision"><details><summary>为什么不自动改完所有成果？</summary><p>影响分析是告知和辅助判断。关联成果可能已经被确认或处于其他阶段，是否同步仍应由人决定。</p></details><details><summary>公开演示验证了什么？</summary><p>验证工作台和成果修改的操作路径；AI 采用预设案例与模拟交互，版本对齐使用演示规则，不代表全文内容校验。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>PMOS 五层一致性架构</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">需求对话</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">阶段结论</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">影响扫描</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ 人工确认更新基线</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>防静默覆盖思维导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">锁定修改：只更新指定目标成果</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">影响提示：自动扫描关联原型页</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">可控同步：由人决定是否对齐版本</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-editorial reveal" id="case-outcome"><div class="story-kicker">04 / WORKBENCH VALUE</div><h2>让每一次文档改动都“看得见波及范围”</h2><div class="outcome-quote">“在 AI 辅助编写 PRD 与原型的时代，最缺的不是生成速度，而是修改后的可控性与一致性基线。”</div><div class="outcome-grid"><div><h3>解决的高频痛点</h3><p>通过“需求对话—阶段结论—产品成果—修订记录—影响提示”五层关系，避免一次修改无声覆盖其他已确认原型。</p></div><div><h3>在线原型入口</h3><p>公开可操作演示已部署至 <a href="https://pmos-portfolio-demo.pages.dev/" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:underline;">pmos-portfolio-demo.pages.dev ↗</a>，欢迎直接体验。</p></div></div></section>
 
     <div class="case-pager">
       <a class="r-btn" href="./bestcem-ai.html">← 上一个：BestCEM AI 访谈</a>
@@ -103,12 +247,46 @@
         <a href="../index.html">首页</a>
         <a href="../experience.html">工作经历</a>
         <a href="../about.html">关于我</a>
+        <a href="../ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/resume.js"></script>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const sims = {
+        prd: [
+          { name: '原型页：项目成员权限弹窗', status: '受影响 · 待确认同步' },
+          { name: '阶段结论：多角色数据隔离规范', status: '受影响 · 建议核对' },
+          { name: '原型页：受访者答题端 H5', status: '无影响 · 保持基线' }
+        ],
+        flow: [
+          { name: '原型页：AI 主持人对话配置面板', status: '受影响 · 待确认同步' },
+          { name: '测试用例：异常追问边界集', status: '受影响 · 需更新阈值' }
+        ],
+        ui: [
+          { name: '原型页：访后报告导出弹窗', status: '受影响 · 待确认同步' },
+          { name: '接口契约：导出字段定义表', status: '受影响 · 建议核对' }
+        ]
+      };
+      const box = document.getElementById('impact-box');
+      const renderSim = (k) => {
+        box.innerHTML = `<div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:10px;">IMPACT SCAN RESULT // 需人工确认后同步</div>` +
+          sims[k].map(x => `<div class="impact-item"><span>${x.name}</span><span class="impact-badge">${x.status}</span></div>`).join('');
+      };
+      document.querySelectorAll('.sim-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.sim-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          renderSim(b.dataset.sim);
+        });
+      });
+      renderSim('prd');
+    })();
+  </script>
+  <script src="../assets/case-studies.js"></script>
 </body>
 </html>

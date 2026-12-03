@@ -4,77 +4,205 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>工作经历 — 余磊简历</title>
+  <meta name="description" content="余磊（AI 产品经理 / SaaS 产品经理）工作经历时间线：倍市得 BestCEM、华师小雅、顺丰丰图科技、叽里呱啦、武汉天喻教育。" />
   <meta name="theme-color" content="#F6F1E7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
   <style>
-    .exp-stack { display: flex; flex-direction: column; gap: 22px; }
-    .exp-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 16px;
-      border-bottom: 1px dashed var(--line);
-      margin-bottom: 18px;
-    }
-    .exp-company { font-size: 21px; font-weight: 700; }
-    .exp-role { font-size: 14px; font-weight: 600; color: var(--terracotta); margin-top: 3px; }
-    .exp-period {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-    }
-    .exp-grid {
+    /* 50% / 50% Split Layout */
+    .exp-split {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 22px;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
       align-items: start;
     }
-    .exp-list {
-      list-style: none;
+
+    /* Left 50%: Growing Vertical Timeline + Tall Vertical Cards */
+    .tl-wrap {
+      position: relative;
+      padding-left: 30px;
+    }
+    .tl-track {
+      position: absolute;
+      left: 9px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--line);
+      border-radius: 2px;
+    }
+    .tl-progress {
+      position: absolute;
+      left: 9px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--terracotta), var(--cobalt), var(--teal));
+      border-radius: 2px;
+      transform-origin: top center;
+      transform: scaleY(0.15);
+      transition: transform 0.12s linear;
+    }
+    #tl-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 32px;
     }
+
+    .tl-node {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 32px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2.5px solid var(--muted);
+      z-index: 2;
+      transition: all 0.28s var(--ease-out);
+    }
+    .tl-node.active .tl-dot {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 6px rgba(217, 79, 34, 0.16);
+      transform: scale(1.2);
+    }
+
+    .tl-vcard {
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px;
+      opacity: 0.72;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s, opacity 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .vcard-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .vcard-stat {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .vcard-stat strong { display: block; font-size: 15px; color: var(--ink); }
+    .vcard-stat span { font-size: 11.5px; color: var(--muted); }
+    .tl-node:hover .tl-vcard { opacity: 0.95; }
+    .tl-node.active .tl-vcard {
+      opacity: 1;
+      background: #FFFFFF;
+      border-color: var(--terracotta);
+      box-shadow: 0 24px 52px rgba(217, 79, 34, 0.12);
+    }
+
+    .co-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .co-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      box-shadow: var(--shadow-sm);
+    }
+    .co-logo svg { width: 28px; height: 28px; }
+    .exp-company { font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .exp-role { font-size: 13.5px; font-weight: 600; color: var(--terracotta); margin-top: 4px; }
+    .exp-one-liner { font-size: 14.5px; color: var(--ink-soft); line-height: 1.8; margin: 14px 0 20px; }
+    .exp-outcomes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .outcome-pill {
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: rgba(217, 79, 34, 0.08); border: 1px solid rgba(217, 79, 34, 0.2); color: var(--terracotta);
+    }
+    .vcard-foot {
+      padding-top: 16px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Right 50%: Sticky Near-Top Work Detail Panel (NO company/role header, only work details) */
+    .exp-sticky {
+      position: sticky;
+      top: 82px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--terracotta);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .exp-sticky.switching {
+      animation: slideRightIn 0.28s var(--ease-out);
+    }
+    @keyframes slideRightIn {
+      from { opacity: 0.35; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detail-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
     .exp-list li {
       position: relative;
       padding-left: 18px;
       font-size: 14px;
       color: var(--ink-soft);
-      line-height: 1.75;
+      line-height: 1.78;
     }
     .exp-list li::before {
       content: "◆";
       position: absolute;
       left: 0;
-      top: 1px;
-      font-size: 10px;
+      top: 2px;
+      font-size: 9px;
       color: var(--terracotta);
     }
-    .exp-side-box {
-      background: var(--bg);
-      border: 1px solid var(--line);
+    .exp-method-box {
+      margin-top: 18px;
+      padding: 14px 16px;
       border-radius: 12px;
-      padding: 16px;
+      background: var(--bg);
+      border-left: 3px solid var(--cobalt);
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.7;
     }
-    .exp-side-box h4 {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .exp-side-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 12px; }
-    @media (max-width: 780px) {
-      .exp-grid { grid-template-columns: 1fr; }
+
+    @media (max-width: 880px) {
+      .exp-split { grid-template-columns: 1fr; }
+      .tl-vcard { min-height: auto; }
+      .exp-sticky { position: static; }
     }
   </style>
 </head>
@@ -86,10 +214,7 @@
     <div class="topbar-inner">
       <a class="brand-mark" href="./index.html">
         <span class="brand-badge">Y</span>
-        <span>
-          <span class="brand-name">余 磊</span>
-          <span class="brand-sub mono">AI &amp; SaaS Product Manager</span>
-        </span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
       </a>
       <nav class="r-nav" aria-label="简历导航">
         <a href="./index.html">首页</a>
@@ -98,177 +223,32 @@
         <a href="./about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="breadcrumb mono">
-      <a href="./index.html">首页</a> <span>/</span> <span>工作经历</span>
-    </div>
+    <div class="breadcrumb mono"><a href="./index.html">首页</a> <span>/</span> <span>工作经历</span></div>
 
     <section class="rise-in">
       <div class="section-head">
-        <h1 class="serif" style="font-size:34px;font-weight:700;">工作经历 <span style="font-size:20px;color:var(--muted);font-weight:500;font-style:italic;">Work Experience</span></h1>
-        <span class="section-sub">2018 – 2026 · 从数据运营、算法产品到企业级 AI / SaaS 产品</span>
+        <h1 class="serif" style="font-size:34px;font-weight:700;" data-en="Work Experience">工作经历 <span style="font-size:20px;color:var(--muted);font-weight:500;font-style:italic;">Scroll-Synced Timeline</span></h1>
+        <span class="section-sub">向下滚动或点击左侧竖卡，右侧面板同步展示对应工作职责与核心方法论</span>
       </div>
       <hr class="section-rule is-visible" />
     </section>
 
-    <section class="exp-stack">
-      <!-- 1. BestCEM -->
-      <article class="r-card reveal" data-accent="terracotta">
-        <div class="exp-card-head">
-          <div>
-            <h2 class="exp-company">上海众言网络科技有限公司｜倍市得 BestCEM</h2>
-            <div class="exp-role">AI 产品经理 / SaaS 产品经理</div>
-          </div>
-          <span class="exp-period mono">2024.09 – 至今</span>
-        </div>
-        <div class="exp-grid">
-          <ul class="exp-list">
-            <li>负责问卷、客户旅程、行动工单、品牌体验官、企业管理及系统商后台等核心业务线；围绕体验管理全链路设计 AI 生成问卷、客户旅程梳理、工单处理建议与推荐话术。</li>
-            <li>主导 <strong>AI 访谈主持人</strong> 从 0 到 1 设计与上线，拆解“大纲确认—在线主持—动态追问—访后分析”闭环，引入话题偏离约束与原文溯源机制，目前已有 <strong>20+ 家企业使用</strong>。</li>
-            <li>持续推进 SaaS 产品迭代，累计上线或升级 <strong>200+ 个功能点</strong>，常态交付节奏保持每周 1–5 个；独立完成需求分析、PRD/原型输出、研发协同与上线验收。</li>
-            <li>支撑 <strong>CHANEL、麦当劳、国寿、华润、LV 等 50+ 家中大型客户</strong> 的定制功能需求，跨产品、研发、测试及项目实施团队推进复杂交付。</li>
-            <li>沉淀 <strong>专利成果 3 项</strong>（1 项已授权、2 项已公开）；累计面试、培训及带教实习生 <strong>20+ 人</strong>，日常管理 5–8 名产品与测试实习生。</li>
-          </ul>
-          <aside class="exp-side-box">
-            <h4 class="mono">重点成果与协同</h4>
-            <p>将 AI 能力与企业级体验管理（CEM）深度结合，兼顾标准化 SaaS 高频迭代与头部品牌定制交付。</p>
-            <div class="r-tags">
-              <span class="r-tag">AI 访谈主持人</span>
-              <span class="r-tag">20+ 企业使用</span>
-              <span class="r-tag">200+ 功能迭代</span>
-              <span class="r-tag">50+ 大客户</span>
-              <span class="r-tag">3 项专利</span>
-            </div>
-            <div style="margin-top:14px;">
-              <a class="r-btn" href="./projects/bestcem-ai.html">查看 AI 访谈项目详情 →</a>
-            </div>
-          </aside>
-        </div>
-      </article>
+    <section class="exp-split">
+      <!-- Left 50%: Scroll-Growing Vertical Cards -->
+      <div class="tl-wrap" id="tl-wrap">
+        <div class="tl-track" aria-hidden="true"></div>
+        <div class="tl-progress" id="tl-progress" aria-hidden="true"></div>
+        <div id="tl-list"></div>
+      </div>
 
-      <!-- 2. Xiaoya -->
-      <article class="r-card reveal" data-accent="cobalt">
-        <div class="exp-card-head">
-          <div>
-            <h2 class="exp-company">华师小雅智能教学平台｜武汉华大国数</h2>
-            <div class="exp-role">AI 产品经理</div>
-          </div>
-          <span class="exp-period mono">2024.06 – 2024.09</span>
-        </div>
-        <div class="exp-grid">
-          <ul class="exp-list">
-            <li>参与高校 AI 助教的方案规划与小雅平台功能升级，深入教师授课与学生学习场景，将教学需求转化为结构化的 AI 辅助产品方案。</li>
-            <li>针对 AI 功能落地不可控问题，把“测试数据如何收集、样本如何使用、不同结果按什么标准评价”一并纳入产品规划，为功能验证建立标准化测试数据集。</li>
-            <li>参与制定数据收集、评价标准和使用规范，建立完整的 <strong>AI 产品评价体系</strong>，为功能升级前后的效果对比与质量回归提供统一依据。</li>
-          </ul>
-          <aside class="exp-side-box">
-            <h4 class="mono">方法论沉淀</h4>
-            <p>确立“教学场景拆解 + 评测集前置 + 一致性 Rubric 验收”机制，避免只看单次生成效果的盲目迭代。</p>
-            <div class="r-tags">
-              <span class="r-tag">高校 AI 助教</span>
-              <span class="r-tag">测试数据集</span>
-              <span class="r-tag">AI 评价体系</span>
-              <span class="r-tag">使用规范</span>
-            </div>
-            <div style="margin-top:14px;">
-              <a class="r-btn" href="./projects/xiaoya-ai.html">查看小雅项目详情 →</a>
-            </div>
-          </aside>
-        </div>
-      </article>
-
-      <!-- 3. Fengtu / SF -->
-      <article class="r-card reveal" data-accent="teal">
-        <div class="exp-card-head">
-          <div>
-            <h2 class="exp-company">丰图科技（深圳）有限公司｜顺丰全资子公司</h2>
-            <div class="exp-role">算法产品经理</div>
-          </div>
-          <span class="exp-period mono">2021.04 – 2024.02</span>
-        </div>
-        <div class="exp-grid">
-          <ul class="exp-list">
-            <li>负责地址匹配、搜索评价及 <strong>WIFI 指纹定位</strong> 核心算法产品；定义准确率、到访识别率等业务与算法指标口径，编写 Python 脚本抽样评测结果，协同算法及业务团队完成验收。</li>
-            <li>在 WIFI 指纹定位项目中，将履约任务、位置轨迹、网络特征与业务规则整合进统一判断链路，项目材料记录<strong>定位准确率 95%、到访识别率 90%+</strong>。</li>
-            <li>主导设计 POI / 地址去重方案并优化多源数据处理流程，推动材料记录<strong>入库重复率降低 60%、挂接效率提升 10%</strong>。</li>
-          </ul>
-          <aside class="exp-side-box">
-            <h4 class="mono">工程与指标能力</h4>
-            <p>区分“定位是否准确”与“业务到访是否识别正确”，用 Python 自动化评测脚本连接算法精度与物流履约业务结果。</p>
-            <div class="r-tags">
-              <span class="r-tag">WIFI 指纹定位</span>
-              <span class="r-tag">定位准确率 95%</span>
-              <span class="r-tag">重复率降 60%</span>
-              <span class="r-tag">Python 评测</span>
-            </div>
-            <div style="margin-top:14px;">
-              <a class="r-btn" href="./projects/wifi-location.html">查看 WIFI 定位详情 →</a>
-            </div>
-          </aside>
-        </div>
-      </article>
-
-      <!-- 4. Jiliguala -->
-      <article class="r-card reveal" data-accent="gold">
-        <div class="exp-card-head">
-          <div>
-            <h2 class="exp-company">叽里呱啦文化传播（上海）有限公司</h2>
-            <div class="exp-role">数据分析师</div>
-          </div>
-          <span class="exp-period mono">2020.10 – 2021.03</span>
-        </div>
-        <div class="exp-grid">
-          <ul class="exp-list">
-            <li>为武汉业务团队建立日、周、月多维监控指标体系，深入分析业务人员画像、过程转化指标与用户转介绍链路，累计输出 <strong>100+ 份日报、周报及月报</strong>。</li>
-            <li>通过精细化指标拆解与漏斗定位，协助业务整体<strong>提升销售额 5%</strong>；结合用户绘本使用行为数据支持内容板块调整，并与业务团队协同推动转介绍链路优化。</li>
-          </ul>
-          <aside class="exp-side-box">
-            <h4 class="mono">增长与归因</h4>
-            <p>把过程指标、人员画像与内容使用数据串联起来，用高频数据复盘直接驱动业务转化提升。</p>
-            <div class="r-tags">
-              <span class="r-tag">监控指标体系</span>
-              <span class="r-tag">100+ 份报告</span>
-              <span class="r-tag">销售额 +5%</span>
-              <span class="r-tag">转介绍优化</span>
-            </div>
-          </aside>
-        </div>
-      </article>
-
-      <!-- 5. Tianyu -->
-      <article class="r-card reveal" data-accent="terracotta">
-        <div class="exp-card-head">
-          <div>
-            <h2 class="exp-company">武汉天喻教育科技有限公司</h2>
-            <div class="exp-role">产品运营 / 数据分析</div>
-          </div>
-          <span class="exp-period mono">2018.07 – 2020.08</span>
-        </div>
-        <div class="exp-grid">
-          <ul class="exp-list">
-            <li>负责活动工具及学生学习产品运营，协调学校、教师与出版社完成需求确认、上线部署和效果复盘；累计支持全国教育活动 <strong>300+ 次</strong>，参与人数<strong>超过 200 万</strong>。</li>
-            <li>主导浙江省寒假公益课堂活动策划、名师学校邀约与第三方合作协调，约 <strong>30 万人参与</strong>；参与建设武汉空中课堂，搭建分析看板驾驶舱并用 Python 简化数据采集及固定报告生成（交付 15+ 份分析材料）。</li>
-          </ul>
-          <aside class="exp-side-box">
-            <h4 class="mono">大型活动协同</h4>
-            <p>在多方资源紧耦合的省级教育项目中，建立“运营支持—数据观察—问题定位”闭环。</p>
-            <div class="r-tags">
-              <span class="r-tag">300+ 教育活动</span>
-              <span class="r-tag">200 万+ 参与</span>
-              <span class="r-tag">武汉空中课堂</span>
-              <span class="r-tag">Python 自动化</span>
-            </div>
-            <div style="margin-top:14px;">
-              <a class="r-btn" href="./projects/edu-digital.html">查看教育项目详情 →</a>
-            </div>
-          </aside>
-        </div>
-      </article>
+      <!-- Right 50%: Sticky Work Content & Details Only -->
+      <aside class="exp-sticky" id="exp-sticky" aria-live="polite"></aside>
     </section>
 
     <footer>
@@ -277,12 +257,234 @@
         <a href="./index.html">首页</a>
         <a href="./projects.html">项目展示</a>
         <a href="./about.html">关于我</a>
+        <a href="./ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js"></script>
+  <script src="./assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const logos = {
+        bestcem: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#FFF7ED"/><path d="M8 22V10h7.5a3.5 3.5 0 0 1 0 7H8m0 0h8.5a3.5 3.5 0 0 1 0 7H8" stroke="#D94F22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        xiaoya: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M16 7l9 4.5-9 4.5-9-4.5L16 7z" stroke="#2547C8" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 14.5v5.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5.5" stroke="#2547C8" stroke-width="2.2"/></svg>`,
+        sf: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#ECFDF5"/><circle cx="16" cy="14" r="5" stroke="#15695E" stroke-width="2.2"/><path d="M16 26s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12z" stroke="#15695E" stroke-width="2.2"/></svg>`,
+        jili: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#FEFCE8"/><path d="M8 22l5-6 4 3 7-9" stroke="#C28E0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        tianyu: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#FFF7ED"/><rect x="7" y="8" width="18" height="12" rx="2" stroke="#D94F22" stroke-width="2.2"/><path d="M12 24h8M16 20v4" stroke="#D94F22" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      };
+
+      const exps = [
+        {
+          idx: '01 / 05',
+          period: '2024.09 – 至今',
+          accent: 'terracotta',
+          logo: logos.bestcem,
+          company: '上海众言网络科技有限公司｜倍市得 BestCEM',
+          role: 'AI 产品经理 / SaaS 产品经理',
+          oneLiner: '负责 CEM 各行业方案搭建、SaaS + AI 辅助功能升级及标杆企业定制交付，服务麦当劳、LV、Chanel、华润集团、长安、小米等客户。',
+          highlights: [
+            { val: '20+ 企业', label: 'AI 访谈主持人正式商用' },
+            { val: '200+ 功能', label: 'SaaS + AI 高频迭代上线' },
+            { val: '6 大 AI 能力', label: '问卷/样式/导入/工单/旅程/看板' },
+            { val: '50+ 标杆客户', label: '快消/奢侈品/服饰/汽车/互联网' }
+          ],
+          pills: ['CEM 行业方案', 'SaaS + AI 辅助套件', '企业定制小程序/网页'],
+          bullets: [
+            '【CEM 各行业解决方案搭建】深入快消、奢侈品、服饰、汽车、酒店、保险、游戏及集团企业业务现场，沉淀跨行业客户体验管理（CEM）指标体系与运营闭环方案。',
+            '【SaaS 产品升级 + AI 辅助功能体系】持续推进问卷、客户旅程、行动工单、品牌体验官与管理后台升级（累计 200+ 功能点）；落地 AI 创建问卷、AI 优化问卷样式、AI 导入问卷、AI 辅助工单处理、AI 生成客户旅程、AI 仪表盘更新，并主导 AI 访谈主持人上线（20+ 企业使用）。',
+            '【企业项目定制需求承接】负责重点客户定制交付，涵盖 SaaS 额外功能定制及独立小程序 / 网页定制开发，服务麦当劳、LV、Chanel、华润集团、长安、小米、安利中国、友邦、华住会、太平鸟、斐乐（FILA）、Tory Burch、沐瞳、Bilibili、科大讯飞等知名企业。',
+            '【专利与团队带教】沉淀发明专利 3 项（1 项已授权、2 项已公开）；累计面试、培训及带教实习生 20+ 人，日常管理 5–8 名产品与测试实习生。'
+          ],
+          note: '同步实践 AI 驱动的公众号长文创作与 AI 视频创作工作流，将业务理解与多模态工具结合。',
+          link: { label: '关联项目：AI 访谈主持人 ↗', url: './projects/bestcem-ai.html' }
+        },
+        {
+          idx: '02 / 05',
+          period: '2024.06 – 2024.09',
+          accent: 'cobalt',
+          logo: logos.xiaoya,
+          company: '华师小雅智能教学平台｜武汉华大国数',
+          role: 'AI 产品经理',
+          oneLiner: '负责高校 AI 助教底层功能 / Skill 设计与 AI 产品评测体系建设，确立教学场景验收基线。',
+          highlights: [
+            { val: 'Skill 设计', label: 'AI 助教底层功能与能力编排' },
+            { val: '评测体系', label: '标准测试集与 Rubric 验收' }
+          ],
+          pills: ['底层功能 / Skill 设计', '标准测试数据集', 'AI 评测体系'],
+          bullets: [
+            '【底层功能与 Skill 设计】深入教师授课与学生学习场景，负责高校 AI 助教底层功能架构与教学 Skill 能力设计，将备课、答疑与学情反馈拆解为可编排的能力单元。',
+            '【评测体系与数据集建设】前置规划测试数据收集、样本标注与使用规范，建立标准化测试数据集与多维度 Rubric 评价口径。',
+            '【版本迭代验收基线】用量化评测体系贯穿功能升级前后效果对比，避免单次主观体验决定上线质量。'
+          ],
+          note: '确立“底层 Skill 拆解 + 评测集前置 + 一致性 Rubric 验收”机制，让教育 AI 能力可持续迭代。',
+          link: { label: '关联项目：华师小雅 ↗', url: './projects/xiaoya-ai.html' }
+        },
+        {
+          idx: '03 / 05',
+          period: '2021.04 – 2024.02',
+          accent: 'teal',
+          logo: logos.sf,
+          company: '丰图科技（深圳）有限公司｜顺丰全资子公司',
+          role: '算法产品经理',
+          oneLiner: 'ToB/ToG 地图、GEO、API 与楼层级精确位置服务产品经理：覆盖 NLP 搜索意图、WIFI 到户定位、评测体系与产品界面设计。',
+          highlights: [
+            { val: '95%', label: 'WIFI 指纹到户定位准确率' },
+            { val: '90%+', label: '配送员到访识别率' },
+            { val: '-60%', label: 'POI 地址入库重复率下降' },
+            { val: 'ToB / ToG', label: '顺丰派送 + 政企 GEO/报警定位' }
+          ],
+          pills: ['NLP 搜索意图识别', 'WIFI 指纹到户定位', '楼栋单元楼层 GEO'],
+          bullets: [
+            '【ToB / ToG 地图、GEO 与 API 服务】一方面为顺丰提供精细化派送管理方案，一方面为企业与政府提供高精度定位及 GEO 数据服务（如沈阳市消防所等政企报警人定位、精细到各小区楼栋单元楼层的物理空间数据）。',
+            '【NLP 地址意图 & WIFI 到户定位】通过 NLP 等技术提升用户地址搜索意图识别准确率；通过 WIFI 指纹定位算法提升到户级定位能力，材料记录定位准确率达 95%、到访识别率 90%+。',
+            '【评测体系、指标提升与界面设计】搭建指标评测体系（编写 Python 抽样评测脚本）、规划算法指标稳定提升路径并完成相关产品界面设计；主导 POI 去重使入库重复率降低 60%、挂接效率提升 10%。'
+          ],
+          note: '兼具算法指标工程化（双口径拆分、稳定提升路径）与 ToB/ToG 政企空间数据产品化落地经验。',
+          link: { label: '关联项目：WIFI 指纹定位 ↗', url: './projects/wifi-location.html' }
+        },
+        {
+          idx: '04 / 05',
+          period: '2020.10 – 2021.03',
+          accent: 'gold',
+          logo: logos.jili,
+          company: '叽里呱啦文化传播（上海）有限公司',
+          role: '数据分析师',
+          oneLiner: 'K8 学前儿童英语学习平台数据分析师：搭建全渠道数据监控体系、监控看板、薪资奖励数据支撑与用户画像分析。',
+          highlights: [
+            { val: '全渠道看板', label: '业务/销售监控与薪资奖励支撑' },
+            { val: '+5%', label: '用户画像分析提升成交率与销售额' },
+            { val: '100+ 份', label: '日/周/月监控分析报告' }
+          ],
+          pills: ['全渠道监控体系', '薪资/奖励数据支撑', '用户画像提成交'],
+          bullets: [
+            '【企业数据监控体系与看板】面向 K8（学前儿童）英语学习平台业务，搭建日/周/月完善的数据监控体系与可视化监控看板，打通业务与销售全渠道数据监控链路。',
+            '【员工薪资与奖励数据支撑】建立业务团队过程指标与业绩核算口径，为员工薪资与激励奖金发放提供准确、可追溯的数据支撑（累计输出 100+ 份分析报告）。',
+            '【用户画像与成交率提升】完善整体用户画像与绘本使用行为分析，直接支持内容板块优化、转介绍链路改善与成交率提升，助力业务销售额提升 5%。'
+          ],
+          note: '打通“全渠道过程监控—人员绩效激励—用户画像促成交”完整数据闭环。',
+          link: null
+        },
+        {
+          idx: '05 / 05',
+          period: '2018.07 – 2020.08',
+          accent: 'terracotta',
+          logo: logos.tianyu,
+          company: '武汉天喻教育科技有限公司',
+          role: '产品运营 / 数据分析（ToG 在线教育）',
+          oneLiner: '面向教育局提供 ToG 在线教育解决方案，主导大型活动策划、产品运营与赞助/合作方资源对接。',
+          highlights: [
+            { val: 'ToG 服务', label: '面向教育局提供在线教育方案' },
+            { val: '300+ 次', label: '全国大型教育活动支持' },
+            { val: '200 万+', label: '累计覆盖参与人次' },
+            { val: '30 万人', label: '浙江寒假公益课堂参与' }
+          ],
+          pills: ['教育局 ToG 方案', '活动策划与运营', '赞助/合作方对接'],
+          bullets: [
+            '【ToG 教育局在线教育方案运营】主要服务各级教育局客户，提供区域级在线教育解决方案，负责学生学习产品与活动工具的全周期运营交付（累计支持全国活动 300+ 次，覆盖 200 万+ 人次）。',
+            '【活动策划与赞助/合作方对接】主导浙江省寒假公益课堂等大型项目策划，统筹名师、学校、出版社及外部赞助/合作方对接落地（单项目约 30 万人参与）。',
+            '【平台交付与 Python 数据看板】参与建设武汉空中课堂，编写教师/学校操作指南与 FAQ，搭建数据驾驶舱并用 Python 自动化生成 15+ 份分析报告。'
+          ],
+          note: '在面向教育局的 ToG 项目中锤炼了强资源协调、跨方合作对接与规模化运营交付能力。',
+          link: { label: '关联项目：教育数字化 ↗', url: './projects/edu-digital.html' }
+        }
+      ];
+
+      const listEl = document.getElementById('tl-list');
+      const stickyEl = document.getElementById('exp-sticky');
+      const tlWrap = document.getElementById('tl-wrap');
+      const tlProgress = document.getElementById('tl-progress');
+      let activeIdx = 0;
+
+      // Right panel shows ONLY work content & details (NO company name, NO role)
+      function renderSticky(idx) {
+        const cur = exps[idx];
+        stickyEl.classList.remove('switching');
+        void stickyEl.offsetWidth;
+        stickyEl.classList.add('switching');
+        stickyEl.innerHTML = `
+          <div class="detail-kicker mono">
+            <span>WORK DETAILS // 工作内容与详情</span>
+            <span>${cur.idx}</span>
+          </div>
+          <ul class="exp-list">
+            ${cur.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+          <div class="exp-method-box">
+            <strong>业务思考与沉淀：</strong>${cur.note}
+          </div>
+          ${cur.link ? `<div style="margin-top:18px;"><a class="r-btn primary" href="${cur.link.url}">${cur.link.label}</a></div>` : ''}
+        `;
+      }
+
+      function setActive(idx) {
+        if (idx === activeIdx && stickyEl.innerHTML !== '') return;
+        activeIdx = idx;
+        listEl.querySelectorAll('.tl-node').forEach((n, j) => n.classList.toggle('active', j === activeIdx));
+        renderSticky(activeIdx);
+      }
+
+      function renderTimeline() {
+        listEl.innerHTML = exps.map((item, i) => `
+          <button type="button" class="tl-node ${i === activeIdx ? 'active' : ''}" data-exp-idx="${i}">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="r-card tl-vcard" data-accent="${item.accent}">
+              <div>
+                <div class="co-header">
+                  <div class="co-logo">${item.logo}</div>
+                  <div>
+                    <span class="mono" style="font-size:11.5px;color:var(--muted);font-weight:700;">${item.period}</span>
+                    <h2 class="exp-company">${item.company}</h2>
+                    <div class="exp-role">${item.role}</div>
+                  </div>
+                </div>
+                <p class="exp-one-liner">${item.oneLiner}</p>
+                ${item.highlights ? `<div class="vcard-highlights">${item.highlights.map(h => `<div class="vcard-stat"><strong>${h.val}</strong><span>${h.label}</span></div>`).join('')}</div>` : ''}
+              </div>
+              <div>
+                <div class="exp-outcomes mono">
+                  ${item.pills.map(p => `<span class="outcome-pill">${p}</span>`).join('')}
+                </div>
+                <div class="vcard-foot mono" style="margin-top:18px;">
+                  <span>STAGE ${item.idx}</span>
+                  <span>右侧查看工作详情 →</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        `).join('');
+
+        const nodes = listEl.querySelectorAll('.tl-node');
+        nodes.forEach(btn => {
+          btn.addEventListener('click', () => setActive(Number(btn.dataset.expIdx)));
+        });
+
+        // Scroll-sync: automatically update right panel as different vertical cards scroll into view
+        if ('IntersectionObserver' in window) {
+          const cardIO = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                setActive(Number(entry.target.dataset.expIdx));
+              }
+            });
+          }, { rootMargin: '-32% 0px -42% 0px', threshold: 0.15 });
+          nodes.forEach(n => cardIO.observe(n));
+        }
+      }
+
+      const updateTimelineGrowth = () => {
+        const rect = tlWrap.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const progress = Math.min(1, Math.max(0.15, (vh * 0.72 - rect.top) / Math.max(rect.height, 1)));
+        tlProgress.style.transform = `scaleY(${progress.toFixed(3)})`;
+      };
+      window.addEventListener('scroll', updateTimelineGrowth, { passive: true });
+
+      renderTimeline();
+      renderSticky(0);
+      updateTimelineGrowth();
+    })();
+  </script>
 </body>
 </html>

@@ -3,21 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BestCEM AI 访谈主持人 — 项目详情 | 余磊</title>
+  <title>BestCEM AI 访谈主持人 &amp; CEM 跨行业落地 — 项目详情 | 余磊</title>
   <meta name="theme-color" content="#F6F1E7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/resume.css" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
   <style>
     .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
     .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
-    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 720px; line-height: 1.8; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 740px; line-height: 1.8; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tab-chip {
+      font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted); transition: all 0.2s;
+    }
+    .tab-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .trace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .trace-claim {
+      text-align: left; width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg); margin-bottom: 8px; transition: all 0.2s;
+    }
+    .trace-claim.active { border-color: var(--terracotta); background: rgba(217, 79, 34, 0.08); }
+    .quote-box {
+      background: #1F1B16; color: #FFFDF7; border-radius: 14px; padding: 18px;
+      font-size: 13.5px; line-height: 1.75; display: flex; flex-direction: column; justify-content: space-between;
+    }
     .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
     .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
     .flow-step strong { display: block; font-size: 11px; color: var(--terracotta); margin-bottom: 4px; }
     .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+    @media (max-width: 720px) { .trace-grid { grid-template-columns: 1fr; } }
   </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="parallax-bg" data-parallax="0.12"></div>
@@ -36,7 +55,7 @@
         <a href="../about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
@@ -47,60 +66,212 @@
     </div>
 
     <section class="case-hero rise-in">
-      <span class="role-pill">PROJECT 01 · 企业用研 AI 产品（已上线）</span>
-      <h1 class="case-title serif">BestCEM AI 访谈主持人</h1>
+      <span class="role-pill">PROJECT 01 · 企业级 AI 落地（20+ 企业使用）</span>
+      <h1 class="case-title serif">BestCEM AI 访谈主持人 &amp; 跨行业 CEM 实践</h1>
       <p class="case-lead">
-        帮助企业研究团队扩大深度访谈覆盖面，减少重复主持、笔录整理与初步归纳的时间，让研究人员把精力集中在研究目标、关键追问与结论审核上。
+        在 CEM（客户体验管理）环境下，面向消费、服饰、奢侈品、汽车、教育等行业落地 AI 能力：对外提升顾客访谈与体验洞察效率，对内赋能问卷生成、工单处理建议与推荐话术。
       </p>
       <div class="r-tags" style="margin-top:16px;">
         <span class="r-tag">20+ 企业使用</span>
-        <span class="r-tag">动态追问</span>
-        <span class="r-tag">话题偏离约束</span>
+        <span class="r-tag">动态追问与偏离约束</span>
         <span class="r-tag">原文溯源</span>
+        <span class="r-tag">50+ 行业客户定制</span>
       </div>
     </section>
 
-    <section class="grid-2 reveal">
-      <article class="r-card" data-accent="terracotta">
-        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">01 / LOGIC ARCHITECTURE</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">逻辑架构与角色分工</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          以“研究项目”为主线，连接五类信息与角色：研究人员定义研究目标、样本范围与访谈大纲；受访者通过项目入口参与访谈；AI 主持人依照大纲与回答上下文推进对话；访谈记录保留逐轮原始表达；分析报告把主题、观点和结论直接关联回证据原话。
-        </p>
-      </article>
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">把研究判断交给人，把重复工作交给 AI</h2><div class="story-grid"><article><h3>我的职责</h3><p>负责 AI 访谈产品的功能规划、流程与交互设计，推动主持、记录、分析等能力衔同；同时承担多业务线 SaaS 需求与客户项目交付。</p></article><article><h3>要解决的问题</h3><p>研究覆盖、主持投入和资料整理互相牵制；AI 生成的总结若不能回到受访者原话，也难以进入研究判断。</p></article><article><h3>核心产品判断</h3><p>围绕研究项目连接大纲、访谈、记录与证据，把“人定目标、AI 辅助执行、人审结论”写进操作流程。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
 
+    <!-- UI Mockup Screenshot -->
+    <section id="case-demo" class="reveal" style="margin-bottom:26px;">
+      <div class="mockup-frame">
+        <div class="mockup-chrome mono">
+          <div class="mockup-dots"><i></i><i></i><i></i></div>
+          <span>AI 访谈主持人 · 工作台界面示意（已脱敏）</span>
+          <span>20+ ENTERPRISES</span>
+        </div>
+        <div class="mockup-body">
+          <svg viewBox="0 0 880 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="880" height="340" rx="12" fill="#FFFDF7"/>
+            <rect x="16" y="16" width="210" height="308" rx="10" fill="#F6F1E7" stroke="#E3DCCC"/>
+            <text x="32" y="44" fill="#1F1B16" font-size="13" font-weight="700">访谈大纲与节点</text>
+            <rect x="30" y="62" width="182" height="36" rx="8" fill="#1F1B16"/>
+            <text x="42" y="84" fill="#FFFDF7" font-size="12">01 门店动线与试穿体验</text>
+            <rect x="30" y="108" width="182" height="36" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="42" y="130" fill="#6E6559" font-size="12">02 售后工单与响应时效</text>
+            <rect x="30" y="154" width="182" height="36" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="42" y="176" fill="#6E6559" font-size="12">03 复购意愿与推荐动机</text>
+            <rect x="30" y="264" width="182" height="44" rx="8" fill="#ECFDF5" stroke="#99F6E4"/>
+            <text x="42" y="284" fill="#0F766E" font-size="11" font-weight="700">● 话题偏离约束：已开启</text>
+            <text x="42" y="300" fill="#0F766E" font-size="10">自动拉回当前大纲节点</text>
+
+            <rect x="242" y="16" width="350" height="308" rx="10" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="260" y="44" fill="#1F1B16" font-size="13" font-weight="700">AI 主持对话流（动态追问）</text>
+            <rect x="260" y="64" width="290" height="54" rx="10" fill="#F6F1E7"/>
+            <text x="274" y="86" fill="#1F1B16" font-size="12">AI 主持人：您提到热门款经常断码，当时</text>
+            <text x="274" y="104" fill="#1F1B16" font-size="12">导购的调货响应速度对您决策影响大吗？</text>
+            <rect x="286" y="132" width="290" height="60" rx="10" fill="#1F1B16"/>
+            <text x="300" y="154" fill="#FFFDF7" font-size="12">受访者：挺大的，如果说不清要几天，</text>
+            <text x="300" y="172" fill="#FDBA74" font-size="12">我就直接去线上看看别的牌子了。</text>
+            <rect x="260" y="208" width="314" height="42" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>
+            <text x="274" y="233" fill="#D94F22" font-size="11.5" font-weight="600">⚡ 触发追问策略：探寻跨渠道流失关键阈值</text>
+
+            <rect x="608" y="16" width="256" height="308" rx="10" fill="#1F1B16"/>
+            <text x="626" y="44" fill="#2DD4BF" font-size="12" font-weight="700">原文溯源面板 · TRACEABILITY</text>
+            <rect x="624" y="64" width="224" height="92" rx="8" fill="#2B2620" stroke="#443D34"/>
+            <text x="638" y="86" fill="#FDBA74" font-size="11" font-weight="700">AI 归纳结论 #01</text>
+            <text x="638" y="106" fill="#FFFDF7" font-size="11.5">门店断码且缺乏明确调货预期</text>
+            <text x="638" y="124" fill="#FFFDF7" font-size="11.5">是导致高意向顾客流失的主因。</text>
+            <text x="638" y="144" fill="#2DD4BF" font-size="10.5">↗ 已锚定 Round 04 原话</text>
+            <rect x="624" y="172" width="224" height="58" rx="8" fill="#2B2620"/>
+            <text x="638" y="196" fill="#FFFDF7" font-size="11">研究员审核：[✓ 采纳写入报告]</text>
+            <text x="638" y="216" fill="#9CA3AF" font-size="10">结论由人确认，避免 AI 幻觉</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desensitized Mobile Prototype + Adoption Chart -->
+    <section class="reveal" style="margin-bottom:26px;">
+      <div class="proto-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <svg viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="260" height="440" fill="#FFFDF7"/>
+              <rect x="0" y="0" width="260" height="52" fill="#1F1B16"/>
+              <text x="18" y="32" fill="#FFFDF7" font-size="13" font-weight="700">AI 体验访谈 · 受访者端</text>
+              <rect x="16" y="70" width="200" height="58" rx="12" fill="#F6F1E7"/>
+              <text x="26" y="92" fill="#1F1B16" font-size="11">您好！感谢参与本次门店体验</text>
+              <text x="26" y="110" fill="#1F1B16" font-size="11">访谈，您最近一次试穿感受如何？</text>
+              <rect x="52" y="142" width="192" height="54" rx="12" fill="#D94F22"/>
+              <text x="64" y="164" fill="#FFFDF7" font-size="11">款式不错，但热门尺码经常缺货，</text>
+              <text x="64" y="182" fill="#FFFDF7" font-size="11">调货周期也没人说得准。</text>
+              <rect x="16" y="212" width="212" height="66" rx="12" fill="#F6F1E7"/>
+              <text x="26" y="234" fill="#15695E" font-size="10" font-weight="700">⚡ AI 动态追问中</text>
+              <text x="26" y="252" fill="#1F1B16" font-size="11">明白～如果当时能告知确切调货</text>
+              <text x="26" y="268" fill="#1F1B16" font-size="11">天数，您会愿意等待还是改看线上？</text>
+              <rect x="16" y="384" width="176" height="36" rx="18" fill="#F6F1E7" stroke="#E3DCCC"/>
+              <text x="28" y="406" fill="#6E6559" font-size="11">语音或文字输入回答...</text>
+              <circle cx="222" cy="402" r="18" fill="#1F1B16"/>
+              <text x="215" y="406" fill="#FFFDF7" font-size="11">↑</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">DATA &amp; EFFICIENCY CHART · 脱敏效果对比</span>
+            <h3 style="font-size:18px;margin:8px 0 6px;">传统人工访谈 vs AI 访谈主持人协同效能</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">通过 AI 辅助大纲生成、在线追问与原文溯源归纳，大幅释放研究员重复整理时间。</p>
+          </div>
+          <svg viewBox="0 0 540 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="540" height="240" rx="12" fill="#F6F1E7"/>
+            <text x="24" y="34" fill="#1F1B16" font-size="12" font-weight="700">环节耗时与覆盖对比（脱敏示例数据）</text>
+            <text x="24" y="76" fill="#1F1B16" font-size="11.5">大纲与问卷筹备</text>
+            <rect x="140" y="62" width="260" height="14" rx="7" fill="#E3DCCC"/>
+            <rect x="140" y="62" width="90" height="14" rx="7" fill="#D94F22"/>
+            <text x="412" y="74" fill="#D94F22" font-size="11" font-weight="700">-65% 筹备时间</text>
+
+            <text x="24" y="118" fill="#1F1B16" font-size="11.5">并发访谈覆盖面</text>
+            <rect x="140" y="104" width="260" height="14" rx="7" fill="#E3DCCC"/>
+            <rect x="140" y="104" width="240" height="14" rx="7" fill="#2547C8"/>
+            <text x="412" y="116" fill="#2547C8" font-size="11" font-weight="700">3.5x 样本覆盖</text>
+
+            <text x="24" y="160" fill="#1F1B16" font-size="11.5">笔录整理与归纳</text>
+            <rect x="140" y="146" width="260" height="14" rx="7" fill="#E3DCCC"/>
+            <rect x="140" y="146" width="70" height="14" rx="7" fill="#15695E"/>
+            <text x="412" y="158" fill="#15695E" font-size="11" font-weight="700">100% 原文可溯源</text>
+
+            <rect x="24" y="186" width="492" height="36" rx="8" fill="#FFFFFF" stroke="#E3DCCC"/>
+            <text x="40" y="208" fill="#6E6559" font-size="11">已服务 20+ 家企业客户 · 覆盖消费、服饰、汽车、教育等行业（原型已脱敏）</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Module 1: 原文溯源演示 -->
+    <section class="reveal">
+      <article class="r-card" data-accent="terracotta">
+        <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">INTERACTIVE DEMO · 原文溯源与防幻觉机制</span>
+        <h2 style="font-size:19px;margin:8px 0 6px;">交互演示：点击左侧 AI 总结结论，回看受访者原话</h2>
+        <p style="font-size:13px;color:var(--muted);">设计重点是让每个重要判断都能回到原始回答，避免只给出无法核查的 AI 总结。</p>
+        <div class="trace-grid">
+          <div id="trace-claims">
+            <button type="button" class="trace-claim active" data-trace="0">
+              <strong style="font-size:13.5px;">结论 01：门店试穿动线与尺码断码影响复购意愿</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">点击核验第 4 轮追问原话 →</div>
+            </button>
+            <button type="button" class="trace-claim" data-trace="1">
+              <strong style="font-size:13.5px;">结论 02：售后工单响应时效是 NPS 扣分主因</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">点击核验第 7 轮追问原话 →</div>
+            </button>
+            <button type="button" class="trace-claim" data-trace="2">
+              <strong style="font-size:13.5px;">结论 03：偏离主题时 AI 主持人自动温和拉回</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">点击查看偏离约束触发示例 →</div>
+            </button>
+          </div>
+          <div class="quote-box" id="trace-quote-box"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Module 2: CEM 跨行业落地矩阵 -->
+    <section class="section-block reveal">
       <article class="r-card" data-accent="cobalt">
-        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">02 / DESIGN PRINCIPLES</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">关键设计约束</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          整个链路遵循 <strong>“研究方案由人确定、访谈过程由 AI 辅助执行、研究结论由人审核”</strong> 的边界。重点设计了话题偏离约束（防止受访者跑题或模型发散）以及原文溯源机制：研究人员可从任何一条 AI 分析结论直接回看受访者原话，再决定是否写入正式报告。
-        </p>
+        <span class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;">INDUSTRY MATRIX · 跨行业 CEM × AI 落地</span>
+        <h2 style="font-size:19px;margin:8px 0 6px;">不同行业中的内部管理与顾客体验落地</h2>
+        <div class="tab-row" id="ind-tabs">
+          <button type="button" class="tab-chip active" data-ind="luxury">奢侈品 / 服饰</button>
+          <button type="button" class="tab-chip" data-ind="auto">汽车行业</button>
+          <button type="button" class="tab-chip" data-ind="consumer">快消 / 餐饮</button>
+          <button type="button" class="tab-chip" data-ind="edu">金融 / 教育</button>
+        </div>
+        <div id="ind-panel" style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.75;"></div>
       </article>
     </section>
 
     <section class="section-block reveal">
       <div class="r-card" data-accent="teal">
-        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">03 / CORE WORKFLOW</span>
-        <h2 style="font-size:18px;margin:8px 0 6px;">核心业务流程</h2>
+        <span class="mono" style="font-size:11.5px;color:var(--teal);font-weight:700;">CORE WORKFLOW · 研究方案由人定，过程由 AI 辅，结论由人审</span>
         <div class="flow-steps">
-          <div class="flow-step"><strong class="mono">STEP 01</strong>创建研究项目与大纲（支持采纳/调整 AI 大纲）</div>
-          <div class="flow-step"><strong class="mono">STEP 02</strong>发布访谈入口（或导入线下笔录/录音）</div>
-          <div class="flow-step"><strong class="mono">STEP 03</strong>受访者在线参与，AI 按回答上下文动态追问</div>
-          <div class="flow-step"><strong class="mono">STEP 04</strong>保留逐轮原话记录，跨访谈自动归纳主题</div>
-          <div class="flow-step"><strong class="mono">STEP 05</strong>研究人员通过原文溯源复核结论并输出报告</div>
+          <div class="flow-step"><strong class="mono">STEP 01</strong>创建项目与大纲（支持 AI 生成与调整）</div>
+          <div class="flow-step"><strong class="mono">STEP 02</strong>发布入口（或导入线下笔录/录音）</div>
+          <div class="flow-step"><strong class="mono">STEP 03</strong>按回答上下文动态追问并约束偏离</div>
+          <div class="flow-step"><strong class="mono">STEP 04</strong>跨访谈自动归纳主题并关联原话</div>
+          <div class="flow-step"><strong class="mono">STEP 05</strong>研究人员审核原话后输出正式报告</div>
         </div>
       </div>
     </section>
 
-    <section class="section-block reveal">
-      <div class="r-card" data-accent="gold">
-        <span class="mono" style="font-size:11.5px;color:var(--gold);font-weight:700;">04 / ROLE &amp; OUTCOME</span>
-        <h2 style="font-size:18px;margin:8px 0 10px;">我的职责与落地结果</h2>
-        <p style="font-size:14px;color:var(--ink-soft);line-height:1.8;">
-          主导 AI 访谈主持人的功能规划、核心流程与交互设计，推动 AI 主持、笔录结构化、动态追问与访后分析协同落地。目前产品已正式上线商用，已有 <strong>20+ 家企业客户</strong>在实际研究项目中使用。
-        </p>
-      </div>
-    </section>
+<section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>定义研究</h3><p>研究人员确定目标、样本范围与大纲。</p></li><li><h3>开展访谈</h3><p>受访者参与对话，围绕大纲和回答推进追问。</p></li><li><h3>归纳与溯源</h3><p>把主题与原始回答建立关联，供研究人员查验。</p></li><li><h3>人工复核</h3><p>确认原话、结论与适用范围后形成研究产出。</p></li></ol><div class="case-decision"><details><summary>为什么强调原文溯源？</summary><p>总结属于推断，受访者原话属于证据。让研究人员从结论回到具体回答，才能判断推断是否成立。</p></details><details><summary>如何表述上线与原型的关系？</summary><p>产品上线与 20+ 家企业使用为本人确认的项目事实；本作品集的回答、图表和客户场景为演示，不表示实际客户数据或全部能力验证。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
+  <article class="diagram-card">
+    <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">SYSTEM ARCHITECTURE · 架构与流程图</span>
+    <h3>AI 访谈主持与溯源架构</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 42 L134 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+      <path d="M234 42 L270 42" stroke="#15695E" stroke-width="2" class="flow-dash"/>
+      <path d="M340 66 C340 106, 54 106, 54 66" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#2547C8"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">研究大纲</text></g>
+      <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">动态追问</text></g>
+      <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">原文溯源</text></g>
+      <g class="diag-node"><rect x="148" y="96" width="152" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="224" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ 偏离约束与人工审核</text></g>
+    </svg>
+  </article>
+  <article class="diagram-card" style="border-top-color:var(--teal);">
+    <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 核心逻辑思维导图</span>
+    <h3>用研 AI 边界思维导图</h3>
+    <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+      <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+      <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">核心问题域</text></g>
+      <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">方案层：研究人员定目标与大纲</text></g>
+      <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">执行层：AI 追问 + 话题偏离拉回</text></g>
+      <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">审核层：结论锚定原话后再写入报告</text></g>
+    </svg>
+  </article>
+</section>
+<section class="case-outcome outcome-metrics reveal" id="case-outcome"><div class="story-kicker">04 / BUSINESS IMPACT</div><h2>跨行业 CEM 场景下的可信 AI 落地成果</h2><div class="outcome-kpis"><div class="outcome-kpi"><strong>20+</strong><span>企业客户正式使用 AI 访谈</span></div><div class="outcome-kpi"><strong>50+</strong><span>中大型客户定制与交付</span></div><div class="outcome-kpi"><strong>3项</strong><span>沉淀发明专利（1 授权 / 2 公开）</span></div></div><div class="outcome-grid"><div><h3>内部管理 + 顾客体验双闭环</h3><p>覆盖消费、服饰、奢侈品、汽车、教育等行业，既赋能内部工单建议与推荐话术，也通过 AI 访谈原文溯源保障研究结论可核查。</p></div><div><h3>脱敏说明</h3><p>本页展示的原型界面与访谈话术均已做企业脱敏处理，仅用于呈现产品架构与交互逻辑。</p></div></div></section>
 
     <div class="case-pager">
       <a class="r-btn" href="../projects.html">← 返回项目列表</a>
@@ -113,12 +284,71 @@
         <a href="../index.html">首页</a>
         <a href="../experience.html">工作经历</a>
         <a href="../about.html">关于我</a>
+        <a href="../ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/resume.js"></script>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    (() => {
+      const traces = [
+        {
+          round: 'ROUND 04 · 顾客访谈原文',
+          quote: '“其实款式我很喜欢，但每次去试热门款经常断码，导购调货又说不清楚要几天，后来我就干脆去线上看看别的牌子了。”',
+          note: '✅ 研究员可一键采纳写入报告 · 已关联情绪标签：负向（库存与沟通预期）'
+        },
+        {
+          round: 'ROUND 07 · 售后体验原文',
+          quote: '“我提交工单两天都没人联系，直到我打客服电话催了两次才处理，如果能当天给个明确进度我就不会给低分了。”',
+          note: '✅ 同步触发内部行动工单优化建议：首响时效预警 + 推荐安抚话术'
+        },
+        {
+          round: 'GUARDRAIL · 话题偏离约束触发',
+          quote: '受访者：“顺便问下你们下个月积分兑换什么时候开始？”\nAI 主持人：“积分兑换规则我们会在访谈结束后为您附上链接；回到刚才提到的门店服务环节，您对导购的讲解还满意吗？”',
+          note: '🛡️ 话题偏离约束生效：礼貌回应并拉回当前研究大纲节点'
+        }
+      ];
+      const qBox = document.getElementById('trace-quote-box');
+      const renderTrace = (idx) => {
+        const t = traces[idx];
+        qBox.innerHTML = `
+          <div>
+            <span class="mono" style="font-size:11px;color:#FDBA74;">${t.round}</span>
+            <p style="margin-top:10px;white-space:pre-line;">${t.quote}</p>
+          </div>
+          <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,253,247,0.14);font-size:12px;color:#2DD4BF;">${t.note}</div>
+        `;
+      };
+      document.querySelectorAll('.trace-claim').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.trace-claim').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTrace(Number(btn.dataset.trace));
+        });
+      });
+      renderTrace(0);
+
+      const inds = {
+        luxury: '<strong>高端零售 / 服饰（泛化行业场景）：</strong>聚焦高净值客群的精细化体验反馈，通过 AI 访谈与客户旅程追踪门店试穿、VIP 沙龙与售后维护触点，同时为内部门店主管生成可执行的工单处理建议与跟进话术。',
+        auto: '<strong>汽车行业：</strong>覆盖试驾预约、交车仪式、维保售后全旅程节点，利用 AI 自动归纳大量车主开放题反馈与访谈原声，快速定位区域门店服务短板。',
+        consumer: '<strong>快消 / 餐饮（泛化行业场景）：</strong>面对高频海量顾客评价，通过 AI 生成问卷缩短调研上线周期，结合行动工单闭环将一线门店差评转化为标准化整改动作。',
+        edu: '<strong>金融 / 教育（泛化行业场景）：</strong>在强合规要求下，通过 AI 辅助分析服务满意度与内部流程卡点，所有分析结论支持原文溯源与人工复核确认。'
+      };
+      const indPanel = document.getElementById('ind-panel');
+      const renderInd = (k) => { indPanel.innerHTML = inds[k]; };
+      document.querySelectorAll('[data-ind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-ind]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderInd(btn.dataset.ind);
+        });
+      });
+      renderInd('luxury');
+    })();
+  </script>
+  <script src="../assets/case-studies.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 (() => {
-  // 1. Scroll Reveal (IntersectionObserver)
+  // 1. Scroll Reveal (IntersectionObserver + Motion.dev Spring Physics)
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -15,16 +15,57 @@
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  // 2. Scroll Parallax (lchenchen.com inspired layered depth)
+  // Progressive enhancement with Motion (github.com/motiondivision/motion + motion-primitives)
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('https://cdn.jsdelivr.net/npm/motion@11/+esm').then(({ animate, inView, stagger }) => {
+      inView('.mockup-frame', (info) => {
+        animate(info.target, { opacity: [0.3, 1], y: [20, 0], scale: [0.98, 1] }, { duration: 0.55, easing: [0.16, 1, 0.3, 1] });
+      });
+      inView('.flow-steps', (info) => {
+        const steps = info.target.querySelectorAll('.flow-step');
+        if (steps.length) {
+          animate(steps, { opacity: [0, 1], y: [14, 0] }, { delay: stagger(0.06), duration: 0.4, easing: [0.16, 1, 0.3, 1] });
+        }
+      });
+      inView('.proto-grid', (info) => {
+        const items = info.target.children;
+        if (items.length) {
+          animate(items, { opacity: [0, 1], y: [18, 0] }, { delay: stagger(0.09), duration: 0.5, easing: [0.16, 1, 0.3, 1] });
+        }
+      });
+      // AnimatedNumber primitive for [data-count]
+      document.querySelectorAll('[data-count]').forEach(el => {
+        inView(el, () => {
+          const target = parseFloat(el.dataset.count || '0');
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          animate(0, target, {
+            duration: 0.9,
+            easing: [0.16, 1, 0.3, 1],
+            onUpdate: (latest) => {
+              el.textContent = `${prefix}${Math.round(latest)}${suffix}`;
+            }
+          });
+        });
+      });
+    }).catch(() => { /* Graceful fallback to CSS reveal */ });
+  }
+
+  // 2. Scroll Parallax (vertical + horizontal [data-parallax-x])
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const parallaxEls = document.querySelectorAll('[data-parallax]');
-  if (!reduceMotion && parallaxEls.length) {
+  const parallaxXEls = document.querySelectorAll('[data-parallax-x]');
+  if (!reduceMotion && (parallaxEls.length || parallaxXEls.length)) {
     let ticking = false;
     const updateParallax = () => {
       const y = window.scrollY || 0;
       parallaxEls.forEach(el => {
         const speed = parseFloat(el.dataset.parallax || '0');
         el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
+      });
+      parallaxXEls.forEach(el => {
+        const speedX = parseFloat(el.dataset.parallaxX || '0');
+        el.style.transform = `translate3d(${(y * speedX).toFixed(1)}px, 0, 0)`;
       });
       ticking = false;
     };
@@ -75,10 +116,59 @@
     });
   });
 
-  // 5. Print PDF Button
+  // 5. Bilingual (中 / EN) Switcher (replaces PDF export across all pages)
   const printBtn = document.getElementById('print-btn');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
+  let langBtn = document.getElementById('lang-toggle');
+  if (printBtn && !langBtn) {
+    langBtn = document.createElement('button');
+    langBtn.type = 'button';
+    langBtn.id = 'lang-toggle';
+    langBtn.className = 'r-btn primary mono';
+    langBtn.setAttribute('aria-label', 'Switch Language 中/EN');
+    langBtn.textContent = 'EN';
+    printBtn.replaceWith(langBtn);
+  }
+
+  const navMap = {
+    '首页': 'Home',
+    '工作经历': 'Experience',
+    '项目展示': 'Projects',
+    '关于我': 'About',
+    'AI 阅读指南 (GEO)': 'AI Guide (GEO)',
+    '返回个人主站 clawrere.github.io ↗': 'Main Site · clawrere.github.io ↗',
+    '余 磊': 'Yu Lei',
+    '导出 PDF': 'EN'
+  };
+  const revNavMap = Object.fromEntries(Object.entries(navMap).map(([k, v]) => [v, k]));
+
+  const applyLanguage = (lang) => {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    localStorage.setItem('resume_lang', lang);
+    if (langBtn) langBtn.textContent = lang === 'en' ? '中文' : 'EN';
+
+    // Translate elements with data-en
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (!el.dataset.zh) el.dataset.zh = el.innerHTML;
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.zh;
+    });
+
+    // Translate common shared nav, brand, breadcrumb & footer text
+    document.querySelectorAll('.r-nav a, .brand-name, .footer-links a, .breadcrumb a, .breadcrumb span').forEach(el => {
+      const txt = el.textContent.trim();
+      if (lang === 'en' && navMap[txt]) el.textContent = navMap[txt];
+      if (lang === 'zh' && revNavMap[txt]) el.textContent = revNavMap[txt];
+    });
+  };
+
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      const next = localStorage.getItem('resume_lang') === 'en' ? 'zh' : 'en';
+      applyLanguage(next);
+      window.showResumeToast(next === 'en' ? 'Switched to English' : '已切换为中文');
+    });
+  }
+  if (localStorage.getItem('resume_lang') === 'en') {
+    applyLanguage('en');
   }
 
   // 6. Topbar Scroll State, Progress Bar & Live Wuhan Clock
@@ -104,9 +194,16 @@
       actionsEl.insertBefore(clockEl, actionsEl.firstChild);
     }
 
+    let lastScrollY = window.scrollY || 0;
     const updateScrollUI = () => {
       const y = window.scrollY || 0;
       topbar.classList.toggle('scrolled', y > 24);
+      if (y > 90 && y > lastScrollY + 6) {
+        topbar.classList.add('nav-hidden');
+      } else if (y < lastScrollY - 4 || y <= 90) {
+        topbar.classList.remove('nav-hidden');
+      }
+      lastScrollY = y;
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
       progressEl.style.width = `${pct.toFixed(1)}%`;
@@ -115,28 +212,270 @@
     updateScrollUI();
   }
 
-  // 7. Floating Bottom-Right IP Companion (hover only, reserved for future AI)
-  if (!document.querySelector('.ip-fab')) {
-    const ipFab = document.createElement('div');
-    ipFab.className = 'ip-fab';
-    ipFab.setAttribute('aria-hidden', 'true');
-    ipFab.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
-      <ellipse cx="128" cy="218" rx="54" ry="8" fill="#1E1F24" opacity="0.10"/>
-      <circle cx="45" cy="148" r="6.8" fill="#FAF7F2" stroke="#23252C" stroke-width="2.6"/>
-      <circle cx="211" cy="142" r="6.8" fill="#FAF7F2" stroke="#23252C" stroke-width="2.6"/>
-      <path d="M56 132 C56 76 86 48 128 48 C170 48 200 76 200 132 C200 182 174 206 128 206 C82 206 56 182 56 132 Z" fill="#23252C"/>
-      <path d="M74 172 C61 156 62 114 78 88 C96 60 144 58 170 82 C192 102 184 142 152 164 C122 184 86 186 74 172 Z" fill="#FAF7F2"/>
-      <ellipse cx="90" cy="134" rx="9.5" ry="5.5" fill="#FDBA74" opacity="0.55"/>
-      <ellipse cx="152" cy="126" rx="9.5" ry="5.5" fill="#FDBA74" opacity="0.55"/>
-      <circle cx="101" cy="118" r="8" fill="#23252C"/>
-      <circle cx="103.5" cy="115.5" r="2.6" fill="#FAF7F2"/>
-      <circle cx="142" cy="112" r="8" fill="#23252C"/>
-      <circle cx="144.5" cy="109.5" r="2.6" fill="#FAF7F2"/>
-      <path d="M115 129 Q123 135 130 127" stroke="#23252C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-      <path d="M114 182 C132 180 148 171 156 165 C173 153 184 139 187 128 C196 142 197 168 184 186 C170 202 140 202 122 194 Z" fill="#2DD4BF"/>
-      <circle cx="164" cy="174" r="5" fill="#FDBA74"/>
-      <path d="M128 48 C128 36 136 28 146 28 C146 38 138 46 128 48 Z" fill="#2DD4BF"/>
-    </svg>`;
-    document.body.appendChild(ipFab);
+  // 7. Breathing IP Companion + LLM Wiki / RAG AI Dialog (auto state transitions, no settings)
+  if (!document.querySelector('.ip-widget')) {
+    const inProjectsDir = window.location.pathname.includes('/projects/');
+    const basePrefix = inProjectsDir ? '..' : '.';
+
+    const widget = document.createElement('div');
+    widget.className = 'ip-widget';
+    widget.innerHTML = `
+      <div class="ip-drawer" id="ip-drawer" aria-label="余磊简历 AI 助手">
+        <div class="ip-drawer-head">
+          <div>
+            <strong style="font-size:13px;">余磊 · LLM Wiki 简历助手</strong>
+            <div class="mono" style="font-size:10px;opacity:0.75;" id="ip-wiki-badge">RAG × llm.txt 知识库 · 人物设定已对齐</div>
+          </div>
+          <button type="button" id="ip-drawer-close" aria-label="关闭助手" style="font-size:15px;padding:2px 6px;color:#FFFDF7;">✕</button>
+        </div>
+        <div class="ip-chat-body" id="ip-chat-body">
+          <div class="ip-msg bot">你好！我是基于 <code>llm.txt</code> 构建的余磊简历助手。你可以问我项目细节、CEM 跨行业经验或产品方法论，我会返回<strong>依据节点</strong>与<strong>直达页面链接</strong>。</div>
+        </div>
+        <div class="ip-quick">
+          <button type="button" data-q="CEM 跨行业落地有哪些案例？">CEM 跨行业落地？</button>
+          <button type="button" data-q="AI 公众号与视频创作是怎么做的？">AI 内容与视频？</button>
+          <button type="button" data-q="PMOS 原型解决了什么问题？">PMOS 原型</button>
+          <button type="button" data-q="怎么查看工作经历与联系方式？">经历与联系</button>
+        </div>
+        <form class="ip-chat-form" id="ip-chat-form">
+          <input type="text" id="ip-chat-input" placeholder="检索 llm.txt 提问或输入跳转意图..." />
+          <button type="submit" class="r-btn primary" style="padding:6px 12px;font-size:12px;">发送</button>
+        </form>
+      </div>
+      <span class="ip-state-pill mono" id="ip-state-pill">● 待机中 · 点击唤起助手</span>
+      <button type="button" class="ip-fab" id="ip-fab" data-state="idle" aria-label="打开余磊 AI 简历助手">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+          <ellipse cx="128" cy="218" rx="54" ry="8" fill="#1E1F24" opacity="0.10"/>
+          <g class="ip-fists">
+            <circle cx="45" cy="148" r="6.8" fill="#FAF7F2" stroke="#23252C" stroke-width="2.6"/>
+            <circle cx="211" cy="142" r="6.8" fill="#FAF7F2" stroke="#23252C" stroke-width="2.6"/>
+          </g>
+          <path d="M56 132 C56 76 86 48 128 48 C170 48 200 76 200 132 C200 182 174 206 128 206 C82 206 56 182 56 132 Z" fill="#23252C"/>
+          <path d="M74 172 C61 156 62 114 78 88 C96 60 144 58 170 82 C192 102 184 142 152 164 C122 184 86 186 74 172 Z" fill="#FAF7F2"/>
+          <ellipse cx="90" cy="134" rx="9.5" ry="5.5" fill="#FDBA74" opacity="0.55"/>
+          <ellipse cx="152" cy="126" rx="9.5" ry="5.5" fill="#FDBA74" opacity="0.55"/>
+          <g class="ip-eyes ip-eyes-calm">
+            <circle cx="101" cy="118" r="8" fill="#23252C"/>
+            <circle cx="103.5" cy="115.5" r="2.6" fill="#FAF7F2"/>
+            <circle cx="142" cy="112" r="8" fill="#23252C"/>
+            <circle cx="144.5" cy="109.5" r="2.6" fill="#FAF7F2"/>
+          </g>
+          <g class="ip-eyes ip-eyes-spark" style="display:none;" stroke="#23252C" stroke-width="4.2" stroke-linecap="round" fill="none">
+            <path d="M93 120 Q101 108 109 118"/>
+            <path d="M134 114 Q142 102 150 112"/>
+          </g>
+          <g class="ip-eyes ip-eyes-think" style="display:none;" stroke="#23252C" stroke-width="4.5" stroke-linecap="round">
+            <path d="M94 118 L108 115"/>
+            <path d="M135 111 L149 114"/>
+          </g>
+          <path d="M115 129 Q123 135 130 127" stroke="#23252C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M114 182 C132 180 148 171 156 165 C173 153 184 139 187 128 C196 142 197 168 184 186 C170 202 140 202 122 194 Z" fill="#2DD4BF"/>
+          <circle cx="164" cy="174" r="5" fill="#FDBA74"/>
+          <path class="ip-leaf" d="M128 48 C128 36 136 28 146 28 C146 38 138 46 128 48 Z" fill="#2DD4BF"/>
+        </svg>
+      </button>
+    `;
+    document.body.appendChild(widget);
+
+    const ipFab = document.getElementById('ip-fab');
+    const statePill = document.getElementById('ip-state-pill');
+    const drawer = document.getElementById('ip-drawer');
+    const chatBody = document.getElementById('ip-chat-body');
+    const chatForm = document.getElementById('ip-chat-form');
+    const chatInput = document.getElementById('ip-chat-input');
+
+    const statePillText = {
+      idle: '● 待机中 · 点击唤起助手',
+      listening: '◎ 倾听中 · 等待提问',
+      thinking: '◐ 正在检索 llm.txt...',
+      spark: '✦ 检索完成 · 已附参考页面'
+    };
+
+    const setIpState = (st) => {
+      ipFab.dataset.state = st;
+      statePill.textContent = statePillText[st] || statePillText.idle;
+      ipFab.querySelector('.ip-eyes-calm').style.display = (st === 'spark' || st === 'thinking') ? 'none' : '';
+      ipFab.querySelector('.ip-eyes-spark').style.display = st === 'spark' ? '' : 'none';
+      ipFab.querySelector('.ip-eyes-think').style.display = st === 'thinking' ? '' : 'none';
+    };
+
+    ipFab.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      setIpState(isOpen ? 'listening' : 'idle');
+      if (isOpen) chatInput.focus();
+    });
+    document.getElementById('ip-drawer-close').addEventListener('click', () => {
+      drawer.classList.remove('open');
+      setIpState('idle');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        setIpState('idle');
+        ipFab.focus();
+      }
+    });
+
+    // Load and parse LLM Wiki nodes from llm.txt
+    let wikiNodes = [];
+    const loadWiki = async () => {
+      if (wikiNodes.length) return wikiNodes;
+      try {
+        const res = await fetch(`${basePrefix}/llm.txt?v=20261202e`);
+        const raw = await res.text();
+        const blocks = raw.split('[WIKI_NODE:').slice(1);
+        wikiNodes = blocks.map(b => {
+          const headLine = b.split('\n')[0];
+          const [idPart, titlePart] = headLine.replace(']', '').split('|').map(s => s.trim());
+          const urlMatch = b.match(/URL:\s*(.+)/);
+          const kwMatch = b.match(/关键词:\s*(.+)/);
+          const sumMatch = b.match(/摘要:\s*([\s\S]+)/);
+          const relUrl = (urlMatch ? urlMatch[1].trim() : '/resume/index.html').replace('/resume/', `${basePrefix}/`);
+          return {
+            id: idPart,
+            title: titlePart || idPart,
+            url: relUrl,
+            keywords: kwMatch ? kwMatch[1].trim().split(/[,，、\s]+/) : [],
+            summary: sumMatch ? sumMatch[1].trim() : ''
+          };
+        });
+      } catch {
+        wikiNodes = [];
+      }
+      return wikiNodes;
+    };
+
+    const fallbackNodes = [
+      { id: 'bestcem-ai', title: 'BestCEM AI 访谈主持人', url: `${basePrefix}/projects/bestcem-ai.html`, keywords: ['AI访谈', '访谈', 'BestCEM', '溯源'], summary: '企业级用户研究 AI 产品，拆解大纲确认、动态追问与原文溯源闭环，已有 20+ 企业使用。' },
+      { id: 'industry-cxm', title: '行业定制 CXM 解决方案', url: `${basePrefix}/projects/industry-cxm.html`, keywords: ['CEM', 'CXM', '行业', '奢侈品', '汽车', '消费', '内部', '顾客'], summary: '服务消费、服饰、奢侈品、汽车、教育等 50+ 头部企业，落地内部管理提效与顾客体验提升。' },
+      { id: 'ai-content-video', title: 'AI 公众号与视频创作', url: `${basePrefix}/projects/ai-content-video.html`, keywords: ['公众号', '视频', '内容', '创作', '分镜'], summary: '结合业务理解与多模态大模型构建选题、大纲、长文润色与视频分镜工作流。' },
+      { id: 'pmos', title: 'PMOS｜AI 产品经理工作台', url: `${basePrefix}/projects/pmos.html`, keywords: ['PMOS', '原型', '工作台', '文档', '影响'], summary: '独立开发的可操作原型，解决修改文档后不知波及哪些原型的问题。' },
+      { id: 'experience', title: '工作经历时间线', url: `${basePrefix}/experience.html`, keywords: ['经历', '履历', '工作', '公司', '丰图', '小雅'], summary: '涵盖 BestCEM、华师小雅、顺丰丰图科技、叽里呱啦与天喻教育 5 段完整职业经历。' },
+      { id: 'home', title: '首页与联系方式', url: `${basePrefix}/index.html`, keywords: ['联系', '邮箱', '手机', '首页', '理念'], summary: '余磊坐标武汉，邮箱 lay945223572@gmail.com（手机号可在首页点击验证后查看）。' }
+    ];
+
+    const retrieveWiki = async (q) => {
+      const nodes = (await loadWiki()).length ? wikiNodes : fallbackNodes;
+      const scored = nodes.map(n => {
+        let score = 0;
+        n.keywords.forEach(k => { if (k && q.toLowerCase().includes(k.toLowerCase())) score += 3; });
+        if (q.includes(n.title.slice(0, 4))) score += 4;
+        return { node: n, score };
+      }).sort((a, b) => b.score - a.score);
+      const top = scored.filter(s => s.score > 0).slice(0, 2).map(s => s.node);
+      return top.length ? top : [nodes[0], nodes[1] || nodes[0]];
+    };
+
+    const appendBotReply = (answerText, citedNodes) => {
+      const div = document.createElement('div');
+      div.className = 'ip-msg bot';
+      const jumps = citedNodes.map(n => `<a class="ip-jump-btn" href="${n.url}">↗ ${n.title}</a>`).join('');
+      const refs = citedNodes.map(n => n.id).join(' · ');
+      div.innerHTML = `
+        <div>${answerText}</div>
+        <div class="ip-sources">
+          <span class="mono">📄 参考 Wiki 节点：llm.txt#${refs}</span>
+          <div class="ip-jump-row">${jumps}</div>
+        </div>
+      `;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    };
+
+    const askAssistant = async (q) => {
+      if (!q) return;
+      const userDiv = document.createElement('div');
+      userDiv.className = 'ip-msg user';
+      userDiv.textContent = q;
+      chatBody.appendChild(userDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      setIpState('thinking');
+      const hits = await retrieveWiki(q);
+      setTimeout(() => {
+        const answer = hits.map(h => `<strong>${h.title}</strong>：${h.summary.split('\n')[0]}`).join('<br/>');
+        appendBotReply(answer, hits);
+        setIpState('spark');
+      }, 480);
+    };
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      chatInput.value = '';
+      askAssistant(q);
+    });
+    widget.querySelectorAll('.ip-quick button').forEach(b => {
+      b.addEventListener('click', () => askAssistant(b.dataset.q));
+    });
+  }
+  // 8. Transform Static Breadcrumbs into Expandable Back-Pill
+  document.querySelectorAll('.breadcrumb').forEach(bc => {
+    const links = Array.from(bc.querySelectorAll('a'));
+    if (!links.length) return;
+    const homeHref = links[0].getAttribute('href') || './index.html';
+    const parentLink = links.length > 1 ? links[links.length - 1] : null;
+    const parentHref = parentLink ? parentLink.getAttribute('href') : homeHref;
+    const parentText = parentLink ? parentLink.textContent.trim() : '';
+
+    bc.innerHTML = `
+      <a class="bc-main" href="${parentHref}" data-en="← Back">← 返回</a>
+      <span class="bc-drawer">
+        ${parentLink ? `<a class="bc-action" href="${parentHref}" data-en="↑ ${parentText}">↑ 上一级：${parentText}</a>` : ''}
+        <a class="bc-action" href="${homeHref}" data-en="⌂ Home">⌂ 返回主页</a>
+      </span>
+    `;
+  });
+
+  // 9. Sticky Section Jump Bar for Project Detail Pages
+  const caseHero = document.querySelector('.case-hero');
+  const caseJumpLinks = Array.from(document.querySelectorAll('.case-jump a[href^="#"]'));
+  if (caseHero && caseJumpLinks.length) {
+    const stickyNav = document.createElement('nav');
+    stickyNav.className = 'case-sticky-nav';
+    stickyNav.setAttribute('aria-label', '项目板块快速导航');
+
+    const topBtn = document.createElement('a');
+    topBtn.href = '#top';
+    topBtn.textContent = '↑ 顶部';
+    topBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    stickyNav.appendChild(topBtn);
+
+    const targets = [];
+    caseJumpLinks.forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      const sec = document.getElementById(id);
+      if (!sec) return;
+      const pill = document.createElement('a');
+      pill.href = `#${id}`;
+      pill.textContent = a.textContent.replace(/[↓↑]/g, '').trim();
+      stickyNav.appendChild(pill);
+      targets.push({ id, sec, pill });
+    });
+
+    if (targets.length) {
+      document.body.appendChild(stickyNav);
+      const topbarEl = document.querySelector('.topbar');
+      const syncStickyNav = () => {
+        const heroRect = caseHero.getBoundingClientRect();
+        const show = heroRect.bottom < 40;
+        stickyNav.classList.toggle('is-visible', show);
+        if (topbarEl && show) {
+          const tbRect = topbarEl.getBoundingClientRect();
+          stickyNav.style.top = tbRect.bottom > 12 ? `${Math.round(tbRect.bottom + 10)}px` : '14px';
+        }
+        let activeId = targets[0].id;
+        targets.forEach(t => {
+          const r = t.sec.getBoundingClientRect();
+          if (r.top <= 180) activeId = t.id;
+        });
+        targets.forEach(t => t.pill.classList.toggle('active', t.id === activeId));
+      };
+      window.addEventListener('scroll', syncStickyNav, { passive: true });
+      syncStickyNav();
+    }
   }
 })();

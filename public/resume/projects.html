@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>项目展示 — 余磊简历</title>
+  <meta name="description" content="余磊代表性项目矩阵：BestCEM AI 访谈主持人、PMOS、WIFI 指纹定位、华师小雅、之江汇公益课堂、AI 公众号/视频创作、日报记录台、飞书 Agent 桥接等 12 个独立项目详情页。" />
   <meta name="theme-color" content="#F6F1E7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
   <style>
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filter-btn {
@@ -23,7 +24,7 @@
     }
     .filter-btn:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-2px); }
     .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .proj-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .proj-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 270px; padding: 26px; }
     .proj-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .proj-badge {
       font-size: 11px;
@@ -33,7 +34,7 @@
       background: var(--bg);
       border: 1px solid var(--line);
     }
-    .proj-card h2 { font-size: 19px; font-weight: 700; margin-top: 8px; }
+    .proj-card h2 { font-size: 18.5px; font-weight: 700; margin-top: 8px; }
     .proj-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
     .proj-metric {
       font-size: 12.5px;
@@ -75,7 +76,7 @@
         <a href="./about.html">关于我</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" class="r-btn primary" id="print-btn">导出 PDF</button>
+        <button type="button" class="r-btn primary mono" id="lang-toggle">EN</button>
       </div>
     </div>
   </header>
@@ -87,17 +88,17 @@
 
     <section class="rise-in">
       <div class="section-head">
-        <h1 class="serif" style="font-size:34px;font-weight:700;">项目展示 <span style="font-size:20px;color:var(--muted);font-weight:500;font-style:italic;">Selected Projects</span></h1>
-        <span class="section-sub">每个项目均设有独立详情页，完整呈现逻辑架构、核心流程与业务结果</span>
+        <h1 class="serif" style="font-size:34px;font-weight:700;" data-en="Selected Projects">项目展示 <span style="font-size:20px;color:var(--muted);font-weight:500;font-style:italic;">13 Standalone Pages</span></h1>
+        <span class="section-sub">每个项目（含独立 Agent 与 AI 应用）均设有单独详情页、交互演示与界面截图</span>
       </div>
       <hr class="section-rule is-visible" />
     </section>
 
     <div class="filter-bar" role="tablist" aria-label="项目分类筛选">
-      <button type="button" class="filter-btn active" data-filter="all">全部项目 (6)</button>
-      <button type="button" class="filter-btn" data-filter="ai">AI 产品与评测</button>
-      <button type="button" class="filter-btn" data-filter="algo">算法与教育</button>
-      <button type="button" class="filter-btn" data-filter="agent">独立原型 &amp; Agent</button>
+      <button type="button" class="filter-btn active" data-filter="all">全部项目 (13)</button>
+      <button type="button" class="filter-btn" data-filter="ai">AI 企业落地与评测</button>
+      <button type="button" class="filter-btn" data-filter="algo">算法与教育数字化</button>
+      <button type="button" class="filter-btn" data-filter="agent">独立原型与 Agent</button>
     </div>
 
     <section class="grid-2" id="proj-grid">
@@ -105,107 +106,194 @@
         <div>
           <div class="proj-top">
             <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 01</span>
-            <span class="proj-badge">AI 产品 · 已上线</span>
+            <span class="proj-badge">AI 企业落地 · 已上线</span>
           </div>
           <h2>BestCEM AI 访谈主持人</h2>
-          <p style="margin-top:8px;">企业用户研究 AI 产品：将深度访谈拆解为大纲确认、在线主持、动态追问与访后分析，设计话题偏离约束与原文溯源机制。</p>
+          <p style="margin-top:8px;">跨消费、服饰、奢侈品、汽车、教育等行业落地 AI 用研，支持动态追问、话题偏离约束与原文溯源。</p>
         </div>
         <div>
-          <div class="proj-metric">已上线商用 · 目前已有 20+ 家企业使用</div>
-          <div class="proj-foot" style="margin-top:12px;">
-            <span>进入项目独立详情页</span>
-            <span class="card-arrow">↗</span>
+          <div class="proj-metric">已上线商用 · 20+ 企业使用 · 50+ 行业客户</div>
+          <div class="proj-foot" style="margin-top:12px;"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="ai" data-accent="teal" href="./projects/industry-cxm.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 02</span>
+            <span class="proj-badge">SaaS 方案 · 跨行业实践</span>
           </div>
+          <h2>行业定制客户体验管理解决方案</h2>
+          <p style="margin-top:8px;">面向消费、服饰、汽车与高端零售场景，把客户旅程、VOC 识别、服务工单和整改验证串成可配置的体验闭环。</p>
+        </div>
+        <div>
+          <div class="proj-metric" style="color:var(--teal);background:rgba(21,105,94,0.07);border-color:rgba(21,105,94,0.18);">行业配置矩阵 · VOC 闭环工作台原型</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--teal);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
         </div>
       </a>
 
       <a class="r-card proj-card reveal" data-cat="agent" data-accent="cobalt" href="./projects/pmos.html">
         <div>
           <div class="proj-top">
-            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 02</span>
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 03</span>
             <span class="proj-badge">独立原型 · 在线演示</span>
           </div>
           <h2>PMOS｜AI 产品经理工作台</h2>
-          <p style="margin-top:8px;">为解决需求文档与原型版本不一致痛点而独立设计开发：修改某份成果后可查看关联影响范围，再由人决定是否同步。</p>
+          <p style="margin-top:8px;">解决需求文档与原型版本不一致痛点：修改某份成果后可扫描关联影响范围，由人决定是否同步。</p>
         </div>
         <div>
           <div class="proj-metric" style="color:var(--cobalt);background:rgba(37,71,200,0.07);border-color:rgba(37,71,200,0.18);">五层结构化关系 · 附在线可操作演示</div>
-          <div class="proj-foot" style="margin-top:12px;color:var(--cobalt);">
-            <span>进入项目独立详情页</span>
-            <span class="card-arrow">↗</span>
-          </div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--cobalt);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
         </div>
       </a>
 
       <a class="r-card proj-card reveal" data-cat="algo" data-accent="teal" href="./projects/wifi-location.html">
         <div>
           <div class="proj-top">
-            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 03</span>
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 04</span>
             <span class="proj-badge">算法产品 · 顺丰丰图</span>
           </div>
           <h2>WIFI 指纹定位与到访识别</h2>
-          <p style="margin-top:8px;">结合物流配送轨迹与周边网络特征判断配送员是否实际到达客户现场，负责识别方案、业务规则与多维度指标评测。</p>
+          <p style="margin-top:8px;">融合配送轨迹与周边网络特征判断履约到访，编写 Python 抽样评测脚本与 POI 去重治理。</p>
         </div>
         <div>
-          <div class="proj-metric" style="color:var(--teal);background:rgba(21,105,94,0.07);border-color:rgba(21,105,94,0.18);">定位准确率约 95% · 到访识别率 90%+</div>
-          <div class="proj-foot" style="margin-top:12px;color:var(--teal);">
-            <span>进入项目独立详情页</span>
-            <span class="card-arrow">↗</span>
-          </div>
+          <div class="proj-metric" style="color:var(--teal);background:rgba(21,105,94,0.07);border-color:rgba(21,105,94,0.18);">定位准确率 95% · 到访识别 90%+</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--teal);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
         </div>
       </a>
 
       <a class="r-card proj-card reveal" data-cat="ai" data-accent="gold" href="./projects/xiaoya-ai.html">
         <div>
           <div class="proj-top">
-            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 04</span>
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 05</span>
             <span class="proj-badge">AI 助教 · 评测体系</span>
           </div>
           <h2>华师小雅智能教学平台</h2>
-          <p style="margin-top:8px;">围绕高校 AI 助教功能升级规划教学场景方案，建立 AI 产品测试数据集、评价标准与使用规范。</p>
+          <p style="margin-top:8px;">围绕高校 AI 助教升级规划教学方案，建立标准测试数据集与 Rubric 评价体系。</p>
         </div>
         <div>
-          <div class="proj-metric" style="color:var(--gold);background:rgba(194,142,14,0.08);border-color:rgba(194,142,14,0.22);">建立标准测试数据集与 AI 评价体系</div>
-          <div class="proj-foot" style="margin-top:12px;color:var(--gold);">
-            <span>进入项目独立详情页</span>
-            <span class="card-arrow">↗</span>
-          </div>
+          <div class="proj-metric" style="color:var(--gold);background:rgba(194,142,14,0.08);border-color:rgba(194,142,14,0.22);">标准化测试集与 AI 评价规范</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--gold);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
         </div>
       </a>
 
       <a class="r-card proj-card reveal" data-cat="algo" data-accent="terracotta" href="./projects/edu-digital.html">
         <div>
           <div class="proj-top">
-            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 05</span>
-            <span class="proj-badge">教育数字化 · 30万+参与</span>
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 06</span>
+            <span class="proj-badge">教育数字化 · 活动与平台</span>
           </div>
           <h2>之江汇公益课堂 &amp; 武汉空中课堂</h2>
-          <p style="margin-top:8px;">主导省级寒暑假公益课堂策划与多方资源协同交付；参与武汉空中课堂平台建设、数据驾驶舱与 Python 自动化报告。</p>
+          <p style="margin-top:8px;">主导省级寒暑假公益课堂策划与多方交付；搭建武汉空中课堂数据驾驶舱与 Python 自动化报表。</p>
         </div>
         <div>
-          <div class="proj-metric">公益课堂约 30 万人参与 · 15+ 份分析材料</div>
-          <div class="proj-foot" style="margin-top:12px;">
-            <span>进入项目独立详情页</span>
-            <span class="card-arrow">↗</span>
-          </div>
+          <div class="proj-metric">多方协同交付 · 15+ 份分析材料</div>
+          <div class="proj-foot" style="margin-top:12px;"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
         </div>
       </a>
 
-      <a class="r-card proj-card reveal" data-cat="agent" data-accent="cobalt" href="./projects/agent-lab.html">
+      <a class="r-card proj-card reveal" data-cat="ai" data-accent="terracotta" href="./projects/ai-content-video.html">
         <div>
           <div class="proj-top">
-            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 06</span>
-            <span class="proj-badge">开源实践 · Agent 矩阵</span>
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 07</span>
+            <span class="proj-badge">AI 应用 · 内容与视频</span>
           </div>
-          <h2>独立产品与 Agent 实践矩阵</h2>
-          <p style="margin-top:8px;">涵盖日报记录台、飞书 Agent 桥接、Persona Sync 记忆同步、人格测试实验室、易理九宫及 Web 交互实验区。</p>
+          <h2>AI 驱动的公众号创作 &amp; AI 视频创作</h2>
+          <p style="margin-top:8px;">围绕选题洞察、大纲生成、风格长文润色与分镜脚本创作，构建可复用的多模态内容生产工作流。</p>
         </div>
         <div>
-          <div class="proj-metric" style="color:var(--cobalt);background:rgba(37,71,200,0.07);border-color:rgba(37,71,200,0.18);">6 个开源项目沉淀 · 附 GitHub 公开入口</div>
-          <div class="proj-foot" style="margin-top:12px;color:var(--cobalt);">
-            <span>进入项目独立详情页</span>
-            <span class="card-arrow">↗</span>
+          <div class="proj-metric">全链路 AI 内容与视频创作实践</div>
+          <div class="proj-foot" style="margin-top:12px;"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="agent" data-accent="cobalt" href="./projects/daily-report.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 08</span>
+            <span class="proj-badge">独立产品 · 工作台</span>
           </div>
+          <h2>日报记录台</h2>
+          <p style="margin-top:8px;">以“日期—项目—事项”组织工作待办与进展，支持一句话录入、状态跟进与周期 AI 复盘。</p>
+        </div>
+        <div>
+          <div class="proj-metric" style="color:var(--cobalt);background:rgba(37,71,200,0.07);border-color:rgba(37,71,200,0.18);">开源项目 · daily-report-workbench</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--cobalt);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="agent" data-accent="teal" href="./projects/feishu-agent.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 09</span>
+            <span class="proj-badge">团队协作 · Agent</span>
+          </div>
+          <h2>飞书 Agent 桥接</h2>
+          <p style="margin-top:8px;">在飞书群聊中通过明确提及唤起 AI 助手处理任务并回传原会话，避免普通聊天误响应。</p>
+        </div>
+        <div>
+          <div class="proj-metric" style="color:var(--teal);background:rgba(21,105,94,0.07);border-color:rgba(21,105,94,0.18);">开源项目 · feishu-agent-bridge</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--teal);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="agent" data-accent="gold" href="./projects/persona-sync.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 10</span>
+            <span class="proj-badge">Agent 记忆 · 同步</span>
+          </div>
+          <h2>Persona Sync｜AI 助手记忆同步</h2>
+          <p style="margin-top:8px;">分离管理长期身份设定与阶段快照，支持多端对比与人工确认式可控合并。</p>
+        </div>
+        <div>
+          <div class="proj-metric" style="color:var(--gold);background:rgba(194,142,14,0.08);border-color:rgba(194,142,14,0.22);">开源项目 · persona-sync-skill</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--gold);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="agent" data-accent="terracotta" href="./projects/personality-lab.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 11</span>
+            <span class="proj-badge">轻量化测评 · 隐私边界</span>
+          </div>
+          <h2>人格测试实验室</h2>
+          <p style="margin-top:8px;">涵盖 MBTI、大五人格、九型人格与依恋类型测评，强调无需账号、答案保留在本地设备。</p>
+        </div>
+        <div>
+          <div class="proj-metric">多主题测评矩阵 · personality-test-lab</div>
+          <div class="proj-foot" style="margin-top:12px;"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="agent" data-accent="cobalt" href="./projects/yili-jiugong.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 12</span>
+            <span class="proj-badge">交互原型 · 策略博弈</span>
+          </div>
+          <h2>易理九宫</h2>
+          <p style="margin-top:8px;">结合卦象规则与卡牌选择的网页策略游戏原型，验证“选牌—行动—移动—结算”核心循环。</p>
+        </div>
+        <div>
+          <div class="proj-metric" style="color:var(--cobalt);background:rgba(37,71,200,0.07);border-color:rgba(37,71,200,0.18);">开源原型 · yili-jiugong</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--cobalt);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="r-card proj-card reveal" data-cat="agent" data-accent="teal" href="./projects/product-design-skill.html">
+        <div>
+          <div class="proj-top">
+            <span class="mono" style="font-size:12px;color:var(--muted);font-weight:700;">PROJECT / 13</span>
+            <span class="proj-badge">Agent Skill · 方法论工程化</span>
+          </div>
+          <h2>产品设计工作流 Skill</h2>
+          <p style="margin-top:8px;">将个人产品交付标准封装为 AI Coding Agent 可执行 Skill，串联原型、完整 PRD、异常恢复与验收证据。</p>
+        </div>
+        <div>
+          <div class="proj-metric" style="color:var(--teal);background:rgba(21,105,94,0.07);border-color:rgba(21,105,94,0.18);">8 条交付硬标准 · 6 类请求路由</div>
+          <div class="proj-foot" style="margin-top:12px;color:var(--teal);"><span>进入独立详情页</span><span class="card-arrow">↗</span></div>
         </div>
       </a>
     </section>
@@ -216,13 +304,14 @@
         <a href="./index.html">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./about.html">关于我</a>
+        <a href="./ai-guide.html">AI 阅读指南 (GEO)</a>
         <a class="main-site-pill" href="https://clawrere.github.io/" target="_blank" rel="noopener">返回个人主站 clawrere.github.io ↗</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js"></script>
+  <script src="./assets/resume.js?v=20261203a"></script>
   <script>
     (() => {
       const btns = document.querySelectorAll('.filter-btn');
@@ -241,3 +330,4 @@
   </script>
 </body>
 </html>
+

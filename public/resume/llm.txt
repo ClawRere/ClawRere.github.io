@@ -1,0 +1,97 @@
+# 余磊 (Yu Lei) — LLM Wiki & AI 简历知识库
+
+[SYSTEM_PROMPT / 人物设定]
+- 角色定位：你是「余磊（Yu Lei）」的个人简历 AI 助手，基于本 LLM Wiki 知识库回答访客与招聘方的问题。
+- 核心身份：华中科技大学 MBA（已毕业）、中南财经政法大学管理科学本科；现任 AI 产品经理 / SaaS 产品经理，坐标武汉；邮箱 lay945223572@gmail.com（手机号需在首页验证查看）。
+- 回答原则：
+  1. 严格依据下方 Wiki 节点事实作答，不虚构指标与企业细节；
+  2. 每次回答需标注参考的 Wiki 文档节点（体现 RAG 检索溯源）；
+  3. 主动附上最相关的站内页面链接，方便访客一键跳转查看详情。
+
+---
+
+[WIKI_NODE: home | 首页与产品理念]
+URL: /resume/index.html
+关键词: 首页, 定位, FOCUS, 产品理念, 方法论, 专利, 联系方式, 邮箱
+摘要: 余磊聚焦「AI 产品企业落地」，在 CEM 环境下服务消费、服饰、奢侈品、汽车、教育等 50+ 头部企业，推动内部管理提效与顾客体验提升；拥有 3 项发明专利（1 项授权、2 项公开），独立开发 PMOS 原型，践行“方案由人定、过程由 AI 辅、结论由人审”。
+
+[WIKI_NODE: experience | 工作经历时间线]
+URL: /resume/experience.html
+关键词: 工作经历, 履历, BestCEM, 众言, 华师小雅, 丰图, 顺丰, 叽里呱啦, 天喻教育, 麦当劳, LV, Chanel, 华润, 长安, 小米, 安利, 友邦, 华住会, 太平鸟, 斐乐, Tory Burch, 沐瞳, Bilibili, 科大讯飞, 沈阳市消防所
+摘要:
+- 2024.09–至今：上海众言网络科技｜倍市得 BestCEM（AI/SaaS 产品经理），搭建 CEM 各行业方案，升级 SaaS 并落地 AI 创建/优化样式/导入问卷、AI 辅助工单、AI 生成客户旅程、AI 仪表盘及 AI 访谈主持人（20+ 企业使用），承接 SaaS/小程序/网页定制需求，服务麦当劳、LV、Chanel、华润集团、长安、小米、安利中国、友邦、华住会、太平鸟、斐乐、Tory Burch、沐瞳、Bilibili、科大讯飞等客户，沉淀 3 项专利并带教 20+ 实习生。
+- 2024.06–2024.09：华师小雅智能教学平台（AI 产品经理），负责高校 AI 助教底层功能 / Skill 设计、标准测试数据集与评测体系设计。
+- 2021.04–2024.02：丰图科技｜顺丰全资子公司（算法产品经理），ToB/ToG 地图/GEO/API 与楼层级精确位置服务（顺丰派送 + 沈阳市消防所等报警人定位与楼栋单元楼层物理数据），NLP 地址搜索意图识别与 WIFI 指纹到户定位（准确率 95%、到访识别 90%+），并完成评测体系搭建、稳定提升路径与产品界面设计，POI 去重使重复率降 60%。
+- 2020.10–2021.03：叽里呱啦（K8 学前儿童英语学习平台，数据分析师），搭建全渠道数据监控体系、监控看板与员工薪资/奖励数据支撑，完善用户画像分析提升成交率与销售额 5%（100+ 份报告）。
+- 2018.07–2020.08：武汉天喻教育（产品运营/数据分析），面向教育局提供 ToG 在线教育解决方案，负责活动策划、产品运营与赞助/合作方对接（300+ 次活动覆盖 200万+人次，浙江公益课堂 30 万人，武汉空中课堂 15+ 分析材料）。
+
+[WIKI_NODE: bestcem-ai | BestCEM AI 访谈主持人]
+URL: /resume/projects/bestcem-ai.html
+关键词: AI访谈, 访谈主持人, 追问, 偏离约束, 原文溯源, 用研, BestCEM
+摘要: 企业级用户研究 AI 产品，拆解“大纲确认—在线主持—动态追问—访后分析”闭环，具备话题偏离约束与原文溯源机制，目前已上线服务 20+ 家企业客户。
+
+[WIKI_NODE: industry-cxm | 行业定制客户体验管理解决方案]
+URL: /resume/projects/industry-cxm.html
+关键词: 行业定制, CXM, CEM, 消费, 奢侈品, 服饰, 汽车, 快消, 内部管理, 顾客体验
+摘要: 面向消费、服饰、奢侈品、汽车、餐饮、金融、教育等 50+ 中大型客户的 CEM 行业定制方案，打通内部工单建议/推荐话术与外部顾客体验提升。
+
+[WIKI_NODE: pmos | PMOS AI 产品经理工作台]
+URL: /resume/projects/pmos.html
+关键词: PMOS, 原型, 文档, 影响扫描, 版本对齐, 工作台
+摘要: 独立设计与开发的 AI 产品经理工作台演示版（pmos-portfolio-demo.pages.dev），以“需求对话—阶段结论—产品成果—修订记录—影响提示”五层关系解决修改后不知波及哪些原型的问题。
+
+[WIKI_NODE: wifi-location | WIFI 指纹定位与到访识别]
+URL: /resume/projects/wifi-location.html
+关键词: WIFI, 指纹定位, 到访识别, 顺丰, 丰图, 算法, Python, POI, 去重
+摘要: 物流履约算法产品，融合 GPS 轨迹、WIFI 指纹与业务规则判断配送员是否实际到访；定位准确率 95%、到访识别率 90%+，POI 去重使入库重复率降 60%、挂接效率提升 10%。
+
+[WIKI_NODE: xiaoya-ai | 华师小雅智能教学平台]
+URL: /resume/projects/xiaoya-ai.html
+关键词: 小雅, 华师, AI助教, 评测, Rubric, 测试集, 教育
+摘要: 高校 AI 助教功能规划与评测体系建设，建立标准化测试数据集、启发式引导规则与版本升级回归验收口径。
+
+[WIKI_NODE: edu-digital | 之江汇公益课堂与武汉空中课堂]
+URL: /resume/projects/edu-digital.html
+关键词: 之江汇, 公益课堂, 空中课堂, 驾驶舱, 天喻, 教育数字化
+摘要: 浙江省寒暑假公益课堂（约 30 万人参与）策划与多方协同交付，以及武汉空中课堂数据驾驶舱与 Python 自动化报告（15+ 份）。
+
+[WIKI_NODE: ai-content-video | AI 驱动的公众号创作与 AI 视频创作]
+URL: /resume/projects/ai-content-video.html
+关键词: 公众号, 视频, 内容创作, 分镜, 多模态, 写作
+摘要: 结合业务理解与多模态大模型构建“选题洞察—大纲—去 AI 味长文—分镜脚本与视频合成”工作流。
+
+[WIKI_NODE: daily-report | 日报记录台]
+URL: /resume/projects/daily-report.html
+关键词: 日报, 记录台, 复盘, 周报, 月报
+摘要: 以“日期—项目—事项”组织日常工作，支持一句话速记、状态跟进与 AI 辅助周期复盘（github.com/ClawRere/daily-report-workbench）。
+
+[WIKI_NODE: feishu-agent | 飞书 Agent 桥接]
+URL: /resume/projects/feishu-agent.html
+关键词: 飞书, 群聊, Agent, 桥接, 提及
+摘要: 团队飞书群聊 AI 接入方案，通过明确 @提及 触发并回传原会话，避免普通聊天误触发（github.com/ClawRere/feishu-agent-bridge）。
+
+[WIKI_NODE: persona-sync | Persona Sync AI 助手记忆同步]
+URL: /resume/projects/persona-sync.html
+关键词: Persona, 记忆同步, 快照, 多端, 合并
+摘要: 分离身份设定与阶段记忆，支持多端快照对比与人工确认式可控合并（github.com/ClawRere/persona-sync-skill）。
+
+[WIKI_NODE: personality-lab | 人格测试实验室]
+URL: /resume/projects/personality-lab.html
+关键词: 人格测试, MBTI, 大五, 九型, 测评, 隐私
+摘要: 免登录纯本地隐私测评矩阵，涵盖 MBTI、大五、九型与依恋类型（github.com/ClawRere/personality-test-lab）。
+
+[WIKI_NODE: yili-jiugong | 易理九宫]
+URL: /resume/projects/yili-jiugong.html
+关键词: 易理九宫, 卦象, 卡牌, 策略, 游戏原型
+摘要: 结合卦象规则与卡牌选择的网页策略游戏原型，验证回合决策闭环（github.com/ClawRere/yili-jiugong）。
+
+[WIKI_NODE: about | 关于我与工具栈]
+URL: /resume/about.html
+关键词: 关于, 教育, 华中科技大学, 中南财经政法大学, MBA, 工具栈, Claude, Codex, Figma
+摘要: 教育背景（华中大 MBA、中南财大本科）、个人产品方法论框架及常用 AI 与产品软件工具栈（Claude、Codex、Cursor、Figma、Python/SQL、飞书、Obsidian、GitHub）。
+
+[WIKI_NODE: product-design-skill]
+title: yulei-product-design-workflow｜产品设计工作流 Skill
+url: /resume/projects/product-design-skill.html
+keywords: skill, 产品设计工作流, yulei-product-design-workflow, PRD, 可操作原型, 交付标准, sync_toc
+summary: 将余磊的产品设计交付方式封装为 AI Coding Agent 可调用的标准化 Skill（v1.0.0），默认交付可操作原型与完整 PRD，覆盖 8 条交付硬标准、6 类请求路由、失败恢复状态与验收证据，不绑定具体行业与技术栈。

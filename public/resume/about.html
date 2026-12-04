@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css?v=20261204a" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261204b" />
   <style>
     .about-hero {
       display: grid;
@@ -121,21 +121,27 @@
       padding-top: 8px;
     }
 
-    /* 2. 01 知识沉淀：真·角钉固定点展开卡片册 + 烫金花纹高亮（无纯黑卡片） */
-    .know-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    /* 2. 01 知识沉淀：真·角钉固定点展开卡片册 + 烫金花纹高亮 + 一张张飞出动效 */
     .know-shell {
       display: grid;
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       gap: 24px;
       align-items: center;
+      margin-top: 14px;
     }
     @media (max-width: 860px) { .know-shell { grid-template-columns: 1fr; } }
+
+    .know-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .know-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
     .know-booklet {
       position: relative;
@@ -214,6 +220,18 @@
       padding-left: 14px;
       transform: none !important;
       z-index: 1 !important;
+      animation: knowCardFlyOut 0.42s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+    @keyframes knowCardFlyOut {
+      from {
+        opacity: 0;
+        transform: translate(-34px, -22px) rotate(-9deg) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
     }
     /* 悬停时不放大卡片、不位移 */
     .know-item:hover {
@@ -626,15 +644,16 @@
       </div>
       <hr class="section-rule" />
 
-      <div class="know-toolbar">
-        <span class="mono" style="font-size:11.5px;color:var(--muted);" id="know-mode-label">已收拢为角钉卡片册 · 点击角钉或「展开」平铺</span>
-        <button type="button" class="r-btn" id="know-toggle-btn">展开</button>
-      </div>
-
       <div class="know-shell">
-        <div class="know-booklet" id="know-booklet">
-          <div class="know-list" id="know-list">
-            <button type="button" class="know-pin" id="know-pin" aria-label="点击火漆钉展开或收拢卡片册" title="点击展开 / 收拢"></button>
+        <div class="know-left">
+          <div class="know-toolbar">
+            <span class="mono" style="font-size:11.5px;color:var(--muted);" id="know-mode-label">已收拢为角钉卡片册 · 点击火漆钉或「展开」</span>
+            <button type="button" class="r-btn" id="know-toggle-btn">展开</button>
+          </div>
+          <div class="know-booklet" id="know-booklet">
+            <div class="know-list" id="know-list">
+              <button type="button" class="know-pin" id="know-pin" aria-label="点击火漆钉展开或收拢卡片册" title="点击展开 / 收拢"></button>
+            </div>
           </div>
         </div>
 
@@ -800,7 +819,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js?v=20261204a"></script>
+  <script src="./assets/resume.js?v=20261204b"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. 窄版层叠翻书卡片（无悬停抖动 bug）
@@ -1006,6 +1025,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `know-item${i === 0 ? ' active' : ''}`;
+          btn.style.setProperty('--i', String(i));
           btn.innerHTML = `
             <div class="know-item-top"><span>${item.idx} / ${totalKnow}</span><i class="know-dot" style="background:${item.color};"></i></div>
             <strong>${item.short}</strong>

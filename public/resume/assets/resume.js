@@ -129,45 +129,153 @@
     printBtn.replaceWith(langBtn);
   }
 
-  const navMap = {
-    '首页': 'Home',
-    '工作经历': 'Experience',
-    '项目展示': 'Projects',
-    '关于我': 'About',
-    'AI 阅读指南 (GEO)': 'AI Guide (GEO)',
-    '返回个人主站 clawrere.github.io ↗': 'Main Site · clawrere.github.io ↗',
-    '余 磊': 'Yu Lei',
-    '导出 PDF': 'EN'
-  };
-  const revNavMap = Object.fromEntries(Object.entries(navMap).map(([k, v]) => [v, k]));
+  const isSubPage = window.location.pathname.includes('/projects/');
+  const basePrefix = isSubPage ? '..' : '.';
+  let enDict = null;
+  let enKeysSorted = null;
+  const zhTextMap = new WeakMap();
+  const zhAttrMap = new WeakMap();
+  let currentLang = localStorage.getItem('resume_lang') === 'en' ? 'en' : 'zh';
+  let translatingDom = false;
 
-  const applyLanguage = (lang) => {
+  const loadEnDict = async () => {
+    if (enDict) return enDict;
+    try {
+      const res = await fetch(`${basePrefix}/assets/i18n-en.json?v=20261204b`);
+      if (res.ok) {
+        enDict = await res.json();
+        enKeysSorted = Object.keys(enDict)
+          .filter(k => /[\u4e00-\u9fff]/.test(k) && k.length >= 2)
+          .sort((a, b) => b.length - a.length);
+      }
+    } catch (_) {
+      enDict = {};
+      enKeysSorted = [];
+    }
+    return enDict || {};
+  };
+
+  const translateString = (raw, dict) => {
+    const trimmed = raw.trim();
+    if (!trimmed || !/[\u4e00-\u9fff]/.test(trimmed)) return raw;
+    const norm = trimmed.replace(/\s+/g, ' ');
+    let out = dict[trimmed] || dict[norm];
+    if (!out && enKeysSorted) {
+      let s = norm;
+      for (let i = 0; i < enKeysSorted.length; i++) {
+        const k = enKeysSorted[i];
+        if (s.includes(k) && dict[k]) {
+          s = s.split(k).join(dict[k]);
+          if (!/[\u4e00-\u9fff]/.test(s)) break;
+        }
+      }
+      out = s;
+    }
+    if (!out) return raw;
+    const lead = raw.match(/^\s*/)[0];
+    const trail = raw.match(/\s*$/)[0];
+    return `${lead}${out}${trail}`;
+  };
+
+  const translateDOMToEn = (dict) => {
+    translatingDom = true;
+    try {
+      if (!zhAttrMap.has(document)) zhAttrMap.set(document, { title: document.title });
+      document.title = translateString(document.title, dict);
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          const tag = p.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || p.id === 'lang-toggle') return NodeFilter.FILTER_REJECT;
+          if (!/[\u4e00-\u9fff]/.test(node.nodeValue || '')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(node => {
+        if (!zhTextMap.has(node)) zhTextMap.set(node, node.nodeValue);
+        node.nodeValue = translateString(node.nodeValue, dict);
+      });
+
+      document.querySelectorAll('[placeholder], [title], [aria-label]').forEach(el => {
+        if (!zhAttrMap.has(el)) {
+          zhAttrMap.set(el, {
+            placeholder: el.getAttribute('placeholder'),
+            title: el.getAttribute('title'),
+            ariaLabel: el.getAttribute('aria-label')
+          });
+        }
+        ['placeholder', 'title', 'aria-label'].forEach(attr => {
+          const val = el.getAttribute(attr);
+          if (val && /[\u4e00-\u9fff]/.test(val)) {
+            el.setAttribute(attr, translateString(val, dict));
+          }
+        });
+      });
+    } finally {
+      translatingDom = false;
+    }
+  };
+
+  const restoreDOMToZh = () => {
+    translatingDom = true;
+    try {
+      const docOrig = zhAttrMap.get(document);
+      if (docOrig && docOrig.title) document.title = docOrig.title;
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (zhTextMap.has(n)) n.nodeValue = zhTextMap.get(n);
+      }
+      document.querySelectorAll('[placeholder], [title], [aria-label]').forEach(el => {
+        const orig = zhAttrMap.get(el);
+        if (!orig) return;
+        if (orig.placeholder !== null) el.setAttribute('placeholder', orig.placeholder);
+        if (orig.title !== null) el.setAttribute('title', orig.title);
+        if (orig.ariaLabel !== null) el.setAttribute('aria-label', orig.ariaLabel);
+      });
+    } finally {
+      translatingDom = false;
+    }
+  };
+
+  const applyLanguage = async (lang) => {
+    currentLang = lang;
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     localStorage.setItem('resume_lang', lang);
     if (langBtn) langBtn.textContent = lang === 'en' ? '中文' : 'EN';
 
-    // Translate elements with data-en
-    document.querySelectorAll('[data-en]').forEach(el => {
-      if (!el.dataset.zh) el.dataset.zh = el.innerHTML;
-      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.zh;
-    });
-
-    // Translate common shared nav, brand, breadcrumb & footer text
-    document.querySelectorAll('.r-nav a, .brand-name, .footer-links a, .breadcrumb a, .breadcrumb span').forEach(el => {
-      const txt = el.textContent.trim();
-      if (lang === 'en' && navMap[txt]) el.textContent = navMap[txt];
-      if (lang === 'zh' && revNavMap[txt]) el.textContent = revNavMap[txt];
-    });
+    if (lang === 'en') {
+      const dict = await loadEnDict();
+      translateDOMToEn(dict);
+    } else {
+      restoreDOMToZh();
+    }
   };
 
+  let mutTimer = null;
+  const i18nObserver = new MutationObserver(() => {
+    if (currentLang !== 'en' || translatingDom || !enDict) return;
+    clearTimeout(mutTimer);
+    mutTimer = setTimeout(() => {
+      if (currentLang === 'en' && enDict) translateDOMToEn(enDict);
+    }, 60);
+  });
+  i18nObserver.observe(document.body, { childList: true, subtree: true });
+
   if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      const next = localStorage.getItem('resume_lang') === 'en' ? 'zh' : 'en';
-      applyLanguage(next);
+    langBtn.addEventListener('click', async () => {
+      const next = currentLang === 'en' ? 'zh' : 'en';
+      await applyLanguage(next);
       window.showResumeToast(next === 'en' ? 'Switched to English' : '已切换为中文');
     });
   }
-  if (localStorage.getItem('resume_lang') === 'en') {
+  if (currentLang === 'en') {
     applyLanguage('en');
   }
 

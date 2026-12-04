@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css?v=20261204c" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261204d" />
   <style>
     /* 50% / 50% Split Layout */
     .exp-split {
@@ -171,7 +171,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
+    .detail-kicker span:last-child { white-space: nowrap; flex-shrink: 0; }
     .exp-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
     .exp-list li {
       position: relative;
@@ -264,7 +266,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js?v=20261204c"></script>
+  <script src="./assets/resume.js?v=20261204d"></script>
   <script>
     (() => {
       const logos = {

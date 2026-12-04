@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css?v=20261204c" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261204d" />
   <style>
     .about-hero {
       display: grid;
@@ -53,7 +53,7 @@
       position: relative;
       width: 100%;
       max-width: 340px;
-      height: 218px;
+      height: 248px;
       margin: 34px auto 34px;
       perspective: 1200px;
     }
@@ -110,7 +110,9 @@
       font-weight: 600;
       margin: 6px 0;
     }
-    .phil-back-text { font-size: 13px; line-height: 1.75; color: var(--ink-soft); }
+    .phil-back-text { font-size: 13px; line-height: 1.72; color: var(--ink-soft); }
+    html[lang="en"] .phil-back-text { font-size: 11.8px; line-height: 1.56; }
+    html[lang="en"] .phil-quote { font-size: 14.5px; line-height: 1.5; }
     .phil-foot {
       display: flex;
       justify-content: space-between;
@@ -170,6 +172,7 @@
       transition: transform 0.22s ease;
     }
     .know-pin:hover { transform: scale(1.1); }
+    .know-booklet.is-spread .know-pin { opacity: 0; pointer-events: none; }
     .know-pin::after {
       content: "";
       position: absolute;
@@ -820,7 +823,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js?v=20261204c"></script>
+  <script src="./assets/resume.js?v=20261204d"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. 窄版层叠翻书卡片（无悬停抖动 bug）

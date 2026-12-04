@@ -141,7 +141,7 @@
   const loadEnDict = async () => {
     if (enDict) return enDict;
     try {
-      const res = await fetch(`${basePrefix}/assets/i18n-en.json?v=20261204c`);
+      const res = await fetch(`${basePrefix}/assets/i18n-en.json?v=20261204d`);
       if (res.ok) {
         enDict = await res.json();
         enKeysSorted = Object.keys(enDict)

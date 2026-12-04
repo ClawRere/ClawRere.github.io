@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>荔枝竞答小程序｜四主题互动竞答与成就体系 — 项目详情 | 余磊</title>
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261203a" />
+  <style>
+    .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
+    .case-title { font-size: clamp(26px, 3.8vw, 38px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
+    .case-lead { font-size: 15.5px; color: var(--ink-soft); max-width: 780px; line-height: 1.8; }
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .theme-pill {
+      font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--paper); cursor: pointer;
+    }
+    .theme-pill.active { background: var(--ink); color: #FFFDF7; border-color: var(--ink); }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 9px;
+      border: 1px solid var(--line); background: #FFFFFF; font-size: 11.5px;
+      margin-bottom: 7px; cursor: pointer; transition: all 0.18s;
+    }
+    .quiz-opt:hover { border-color: var(--cobalt); }
+    .quiz-opt.correct { background: #ECFDF5; border-color: #15695E; color: #15695E; font-weight: 700; }
+    .quiz-opt.wrong { background: #FEF2F2; border-color: #D94F22; color: #D94F22; }
+    .case-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231F1B16'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFDF7' font-size='20'%3EY%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="parallax-bg" data-parallax="0.12"></div>
+  <div class="parallax-glow" data-parallax="-0.08"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-badge">Y</span>
+        <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
+      </a>
+      <nav class="r-nav" aria-label="简历导航">
+        <a href="../index.html">首页</a>
+        <a href="../experience.html">工作经历</a>
+        <a href="../projects.html" class="active">项目展示</a>
+        <a href="../about.html">关于我</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="r-btn" id="lang-toggle">EN / 中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a class="breadcrumb-back" href="../projects.html" aria-label="返回项目展示">←</a>
+      <div class="breadcrumb-trail mono">
+        <a href="../index.html">首页</a><span>/</span><a href="../projects.html">项目展示</a><span>/</span><span>荔枝竞答小程序</span>
+      </div>
+    </nav>
+
+    <section class="case-hero rise-in">
+      <span class="role-pill">PROJECT 14 · 校园知识竞答小程序样机（已脱敏）</span>
+      <h1 class="case-title serif">荔枝竞答小程序｜四主题互动与勋章成就体系</h1>
+      <p class="case-lead">
+        面向高校知识竞答与安全素养普及场景设计的轻量化小程序交互样机：支持四套视觉主题无缝切换、倒计时限时竞答、好友邀请点亮成长勋章，以及个人电子证书与分享海报生成。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <span class="r-tag">四主题皮肤切换</span>
+        <span class="r-tag">限时竞答与解析</span>
+        <span class="r-tag">勋章裂变机制</span>
+        <span class="r-tag">证书与海报生成</span>
+      </div>
+    </section>
+
+    <section class="case-story reveal" id="case-overview">
+      <div class="story-kicker">01 / 背景与设计目标</div>
+      <h2>把枯燥的知识测评做成有收集感的轻量互动</h2>
+      <div class="story-grid">
+        <article>
+          <h3>核心挑战</h3>
+          <p>校园安全、阅读素养与心理知识普及活动参与率容易走低，传统表单式答题缺乏正向反馈与社交传播抓手。</p>
+        </article>
+        <article>
+          <h3>产品拆解</h3>
+          <p>将主路径拆为「IP 主题选肤 → 完善信息/限时竞答 → 勋章解锁与好友邀请 → 电子证书/分享海报」四段闭环。</p>
+        </article>
+        <article>
+          <h3>脱敏边界</h3>
+          <p>本页展示脱敏后的四主题小程序样机交互逻辑与通用安全竞答样例，隐去具体主办机构名称与真实学生档案。</p>
+        </article>
+      </div>
+      <nav class="case-jump" aria-label="案例阅读路径">
+        <a href="#case-overview">背景与目标</a>
+        <a href="#case-demo">体验小程序样机 ↓</a>
+        <a href="#case-diagrams">架构与思维导图 ↓</a>
+        <a href="#case-outcome">成果与边界 ↓</a>
+      </nav>
+    </section>
+
+    <section id="case-demo" class="case-workshop reveal" style="margin-bottom:28px;">
+      <div class="proto-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="lizhi-phone" style="background:#FFF8F6;justify-content:flex-start;gap:12px;">
+            <div id="lizhi-banner" style="padding:12px 14px;border-radius:12px;background:#D94F22;color:#FFFDF7;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;opacity:0.9;">
+                <span>荔枝竞答 · 校园知识挑战</span>
+                <span class="mono" id="lizhi-timer">00:45</span>
+              </div>
+              <strong style="display:block;font-size:14.5px;margin-top:4px;">校园安全与数字素养</strong>
+            </div>
+
+            <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:12px;">
+              <span class="mono" style="font-size:10px;color:var(--muted);">Q1 / 05 · 脱敏样例题</span>
+              <p style="font-size:12px;font-weight:700;line-height:1.55;margin:6px 0 10px;">
+                收到自称学校老师的陌生消息，要求立即提供短信验证码时，正确的做法是？
+              </p>
+              <button type="button" class="quiz-opt" data-ans="wrong">A. 立即提供验证码，以免耽误通知处理</button>
+              <button type="button" class="quiz-opt" data-ans="correct">B. 拒绝提供，并通过学校官方渠道核实</button>
+              <button type="button" class="quiz-opt" data-ans="wrong">C. 先发一半验证码确认对方身份</button>
+              <div id="quiz-feedback" style="font-size:11px;color:var(--muted);margin-top:6px;">点击选项体验即时判题与勋章点亮</div>
+            </div>
+
+            <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong style="font-size:12px;display:block;">成长勋章 · 校园安全挑战</strong>
+                <span id="lizhi-badge-status" style="font-size:10.5px;color:var(--muted);">待完成答题解锁电子证书</span>
+              </div>
+              <span id="lizhi-medal" style="font-size:20px;opacity:0.35;">🏅</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--terracotta);font-weight:700;">FOUR-THEME ENGINE · 四主题实时切换</span>
+            <h3 style="margin:6px 0 8px;">一套内核，四套活动皮肤与成就激励</h3>
+            <p class="demo-caption">点击下方主题切换左侧小程序皮肤，适配不同校园专题活动（心理健康、校园安全、阅读素养、综合挑战）。</p>
+          </div>
+          <div class="theme-pills" id="lizhi-themes">
+            <button type="button" class="theme-pill active" data-bg="#FFF8F6" data-accent="#D94F22" data-label="赤陶暖荔">赤陶暖荔</button>
+            <button type="button" class="theme-pill" data-bg="#F3F7FF" data-accent="#2547C8" data-label="晴空青蓝">晴空青蓝</button>
+            <button type="button" class="theme-pill" data-bg="#F1F9F6" data-accent="#15695E" data-label="青竹阅读">青竹阅读</button>
+            <button type="button" class="theme-pill" data-bg="#FBF7EB" data-accent="#C28E0E" data-label="暖阳勋章">暖阳勋章</button>
+          </div>
+          <div class="demo-panel">
+            <h4>核心业务规则与激励闭环</h4>
+            <p>① 信息校验前置：绑定院校/学号/政治面貌等必填字段并做表单校验；<br/>② 限时竞答防切屏：题目倒计时、题目列表状态指示与即时解析；<br/>③ 裂变与荣誉沉淀：邀请好友完成首答即可点亮“邀好友赢勋章”，生成专属电子证书与分享海报。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagram-grid reveal" id="case-diagrams">
+      <article class="diagram-card">
+        <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">FLOW ARCHITECTURE · 小程序业务流</span>
+        <h3>竞答、裂变与成就闭环架构</h3>
+        <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M98 42 L134 42" stroke="#D94F22" stroke-width="2" class="flow-dash"/>
+          <path d="M234 42 L270 42" stroke="#2547C8" stroke-width="2" class="flow-dash"/>
+          <path d="M340 66 C340 106, 54 106, 54 66" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+          <g class="diag-node"><rect x="10" y="18" width="88" height="48" rx="10" fill="#FFFDF7" stroke="#D94F22"/><text x="54" y="46" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="700">主题选肤</text></g>
+          <g class="diag-node"><rect x="134" y="18" width="100" height="48" rx="10" fill="#EFF6FF" stroke="#2547C8"/><text x="184" y="46" text-anchor="middle" fill="#2547C8" font-size="11" font-weight="700">限时答题</text></g>
+          <g class="diag-node"><rect x="270" y="18" width="140" height="48" rx="10" fill="#ECFDF5" stroke="#15695E"/><text x="340" y="46" text-anchor="middle" fill="#15695E" font-size="11" font-weight="700">勋章与电子证书</text></g>
+          <g class="diag-node"><rect x="138" y="96" width="164" height="32" rx="16" fill="#FFF7ED" stroke="#D94F22"/><text x="220" y="116" text-anchor="middle" fill="#D94F22" font-size="11" font-weight="700">↺ 分享海报邀请好友裂变</text></g>
+        </svg>
+      </article>
+      <article class="diagram-card" style="border-top-color:var(--teal);">
+        <span class="mono" style="font-size:11px;color:var(--teal);font-weight:700;">MIND-MAP · 互动设计思维导图</span>
+        <h3>四主题小程序核心设计导图</h3>
+        <svg viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M126 75 C168 75, 168 28, 210 28" stroke="#D94F22" stroke-width="1.8" class="flow-dash"/>
+          <path d="M126 75 L210 75" stroke="#2547C8" stroke-width="1.8" class="flow-dash"/>
+          <path d="M126 75 C168 75, 168 122, 210 122" stroke="#15695E" stroke-width="1.8" class="flow-dash"/>
+          <g class="diag-node"><rect x="10" y="53" width="116" height="44" rx="22" fill="#15695E"/><text x="68" y="79" text-anchor="middle" fill="#FFFDF7" font-size="11.5" font-weight="700">荔枝竞答样机</text></g>
+          <g class="diag-node"><rect x="210" y="12" width="210" height="32" rx="8" fill="#FFF7F7" stroke="#D94F22"/><text x="315" y="32" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">视觉层：4 套主题皮肤与 IP 陪伴</text></g>
+          <g class="diag-node"><rect x="210" y="59" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#2547C8"/><text x="315" y="79" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">交互层：倒计时答题与题表导航</text></g>
+          <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">激励层：成长勋章、证书与海报</text></g>
+        </svg>
+      </article>
+    </section>
+
+    <section class="case-outcome outcome-editorial reveal" id="case-outcome">
+      <div class="story-kicker">04 / DELIVERABLES &amp; BOUNDARY</div>
+      <h2>样机验证价值与脱敏边界</h2>
+      <div class="outcome-quote">“通过高保真可交互样机提前验证四套主题皮肤、答题节奏与证书海报裂变链路，降低研发返工。”</div>
+      <div class="outcome-grid">
+        <div><h3>核心交付物</h3><p>完整小程序四主题高保真 HTML 交互样机，覆盖信息完善、活动列表、限时竞答、勋章墙、证书与分享海报生成流程。</p></div>
+        <div><h3>脱敏说明</h3><p>已移除真实主办方标识与个人测试信息，仅保留通用校园安全与知识素养题目样例用于交互展示。</p></div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="项目切换">
+      <a class="r-btn" href="./product-design-skill.html">← 上一个：产品设计工作流 Skill</a>
+      <a class="r-btn primary" href="../projects.html">返回全部项目列表 →</a>
+    </nav>
+
+    <footer>
+      <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
+      <div class="footer-links"><a href="../index.html">首页</a><a href="../experience.html">工作经历</a><a href="../about.html">关于我</a></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/resume.js?v=20261203a"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const phone = document.getElementById('lizhi-phone');
+      const banner = document.getElementById('lizhi-banner');
+      document.querySelectorAll('#lizhi-themes .theme-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#lizhi-themes .theme-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (phone) phone.style.background = btn.dataset.bg;
+          if (banner) banner.style.background = btn.dataset.accent;
+        });
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const medal = document.getElementById('lizhi-medal');
+      const badgeStatus = document.getElementById('lizhi-badge-status');
+      document.querySelectorAll('.quiz-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+          const ok = opt.dataset.ans === 'correct';
+          opt.classList.add(ok ? 'correct' : 'wrong');
+          if (fb) {
+            fb.textContent = ok ? '✓ 回答正确！已解锁「校园安全挑战」成长勋章。' : '✕ 存在风险：切勿向陌生渠道泄露短信验证码。';
+            fb.style.color = ok ? '#15695E' : '#D94F22';
+          }
+          if (ok && medal && badgeStatus) {
+            medal.style.opacity = '1';
+            badgeStatus.textContent = '已点亮 · 可生成电子证书与分享海报';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

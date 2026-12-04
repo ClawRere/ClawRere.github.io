@@ -5,7 +5,7 @@ category: "AI Product Systems"
 date: 2026-11-26
 featured: true
 cover: "/img/covers/pmos-cover.svg"
-demoUrl: "https://pmos-portfolio-demo.pages.dev/"
+demoUrl: "https://pmos.ldddd.eu.org/"
 coCreation:
   humanShare: 45
   aiShare: 55
@@ -37,4 +37,4 @@ tags:
 
 ## 4. 我的工作与公开边界
 独立提出产品定位，设计项目工作台、成果管理、定向修改、影响分析和版本管理体验。  
-- **公开在线演示**：[PMOS 在线演示](https://pmos-portfolio-demo.pages.dev/)（当前公开版为可操作演示：使用预设案例和模拟 AI 交互，版本对齐属于演示规则，不代表已完成全文内容校验；源码不对外提供）。
+- **公开在线演示**：[PMOS 在线演示](https://pmos.ldddd.eu.org/)（当前公开版为可操作演示：使用预设案例和模拟 AI 交互，版本对齐属于演示规则，不代表已完成全文内容校验；源码不对外提供）。

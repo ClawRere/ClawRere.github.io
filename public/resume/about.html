@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261204a" />
   <style>
     .about-hero {
       display: grid;
@@ -495,6 +495,7 @@
       gap: 12px;
     }
     .tool-tile {
+      position: relative;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -511,6 +512,14 @@
       border-color: var(--terracotta);
       background: #FFFFFF;
     }
+    .tool-tile:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 12px;
+    }
     .tool-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--bg); }
     .tool-icon svg { width: 21px; height: 21px; }
     .tool-tile strong { font-size: 12.5px; }
@@ -523,7 +532,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand-mark" href="./index.html">
+      <a class="brand-mark" href="./">
         <span class="brand-badge">Y</span>
         <span>
           <span class="brand-name">余 磊</span>
@@ -531,7 +540,7 @@
         </span>
       </a>
       <nav class="r-nav" aria-label="简历导航">
-        <a href="./index.html">首页</a>
+        <a href="./">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
         <a href="./about.html" class="active">关于我</a>
@@ -544,9 +553,9 @@
 
   <main class="container">
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a class="breadcrumb-back" href="./index.html" aria-label="返回首页">←</a>
+      <a class="breadcrumb-back" href="./" aria-label="返回首页">←</a>
       <div class="breadcrumb-trail mono">
-        <a href="./index.html">首页</a>
+        <a href="./">首页</a>
         <span>/</span>
         <span>关于我</span>
       </div>
@@ -781,7 +790,7 @@
     <footer>
       <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
       <div class="footer-links">
-        <a href="./index.html">首页</a>
+        <a href="./">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
         <a href="./ai-guide.html">AI 阅读指南 (LLM Wiki)</a>
@@ -791,7 +800,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js?v=20261203a"></script>
+  <script src="./assets/resume.js?v=20261204a"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. 窄版层叠翻书卡片（无悬停抖动 bug）

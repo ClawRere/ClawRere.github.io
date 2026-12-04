@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css?v=20261203a" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261204a" />
   <style>
     .guide-pre {
       background: #1F1B16;
@@ -38,12 +38,12 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand-mark" href="./index.html">
+      <a class="brand-mark" href="./">
         <span class="brand-badge">Y</span>
         <span><span class="brand-name">余 磊</span><span class="brand-sub mono">AI &amp; SaaS Product Manager</span></span>
       </a>
       <nav class="r-nav" aria-label="简历导航">
-        <a href="./index.html">首页</a>
+        <a href="./">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
         <a href="./about.html">关于我</a>
@@ -56,9 +56,9 @@
 
   <main class="container">
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a class="breadcrumb-back" href="./index.html" aria-label="返回首页">←</a>
+      <a class="breadcrumb-back" href="./" aria-label="返回首页">←</a>
       <div class="breadcrumb-trail mono">
-        <a href="./index.html">首页</a>
+        <a href="./">首页</a>
         <span>/</span>
         <span>AI 阅读指南 (LLM Wiki)</span>
       </div>
@@ -102,7 +102,7 @@
         </div>
         <pre class="guide-pre mono" id="llm-wiki-preview" style="max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;">正在以 UTF-8 加载 ./llm.txt ...</pre>
         <script>
-          fetch('./llm.txt?v=20261203a')
+          fetch('./llm.txt?v=20261204a')
             .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
             .then(function (txt) {
               var el = document.getElementById('llm-wiki-preview');
@@ -119,7 +119,7 @@
     <footer>
       <div>© 2026 余磊（Yu Lei） · 独立个人简历站点 <span class="mono">/resume</span></div>
       <div class="footer-links">
-        <a href="./index.html">首页</a>
+        <a href="./">首页</a>
         <a href="./experience.html">工作经历</a>
         <a href="./projects.html">项目展示</a>
         <a href="./about.html">关于我</a>
@@ -129,6 +129,6 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js?v=20261203a"></script>
+  <script src="./assets/resume.js?v=20261204a"></script>
 </body>
 </html>

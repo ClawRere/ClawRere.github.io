@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { getPortfolioHref } from '@/lib/projectLinks';
 
 const allProjects = await getCollection('projects');
 const validProjects = allProjects
@@ -34,7 +35,7 @@ const isEmbeddableDemo = (url?: string | null) =>
           <div class="scroll-reveal-card ring-collapse group flex flex-col rounded-[18px] border border-charcoal-500/10 dark:border-white/10 ring-1 ring-inset ring-white/40 dark:ring-white/10 overflow-hidden hover:border-terracotta/30 shadow-[0_10px_28px_rgba(31,36,48,0.10)] hover:shadow-[0_18px_40px_rgba(31,36,48,0.18)] hover:-translate-y-1.5 transition-all duration-500 ease-[cubic-bezier(0.25,0.75,0.2,1)] bg-white/70 dark:bg-zinc-900/65">
             {/* Cover: 16:9 Pitch Deck Cover */}
             <div class="relative overflow-hidden bg-zinc-950 aspect-video">
-              <a href={`/portfolio/${project.id}`} class="block w-full h-full">
+              <a href={getPortfolioHref(project.id)} class="block w-full h-full">
                 <img
                   src={project.data.cover}
                   alt={project.data.title}
@@ -66,7 +67,7 @@ const isEmbeddableDemo = (url?: string | null) =>
             {/* Content */}
             <div class="p-4 sm:p-5 flex-1 flex flex-col">
               <h2 class="text-lg font-bold text-charcoal-DEFAULT dark:text-cream-50 group-hover:text-terracotta transition-colors leading-snug line-clamp-2">
-                <a href={`/portfolio/${project.id}`}>{project.data.title}</a>
+                <a href={getPortfolioHref(project.id)}>{project.data.title}</a>
               </h2>
 
               <p class="mt-2.5 text-sm text-charcoal-100 dark:text-cream-300 line-clamp-3 leading-relaxed flex-1">
@@ -96,7 +97,7 @@ const isEmbeddableDemo = (url?: string | null) =>
                     </a>
                   )}
                 </div>
-                <a href={`/portfolio/${project.id}`} class="text-sm font-semibold text-terracotta group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                <a href={getPortfolioHref(project.id)} class="text-sm font-semibold text-terracotta group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                   复盘详情 →
                 </a>
               </div>

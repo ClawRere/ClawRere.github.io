@@ -330,7 +330,7 @@
           const urlMatch = b.match(/URL:\s*(.+)/);
           const kwMatch = b.match(/关键词:\s*(.+)/);
           const sumMatch = b.match(/摘要:\s*([\s\S]+)/);
-          const relUrl = (urlMatch ? urlMatch[1].trim() : '/resume/index.html').replace('/resume/', `${basePrefix}/`);
+          const relUrl = (urlMatch ? urlMatch[1].trim() : '/resume/').replace('/resume/', `${basePrefix}/`);
           return {
             id: idPart,
             title: titlePart || idPart,
@@ -413,7 +413,7 @@
   document.querySelectorAll('.breadcrumb').forEach(bc => {
     const links = Array.from(bc.querySelectorAll('a'));
     if (!links.length) return;
-    const homeHref = links[0].getAttribute('href') || './index.html';
+    const homeHref = links[0].getAttribute('href') || './';
     const parentLink = links.length > 1 ? links[links.length - 1] : null;
     const parentHref = parentLink ? parentLink.getAttribute('href') : homeHref;
     const parentText = parentLink ? parentLink.textContent.trim() : '';

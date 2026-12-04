@@ -4,6 +4,7 @@ import { HeroCover } from '@/components/home/HeroCover';
 import { CoCreationBadge } from '@/components/portfolio/CoCreationBadge';
 import { getCollection } from 'astro:content';
 import { getPostCover } from '@/lib/covers';
+import { getPortfolioHref } from '@/lib/projectLinks';
 import { ArrowUpRight, BookOpen, Sparkles, Calendar, Gamepad2, Wrench, Link2, MessageSquare, GraduationCap } from 'lucide-react';
 
 const allProjects = (await getCollection('projects')).filter(p => !p.data.hidden);
@@ -49,7 +50,7 @@ const latestPosts = allPosts
             return (
             <div class="scroll-reveal-card group flex flex-col rounded-[20px] border border-charcoal-500/10 dark:border-white/10 ring-1 ring-inset ring-white/40 dark:ring-white/10 overflow-hidden hover:border-terracotta/30 shadow-[0_12px_32px_rgba(31,36,48,0.12)] hover:shadow-[0_22px_48px_rgba(31,36,48,0.22)] hover:-translate-y-1.5 transition-all duration-500 ease-[cubic-bezier(0.25,0.75,0.2,1)] bg-cream-50/80 dark:bg-zinc-900/65 backdrop-blur-md">
               <div class="h-56 w-full relative overflow-hidden bg-zinc-950">
-                <a href={`/portfolio/${project.id}`} class="block w-full h-full">
+                <a href={getPortfolioHref(project.id)} class="block w-full h-full">
                   <img src={project.data.cover} alt={project.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 </a>
@@ -61,13 +62,13 @@ const latestPosts = allPosts
               <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 class="font-serif text-xl font-bold text-charcoal-DEFAULT dark:text-cream-50 group-hover:text-terracotta transition-colors leading-snug">
-                    <a href={`/portfolio/${project.id}`}>{project.data.title}</a>
+                    <a href={getPortfolioHref(project.id)}>{project.data.title}</a>
                   </h3>
                   <p class="mt-2.5 text-sm text-charcoal-100 dark:text-cream-300 line-clamp-2 leading-relaxed">{project.data.description}</p>
                 </div>
                 <div class="mt-5 pt-4 border-t border-charcoal-500/8 dark:border-white/8 flex items-center justify-between gap-3">
                   <CoCreationBadge humanShare={project.data.coCreation.humanShare} aiShare={project.data.coCreation.aiShare} models={project.data.coCreation.models} />
-                  <a href={`/portfolio/${project.id}`} class="text-xs font-mono text-terracotta group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold">
+                  <a href={getPortfolioHref(project.id)} class="text-xs font-mono text-terracotta group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold">
                     复盘分析 →
                   </a>
                 </div>

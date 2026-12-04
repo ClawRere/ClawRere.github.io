@@ -313,6 +313,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--terracotta); ou
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
 }
+.r-card::after,
+.diag-node::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  pointer-events: auto;
+}
+.r-card:hover::after,
+.diag-node:hover::after {
+  bottom: -10px;
+  height: 12px;
+}
 .r-card .card-arrow {
   display: inline-block;
   transition: transform 0.25s var(--ease-out);

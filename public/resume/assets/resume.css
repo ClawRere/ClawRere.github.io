@@ -635,6 +635,23 @@ footer {
 .ip-jump-btn:hover { background: var(--cobalt); color: #FFFDF7; border-color: var(--cobalt); }
 
 @keyframes ipFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* English-mode overflow & sizing safety */
+html[lang="en"] .r-card,
+html[lang="en"] .proj-card,
+html[lang="en"] .know-item,
+html[lang="en"] .know-detail,
+html[lang="en"] .know-step,
+html[lang="en"] .dna-point,
+html[lang="en"] .route-table td,
+html[lang="en"] .r-tag,
+html[lang="en"] .r-btn {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+html[lang="en"] .know-item strong { font-size: 12.5px; }
+html[lang="en"] .know-item small { font-size: 10.5px; }
+html[lang="en"] svg text { font-size: 9.5px; }
 @keyframes ipBlink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.12); } }
 @keyframes ipBreathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 

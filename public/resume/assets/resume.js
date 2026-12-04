@@ -141,7 +141,7 @@
   const loadEnDict = async () => {
     if (enDict) return enDict;
     try {
-      const res = await fetch(`${basePrefix}/assets/i18n-en.json?v=20261204b`);
+      const res = await fetch(`${basePrefix}/assets/i18n-en.json?v=20261204c`);
       if (res.ok) {
         enDict = await res.json();
         enKeysSorted = Object.keys(enDict)
@@ -188,7 +188,7 @@
           const p = node.parentElement;
           if (!p) return NodeFilter.FILTER_REJECT;
           const tag = p.tagName;
-          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || p.id === 'lang-toggle') return NodeFilter.FILTER_REJECT;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || p.id === 'lang-toggle' || p.id === 'focus-typewriter') return NodeFilter.FILTER_REJECT;
           if (!/[\u4e00-\u9fff]/.test(node.nodeValue || '')) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
@@ -258,13 +258,19 @@
     }
   };
 
+  window.applyResumeLangSync = () => {
+    if (currentLang === 'en' && enDict) translateDOMToEn(enDict);
+  };
+
   let mutTimer = null;
-  const i18nObserver = new MutationObserver(() => {
+  const i18nObserver = new MutationObserver((mutations) => {
     if (currentLang !== 'en' || translatingDom || !enDict) return;
+    const onlyTypewriter = mutations.every(m => m.target && (m.target.id === 'focus-typewriter' || (m.target.parentElement && m.target.parentElement.id === 'focus-typewriter')));
+    if (onlyTypewriter) return;
     clearTimeout(mutTimer);
     mutTimer = setTimeout(() => {
       if (currentLang === 'en' && enDict) translateDOMToEn(enDict);
-    }, 60);
+    }, 0);
   });
   i18nObserver.observe(document.body, { childList: true, subtree: true });
 

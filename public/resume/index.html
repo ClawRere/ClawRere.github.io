@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/resume.css?v=20261204b" />
+  <link rel="stylesheet" href="./assets/resume.css?v=20261204c" />
   <style>
     .hero-stage {
       display: grid;
@@ -633,7 +633,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/resume.js?v=20261204b"></script>
+  <script src="./assets/resume.js?v=20261204c"></script>
   <script>
     (() => {
       // 1. Phone Verification Gate (hidden until user enters their phone)
@@ -668,21 +668,43 @@
         window.showResumeToast('验证成功，点击号码可一键复制');
       });
 
-      // 2. FOCUS Typewriter Loop
+      // 2. FOCUS Typewriter Loop (Bilingual-aware, zero Chinese/English flicker)
       const typeEl = document.getElementById('focus-typewriter');
-      const focusTopics = [
+      const focusTopicsZh = [
         'AI产品企业落地 · B2B SaaS',
         'CEM 跨行业客户体验管理',
         'AI 公众号长文与视频创作',
         '可操作原型与 Agent 工作流',
         '评测闭环与算法指标工程化'
       ];
+      const focusTopicsEn = [
+        'Enterprise AI Implementation · B2B SaaS',
+        'Cross-Industry CEM Solutions',
+        'AI Long-Form & Video Creation',
+        'Interactive Prototypes & Agent Workflows',
+        'Evals Loop & Algo Metric Engineering'
+      ];
       if (typeEl) {
         let topicIdx = 0;
-        let charIdx = focusTopics[0].length;
+        let charIdx = 0;
         let deleting = false;
+        let activeLang = localStorage.getItem('resume_lang') === 'en' ? 'en' : 'zh';
+        const getTopics = () => (localStorage.getItem('resume_lang') === 'en' ? focusTopicsEn : focusTopicsZh);
+        typeEl.textContent = getTopics()[0];
+        charIdx = typeEl.textContent.length;
+
         const tickType = () => {
-          const word = focusTopics[topicIdx];
+          const langNow = localStorage.getItem('resume_lang') === 'en' ? 'en' : 'zh';
+          const topics = getTopics();
+          if (langNow !== activeLang) {
+            activeLang = langNow;
+            deleting = false;
+            charIdx = topics[topicIdx].length;
+            typeEl.textContent = topics[topicIdx];
+            setTimeout(tickType, 1200);
+            return;
+          }
+          const word = topics[topicIdx];
           if (!deleting) {
             charIdx++;
             typeEl.textContent = word.slice(0, charIdx);
@@ -691,17 +713,17 @@
               setTimeout(tickType, 1600);
               return;
             }
-            setTimeout(tickType, 75);
+            setTimeout(tickType, activeLang === 'en' ? 48 : 75);
           } else {
             charIdx--;
             typeEl.textContent = word.slice(0, Math.max(0, charIdx));
             if (charIdx <= 0) {
               deleting = false;
-              topicIdx = (topicIdx + 1) % focusTopics.length;
+              topicIdx = (topicIdx + 1) % topics.length;
               setTimeout(tickType, 320);
               return;
             }
-            setTimeout(tickType, 38);
+            setTimeout(tickType, activeLang === 'en' ? 24 : 38);
           }
         };
         setTimeout(() => { deleting = true; tickType(); }, 1800);

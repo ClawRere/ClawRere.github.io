@@ -1,7 +1,7 @@
 ---
 title: "荔枝竞答小程序｜四主题互动竞答与成就体系（脱敏版）"
 description: "面向校园知识竞答与安全素养普及场景设计的轻量化小程序交互样机：支持四套视觉主题切换、倒计时限时竞答、好友邀请点亮成长勋章与电子证书/分享海报生成。"
-category: "Interactive Prototypes"
+category: "GenAI Interactive"
 date: 2026-11-20
 featured: true
 cover: "/img/covers/daily-report-cover.svg"

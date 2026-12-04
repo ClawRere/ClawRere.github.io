@@ -130,7 +130,9 @@
   }
 
   const isSubPage = window.location.pathname.includes('/projects/');
-  const basePrefix = isSubPage ? '..' : '.';
+  const basePrefix = window.location.pathname.startsWith('/resume')
+    ? '/resume'
+    : (isSubPage ? '..' : '.');
   let enDict = null;
   let enKeysSorted = null;
   const zhTextMap = new WeakMap();

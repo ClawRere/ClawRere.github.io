@@ -29,6 +29,34 @@ const latestPosts = allPosts
   <!-- Page body content inside balanced container with left/right breathing space -->
   <div id="hub-section" class="max-w-5xl mx-auto px-4 sm:px-8 pt-12 pb-20 space-y-20">
 
+    <!-- Editorial Resume Sub-site Showcase Banner -->
+    <section class="scroll-reveal-card">
+      <div class="relative overflow-hidden rounded-[24px] border border-[#C28E0E]/30 bg-gradient-to-br from-[#FFFDF7] via-[#FAF3E3] to-[#F6ECE0] dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-800/80 p-6 sm:p-8 shadow-[0_14px_38px_rgba(31,27,22,0.08)]">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-terracotta font-bold">
+              <span class="w-5 h-5 rounded-full bg-[#1F1B16] text-[#FFFDF7] grid place-items-center text-[10px] font-serif">Y</span>
+              INTERACTIVE RESUME &amp; CASE STUDIES · 中英双语
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-DEFAULT dark:text-cream-50 leading-snug">
+              把技术能力，做成可核查的产品系统
+            </h2>
+            <p class="text-sm text-charcoal-100 dark:text-cream-300 leading-relaxed">
+              收录 50+ 企业 CEM 落地经验、14 个独立可交互项目原型、5 段滚动联动工作履历，并内置基于 LLM Wiki 的 AI 简历助手与一键英文版切换。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="/resume/" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1F1B16] hover:bg-terracotta text-[#FFFDF7] text-sm font-semibold shadow-md transition-all duration-300 hover:-translate-y-0.5">
+              打开独立简历站 <ArrowUpRight class="w-4 h-4" />
+            </a>
+            <a href="/resume/projects.html" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-white/80 dark:bg-zinc-800/80 hover:border-terracotta text-charcoal-DEFAULT dark:text-cream-100 text-sm font-medium border border-charcoal-500/15 dark:border-white/15 transition-colors">
+              14 个项目详情
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Featured projects (4 core cases + 2 edu mini cards) -->
     {featuredProjects.length > 0 && (
       <section class="scroll-reveal-card space-y-8">
@@ -48,7 +76,7 @@ const latestPosts = allPosts
           {featuredProjects.map(project => {
             const canEmbed = isEmbeddableDemo(project.data.demoUrl);
             return (
-            <div class="scroll-reveal-card group flex flex-col rounded-[20px] border border-charcoal-500/10 dark:border-white/10 ring-1 ring-inset ring-white/40 dark:ring-white/10 overflow-hidden hover:border-terracotta/30 shadow-[0_12px_32px_rgba(31,36,48,0.12)] hover:shadow-[0_22px_48px_rgba(31,36,48,0.22)] hover:-translate-y-1.5 transition-all duration-500 ease-[cubic-bezier(0.25,0.75,0.2,1)] bg-cream-50/80 dark:bg-zinc-900/65 backdrop-blur-md">
+            <div class="relative scroll-reveal-card group flex flex-col rounded-[20px] border border-charcoal-500/10 dark:border-white/10 ring-1 ring-inset ring-white/40 dark:ring-white/10 overflow-hidden hover:border-terracotta/35 shadow-[0_12px_32px_rgba(31,36,48,0.10)] hover:shadow-[0_22px_48px_rgba(31,36,48,0.18)] hover:-translate-y-1.5 after:content-[''] after:absolute after:inset-x-0 after:-bottom-3 after:h-3 transition-all duration-500 ease-[cubic-bezier(0.25,0.75,0.2,1)] bg-cream-50/85 dark:bg-zinc-900/65 backdrop-blur-md">
               <div class="h-56 w-full relative overflow-hidden bg-zinc-950">
                 <a href={getPortfolioHref(project.id)} class="block w-full h-full">
                   <img src={project.data.cover} alt={project.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />

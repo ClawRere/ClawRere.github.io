@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/resume.css?v=20261204d" />
-  <link rel="stylesheet" href="../assets/case-studies.css?v=20261204d" />
+  <link rel="stylesheet" href="../assets/resume.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/case-studies.css?v=20261209a" />
   <style>
     .case-hero { padding-bottom: 24px; border-bottom: 1px dashed var(--line); margin-bottom: 28px; }
     .case-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 12px 0 10px; line-height: 1.2; }
@@ -42,9 +42,9 @@
       </div>
     </section>
 
-    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">让助手在被需要时进入团队会话</h2><div class="story-grid"><article><h3>我的职责</h3><p>梳理群聊与 AI 助手的交接流程，定义明确提及、任务路由、原会话回复与异常反馈的使用规则，形成可复用的接入方案。</p></article><article><h3>要解决的问题</h3><p>群聊里的普通讨论、明确指令和重复消息混在一起。如果助手对所有消息都响应，会增加噪声，也使任务状态难以追踪。</p></article><article><h3>核心产品判断</h3><p>把“明确提及”放在任务入口，区分不触发、可处理与失败待处理；让用户知道请求是否被接收。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
+    <section class="case-story reveal" id="case-overview"><div class="story-kicker">01 / CONTEXT & OWNERSHIP</div><h2 data-en="Context, ownership and product decisions">让助手在被需要时进入团队会话</h2><div class="story-grid"><article><h3>我的职责</h3><p>定义 @触发、任务路由、原会话回复与异常状态规则。</p></article><article><h3>要解决的问题</h3><p>无差别响应会制造噪声；任务状态也难以追踪。</p></article><article><h3>核心产品判断</h3><p>明确提及才进入路由；接收、拒绝、超时状态清楚可见。</p></article></div><nav class="case-jump" aria-label="案例阅读路径"><a href="#case-overview" data-en="Overview">项目背景</a><a href="#case-demo" data-en="Explore the prototype">体验原型 ↓</a><a href="#case-process" data-en="Process and decisions">流程与取舍 ↓</a><a href="#case-outcome" data-en="Results and scope">成果与边界 ↓</a></nav></section>
 
-    <section class="case-workshop reveal" id="case-demo" data-case="feishu-agent"><div class="story-kicker">02 / TRY THE PRODUCT</div><h2 data-en="Explore the interactive prototype">用一次操作，理解这个设计</h2><p class="demo-caption" style="margin-bottom:20px">脱敏交互重构 · 虚构样例 · 仅用于展示产品思路</p><div class="proto-grid"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><span class="demo-label">INTERACTIVE PROTOTYPE</span><h3>项目协作群 · 演示</h3><div class="demo-bubble"><small>同事 A</small>稍后讨论一下今天的需求。</div><div class="demo-bubble user"><small>同事 B</small>@助手 请整理本次评审待办。</div><div id="agent-reply" class="demo-bubble" aria-live="polite"><small>助手 · 等待模拟输入</small>只有明确提及并通过边界检查的消息才进入任务流程。</div><div class="demo-actions"><button type="button" class="demo-btn" data-action="agent" data-value="chat">发送普通聊天样例</button><button type="button" class="demo-btn primary" data-action="agent" data-value="mention">发送 @助手 任务</button><button type="button" class="demo-btn" data-action="agent" data-value="denied">模拟无权限请求</button><button type="button" class="demo-btn" data-action="agent" data-value="timeout">模拟处理超时</button></div><p class="demo-caption">只模拟本页消息，不接入真实群聊。</p></div></div><div class="chart-card"><span class="demo-eyebrow">DESIGN IN ACTION</span><h3>让每一种消息都有清晰去向</h3><p class="demo-caption">下方计数按你点击的虚构消息实时累计；不是线上触发率或拦截效果。</p><div id="agent-stats" class="demo-stats" aria-live="polite"></div><div id="agent-chart"></div><ul id="agent-log" class="demo-log" aria-label="模拟路由日志"></ul><button type="button" class="demo-btn" data-action="agent-reset" data-value="">清空演示计数</button><div class="demo-panel"><h4>需要分别验证的可靠性</h4><p>是否应触发、能否处理、是否完成、能否回到原会话，属于不同环节。本页展示状态设计，不以一个准确率替代整条链路。</p></div></div></div></section>
+    <section class="case-workshop reveal" id="case-demo" data-case="feishu-agent"><div class="story-kicker">02 / TRY THE PRODUCT</div><h2 data-en="Explore the interactive prototype">用一次操作，理解这个设计</h2><p class="demo-caption" style="margin-bottom:20px">脱敏交互重构 · 虚构样例 · 仅用于展示产品思路</p><div class="proto-grid"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen"><span class="demo-label">INTERACTIVE PROTOTYPE</span><h3>项目协作群 · 演示</h3><div class="demo-bubble"><small>同事 A</small>稍后讨论一下今天的需求。</div><div class="demo-bubble user"><small>同事 B</small>@助手 请整理本次评审待办。</div><div id="agent-reply" class="demo-bubble" aria-live="polite"><small>助手 · 等待模拟输入</small>只有明确提及并通过边界检查的消息才进入任务流程。</div><div class="demo-actions"><button type="button" class="demo-btn" data-action="agent" data-value="chat">发送普通聊天样例</button><button type="button" class="demo-btn primary" data-action="agent" data-value="mention">发送 @助手 任务</button><button type="button" class="demo-btn" data-action="agent" data-value="denied">模拟无权限请求</button><button type="button" class="demo-btn" data-action="agent" data-value="timeout">模拟处理超时</button></div><p class="demo-caption">只模拟本页消息，不接入真实群聊。</p></div></div><div class="chart-card"><span class="demo-eyebrow">DESIGN IN ACTION</span><h3>让每类消息都能解释触发与去向</h3><p class="demo-caption">下方仅累计你点击的虚构消息，用来观察触发、拒绝和超时状态；样本由操作生成，不代表线上准确率或降噪效果。</p><div id="agent-stats" class="demo-stats" aria-live="polite"></div><div id="agent-chart"></div><ul id="agent-log" class="demo-log" aria-label="模拟路由日志"></ul><button type="button" class="demo-btn" data-action="agent-reset" data-value="">清空演示计数</button><div class="demo-panel"><h4>需要分别验证的可靠性</h4><p>是否应触发、能否处理、是否完成、能否回到原会话，属于不同环节。本页展示状态设计，不以一个准确率替代整条链路。</p></div></div></div></section>
 
 <section class="case-process reveal" id="case-process"><div class="story-kicker">03 / WORKFLOW & RATIONALE</div><h2 data-en="From input to feedback">从输入到反馈，关键节点如何衔接</h2><ol class="process-map" aria-label="项目核心流程"><li><h3>识别入口</h3><p>根据消息来源与明确提及识别是否进入任务流程。</p></li><li><h3>检查边界</h3><p>确定目标助手和可接收内容，避免普通聊天误触发。</p></li><li><h3>执行与回复</h3><p>处理任务并向原会话返回结果，保留任务对应关系。</p></li><li><h3>异常反馈</h3><p>失败或未完成时给出可见状态，便于人工查看处理。</p></li></ol><div class="case-decision"><details><summary>为什么不让助手监听所有聊天？</summary><p>明确提及提供清晰的操作意图。普通聊天不进入任务处理，减少无关响应，也让成员容易理解助手的参与边界。</p></details><details><summary>如何展示可靠性而不虚构准确率？</summary><p>用一组公开的虚构消息逐条展示路由结果和计数；这是规则演示，不将样例命中率宣称为线上触发准确率。</p></details></div></section><section class="diagram-grid reveal" aria-label="项目架构图与思维导图">
   <article class="diagram-card">
@@ -73,8 +73,22 @@
       <g class="diag-node"><rect x="210" y="106" width="210" height="32" rx="8" fill="#FFFDF7" stroke="#15695E"/><text x="315" y="126" text-anchor="middle" fill="#1F1B16" font-size="11" font-weight="600">状态可见：接收/超时/失败明确反馈</text></g>
     </svg>
   </article>
-</section>
-<section class="case-outcome outcome-engineering reveal" id="case-outcome"><div class="story-kicker">04 / ARCHITECTURE OUTCOME</div><h2 data-en="Boundary-first group chat integration">把“不打扰”做成默认规则的群聊接入方案</h2><div class="outcome-grid"><div><h3>核心交付物</h3><ul class="outcome-checklist"><li>明确提及（@助手）触发协议与普通闲聊静默拦截规范</li><li>群聊来源、指令意图与原会话回传映射表</li><li>超时/无权限异常状态反馈与人工重试机制</li></ul></div><div><h3>实际价值与延伸</h3><p>避免团队成员在飞书与外部 AI 工具之间反复切换，同时把“误触发噪声”和“权限越界”挡在任务入口之外。本页交互仅用于演示路由边界，不连接真实回调服务。</p></div></div></section>
+<article class="diagram-card" style="border-top-color:var(--terracotta);">
+  <span class="mono" style="font-size:11px;color:var(--terracotta);font-weight:700;">DECISION MATRIX · 决策优先级</span>
+  <h3>群聊任务路由风险四象限</h3>
+  <svg viewBox="0 0 440 230" role="img" aria-label="群聊任务路由风险四象限" xmlns="http://www.w3.org/2000/svg">
+    <rect x="74" y="24" width="170" height="82" rx="10" fill="#FBE7DE" stroke="#E8B6A2"/><rect x="244" y="24" width="170" height="82" rx="10" fill="#E7F1EE" stroke="#A8C9C0"/>
+    <rect x="74" y="106" width="170" height="82" rx="10" fill="#F3EEE3" stroke="#D8CEB9"/><rect x="244" y="106" width="170" height="82" rx="10" fill="#EEF1FA" stroke="#C4CBE4"/>
+    <text x="159" y="51" text-anchor="middle" fill="#1F1B16" font-size="13" font-weight="700">高风险 · 低复杂</text><text x="159" y="77" text-anchor="middle" fill="#B64A2D" font-size="12">先验权限</text>
+    <text x="329" y="51" text-anchor="middle" fill="#1F1B16" font-size="13" font-weight="700">高风险 · 高复杂</text><text x="329" y="77" text-anchor="middle" fill="#15695E" font-size="12">拒绝或审批</text>
+    <text x="159" y="134" text-anchor="middle" fill="#1F1B16" font-size="13" font-weight="700">低风险 · 低复杂</text><text x="159" y="160" text-anchor="middle" fill="#6B6254" font-size="12">快速响应</text>
+    <text x="329" y="134" text-anchor="middle" fill="#1F1B16" font-size="13" font-weight="700">低风险 · 高复杂</text><text x="329" y="160" text-anchor="middle" fill="#2547C8" font-size="12">异步处理</text>
+    <path d="M74 202H410" stroke="#8B8172" stroke-width="1.5"/><path d="M58 188V30" stroke="#8B8172" stroke-width="1.5"/>
+    <text x="242" y="222" text-anchor="middle" fill="#6B6254" font-size="11">处理复杂度 →</text><text x="20" y="112" text-anchor="middle" fill="#6B6254" font-size="11" transform="rotate(-90 20 112)">权限风险 ↑</text>
+  </svg>
+  <p class="demo-caption">先检查权限与数据边界，再评估任务复杂度；不满足授权条件时，即使任务简单也不应执行。</p>
+</article></section>
+<section class="case-outcome outcome-engineering reveal" id="case-outcome"><div class="story-kicker">04 / ARCHITECTURE OUTCOME</div><h2 data-en="Boundary-first group chat integration">把“不打扰”做成默认规则的群聊接入方案</h2><div class="outcome-grid"><div><h3>核心交付物</h3><ul class="outcome-checklist"><li>触发协议 · 闲聊静默</li><li>来源校验 · 意图路由 · 原会话回传</li><li>权限拒绝 · 超时反馈 · 人工重试</li></ul></div><div><h3>实际价值与延伸</h3><p>避免团队成员在飞书与外部 AI 工具之间反复切换，同时把“误触发噪声”和“权限越界”挡在任务入口之外。本页交互仅用于演示路由边界，不连接真实回调服务。</p></div></div></section>
 
     <div class="case-pager">
       <a class="r-btn" href="./daily-report.html">← 上一个：日报记录台</a>
@@ -86,7 +100,7 @@
     </footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/resume.js?v=20261204d"></script>
+  <script src="../assets/resume.js?v=20261209a"></script>
   <script src="../assets/case-studies.js"></script>
 </body>
 </html>

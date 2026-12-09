@@ -217,13 +217,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--terracotta); ou
   transform: scale(0.97);
 }
 .r-btn.primary {
-  background: var(--ink);
+  background: linear-gradient(135deg, #28221B 0%, #161310 100%);
   color: var(--paper);
   border-color: var(--ink);
 }
 .r-btn.primary:hover {
-  background: var(--terracotta);
+  background: linear-gradient(135deg, var(--terracotta) 0%, #BD3E16 100%);
   border-color: var(--terracotta);
+  box-shadow: 0 8px 20px rgba(217, 79, 34, 0.24);
 }
 
 .container {

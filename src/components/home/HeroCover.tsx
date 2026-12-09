@@ -163,22 +163,47 @@ export const HeroCover: React.FC = () => {
         }}
         className="pointer-events-none absolute inset-x-0 -top-4 -bottom-32 z-0 will-change-transform transition-[background-image,background-color] duration-500"
       />
-      {/* Center Compact Frosted-Glass Typewriter Pill (crisp text, no border, clean integer parallax) */}
+      {/* Center Editorial Focal Block: Nameplate + Typewriter Pill + Quick Entry */}
       <div
         style={{
           transform: `translateY(${Math.round(parallaxY * 0.35)}px)`,
         }}
-        className="relative z-20 px-4 max-w-2xl mx-auto text-center"
+        className="relative z-20 px-4 max-w-2xl mx-auto text-center flex flex-col items-center gap-5"
       >
-        <div className="relative inline-flex items-center justify-center px-5 py-2.5 rounded-full shadow-xl">
+        <div className="space-y-2">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-widest uppercase text-white/85">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            AI &amp; SaaS Product Manager · HUST MBA
+          </span>
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            余 磊 <span className="font-light text-white/75 text-2xl sm:text-3xl md:text-4xl">· Yu Lei</span>
+          </h1>
+        </div>
+
+        <div className="relative inline-flex items-center justify-center px-5 py-2.5 rounded-full shadow-xl border border-white/15">
           <span
             aria-hidden="true"
-            className="absolute inset-0 rounded-full bg-white/15 dark:bg-black/25 backdrop-blur-md"
+            className="absolute inset-0 rounded-full bg-white/15 dark:bg-black/30 backdrop-blur-md"
           />
           <span className="relative z-10 text-xs sm:text-sm md:text-base font-mono text-white tracking-wide drop-shadow-sm">
             {activePhrase.slice(0, charIndex)}
           </span>
           <span className="relative z-10 inline-block w-[2px] h-4 sm:h-5 bg-terracotta ml-1 animate-pulse" />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a
+            href="/resume/"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1F1B16]/85 hover:bg-terracotta text-[#FFFDF7] text-xs sm:text-sm font-semibold border border-white/20 backdrop-blur-md shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+          >
+            进入交互式简历 /resume →
+          </a>
+          <a
+            href="#hub-section"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium border border-white/20 backdrop-blur-md transition-all duration-300"
+          >
+            探索作品与博客 <ChevronDown className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
 

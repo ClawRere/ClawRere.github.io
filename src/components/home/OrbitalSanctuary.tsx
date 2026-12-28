@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import confetti from 'canvas-confetti';
-import { ChevronLeft, ChevronRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { CommandCompass, type TeleportEntry } from '@/components/ui/CommandCompass';
 
 interface ArtifactItem {
@@ -170,8 +170,6 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [stageWidth, setStageWidth] = useState(1280);
   const [isDark, setIsDark] = useState(false);
-  const [petCount, setPetCount] = useState(0);
-  const [warpingPlanet, setWarpingPlanet] = useState(false);
   const [rainActive, setRainActive] = useState(false);
   const [easterToast, setEasterToast] = useState<string | null>(null);
   const [savedWallpaper, setSavedWallpaper] = useState<string | null>(null);
@@ -298,22 +296,6 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
     }
   };
 
-  // Cat Easter Egg: pet 3 times → gravity warp to /planet
-  const handlePetCat = () => {
-    const next = petCount + 1;
-    if (next >= 3) {
-      setPetCount(3);
-      setWarpingPlanet(true);
-      showToast('🪐 派派醒了！引力坍缩，正在跃迁至 3D 像素星球...');
-      window.setTimeout(() => {
-        window.location.href = '/planet';
-      }, 820);
-    } else {
-      setPetCount(next);
-      showToast(next === 1 ? '🐱 派派轻轻甩了甩尾巴 (1/3)' : '🐱 派派发出呼噜声，再摸一下试试？ (2/3)');
-    }
-  };
-
   const activeItem = ARTIFACTS[activeIndex];
   const isMobile = stageWidth < 640;
   const rx = isMobile ? Math.min(148, stageWidth * 0.42) : Math.min(390, stageWidth * 0.32);
@@ -327,7 +309,7 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
       onPointerUp={handlePointerUp}
       className={`orbital-sanctuary relative w-full h-[100dvh] min-h-[600px] overflow-hidden select-none flex flex-col justify-between transition-all duration-700 ${
         isDark ? 'bg-[#0E1014] text-[#F5F2EB]' : 'bg-[#F6F3EC] text-[#1C1917]'
-      } ${warpingPlanet ? 'scale-[0.86] opacity-0 blur-md' : 'scale-100 opacity-100'}`}
+      }`}
     >
       {/* Subtle reactive ambient wallpaper tint (only 8% atmospheric bloom if user set a wallpaper) */}
       {savedWallpaper && (
@@ -615,72 +597,24 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
         })}
       </main>
 
-      {/* BOTTOM FOCAL CAPTION + ORBIT CONTROLS + CAT EASTER EGG */}
-      <footer className="relative z-30 w-full max-w-[1380px] mx-auto px-5 sm:px-8 pb-5 sm:pb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="max-w-xl space-y-1">
-          <div className="font-mono text-[11px] tracking-widest uppercase text-[#C85A32] dark:text-[#E8744A] font-semibold flex items-center gap-2">
-            <Sparkles className="w-3 h-3" />
+      {/* BOTTOM CENTERED MINIMAL SINGLE-LINE CAPTION */}
+      <footer className="relative z-30 w-full px-5 sm:px-8 pb-7 sm:pb-9 flex flex-col items-center justify-center text-center">
+        <a
+          href={activeItem.href}
+          className="group inline-flex flex-col items-center max-w-full transition-opacity duration-300 hover:opacity-85"
+          title={`点击进入：${activeItem.title}`}
+        >
+          <div className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[#C85A32] dark:text-[#E8744A] font-semibold inline-flex items-center gap-1.5 mb-1.5 whitespace-nowrap">
+            <Sparkles className="w-3 h-3 shrink-0" />
             <span>{activeItem.kicker}</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-[28px] font-semibold tracking-tight leading-snug">
+          <h1 className="font-serif text-xl sm:text-[26px] font-semibold tracking-tight leading-none whitespace-nowrap">
             {activeItem.title}
           </h1>
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-2">
+          <p className="mt-2 text-xs sm:text-[13px] text-stone-600 dark:text-stone-400 whitespace-nowrap overflow-hidden text-ellipsis max-w-[92vw]">
             {activeItem.desc}
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 shrink-0">
-          {/* Prev / Next Orbit Step Buttons (Accessible >= 44px touch target) */}
-          <div className="inline-flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              className="w-11 h-11 rounded-full border border-stone-900/12 dark:border-white/15 bg-white/70 dark:bg-white/[0.05] hover:bg-stone-900/5 dark:hover:bg-white/10 grid place-items-center transition-colors"
-              aria-label="上一件展品"
-              title="上一件 (← 或滚轮)"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              className="w-11 h-11 rounded-full border border-stone-900/12 dark:border-white/15 bg-white/70 dark:bg-white/[0.05] hover:bg-stone-900/5 dark:hover:bg-white/10 grid place-items-center transition-colors"
-              aria-label="下一件展品"
-              title="下一件 (→ 或滚轮)"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          {activeItem.secondaryHref && activeItem.secondaryLabel && (
-            <a
-              href={activeItem.secondaryHref}
-              className="min-h-[44px] px-4 rounded-full border border-stone-900/12 dark:border-white/15 bg-white/60 dark:bg-white/[0.05] hover:border-[#C85A32]/50 text-xs font-medium inline-flex items-center transition-colors"
-            >
-              {activeItem.secondaryLabel}
-            </a>
-          )}
-
-          <a
-            href={activeItem.href}
-            className="min-h-[44px] px-5 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] hover:opacity-90 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-md transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <span>{activeItem.cta}</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-
-          {/* Sleeping Cat Easter Egg */}
-          <button
-            type="button"
-            onClick={handlePetCat}
-            className="hidden lg:inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-full text-[11px] font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors"
-            title="悄悄摸摸派派..."
-          >
-            <span>🐱</span>
-            <span>{petCount === 0 ? '派派打盹中' : `派派 (${petCount}/3)`}</span>
-          </button>
-        </div>
+        </a>
       </footer>
 
       {/* Subtle Easter Egg Toast */}

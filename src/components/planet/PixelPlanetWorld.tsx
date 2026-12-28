@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   Sparkles,
-  Home,
   User,
   Car,
   Ship,
@@ -13,7 +12,74 @@ import {
   Moon,
   ArrowLeft,
   Eye,
+  X,
 } from 'lucide-react';
+
+// Synthesized Web Audio Foley Engine for Tactile [F] Interactions (Zero external assets)
+class PlanetSFX {
+  private ctx: AudioContext | null = null;
+  private ensure() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.ctx = new AC();
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  playTone(freq: number, dur: number, type: OscillatorType = 'sine', vol = 0.12, endFreq?: number, delay = 0) {
+    try {
+      const ctx = this.ensure();
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch {}
+  }
+  playChord(freqs: number[], dur = 0.55, type: OscillatorType = 'triangle', vol = 0.08) {
+    freqs.forEach((f, idx) => this.playTone(f, dur, type, vol, undefined, idx * 0.055));
+  }
+  playPortal() {
+    this.playTone(220, 0.9, 'sine', 0.14, 880, 0);
+    this.playChord([440, 554.37, 659.25, 880], 0.9, 'triangle', 0.07);
+  }
+  playCar() {
+    this.playTone(95, 0.28, 'sawtooth', 0.09, 210, 0);
+    this.playTone(190, 0.25, 'triangle', 0.08, 320, 0.14);
+  }
+  playBoat() {
+    this.playChord([293.66, 369.99, 440, 587.33], 0.65, 'sine', 0.08);
+  }
+  playBottle() {
+    this.playTone(520, 0.12, 'sine', 0.12, 980, 0);
+    this.playChord([523.25, 659.25, 783.99, 1046.5], 0.7, 'sine', 0.07);
+  }
+  playLighthouse() {
+    this.playTone(164.81, 1.1, 'triangle', 0.14, 329.63, 0);
+    this.playChord([329.63, 493.88, 659.25], 1.0, 'sine', 0.08);
+  }
+  playAurora() {
+    this.playChord([261.63, 329.63, 392.0, 493.88, 587.33, 783.99], 1.2, 'sine', 0.06);
+  }
+  playStar(count: number) {
+    const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+    const base = scale[count % scale.length];
+    this.playTone(base, 0.22, 'sine', 0.11, base * 1.5);
+  }
+  playJump() {
+    this.playTone(260, 0.16, 'sine', 0.08, 440);
+  }
+}
+
+const planetSFX = new PlanetSFX();
 
 export interface PlanetSkin {
   id: string;
@@ -471,6 +537,8 @@ export const PixelPlanetWorld: React.FC = () => {
   const [enteringHome, setEnteringHome] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
   const [showSkinModal, setShowSkinModal] = useState(false);
+  const [bottleLetter, setBottleLetter] = useState<string | null>(null);
+  const [activePromptKind, setActivePromptKind] = useState<string | null>(null);
 
   const keysRef = useRef<Record<string, boolean>>({});
   const interactTriggerRef = useRef<() => void>(() => {});
@@ -831,6 +899,52 @@ export const PixelPlanetWorld: React.FC = () => {
     placeOnSphere(observatoryGroup, summitDir, -0.1);
     scene.add(observatoryGroup);
 
+    // Arctic Shimmering Aurora Ribbon (Unfurls when pressing [F] at South Pole Observatory!)
+    const auroraGroup = new THREE.Group();
+    const auroraMat = new THREE.MeshBasicMaterial({
+      color: 0x2dd4bf,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const auroraRibbon = new THREE.Mesh(
+      new THREE.CylinderGeometry(16, 18, 8.5, 36, 1, true),
+      auroraMat
+    );
+    auroraRibbon.position.y = 10.5;
+    auroraGroup.add(auroraRibbon);
+    placeOnSphere(auroraGroup, summitDir, 0);
+    scene.add(auroraGroup);
+
+    // Diegetic 3D World-Space Focus Ring (pulses beneath whichever interactable is nearby)
+    const focusRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.3, 2.75, 32),
+      new THREE.MeshBasicMaterial({
+        color: 0xfde047,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    scene.add(focusRing);
+
+    // 3D Portal Vortex Pillar (rises dramatically when pressing [F] at Cabin Portal)
+    const vortexGroup = new THREE.Group();
+    const vortexMat = new THREE.MeshBasicMaterial({
+      color: 0xfbbf24,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const vortexCyl = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 14, 24, 1, true), vortexMat);
+    vortexCyl.position.y = 7;
+    vortexGroup.add(vortexCyl);
+    placeOnSphere(vortexGroup, new THREE.Vector3(0, 1, 0.13).normalize(), 0);
+    scene.add(vortexGroup);
+
     // === 4. CRAFTED VEHICLES (Retro Roadster, Twin-Mast Sailboat, Glass Cable Car) ===
     const carGroup = new THREE.Group();
     const carBody = new THREE.Mesh(
@@ -922,12 +1036,54 @@ export const PixelPlanetWorld: React.FC = () => {
 
     let camPitch = 0.44;
     let camDist = 17;
+    let camFovBoost = 0;
+    let camShake = 0;
+    let beaconBoost = 0;
+    let auroraTargetOpacity = 0;
+    let vortexActive = false;
+    let vehicleBounceTarget: THREE.Object3D | null = null;
+    let vehicleBouncePhase = 0;
     let jumpHeight = 0;
     let jumpVel = 0;
     let currentMode: MoveMode = 'walk';
     let cableT = 0;
     let cableRiding = false;
     let cableDirSign = 1;
+
+    // 3D Expanding Shockwave Rings Pool
+    const shockwaves: { mesh: THREE.Mesh; scale: number; maxScale: number; mat: THREE.MeshBasicMaterial }[] = [];
+    const spawnShockwave = (dir: THREE.Vector3, colorHex: number, maxScale = 12) => {
+      const mat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: 0.9,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.35, 32), mat);
+      placeOnSphere(ring, dir, 0.35);
+      ring.rotateX(Math.PI / 2);
+      scene.add(ring);
+      shockwaves.push({ mesh: ring, scale: 1, maxScale, mat });
+    };
+
+    // 3D Flying Drift Bottle Arc Pool
+    const flyingBottles: { mesh: THREE.Mesh; start: THREE.Vector3; target: THREE.Vector3; normal: THREE.Vector3; t: number }[] = [];
+    const launchBottleArc = (origin: THREE.Vector3, target: THREE.Vector3, normal: THREE.Vector3) => {
+      const bottle = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.28, 0.65, 6, 10),
+        new THREE.MeshStandardMaterial({
+          color: 0x7dd3fc,
+          emissive: 0x38bdf8,
+          emissiveIntensity: 0.9,
+          transparent: true,
+          opacity: 0.9,
+        })
+      );
+      bottle.position.copy(origin);
+      scene.add(bottle);
+      flyingBottles.push({ mesh: bottle, start: origin.clone(), target: target.clone(), normal: normal.clone(), t: 0 });
+    };
 
     // Lightweight Particle Pool (chimney smoke + bursts)
     const particles: { mesh: THREE.Mesh; vel: THREE.Vector3; life: number }[] = [];
@@ -995,7 +1151,10 @@ export const PixelPlanetWorld: React.FC = () => {
       keysRef.current[k] = true;
       if (k === 'f') interactTriggerRef.current();
       if (k === 'c') setSkinIdx((s) => (s + 1) % PLANET_SKINS.length);
-      if (k === ' ' && jumpHeight === 0) jumpVel = 0.32;
+      if (k === ' ' && jumpHeight === 0) {
+        jumpVel = 0.32;
+        planetSFX.playJump();
+      }
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keysRef.current[e.key.toLowerCase()] = false;
@@ -1014,9 +1173,35 @@ export const PixelPlanetWorld: React.FC = () => {
       raf = requestAnimationFrame(animate);
       tickCount++;
 
-      // Rotate clouds & lighthouse beacon
+      // Rotate clouds & lighthouse beacon (boosted when lighthouse [F] pulse triggered!)
       cloudGroup.rotation.y += 0.00055;
-      beacon.rotation.y += 0.018;
+      beacon.rotation.y += 0.018 + beaconBoost * 0.14;
+      beaconBoost *= 0.975;
+
+      // Aurora shimmer animation
+      auroraMat.opacity += (auroraTargetOpacity - auroraMat.opacity) * 0.04;
+      if (auroraMat.opacity > 0.01) {
+        auroraRibbon.rotation.y += 0.012;
+        auroraMat.color.setHSL(0.47 + Math.sin(tickCount * 0.025) * 0.08, 0.85, 0.6);
+      }
+
+      // Portal Vortex Pillar animation
+      if (vortexActive) {
+        vortexMat.opacity = Math.min(0.75, vortexMat.opacity + 0.05);
+        vortexGroup.rotation.y += 0.15;
+        hero.group.position.addScaledVector(playerDir, 0.12);
+      }
+
+      // Vehicle squash-and-stretch spring bounce on mount/dismount
+      if (vehicleBounceTarget && vehicleBouncePhase > 0.01) {
+        vehicleBouncePhase *= 0.88;
+        const s = 1 + Math.sin(vehicleBouncePhase * 12) * vehicleBouncePhase * 0.28;
+        vehicleBounceTarget.scale.set(1 / Math.sqrt(s), s, 1 / Math.sqrt(s));
+        if (vehicleBouncePhase <= 0.015) {
+          vehicleBounceTarget.scale.set(1, 1, 1);
+          vehicleBounceTarget = null;
+        }
+      }
 
       // Cozy chimney smoke puff
       if (tickCount % 38 === 0) {
@@ -1158,49 +1343,161 @@ export const PixelPlanetWorld: React.FC = () => {
         if (hero.group.position.distanceToSquared(s.mesh.position) < 8.5) {
           s.collected = true;
           s.mesh.visible = false;
-          setStarsCollected((c) => c + 1);
-          spawnBurst(s.mesh.position, playerDir, 0xfde047, 10, 0.16);
+          setStarsCollected((c) => {
+            planetSFX.playStar(c);
+            return c + 1;
+          });
+          camFovBoost = 3.5;
+          spawnShockwave(playerDir, 0xfde047, 7);
+          spawnBurst(s.mesh.position, playerDir, 0xfde047, 14, 0.18);
           showToast('★ 收集到一颗灵感星尘！');
         }
       }
 
-      // Proximity Context Prompts
+      // Proximity Context Prompts + Diegetic 3D Focus Ring
       const pPos = hero.group.position;
-      if (pPos.distanceTo(portalRing.position) < 5.5) {
-        setPromptText(`按 [F] ${doorLabel}`);
+      let focusDir: THREE.Vector3 | null = null;
+      if (pPos.distanceTo(portalRing.position) < 6.0) {
+        focusDir = new THREE.Vector3(0, 1, 0.13).normalize();
+        setActivePromptKind('portal');
+        setPromptText(`${doorLabel}`);
         activeAction = () => {
+          vortexActive = true;
+          camFovBoost = 14;
+          camShake = 0.45;
+          planetSFX.playPortal();
+          spawnShockwave(focusDir!, 0xfbbf24, 16);
+          spawnBurst(portalRing.position, playerDir, 0xfde047, 26, 0.24);
           setEnteringHome(true);
           setTimeout(() => {
             window.location.href = '/';
-          }, 520);
+          }, 720);
         };
-      } else if (pPos.distanceTo(carGroup.position) < 5.0) {
-        setPromptText(currentMode === 'car' ? '按 [F] 下车步行' : '按 [F] 驾驶复古敞篷小车');
+      } else if (pPos.distanceTo(carGroup.position) < 5.5) {
+        focusDir = carGroup.position.clone().normalize();
+        setActivePromptKind('car');
+        setPromptText(currentMode === 'car' ? '下车漫步' : '点火驾驶复古敞篷小车');
         activeAction = () => {
           currentMode = currentMode === 'car' ? 'walk' : 'car';
-          showToast(currentMode === 'car' ? '🚗 已上车，沿赤道兜风！' : '🚶 已下车步行');
+          planetSFX.playCar();
+          camFovBoost = currentMode === 'car' ? 8 : 3;
+          camShake = 0.35;
+          vehicleBounceTarget = carGroup;
+          vehicleBouncePhase = 1.0;
+          spawnShockwave(playerDir, 0xd94f22, 9);
+          spawnBurst(carGroup.position, playerDir, 0xfbbf24, 16, 0.18);
+          showToast(currentMode === 'car' ? '🚗 引擎轰鸣！沿赤道敞篷兜风' : '🚶 已停稳下车');
         };
-      } else if (pPos.distanceTo(boatGroup.position) < 5.5) {
-        setPromptText(currentMode === 'boat' ? '按 [F] 靠岸下船' : '按 [F] 扬帆出海');
+      } else if (pPos.distanceTo(lighthouseGroup.position) < 7.5) {
+        focusDir = lighthouseDir;
+        setActivePromptKind('lighthouse');
+        setPromptText('点亮赤道灯塔 · 释放全星光脉冲');
+        activeAction = () => {
+          beaconBoost = 1.0;
+          camFovBoost = 9;
+          camShake = 0.32;
+          planetSFX.playLighthouse();
+          spawnShockwave(lighthouseDir, 0xfef08a, 28);
+          spawnBurst(lighthouseGroup.position, lighthouseDir, 0xfde047, 24, 0.26);
+          showToast('🗼 灯塔超频！金色星光波扫过整颗星球');
+        };
+      } else if (pPos.distanceTo(boatGroup.position) < 6.0) {
+        focusDir = boatGroup.position.clone().normalize();
+        setActivePromptKind('boat');
+        setPromptText(currentMode === 'boat' ? '靠岸下船' : '扬帆起航 · 东海巡游');
         activeAction = () => {
           currentMode = currentMode === 'boat' ? 'walk' : 'boat';
-          showToast(currentMode === 'boat' ? '⛵ 帆船起航！' : '🚶 已靠岸');
+          planetSFX.playBoat();
+          camFovBoost = currentMode === 'boat' ? 7 : 3;
+          vehicleBounceTarget = boatGroup;
+          vehicleBouncePhase = 1.0;
+          spawnShockwave(playerDir, 0x38bdf8, 11);
+          spawnBurst(boatGroup.position, playerDir, 0xbae6fd, 18, 0.18);
+          showToast(currentMode === 'boat' ? '⛵ 白帆鼓风！驶入东海蔚蓝航道' : '🚶 帆船已靠岸');
         };
-      } else if (pPos.distanceTo(dockGroup.position) < 6.0) {
-        setPromptText('按 [F] 在东海码头捞取漂流瓶');
+      } else if (pPos.distanceTo(dockGroup.position) < 6.8) {
+        focusDir = dockDir;
+        setActivePromptKind('dock');
+        setPromptText('从东海捞起一枚发光漂流瓶');
         activeAction = () => {
-          showToast(DRIFT_BOTTLES[Math.floor(Math.random() * DRIFT_BOTTLES.length)]);
+          planetSFX.playBottle();
+          camFovBoost = 5;
+          spawnShockwave(dockDir, 0x7dd3fc, 10);
+          const seaOrigin = dockGroup.position.clone().addScaledVector(dockDir, 1.0);
+          launchBottleArc(seaOrigin, hero.group.position.clone().addScaledVector(playerDir, 2.2), playerDir);
+          const msg = DRIFT_BOTTLES[Math.floor(Math.random() * DRIFT_BOTTLES.length)];
+          setTimeout(() => setBottleLetter(msg), 520);
         };
-      } else if (pPos.distanceTo(cableGroup.position) < 5.5) {
-        setPromptText('按 [F] 乘坐南极悬空缆车');
+      } else if (pPos.distanceTo(observatoryGroup.position) < 7.5) {
+        focusDir = summitDir;
+        setActivePromptKind('aurora');
+        setPromptText(auroraTargetOpacity > 0.1 ? '收起南极极光天幕' : '唤醒南极极光天幕');
+        activeAction = () => {
+          const turningOn = auroraTargetOpacity < 0.1;
+          auroraTargetOpacity = turningOn ? 0.55 : 0;
+          planetSFX.playAurora();
+          camFovBoost = 8;
+          spawnShockwave(summitDir, 0x2dd4bf, 22);
+          spawnBurst(observatoryGroup.position, summitDir, 0x2dd4bf, 24, 0.22);
+          showToast(turningOn ? '🌌 南极玻璃穹顶共振，极光天幕已展开！' : '✨ 极光缓缓隐入星海');
+        };
+      } else if (pPos.distanceTo(cableGroup.position) < 6.0) {
+        focusDir = cableGroup.position.clone().normalize();
+        setActivePromptKind('cable');
+        setPromptText('乘坐南极悬空观光缆车');
         activeAction = () => {
           cableRiding = true;
           currentMode = 'cable';
-          showToast('🚡 缆车出发，前往南极玻璃观景站！');
+          planetSFX.playBoat();
+          camFovBoost = 7;
+          vehicleBounceTarget = cableGroup;
+          vehicleBouncePhase = 1.0;
+          spawnShockwave(playerDir, 0xf59e0b, 10);
+          showToast('🚡 缆车铃响！正在升空前往南极观景站');
         };
       } else {
+        setActivePromptKind(null);
         setPromptText(null);
         activeAction = null;
+      }
+
+      // Animate Diegetic 3D World Focus Ring
+      if (focusDir) {
+        placeOnSphere(focusRing, focusDir, 0.32);
+        focusRing.rotateX(Math.PI / 2);
+        const pulse = 1 + Math.sin(tickCount * 0.14) * 0.16;
+        focusRing.scale.setScalar(pulse);
+        (focusRing.material as THREE.MeshBasicMaterial).opacity = 0.72;
+      } else {
+        (focusRing.material as THREE.MeshBasicMaterial).opacity = 0;
+      }
+
+      // Update Shockwave Rings
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.scale += (sw.maxScale - sw.scale) * 0.1 + 0.18;
+        sw.mesh.scale.setScalar(sw.scale);
+        sw.mat.opacity *= 0.91;
+        if (sw.mat.opacity < 0.02) {
+          scene.remove(sw.mesh);
+          shockwaves.splice(i, 1);
+        }
+      }
+
+      // Update 3D Flying Drift Bottle Arcs
+      for (let i = flyingBottles.length - 1; i >= 0; i--) {
+        const fb = flyingBottles[i];
+        fb.t += 0.032;
+        const p = new THREE.Vector3().lerpVectors(fb.start, fb.target, Math.min(1, fb.t));
+        p.addScaledVector(fb.normal, Math.sin(fb.t * Math.PI) * 5.2);
+        fb.mesh.position.copy(p);
+        fb.mesh.rotation.x += 0.16;
+        fb.mesh.rotation.z += 0.12;
+        if (fb.t >= 1) {
+          spawnBurst(fb.target, fb.normal, 0x7dd3fc, 16, 0.16);
+          scene.remove(fb.mesh);
+          flyingBottles.splice(i, 1);
+        }
       }
 
       // Update Particles
@@ -1215,7 +1512,15 @@ export const PixelPlanetWorld: React.FC = () => {
         }
       }
 
-      // Camera Positioning (Cozy 3rd-person OR Full Diorama Planet Overview)
+      // Camera Positioning + Dynamic FOV Kick & Micro-Shake Juice
+      const targetFov = 48 + camFovBoost;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * 0.16;
+        camera.updateProjectionMatrix();
+      }
+      camFovBoost *= 0.91;
+      camShake *= 0.85;
+
       if (overviewRef.current) {
         const t = tickCount * 0.004;
         const ovPos = new THREE.Vector3(Math.cos(t) * (R * 2.55), R * 0.95, Math.sin(t) * (R * 2.55));
@@ -1229,6 +1534,10 @@ export const PixelPlanetWorld: React.FC = () => {
           .clone()
           .addScaledVector(back, camDist * Math.cos(camPitch))
           .addScaledVector(up, camDist * Math.sin(camPitch) + 2.4);
+        if (camShake > 0.02) {
+          targetCamPos.x += (Math.random() - 0.5) * camShake;
+          targetCamPos.y += (Math.random() - 0.5) * camShake;
+        }
         camera.position.lerp(targetCamPos, 0.12);
         camera.up.lerp(up, 0.14);
         camera.lookAt(hero.group.position.clone().addScaledVector(up, 1.4));
@@ -1341,15 +1650,41 @@ export const PixelPlanetWorld: React.FC = () => {
         ))}
       </div>
 
-      {/* Contextual Action Prompt */}
+      {/* Tactile Keycap Contextual Action Prompt */}
       {promptText && (
         <button
           type="button"
           onClick={() => interactTriggerRef.current()}
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 px-5 py-2.5 rounded-full bg-[#1C1917]/90 text-[#F6F3EC] text-xs sm:text-sm font-medium shadow-2xl border border-white/15 backdrop-blur-md hover:bg-[#C85A32] transition-colors"
+          className="group fixed bottom-20 left-1/2 -translate-x-1/2 z-30 pl-2.5 pr-5 py-2 rounded-full bg-[#1C1917]/92 text-[#F6F3EC] text-xs sm:text-sm font-medium shadow-[0_14px_40px_rgba(0,0,0,0.4)] border border-amber-300/35 backdrop-blur-xl hover:bg-[#C85A32] hover:border-white/40 transition-all duration-300 hover:scale-105 inline-flex items-center gap-2.5"
         >
-          {promptText}
+          <span className="w-7 h-7 rounded-full bg-amber-400 text-[#1C1917] font-mono font-bold text-xs grid place-items-center shadow-[0_0_16px_rgba(251,191,36,0.75)] group-hover:scale-110 transition-transform">
+            F
+          </span>
+          <span className="whitespace-nowrap">{promptText}</span>
         </button>
+      )}
+
+      {/* Glass Drift Bottle Letter Modal */}
+      {bottleLetter && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/45 backdrop-blur-sm" onClick={() => setBottleLetter(null)} />
+          <div className="relative z-10 max-w-md w-full rounded-3xl bg-[#FAF8F3]/95 dark:bg-[#14171F]/95 border border-sky-400/30 p-6 sm:p-7 shadow-[0_24px_70px_rgba(0,0,0,0.35)] text-center space-y-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/12 text-sky-600 dark:text-sky-300 text-[11px] font-mono">
+              <span>🍾 东海漂流瓶信笺</span>
+            </div>
+            <p className="font-serif text-base sm:text-lg text-stone-900 dark:text-stone-100 leading-relaxed">
+              {bottleLetter}
+            </p>
+            <button
+              type="button"
+              onClick={() => setBottleLetter(null)}
+              className="min-h-[40px] px-5 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>收好信笺</span>
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Toast Message */}

@@ -3,8 +3,13 @@ import Layout from '@/layouts/Layout.astro';
 import { EffectsShowcase } from '@/components/effects/EffectsShowcase';
 ---
 
-<Layout title="前端动效 | 磊大大の小栈" sideTitle="前端动效" watermarkTitle="前端动效">
-  <div class="py-6">
-    <EffectsShowcase client:load />
-  </div>
+<Layout
+  title="动效标本陈列室 | 磊大大 · Orbital Sanctuary"
+  description="博物志洗牌式动效标本展：只呈现无边框实时视觉演示与一句注脚。"
+  galleryShell={true}
+  spaceLabel="动效标本展"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <EffectsShowcase client:load />
 </Layout>

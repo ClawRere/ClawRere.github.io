@@ -1,15 +1,118 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { ToolboxViewer } from '@/components/tools/ToolboxViewer';
+import { ArrowUpRight, Sparkles, Terminal, Layers, Compass, Cpu, PenTool, Radio } from 'lucide-react';
+
+const deskItems = [
+  {
+    num: '01',
+    name: 'Claude & Gemini',
+    role: '深度架构思考与结对共创',
+    note: '复杂需求 5W1H 拆解、系统契约推演、文案与交互视觉打磨的核心搭档。',
+    icon: Sparkles,
+  },
+  {
+    num: '02',
+    name: 'Cursor / Antigravity',
+    role: 'AI 原生全栈工作台',
+    note: '将产品想法在数小时内推进到可交互高保真原型与静态站点。',
+    icon: Terminal,
+  },
+  {
+    num: '03',
+    name: 'Astro + Three.js + Remotion',
+    role: '极速静态骨架与空间动效',
+    note: '零冗余首屏 + 代码级动态分镜 + 轻量化 InstancedMesh 3D 微缩景观。',
+    icon: Layers,
+  },
+  {
+    num: '04',
+    name: 'Obsidian + RAG',
+    role: '个人第二大脑知识库',
+    note: '沉淀方法论、行业洞察与提示词资产，支撑跨项目的长期记忆复利。',
+    icon: Compass,
+  },
+  {
+    num: '05',
+    name: 'PMOS 工作台',
+    role: '自研 AI 产品经理工作流',
+    note: '需求对话 → 阶段结论 → 影响分析 → 版本基线，形成可追溯决策闭环。',
+    icon: Cpu,
+    href: '/portfolio/pmos-ai-workspace',
+  },
+  {
+    num: '06',
+    name: 'AI 日报 & 工具推荐',
+    role: '前沿动态与私藏效率清单',
+    note: '持续跟踪值得停下来细看的 AI 工程工具与交互灵感。',
+    icon: Radio,
+    href: '/tools/dayly',
+  },
+];
 ---
 
-<Layout title="工具箱 | 磊大大の小栈" sideTitle="工具箱" watermarkTitle="工具箱">
-  <div class="py-6 space-y-6">
-    <div class="pb-1 xl:hidden">
-      <p class="text-xs font-mono uppercase tracking-widest text-terracotta mb-1">Productivity Toolbox</p>
-      <h1 class="text-3xl font-extrabold text-charcoal-DEFAULT dark:text-cream-50">工具箱</h1>
-    </div>
+<Layout
+  title="我的造物桌面 | 磊大大 · Orbital Sanctuary"
+  description="My Digital Desk：高频使用的 AI 协作工具、工程栈与自研效率实验。"
+  galleryShell={true}
+  spaceLabel="造物桌面"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-24 space-y-14">
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-stone-900/12 dark:border-white/10">
+      <div class="space-y-2.5">
+        <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1.5">
+          <PenTool class="w-3 h-3" />
+          <span>My Digital Desk · Daily Stack</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight">
+          我的造物桌面
+        </h1>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed">
+          不堆砌上百个陌生链接，只陈列日常真正在案头陪伴思考与创造的几件主力武器。
+        </p>
+      </div>
 
-    <ToolboxViewer client:load />
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          href="/tools/dayly"
+          class="min-h-[40px] px-4 rounded-full border border-stone-900/12 dark:border-white/15 text-xs font-mono hover:border-[#C85A32] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>AI 日报</span>
+          <ArrowUpRight class="w-3.5 h-3.5" />
+        </a>
+        <a
+          href="/tools/recommend"
+          class="min-h-[40px] px-4 rounded-full border border-stone-900/12 dark:border-white/15 text-xs font-mono hover:border-[#C85A32] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>私藏推荐</span>
+          <ArrowUpRight class="w-3.5 h-3.5" />
+        </a>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+      {deskItems.map((item) => {
+        const Icon = item.icon;
+        const inner = (
+          <div class="group py-6 border-t border-stone-900/10 dark:border-white/10 space-y-3 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-stone-400 dark:text-stone-500">{item.num}</span>
+              <Icon class="w-4 h-4 text-[#C85A32] dark:text-[#E8744A] opacity-80" />
+            </div>
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors inline-flex items-center gap-1.5">
+                <span>{item.name}</span>
+                {item.href && <ArrowUpRight class="w-4 h-4 opacity-50 group-hover:opacity-100" />}
+              </h2>
+              <div class="text-xs font-mono text-stone-500 dark:text-stone-400 mt-0.5">{item.role}</div>
+            </div>
+            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{item.note}</p>
+          </div>
+        );
+
+        return item.href ? <a href={item.href}>{inner}</a> : <div>{inner}</div>;
+      })}
+    </section>
   </div>
 </Layout>

@@ -11,6 +11,8 @@ interface Props {
   hideFooter?: boolean;
   fullWidth?: boolean;
   immersiveHome?: boolean;
+  galleryShell?: boolean;
+  spaceLabel?: string;
   sideTitle?: string;
   watermarkTitle?: string;
 }
@@ -21,9 +23,13 @@ const {
   hideFooter = false,
   fullWidth = false,
   immersiveHome = false,
+  galleryShell = false,
+  spaceLabel,
   sideTitle,
   watermarkTitle,
 } = Astro.props;
+
+const isCleanShell = immersiveHome || galleryShell;
 
 const currentPath = Astro.url.pathname;
 const isMusicPage = currentPath.startsWith('/entertain/music');
@@ -248,16 +254,16 @@ const entertainItems = [
     </script>
     <ClientRouter />
   </head>
-  <body class={`${isMusicPage || immersiveHome ? 'h-[100dvh] overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100 transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
+  <body class={`${isMusicPage || immersiveHome ? 'h-[100dvh] overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col ${galleryShell ? 'bg-[#F6F3EC] dark:bg-[#0E1014] text-[#1C1917] dark:text-[#F5F2EB]' : 'bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100'} transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
     <!-- Top accent line -->
-    {!immersiveHome && (
+    {!isCleanShell && (
       <div class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-terracotta/60 to-transparent z-50 pointer-events-none" />
     )}
 
     <!-- Global Page Loading Overlay (DeviceLoader) during View Transitions / initial ready -->
     <div
       id="page-loader-overlay"
-      class="fixed inset-0 z-[100] bg-cream-50 dark:bg-obsidian flex flex-col items-center justify-center gap-3 text-terracotta transition-opacity duration-300 pointer-events-none opacity-0"
+      class="fixed inset-0 z-[100] bg-[#F6F3EC] dark:bg-[#0E1014] flex flex-col items-center justify-center gap-3 text-terracotta transition-opacity duration-300 pointer-events-none opacity-0"
       aria-hidden="true"
     >
       <div class="device-loader">
@@ -268,8 +274,8 @@ const entertainItems = [
       <span class="text-xs font-mono text-charcoal-100 dark:text-cream-400 tracking-widest">LOADING...</span>
     </div>
 
-    <!-- Lightweight Ambient Hero Background (disabled in dark mode & immersiveHome) -->
-    {!immersiveHome && (
+    <!-- Lightweight Ambient Hero Background (disabled in dark mode & clean shells) -->
+    {!isCleanShell && (
       <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden dark:hidden" style="contain: strict;" aria-hidden="true">
         <div
           id="global-blurred-bg"
@@ -279,8 +285,34 @@ const entertainItems = [
       </div>
     )}
 
-    <!-- TOP NAVIGATION BAR (omitted on borderless immersiveHome) -->
-    {!immersiveHome && (
+    <!-- Minimal Borderless Gallery Shell Top HUD -->
+    {galleryShell && (
+      <header class="fixed top-0 left-0 right-0 z-40 pointer-events-none">
+        <div class="max-w-[1380px] mx-auto px-5 sm:px-8 pt-5 sm:pt-6 flex items-center justify-between gap-4">
+          <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/75 dark:bg-[#181B22]/80 backdrop-blur-xl border border-stone-900/10 dark:border-white/10 shadow-[0_8px_28px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.4)]">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-200 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors min-h-[30px]"
+            >
+              <span class="w-6 h-6 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] grid place-items-center font-serif font-bold text-[11px]">Y</span>
+              <span>返回星轨</span>
+            </a>
+            {spaceLabel && (
+              <>
+                <span class="text-stone-400/50 text-xs">/</span>
+                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 pr-1">{spaceLabel}</span>
+              </>
+            )}
+          </div>
+          <div class="pointer-events-auto">
+            <CommandCompass client:load showInlineHud={true} />
+          </div>
+        </div>
+      </header>
+    )}
+
+    <!-- TOP NAVIGATION BAR (omitted on clean shells) -->
+    {!isCleanShell && (
     <header
       id="site-header"
       data-home={currentPath === '/' ? 'true' : 'false'}
@@ -445,11 +477,11 @@ const entertainItems = [
     )}
 
     <!-- Left-Margin Nail + Elastic Rope Hanging Wooden Title Board -->
-    {!immersiveHome && sideTitle && <HangingSideBoard client:load title={sideTitle} />}
+    {!isCleanShell && sideTitle && <HangingSideBoard client:load title={sideTitle} />}
 
     <!-- Main Content Slot -->
-    <main class={`flex-1 w-full relative z-10 ${isMusicPage || immersiveHome ? 'min-h-0 overflow-hidden' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth || immersiveHome ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
-      {!immersiveHome && currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
+    <main class={`flex-1 w-full relative z-10 ${isMusicPage || immersiveHome ? 'min-h-0 overflow-hidden' : galleryShell ? 'pt-20 sm:pt-24' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth || immersiveHome ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
+      {!isCleanShell && currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
         <div
           data-parallax-watermark
           data-wm-text={resolvedWatermark}
@@ -471,14 +503,14 @@ const entertainItems = [
       </div>
     </main>
 
-    <!-- Global Cmd+K Teleport Palette on sub-pages -->
-    {!immersiveHome && <CommandCompass client:load showInlineHud={false} />}
+    <!-- Global Cmd+K Teleport Palette on legacy sub-pages -->
+    {!isCleanShell && <CommandCompass client:load showInlineHud={false} />}
 
-    <!-- Synced Raga-style NetEase Music Player (only on non-home sub-pages so home stays pure) -->
-    {!immersiveHome && <NetEaseMusicPlayer client:load transition:persist="global-music-player" />}
+    <!-- Synced Raga-style NetEase Music Player (only on legacy sub-pages) -->
+    {!isCleanShell && <NetEaseMusicPlayer client:load transition:persist="global-music-player" />}
 
     <!-- Footer -->
-    {!hideFooter && !immersiveHome && (
+    {!hideFooter && !isCleanShell && (
       <footer class="border-t border-charcoal-500/10 dark:border-white/10 py-10 text-center text-xs text-charcoal-100 dark:text-cream-400 relative z-20">
         <div class="max-w-4xl mx-auto px-4 space-y-3">
           <p class="font-serif text-sm">

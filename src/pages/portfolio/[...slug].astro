@@ -26,7 +26,7 @@ const { project, nextProject } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<Layout title={`${project.data.title} | 宣发路演 PPT`}>
+<Layout title={`${project.data.title} | 造物复盘`} galleryShell={true} spaceLabel="作品复盘" hideFooter={true}>
   <div class="py-6 max-w-5xl mx-auto">
     <a
       href="/portfolio"

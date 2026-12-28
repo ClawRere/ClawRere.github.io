@@ -1,98 +1,112 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, Calendar, Tag, User, Share2 } from 'lucide-react';
+import { ArrowLeft, Calendar, User } from 'lucide-react';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts.map((post) => ({
+  const posts = (await getCollection('posts')).sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+  );
+  return posts.map((post, idx) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      prevPost: idx > 0 ? posts[idx - 1] : null,
+      nextPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${post.data.title} | 磊大大の小栈`}>
-  <article class="py-6 max-w-3xl mx-auto">
-    <!-- Back to posts link -->
+<Layout
+  title={`${post.data.title} | 独立思考季刊`}
+  description={post.data.description || post.data.title}
+  galleryShell={true}
+  spaceLabel="独立季刊"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <!-- Hairline Top Reading Progress Bar -->
+  <div id="zine-read-progress" class="fixed top-0 left-0 h-[2px] bg-[#C85A32] dark:bg-[#E8744A] z-50 transition-[width] duration-100" style="width: 0%" />
+
+  <article class="max-w-[680px] mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-24">
     <a
       href="/posts"
-      class="inline-flex items-center gap-1.5 text-xs font-mono text-charcoal-100 dark:text-cream-400 hover:text-terracotta transition-colors mb-6"
+      class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors mb-10"
     >
       <ArrowLeft class="w-3.5 h-3.5" />
-      返回知识库列表
+      <span>返回独立季刊目录</span>
     </a>
 
-    <!-- Article Header -->
-    <header class="mb-10 pb-6 border-b border-charcoal-500/10 dark:border-white/10">
-      <div class="flex items-center gap-2 text-xs font-mono text-charcoal-100 dark:text-cream-400 mb-3">
-        <span class="flex items-center gap-1">
-          <Calendar class="w-3.5 h-3.5 text-terracotta" />
-          {new Date(post.data.date).toLocaleDateString('zh-CN')}
+    <header class="mb-12 pb-8 border-b border-stone-900/12 dark:border-white/10 space-y-5">
+      <div class="flex items-center gap-2.5 text-xs font-mono text-stone-500 dark:text-stone-400">
+        <span class="inline-flex items-center gap-1 tabular-nums">
+          <Calendar class="w-3.5 h-3.5 text-[#C85A32] dark:text-[#E8744A]" />
+          {new Date(post.data.date).toISOString().slice(0, 10)}
         </span>
         {post.data.categories && (
           <>
             <span>·</span>
-            <span class="text-terracotta">
-              {Array.isArray(post.data.categories) ? post.data.categories.join(', ') : post.data.categories}
+            <span class="text-[#C85A32] dark:text-[#E8744A]">
+              {Array.isArray(post.data.categories) ? post.data.categories.join(' / ') : post.data.categories}
             </span>
           </>
         )}
+        <span>·</span>
+        <span class="inline-flex items-center gap-1">
+          <User class="w-3 h-3" />
+          {post.data.author || 'Larry'}
+        </span>
       </div>
 
-      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-charcoal-DEFAULT dark:text-cream-50 leading-[1.2]">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] leading-[1.24] tracking-tight">
         {post.data.title}
       </h1>
 
       {post.data.description && (
-        <p class="mt-4 text-base text-charcoal-100 dark:text-cream-300 leading-relaxed font-serif">
+        <p class="text-base text-stone-600 dark:text-stone-400 leading-relaxed font-serif">
           {post.data.description}
         </p>
       )}
-
-      <div class="mt-6 flex items-center justify-between text-xs font-mono text-charcoal-100 dark:text-cream-400 pt-4 border-t border-charcoal-500/10 dark:border-white/10">
-        <div class="flex items-center gap-2">
-          <User class="w-3.5 h-3.5 text-terracotta" />
-          <span>作者：{post.data.author || 'Larry'}</span>
-        </div>
-        <div class="flex items-center gap-1">
-          <span>阅读归档：Markdown 渲染</span>
-        </div>
-      </div>
     </header>
 
-    <!-- Article Prose Body (Claude-inspired typography) -->
-    <div class="prose prose-charcoal dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-medium prose-a:text-terracotta prose-a:underline-offset-4 prose-pre:bg-charcoal-900 prose-pre:border prose-pre:border-white/5 prose-img:rounded-2xl prose-img:shadow-apple-card leading-relaxed">
+    <div class="prose prose-stone dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:leading-[1.85] prose-a:text-[#C85A32] dark:prose-a:text-[#E8744A] prose-a:underline-offset-4 prose-pre:bg-[#14161B] prose-pre:border prose-pre:border-white/10 prose-img:rounded-2xl">
       <Content />
     </div>
 
-    <!-- Article Footer -->
-    <footer class="mt-14 pt-6 border-t border-charcoal-500/10 dark:border-white/10 flex items-center justify-between text-xs font-mono text-charcoal-100 dark:text-cream-400">
-      <a href="/posts" class="text-terracotta hover:underline">
-        ← 返回知识库所有文章
-      </a>
-      <span>© 磊大大的数字花园</span>
-    </footer>
+    <nav class="mt-16 pt-8 border-t border-stone-900/12 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
+      {prevPost ? (
+        <a href={`/posts/${prevPost.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors truncate max-w-[46%]">
+          ← {prevPost.data.title}
+        </a>
+      ) : (
+        <span />
+      )}
+      {nextPost && (
+        <a href={`/posts/${nextPost.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors truncate max-w-[46%] sm:text-right">
+          {nextPost.data.title} →
+        </a>
+      )}
+    </nav>
   </article>
 
   <script is:inline>
     (() => {
-      const hideBrokenImages = () => {
-        document.querySelectorAll('.prose img').forEach((img) => {
-          if (img.dataset.hideBound) return;
-          img.dataset.hideBound = '1';
-          const hide = () => {
-            img.style.display = 'none';
-          };
-          img.addEventListener('error', hide, { once: true });
-          if (img.complete && img.naturalWidth === 0) hide();
-        });
+      const bar = document.getElementById('zine-read-progress');
+      const onScroll = () => {
+        if (!bar) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
       };
-      hideBrokenImages();
-      document.addEventListener('astro:page-load', hideBrokenImages);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      document.querySelectorAll('.prose img').forEach((img) => {
+        img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
+      });
     })();
   </script>
 </Layout>

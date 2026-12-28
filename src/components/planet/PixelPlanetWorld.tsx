@@ -1,6 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { Sparkles, Home, User, Car, Ship, CableCar, Compass, Star, Sun, Moon } from 'lucide-react';
+import {
+  Sparkles,
+  Home,
+  User,
+  Car,
+  Ship,
+  CableCar,
+  Compass,
+  Star,
+  Sun,
+  Moon,
+  ArrowLeft,
+  Eye,
+} from 'lucide-react';
 
 export interface PlanetSkin {
   id: string;
@@ -10,66 +23,441 @@ export interface PlanetSkin {
   torso: string;
   legs: string;
   accent: string;
+  earStyle?: 'cat' | 'bear' | 'fox' | 'sprout';
 }
 
 export const PLANET_SKINS: PlanetSkin[] = [
-  { id: 'cat', name: '猫咪 (Cat)', sprite: 'https://assets.codepen.io/36869/cat.webp', head: '#f59e0b', torso: '#fbbf24', legs: '#fef3c7', accent: '#f97316' },
-  { id: 'panda', name: '熊猫 (Panda)', sprite: 'https://assets.codepen.io/36869/panda.webp', head: '#f8fafc', torso: '#1e293b', legs: '#0f172a', accent: '#cbd5e1' },
-  { id: 'fox', name: '狐狸 (Fox)', sprite: 'https://assets.codepen.io/36869/fox.webp', head: '#ea580c', torso: '#f97316', legs: '#431407', accent: '#fef3c7' },
-  { id: 'wolf', name: '狼 (Wolf)', sprite: 'https://assets.codepen.io/36869/wolf.webp', head: '#cbd5e1', torso: '#94a3b8', legs: '#475569', accent: '#e2e8f0' },
-  { id: 'creeper', name: '苦力怕 (Creeper)', sprite: 'https://assets.codepen.io/36869/creeper.webp', head: '#22c55e', torso: '#16a34a', legs: '#15803d', accent: '#86efac' },
-  { id: 'enderman', name: '末影人 (Enderman)', sprite: 'https://assets.codepen.io/36869/enderman.webp', head: '#18181b', torso: '#09090b', legs: '#09090b', accent: '#c084fc' },
-  { id: 'golem', name: '铁傀儡 (Golem)', sprite: 'https://assets.codepen.io/36869/golem.webp', head: '#d6d3d1', torso: '#a8a29e', legs: '#78716c', accent: '#22c55e' },
-  { id: 'skeleton', name: '骷髅 (Skeleton)', sprite: 'https://assets.codepen.io/36869/skeleton.webp', head: '#e2e8f0', torso: '#cbd5e1', legs: '#94a3b8', accent: '#f8fafc' },
-  { id: 'ocelot', name: '豹猫 (Ocelot)', sprite: 'https://assets.codepen.io/36869/ocelot.webp', head: '#eab308', torso: '#ca8a04', legs: '#854d0e', accent: '#fef08a' },
-  { id: 'villager', name: '村民 (Villager)', sprite: 'https://assets.codepen.io/36869/villager.webp', head: '#d97706', torso: '#78350f', legs: '#451a03', accent: '#10b981' },
+  { id: 'cat', name: '暖橘旅猫 · 派派风', sprite: '', head: '#F59E0B', torso: '#FFFBEB', legs: '#78350F', accent: '#EA580C', earStyle: 'cat' },
+  { id: 'ceramic', name: '暖瓷星旅人', sprite: '', head: '#FAF7F2', torso: '#27272A', legs: '#18181B', accent: '#2DD4BF', earStyle: 'sprout' },
+  { id: 'panda', name: '竹林小熊猫', sprite: '', head: '#F8FAFC', torso: '#1E293B', legs: '#0F172A', accent: '#34D399', earStyle: 'bear' },
+  { id: 'fox', name: '秋日赤狐', sprite: '', head: '#EA580C', torso: '#FEF3C7', legs: '#431407', accent: '#F59E0B', earStyle: 'fox' },
+  { id: 'night', name: '暗夜星使', sprite: '', head: '#1E1B4B', torso: '#312E81', legs: '#0F172A', accent: '#C084FC', earStyle: 'sprout' },
+  { id: 'snow', name: '南极雪灵', sprite: '', head: '#E0F2FE', torso: '#0284C7', legs: '#0C4A6E', accent: '#FDE047', earStyle: 'bear' },
 ];
 
 const PLANET_LANDMARKS = [
-  { id: 'home', name: '中心木屋 · 磊大大の小栈', desc: '北极主岛入口', dir: [0, 1, 0] as [number, number, number] },
-  { id: 'equator', name: '赤道驿站', desc: '环形公路起点', dir: [0, 0.05, 1] as [number, number, number] },
-  { id: 'sea', name: '东海码头', desc: '乘船出海处', dir: [0.85, 0.52, 0] as [number, number, number] },
-  { id: 'snow', name: '南极雪峰', desc: '高空缆车观景点', dir: [0, -0.92, 0.38] as [number, number, number] },
+  { id: 'home', name: '暖木书屋', desc: '北极主岛 · 返回首页', dir: [0, 1, 0.06] as [number, number, number] },
+  { id: 'equator', name: '赤道灯塔驿站', desc: '旋转灯塔 & 敞篷小车', dir: [0.06, 0.08, 1] as [number, number, number] },
+  { id: 'sea', name: '东海木栈码头', desc: '双桅帆船出海口', dir: [0.84, 0.54, 0.05] as [number, number, number] },
+  { id: 'snow', name: '南极玻璃观景站', desc: '冰川穹顶 & 高空缆车', dir: [0, -0.94, 0.34] as [number, number, number] },
 ];
 
 type MoveMode = 'walk' | 'swim' | 'car' | 'boat' | 'cable' | 'climb';
 
-function makePixelTexture(
-  size: number,
-  palette: string[],
-  noiseSeed = 1,
-  repeat = 1
-): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext('2d')!;
-  let s = noiseSeed * 9973;
-  const rand = () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
-      ctx.fillRect(x, y, 1, 1);
-    }
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.magFilter = THREE.NearestFilter;
-  tex.minFilter = THREE.NearestFilter;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeat, repeat);
-  return tex;
-}
-
 const DRIFT_BOTTLES = [
   '🌊 漂流瓶：「用 AI 重新定义产品边界，把确定性留给人。」',
-  '🍾 漂流瓶：「5W1H 穿透本质，事实与假设分层决策。」',
-  '✨ 漂流瓶：「站内隐藏了 93+ 原生动效实验室，欢迎去娱乐馆探索！」',
-  '🎵 漂流瓶：「累了可以去音乐馆听一首黑胶轻音乐，或者去雨夜电影院。」',
+  '🍾 漂流瓶：「少即是多，留白越干净，造物越有呼吸感。」',
+  '✨ 漂流瓶：「按 ⌘K 可随时瞬移到 109+ 动效标本与壁纸暗房。」',
+  '🐱 漂流瓶：「身后的橘白小猫是派派，陪你走完每一寸星球弧线。」',
 ];
+
+// =========================================================================
+// HIGH-CRAFT HERO ARCHITECTURE & CHARACTER BUILDERS (Dedicated Polygon Budget)
+// =========================================================================
+
+function buildHeroCabin(isNight: boolean): { group: THREE.Group; smokeOrigin: THREE.Vector3 } {
+  const g = new THREE.Group();
+
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9, flatShading: true });
+  const timberMat = new THREE.MeshStandardMaterial({ color: 0xb47b4e, roughness: 0.78, flatShading: true });
+  const darkBeamMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.82 });
+  const creamWallMat = new THREE.MeshStandardMaterial({ color: 0xfef7ec, roughness: 0.85 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0xc85a32, roughness: 0.72, flatShading: true });
+  const glowMat = new THREE.MeshStandardMaterial({
+    color: 0xfef08a,
+    emissive: 0xf59e0b,
+    emissiveIntensity: isNight ? 1.7 : 0.45,
+    roughness: 0.3,
+  });
+
+  // Layered stone plinth + steps
+  const base = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.7, 5.6), stoneMat);
+  base.position.y = 0.35;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  g.add(base);
+
+  const step1 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.35, 1.0), stoneMat);
+  step1.position.set(0, 0.18, 3.15);
+  step1.receiveShadow = true;
+  g.add(step1);
+
+  // Main plaster & timber-framed cabin body
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.0, 4.4), creamWallMat);
+  walls.position.y = 2.2;
+  walls.castShadow = true;
+  walls.receiveShadow = true;
+  g.add(walls);
+
+  // Corner timber beams + horizontal belt
+  const cornerCoords = [
+    [-2.58, -2.18],
+    [2.58, -2.18],
+    [-2.58, 2.18],
+    [2.58, 2.18],
+  ];
+  cornerCoords.forEach(([cx, cz]) => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.1, 0.28), darkBeamMat);
+    post.position.set(cx, 2.2, cz);
+    post.castShadow = true;
+    g.add(post);
+  });
+
+  // Pitched Gable Roof (2 angled slabs with generous eaves)
+  const roofL = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.26, 5.4), roofMat);
+  roofL.position.set(-1.55, 4.55, 0);
+  roofL.rotation.z = 0.62;
+  roofL.castShadow = true;
+  g.add(roofL);
+
+  const roofR = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.26, 5.4), roofMat);
+  roofR.position.set(1.55, 4.55, 0);
+  roofR.rotation.z = -0.62;
+  roofR.castShadow = true;
+  g.add(roofR);
+
+  // Roof ridge beam + gable triangles
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 5.55), darkBeamMat);
+  ridge.position.set(0, 5.65, 0);
+  g.add(ridge);
+
+  const gableGeo = new THREE.ConeGeometry(2.65, 2.0, 4);
+  const gable = new THREE.Mesh(gableGeo, timberMat);
+  gable.scale.set(1.0, 1.0, 0.08);
+  gable.rotation.y = Math.PI / 4;
+  gable.position.set(0, 4.65, 2.15);
+  g.add(gable);
+  const gableBack = gable.clone();
+  gableBack.position.z = -2.15;
+  g.add(gableBack);
+
+  // Brick Chimney
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.75, 2.1, 0.75), stoneMat);
+  chimney.position.set(1.5, 5.3, -1.1);
+  chimney.castShadow = true;
+  g.add(chimney);
+  const chimneyCap = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.2, 0.95), darkBeamMat);
+  chimneyCap.position.set(1.5, 6.4, -1.1);
+  g.add(chimneyCap);
+
+  // Arched Warm Wooden Door + Brass Handle + Porch Canopy
+  const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 2.1, 0.22), darkBeamMat);
+  doorFrame.position.set(0, 1.75, 2.22);
+  g.add(doorFrame);
+  const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.9, 0.26), timberMat);
+  doorPanel.position.set(0, 1.72, 2.24);
+  g.add(doorPanel);
+  const doorGlass = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 0.28), glowMat);
+  doorGlass.position.set(0, 2.15, 2.25);
+  g.add(doorGlass);
+
+  // Glowing Paned Windows + Flower Boxes
+  [-1.65, 1.65].forEach((wx) => {
+    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 0.18), darkBeamMat);
+    winFrame.position.set(wx, 2.35, 2.22);
+    g.add(winFrame);
+    const pane = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.86, 0.22), glowMat);
+    pane.position.set(wx, 2.35, 2.23);
+    g.add(pane);
+    const flowerBox = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.26, 0.34), timberMat);
+    flowerBox.position.set(wx, 1.72, 2.35);
+    g.add(flowerBox);
+    const blooms = new THREE.Mesh(
+      new THREE.BoxGeometry(0.95, 0.2, 0.24),
+      new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.8 })
+    );
+    blooms.position.set(wx, 1.9, 2.35);
+    g.add(blooms);
+  });
+
+  // Warm Hanging Porch Lantern + Real PointLight
+  const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), glowMat);
+  lantern.position.set(0.95, 2.95, 2.6);
+  g.add(lantern);
+
+  const cabinLight = new THREE.PointLight(0xffb84d, isNight ? 9 : 2.5, 20, 1.6);
+  cabinLight.position.set(0, 3.0, 3.6);
+  g.add(cabinLight);
+
+  return { group: g, smokeOrigin: new THREE.Vector3(1.5, 6.65, -1.1) };
+}
+
+function buildEquatorLighthouse(isNight: boolean): { group: THREE.Group; beacon: THREE.Object3D } {
+  const g = new THREE.Group();
+  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xfaf7f2, roughness: 0.72, flatShading: true });
+  const redMat = new THREE.MeshStandardMaterial({ color: 0xd94f22, roughness: 0.68, flatShading: true });
+  const ironMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.4 });
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xfef9c3,
+    emissive: 0xfacc15,
+    emissiveIntensity: isNight ? 1.8 : 0.5,
+    transparent: true,
+    opacity: 0.88,
+  });
+
+  // Octagonal Stone Base
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.8, 1.1, 8), ironMat);
+  base.position.y = 0.55;
+  base.castShadow = true;
+  g.add(base);
+
+  // Striped Tapered Tower (4 alternating bands)
+  const bands = [
+    { rTop: 1.85, rBot: 2.15, y: 2.1, mat: whiteMat },
+    { rTop: 1.55, rBot: 1.85, y: 4.1, mat: redMat },
+    { rTop: 1.28, rBot: 1.55, y: 6.1, mat: whiteMat },
+    { rTop: 1.05, rBot: 1.28, y: 7.9, mat: redMat },
+  ];
+  bands.forEach((b) => {
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(b.rTop, b.rBot, 2.0, 8), b.mat);
+    seg.position.y = b.y;
+    seg.castShadow = true;
+    g.add(seg);
+  });
+
+  // Observation Gallery Deck + Iron Railing
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.2, 0.35, 8), ironMat);
+  deck.position.y = 9.0;
+  g.add(deck);
+
+  // Glass Lantern Room
+  const lanternRoom = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 1.4, 8), glassMat);
+  lanternRoom.position.y = 9.85;
+  g.add(lanternRoom);
+
+  // Copper Dome Cap
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.1, 8), redMat);
+  cap.position.y = 11.1;
+  g.add(cap);
+
+  // Rotating Lighthouse Beam Pivot
+  const beacon = new THREE.Group();
+  beacon.position.y = 9.85;
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: 0xfef08a,
+    transparent: true,
+    opacity: isNight ? 0.22 : 0.08,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const beam1 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 16, 12, 1, true), beamMat);
+  beam1.rotation.z = -Math.PI / 2;
+  beam1.position.x = 8.4;
+  beacon.add(beam1);
+  const beam2 = beam1.clone();
+  beam2.rotation.z = Math.PI / 2;
+  beam2.position.x = -8.4;
+  beacon.add(beam2);
+  g.add(beacon);
+
+  const lhLight = new THREE.PointLight(0xfde047, isNight ? 8 : 2, 22, 1.5);
+  lhLight.position.y = 9.9;
+  g.add(lhLight);
+
+  return { group: g, beacon };
+}
+
+function buildHarborPier(isNight: boolean): THREE.Group {
+  const g = new THREE.Group();
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x92623a, roughness: 0.85, flatShading: true });
+  const darkWood = new THREE.MeshStandardMaterial({ color: 0x5c3b20, roughness: 0.9 });
+  const lampGlow = new THREE.MeshStandardMaterial({
+    color: 0xfef08a,
+    emissive: 0xf59e0b,
+    emissiveIntensity: isNight ? 1.6 : 0.4,
+  });
+
+  // Wooden plank deck
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.28, 7.2), woodMat);
+  deck.position.set(0, 1.1, 0);
+  deck.castShadow = true;
+  deck.receiveShadow = true;
+  g.add(deck);
+
+  // Support pilings
+  [-1.4, 1.4].forEach((px) => {
+    [-3.0, -1.0, 1.0, 3.0].forEach((pz) => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 2.2, 6), darkWood);
+      post.position.set(px, 0.45, pz);
+      g.add(post);
+    });
+  });
+
+  // Harbor Lantern Post
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 3.2, 6), darkWood);
+  pole.position.set(1.3, 2.7, 2.9);
+  g.add(pole);
+  const lamp = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), lampGlow);
+  lamp.position.set(1.3, 4.35, 2.9);
+  g.add(lamp);
+
+  return g;
+}
+
+function buildArcticObservatory(isNight: boolean): THREE.Group {
+  const g = new THREE.Group();
+  const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.35 });
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xbae6fd,
+    roughness: 0.12,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.55,
+  });
+  const warmCoreMat = new THREE.MeshStandardMaterial({
+    color: 0xfde68a,
+    emissive: 0xf59e0b,
+    emissiveIntensity: isNight ? 1.5 : 0.4,
+  });
+
+  const platform = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 4.1, 0.7, 12), steelMat);
+  platform.position.y = 0.35;
+  platform.receiveShadow = true;
+  g.add(platform);
+
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), glassMat);
+  dome.position.y = 0.7;
+  g.add(dome);
+
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 1.4, 8), warmCoreMat);
+  core.position.y = 1.4;
+  g.add(core);
+
+  const obsLight = new THREE.PointLight(0x7dd3fc, isNight ? 7 : 2, 18, 1.5);
+  obsLight.position.y = 2.4;
+  g.add(obsLight);
+
+  return g;
+}
+
+function buildCraftedHero(skin: PlanetSkin) {
+  const group = new THREE.Group();
+  const bodyPivot = new THREE.Group();
+  group.add(bodyPivot);
+
+  const headMat = new THREE.MeshStandardMaterial({ color: skin.head, roughness: 0.6 });
+  const torsoMat = new THREE.MeshStandardMaterial({ color: skin.torso, roughness: 0.65 });
+  const legMat = new THREE.MeshStandardMaterial({ color: skin.legs, roughness: 0.7 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: skin.accent, roughness: 0.55 });
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.2 });
+  const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const blushMat = new THREE.MeshBasicMaterial({ color: 0xfdba74, transparent: true, opacity: 0.65 });
+
+  // Ground contact shadow disc
+  const shadowDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(0.68, 16),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.24, depthWrite: false })
+  );
+  shadowDisc.rotation.x = -Math.PI / 2;
+  shadowDisc.position.y = 0.04;
+  group.add(shadowDisc);
+
+  // Rounded Stylized Head
+  const headGroup = new THREE.Group();
+  headGroup.position.y = 1.92;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.56, 14, 12), headMat);
+  head.scale.set(1.05, 0.94, 0.98);
+  head.castShadow = true;
+  headGroup.add(head);
+
+  // Expressive Eyes with Catchlights
+  [-0.2, 0.2].forEach((ex) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), eyeMat);
+    eye.position.set(ex, 0.04, 0.49);
+    headGroup.add(eye);
+    const sparkle = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), whiteMat);
+    sparkle.position.set(ex + 0.025, 0.07, 0.55);
+    headGroup.add(sparkle);
+    const blush = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), blushMat);
+    blush.scale.set(1.3, 0.6, 0.3);
+    blush.position.set(ex * 1.48, -0.1, 0.48);
+    headGroup.add(blush);
+  });
+
+  // Cute Ears / Sprout Accent
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.34, 4), headMat);
+  earL.position.set(-0.34, 0.48, 0.02);
+  earL.rotation.z = 0.32;
+  const earR = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.34, 4), headMat);
+  earR.position.set(0.34, 0.48, 0.02);
+  earR.rotation.z = -0.32;
+  headGroup.add(earL, earR);
+
+  bodyPivot.add(headGroup);
+
+  // Cozy Scarf + Flowing Tail
+  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.13, 8, 16), accentMat);
+  scarf.rotation.x = Math.PI / 2;
+  scarf.position.y = 1.46;
+  bodyPivot.add(scarf);
+
+  const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.52, 0.1), accentMat);
+  scarfTail.position.set(0.26, 1.24, -0.34);
+  scarfTail.rotation.x = 0.28;
+  bodyPivot.add(scarfTail);
+
+  // Torso + Explorer Backpack
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.38, 0.45, 6, 12), torsoMat);
+  torso.position.y = 1.02;
+  torso.castShadow = true;
+  bodyPivot.add(torso);
+
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.62, 0.32), accentMat);
+  pack.position.set(0, 1.06, -0.42);
+  pack.castShadow = true;
+  bodyPivot.add(pack);
+
+  // Articulated Arms & Legs
+  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.46, 4, 8), torsoMat);
+  armL.position.set(-0.5, 1.05, 0);
+  const armR = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.46, 4, 8), torsoMat);
+  armR.position.set(0.5, 1.05, 0);
+  const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.36, 4, 8), legMat);
+  legL.position.set(-0.2, 0.38, 0);
+  const legR = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.36, 4, 8), legMat);
+  legR.position.set(0.2, 0.38, 0);
+
+  bodyPivot.add(armL, armR, legL, legR);
+
+  return { group, bodyPivot, headMat, torsoMat, legMat, accentMat, armL, armR, legL, legR, scarfTail };
+}
+
+function buildCompanionCat() {
+  const g = new THREE.Group();
+  const orangeMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.65 });
+  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xfffbeb, roughness: 0.7 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x18181b });
+
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.42, 6, 10), orangeMat);
+  body.rotation.x = Math.PI / 2;
+  body.position.y = 0.34;
+  body.castShadow = true;
+  g.add(body);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), orangeMat);
+  head.position.set(0, 0.56, 0.34);
+  g.add(head);
+
+  const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), whiteMat);
+  muzzle.position.set(0, 0.5, 0.54);
+  g.add(muzzle);
+
+  [-0.1, 0.1].forEach((ex) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), eyeMat);
+    eye.position.set(ex, 0.6, 0.58);
+    g.add(eye);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.18, 4), orangeMat);
+    ear.position.set(ex * 1.7, 0.82, 0.32);
+    g.add(ear);
+  });
+
+  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.38, 4, 6), orangeMat);
+  tail.position.set(0, 0.52, -0.38);
+  tail.rotation.x = -0.65;
+  g.add(tail);
+
+  return { group: g, tail };
+}
 
 export const PixelPlanetWorld: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -78,8 +466,8 @@ export const PixelPlanetWorld: React.FC = () => {
   const [promptText, setPromptText] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [starsCollected, setStarsCollected] = useState(0);
-  const [isNight, setIsNight] = useState(true);
-  const [doorLabel, setDoorLabel] = useState('进入磊大大の小栈');
+  const [isNight, setIsNight] = useState(false);
+  const [doorLabel, setDoorLabel] = useState('返回引力星轨首页');
   const [enteringHome, setEnteringHome] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
   const [showSkinModal, setShowSkinModal] = useState(false);
@@ -99,12 +487,15 @@ export const PixelPlanetWorld: React.FC = () => {
   }, [skinIdx]);
 
   useEffect(() => {
+    const hour = new Date().getHours();
+    setIsNight(hour >= 19 || hour < 6);
     try {
       const raw = localStorage.getItem('planet_config');
       if (raw) {
         const cfg = JSON.parse(raw);
         if (cfg.doorLabel) setDoorLabel(cfg.doorLabel);
         if (cfg.dayNight === 'day') setIsNight(false);
+        if (cfg.dayNight === 'night') setIsNight(true);
         if (cfg.defaultSkin) {
           const found = PLANET_SKINS.findIndex((s) => s.id === cfg.defaultSkin);
           if (found >= 0) setSkinIdx(found);
@@ -115,93 +506,149 @@ export const PixelPlanetWorld: React.FC = () => {
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
-    window.clearTimeout((showToast as any)._t);
-    (showToast as any)._t = window.setTimeout(() => setToastMsg(null), 3200);
+    window.clearTimeout((showToast as unknown as { _t?: number })._t);
+    (showToast as unknown as { _t?: number })._t = window.setTimeout(() => setToastMsg(null), 3200);
   };
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    // Massive Planet (R = 900) -> flat horizon feel (like Bruno Simon Folio-2019), ~15-25 min full lap on foot!
-    const R = 900;
+    // Cozy Miniature Diorama Planet Radius (R = 54 -> iconic gentle curvature, ~45s full lap!)
+    const R = 54;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(isNight ? 0x0b1020 : 0x87ceeb);
-    scene.fog = new THREE.FogExp2(isNight ? 0x0b1020 : 0x9bd7f5, 0.0038);
+    scene.background = new THREE.Color(isNight ? 0x0b1020 : 0xdbeafe);
+    scene.fog = new THREE.FogExp2(isNight ? 0x0b1020 : 0xdbeafe, 0.0052);
 
     const camera = new THREE.PerspectiveCamera(
-      52,
+      48,
       container.clientWidth / container.clientHeight,
       0.5,
-      2000
+      600
     );
 
-    const renderer = new THREE.WebGLRenderer({ antialias: false });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = isNight ? 1.05 : 1.1;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Warm Studio Lighting (Bruno Simon inspired warm key + cool fill)
-    const ambient = new THREE.AmbientLight(isNight ? 0x8ea4d2 : 0xffffff, isNight ? 0.8 : 0.95);
-    scene.add(ambient);
-    const sun = new THREE.DirectionalLight(isNight ? 0xffe4b5 : 0xfffbeb, isNight ? 1.15 : 1.35);
-    sun.position.set(180, 320, 140);
+    // Three-point Miniature Studio Lighting
+    const hemi = new THREE.HemisphereLight(
+      isNight ? 0x64748b : 0xfffdf7,
+      isNight ? 0x0f172a : 0x6b8e78,
+      isNight ? 0.65 : 1.05
+    );
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(isNight ? 0xbcd4ff : 0xfff5e0, isNight ? 0.95 : 1.55);
+    sun.position.set(70, 110, 65);
+    sun.castShadow = true;
+    sun.shadow.mapSize.width = 1024;
+    sun.shadow.mapSize.height = 1024;
+    sun.shadow.camera.near = 20;
+    sun.shadow.camera.far = 240;
+    const dShadow = 72;
+    sun.shadow.camera.left = -dShadow;
+    sun.shadow.camera.right = dShadow;
+    sun.shadow.camera.top = dShadow;
+    sun.shadow.camera.bottom = -dShadow;
+    sun.shadow.bias = -0.0008;
     scene.add(sun);
 
-    // Reusable 16x16 Pixel Textures (< 5 KB total)
-    const texGrass = makePixelTexture(16, ['#4ade80', '#22c55e', '#16a34a', '#15803d'], 11, 80);
-    const texWater = makePixelTexture(16, ['#0ea5e9', '#0284c7', '#38bdf8', '#0369a1'], 22, 60);
-    const texWood = makePixelTexture(16, ['#92400e', '#b45309', '#78350f', '#a16207'], 55, 1);
-    const texLeaf = makePixelTexture(16, ['#16a34a', '#15803d', '#22c55e', '#166534'], 66, 1);
-    const texRoof = makePixelTexture(16, ['#dc2626', '#b91c1c', '#ef4444', '#991b1b'], 77, 1);
+    const rimLight = new THREE.DirectionalLight(isNight ? 0x38bdf8 : 0xfdba74, isNight ? 0.55 : 0.4);
+    rimLight.position.set(-80, -40, -60);
+    scene.add(rimLight);
+
+    // Biomes & Elevation Function
+    const getBiome = (dir: THREE.Vector3): 'island' | 'water' | 'road' | 'mountain' => {
+      if (dir.y > 0.74) return 'island';
+      if (dir.y > 0.34) return 'water';
+      if (dir.y > -0.38) return 'road';
+      return 'mountain';
+    };
+
+    const getTerrainRadius = (dir: THREE.Vector3): number => {
+      const b = getBiome(dir);
+      const wave =
+        Math.sin(dir.x * 7.5 + dir.z * 6.2) * 0.45 +
+        Math.cos(dir.y * 9.0 - dir.x * 5.0) * 0.35;
+      if (b === 'water') return R - 1.15;
+      if (b === 'mountain') {
+        const peak = Math.max(0, -dir.y - 0.38) * 5.2;
+        return R + peak + Math.abs(wave) * 0.8;
+      }
+      if (b === 'island') return R + 0.5 + wave * 0.35;
+      return R + wave * 0.25;
+    };
+
+    // === 1. STYLIZED LOW-POLY PLANET CORE & TRANSLUCENT OCEAN (Lightweight Vertex-Colored Sphere) ===
+    const terrainGeo = new THREE.IcosahedronGeometry(R, 4);
+    const posAttr = terrainGeo.attributes.position;
+    const colors: number[] = [];
+    const tmpV = new THREE.Vector3();
+    const cColor = new THREE.Color();
+
+    for (let i = 0; i < posAttr.count; i++) {
+      tmpV.fromBufferAttribute(posAttr, i).normalize();
+      const r = getTerrainRadius(tmpV);
+      posAttr.setXYZ(i, tmpV.x * r, tmpV.y * r, tmpV.z * r);
+
+      const b = getBiome(tmpV);
+      if (b === 'island') cColor.setHex(tmpV.y > 0.88 ? 0x65a30d : 0x84cc16);
+      else if (b === 'water') cColor.setHex(0xd6c7a1); // warm seabed sand
+      else if (b === 'road') cColor.setHex(Math.abs(tmpV.y) < 0.12 ? 0xe7dcc8 : 0x5f9e6e);
+      else cColor.setHex(tmpV.y < -0.72 ? 0xf8fafc : 0xcbd5e1);
+      colors.push(cColor.r, cColor.g, cColor.b);
+    }
+    terrainGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    terrainGeo.computeVertexNormals();
+
+    const terrainMesh = new THREE.Mesh(
+      terrainGeo,
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.88,
+        metalness: 0.02,
+        flatShading: true,
+      })
+    );
+    terrainMesh.receiveShadow = true;
+    scene.add(terrainMesh);
+
+    const oceanMesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(R - 0.22, 3),
+      new THREE.MeshStandardMaterial({
+        color: isNight ? 0x0e4f6e : 0x38bdf8,
+        roughness: 0.22,
+        metalness: 0.12,
+        transparent: true,
+        opacity: 0.78,
+        flatShading: true,
+      })
+    );
+    scene.add(oceanMesh);
 
     // Starfield
     const starGeo = new THREE.BufferGeometry();
     const starVerts: number[] = [];
-    for (let i = 0; i < 650; i++) {
+    for (let i = 0; i < 600; i++) {
       const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5)
         .normalize()
-        .multiplyScalar(R + 320 + Math.random() * 240);
+        .multiplyScalar(R + 85 + Math.random() * 140);
       starVerts.push(v.x, v.y, v.z);
     }
     starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
     scene.add(
       new THREE.Points(
         starGeo,
-        new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, opacity: isNight ? 0.9 : 0.18, transparent: true })
+        new THREE.PointsMaterial({ color: 0xfef9c3, size: 1.4, opacity: isNight ? 0.9 : 0.15, transparent: true })
       )
     );
-
-    // Biomes by latitude (dir.y)
-    const getBiome = (dir: THREE.Vector3): 'island' | 'water' | 'road' | 'mountain' => {
-      if (dir.y > 0.78) return 'island';
-      if (dir.y > 0.35) return 'water';
-      if (dir.y > -0.35) return 'road';
-      return 'mountain';
-    };
-
-    const getTerrainRadius = (dir: THREE.Vector3): number => {
-      const b = getBiome(dir);
-      if (b === 'water') return R - 0.9;
-      if (b === 'mountain') {
-        const peak = Math.max(0, -dir.y - 0.35) * 45;
-        return R + peak;
-      }
-      return R;
-    };
-
-    // Subtle Planet Orbit Reference Ring (No heavy ground/water meshes)
-    const ringGeo = new THREE.RingGeometry(R - 1, R + 1, 96);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: isNight ? 0x334155 : 0x94a3b8,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.22,
-    });
-    const eqRing = new THREE.Mesh(ringGeo, ringMat);
-    eqRing.rotation.x = Math.PI / 2;
-    scene.add(eqRing);
 
     const placeOnSphere = (obj: THREE.Object3D, dir: THREE.Vector3, extraY = 0) => {
       const n = dir.clone().normalize();
@@ -210,185 +657,271 @@ export const PixelPlanetWorld: React.FC = () => {
       obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
     };
 
-    // === CENTER ISLAND WOODEN CABIN ("磊大大の小栈") ===
-    const houseGroup = new THREE.Group();
-    const walls = new THREE.Mesh(
-      new THREE.BoxGeometry(5.2, 3.4, 4.6),
-      new THREE.MeshLambertMaterial({ map: texWood })
+    // === 2. HIGHLY REUSED INSTANCED ENVIRONMENT (6 Draw Calls Total!) ===
+    const dummy = new THREE.Object3D();
+
+    // 2a. Instanced Stylized Pine Trees (Trunk + 2-tier conical foliage, colored by biome)
+    const treeDirs: THREE.Vector3[] = [];
+    for (let i = 0; i < 160; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / 160);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const d = new THREE.Vector3(
+        Math.sin(phi) * Math.cos(theta),
+        Math.cos(phi),
+        Math.sin(phi) * Math.sin(theta)
+      ).normalize();
+      const b = getBiome(d);
+      if (b === 'water') continue;
+      if (d.y > 0.96) continue; // keep North Pole cabin plaza clear
+      if (Math.abs(d.y) < 0.14) continue; // keep equator highway clear
+      treeDirs.push(d);
+    }
+
+    const trunkInst = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.18, 0.28, 1.3, 6),
+      new THREE.MeshStandardMaterial({ color: 0x7c4a26, roughness: 0.9, flatShading: true }),
+      treeDirs.length
     );
-    walls.position.y = 1.7;
-    houseGroup.add(walls);
-
-    const roof = new THREE.Mesh(
-      new THREE.ConeGeometry(4.4, 2.5, 4),
-      new THREE.MeshLambertMaterial({ map: texRoof })
+    const crownLowInst = new THREE.InstancedMesh(
+      new THREE.ConeGeometry(1.25, 2.2, 6),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, flatShading: true }),
+      treeDirs.length
     );
-    roof.position.y = 4.6;
-    roof.rotation.y = Math.PI / 4;
-    houseGroup.add(roof);
-
-    const door = new THREE.Mesh(
-      new THREE.BoxGeometry(1.4, 2.2, 0.25),
-      new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+    const crownTopInst = new THREE.InstancedMesh(
+      new THREE.ConeGeometry(0.88, 1.7, 6),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, flatShading: true }),
+      treeDirs.length
     );
-    door.position.set(0, 1.1, 2.35);
-    houseGroup.add(door);
+    trunkInst.castShadow = true;
+    crownLowInst.castShadow = true;
+    crownTopInst.castShadow = true;
 
-    const winMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
-    const winL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.25), winMat);
-    winL.position.set(-1.5, 1.9, 2.35);
-    const winR = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.25), winMat);
-    winR.position.set(1.5, 1.9, 2.35);
-    houseGroup.add(winL, winR);
+    const treePositions: THREE.Vector3[] = [];
+    const foliagePalette = [0x2d6a4f, 0x40916c, 0x52b788, 0xd97757, 0xe9c46a];
+    treeDirs.forEach((d, idx) => {
+      const sc = 0.78 + (idx % 5) * 0.12;
+      placeOnSphere(dummy, d, 0.55 * sc);
+      dummy.scale.setScalar(sc);
+      dummy.updateMatrix();
+      trunkInst.setMatrixAt(idx, dummy.matrix);
 
-    const houseDir = new THREE.Vector3(0, 1, 0.008).normalize();
-    placeOnSphere(houseGroup, houseDir, 0);
+      placeOnSphere(dummy, d, 1.85 * sc);
+      dummy.scale.setScalar(sc);
+      dummy.updateMatrix();
+      crownLowInst.setMatrixAt(idx, dummy.matrix);
+
+      placeOnSphere(dummy, d, 2.95 * sc);
+      dummy.scale.setScalar(sc);
+      dummy.updateMatrix();
+      crownTopInst.setMatrixAt(idx, dummy.matrix);
+
+      const isSnow = getBiome(d) === 'mountain';
+      cColor.setHex(isSnow ? 0xe2e8f0 : foliagePalette[idx % foliagePalette.length]);
+      crownLowInst.setColorAt(idx, cColor);
+      crownTopInst.setColorAt(idx, cColor);
+      treePositions.push(dummy.position.clone());
+    });
+    scene.add(trunkInst, crownLowInst, crownTopInst);
+
+    // 2b. Instanced Stylized Rocks
+    const rockCount = 56;
+    const rockInst = new THREE.InstancedMesh(
+      new THREE.DodecahedronGeometry(0.75, 0),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.92, flatShading: true }),
+      rockCount
+    );
+    for (let i = 0; i < rockCount; i++) {
+      const ang = i * 2.39996;
+      const lat = -0.82 + (i / rockCount) * 1.65;
+      const rad = Math.sqrt(Math.max(0.01, 1 - lat * lat));
+      const d = new THREE.Vector3(Math.cos(ang) * rad, lat, Math.sin(ang) * rad).normalize();
+      placeOnSphere(dummy, d, 0.2);
+      dummy.scale.set(0.7 + (i % 3) * 0.35, 0.5 + (i % 2) * 0.3, 0.7 + ((i + 1) % 3) * 0.3);
+      dummy.updateMatrix();
+      rockInst.setMatrixAt(i, dummy.matrix);
+    }
+    scene.add(rockInst);
+
+    // 2c. Instanced Equator Warm Street Lamps
+    const lampCount = 24;
+    const lampPoleInst = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.08, 0.1, 2.4, 6),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 }),
+      lampCount
+    );
+    const lampBulbInst = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.24, 8, 8),
+      new THREE.MeshStandardMaterial({
+        color: 0xfef08a,
+        emissive: 0xf59e0b,
+        emissiveIntensity: isNight ? 1.8 : 0.3,
+      }),
+      lampCount
+    );
+    for (let i = 0; i < lampCount; i++) {
+      const ang = (i / lampCount) * Math.PI * 2;
+      const d = new THREE.Vector3(Math.cos(ang), 0.11, Math.sin(ang)).normalize();
+      placeOnSphere(dummy, d, 1.15);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      lampPoleInst.setMatrixAt(i, dummy.matrix);
+      placeOnSphere(dummy, d, 2.45);
+      dummy.updateMatrix();
+      lampBulbInst.setMatrixAt(i, dummy.matrix);
+    }
+    scene.add(lampPoleInst, lampBulbInst);
+
+    // 2d. Instanced Floating Low-Poly Clouds
+    const cloudGroup = new THREE.Group();
+    const cloudCount = 22;
+    const cloudInst = new THREE.InstancedMesh(
+      new THREE.DodecahedronGeometry(2.2, 1),
+      new THREE.MeshStandardMaterial({
+        color: isNight ? 0x334155 : 0xffffff,
+        roughness: 0.9,
+        transparent: true,
+        opacity: isNight ? 0.45 : 0.86,
+        flatShading: true,
+      }),
+      cloudCount
+    );
+    for (let i = 0; i < cloudCount; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / cloudCount);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const d = new THREE.Vector3(
+        Math.sin(phi) * Math.cos(theta),
+        Math.cos(phi),
+        Math.sin(phi) * Math.sin(theta)
+      ).normalize();
+      dummy.position.copy(d.multiplyScalar(R + 14 + (i % 3) * 3.5));
+      dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+      dummy.scale.set(1.5, 0.55, 1.0);
+      dummy.updateMatrix();
+      cloudInst.setMatrixAt(i, dummy.matrix);
+    }
+    cloudGroup.add(cloudInst);
+    scene.add(cloudGroup);
+
+    // === 3. 4 HIGH-CRAFT HERO LANDMARK BUILDINGS ===
+    const houseDir = new THREE.Vector3(0, 1, 0.02).normalize();
+    const { group: houseGroup, smokeOrigin } = buildHeroCabin(isNight);
+    placeOnSphere(houseGroup, houseDir, -0.05);
     scene.add(houseGroup);
 
     const portalRing = new THREE.Mesh(
-      new THREE.RingGeometry(1.6, 2.1, 20),
-      new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
+      new THREE.TorusGeometry(1.75, 0.12, 8, 28),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.9 })
     );
-    placeOnSphere(portalRing, new THREE.Vector3(0, 1, 0.014).normalize(), 0.12);
+    placeOnSphere(portalRing, new THREE.Vector3(0, 1, 0.13).normalize(), 0.25);
     portalRing.rotateX(Math.PI / 2);
     scene.add(portalRing);
 
-    // === INSTANCED PIXEL TREES & GRASS ACROSS THE HUGE ISLAND & BIOMES ===
-    const treeCount = 140;
-    const trunkInst = new THREE.InstancedMesh(
-      new THREE.BoxGeometry(0.8, 2.2, 0.8),
-      new THREE.MeshLambertMaterial({ map: texWood }),
-      treeCount
-    );
-    const crownInst = new THREE.InstancedMesh(
-      new THREE.BoxGeometry(2.6, 2.5, 2.6),
-      new THREE.MeshLambertMaterial({ map: texLeaf }),
-      treeCount
-    );
-    const treePositions: THREE.Vector3[] = [];
-    const dummy = new THREE.Object3D();
+    const lighthouseDir = new THREE.Vector3(0.06, 0.08, 1).normalize();
+    const { group: lighthouseGroup, beacon } = buildEquatorLighthouse(isNight);
+    placeOnSphere(lighthouseGroup, lighthouseDir, -0.1);
+    scene.add(lighthouseGroup);
 
-    for (let i = 0; i < treeCount; i++) {
-      const ang = (i * 2.39996) % (Math.PI * 2);
-      const rad = 0.03 + ((i % 20) / 20) * 0.56;
-      const d = new THREE.Vector3(Math.cos(ang) * rad, 1.0, Math.sin(ang) * rad).normalize();
-      placeOnSphere(dummy, d, 1.1);
-      dummy.updateMatrix();
-      trunkInst.setMatrixAt(i, dummy.matrix);
+    const dockDir = new THREE.Vector3(0.84, 0.54, 0.05).normalize();
+    const dockGroup = buildHarborPier(isNight);
+    placeOnSphere(dockGroup, dockDir, -0.2);
+    scene.add(dockGroup);
 
-      placeOnSphere(dummy, d, 3.0);
-      dummy.updateMatrix();
-      crownInst.setMatrixAt(i, dummy.matrix);
-      treePositions.push(dummy.position.clone());
-    }
-    scene.add(trunkInst, crownInst);
+    const summitDir = new THREE.Vector3(0, -0.94, 0.34).normalize();
+    const observatoryGroup = buildArcticObservatory(isNight);
+    placeOnSphere(observatoryGroup, summitDir, -0.1);
+    scene.add(observatoryGroup);
 
-    const grassCount = 260;
-    const grassInst = new THREE.InstancedMesh(
-      new THREE.BoxGeometry(0.65, 0.75, 0.65),
-      new THREE.MeshLambertMaterial({ map: texGrass }),
-      grassCount
-    );
-    const grassPositions: THREE.Vector3[] = [];
-    for (let i = 0; i < grassCount; i++) {
-      const ang = (i * 1.618033) * Math.PI * 2;
-      const rad = 0.02 + ((i % 25) / 25) * 0.58;
-      const d = new THREE.Vector3(Math.cos(ang) * rad, 1.0, Math.sin(ang) * rad).normalize();
-      placeOnSphere(dummy, d, 0.35);
-      dummy.updateMatrix();
-      grassInst.setMatrixAt(i, dummy.matrix);
-      grassPositions.push(dummy.position.clone());
-    }
-    scene.add(grassInst);
-
-    // === VEHICLES & CABLE CAR ===
-    // 1. Pixel Car parked near the center island road edge
+    // === 4. CRAFTED VEHICLES (Retro Roadster, Twin-Mast Sailboat, Glass Cable Car) ===
     const carGroup = new THREE.Group();
-    const carBody = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 3.4), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+    const carBody = new THREE.Mesh(
+      new THREE.BoxGeometry(2.0, 0.72, 3.4),
+      new THREE.MeshStandardMaterial({ color: 0xd94f22, roughness: 0.35, metalness: 0.15 })
+    );
     carBody.position.y = 0.65;
-    const carCabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.7, 1.6), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
-    carCabin.position.set(0, 1.35, -0.15);
+    carBody.castShadow = true;
+    const carCabin = new THREE.Mesh(
+      new THREE.BoxGeometry(1.55, 0.62, 1.5),
+      new THREE.MeshStandardMaterial({ color: 0xfef7ec, roughness: 0.4 })
+    );
+    carCabin.position.set(0, 1.25, -0.2);
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.8 });
+    [[-1.02, 0.4, 1.0], [1.02, 0.4, 1.0], [-1.02, 0.4, -1.0], [1.02, 0.4, -1.0]].forEach(([wx, wy, wz]) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.28, 10), wheelMat);
+      w.rotation.z = Math.PI / 2;
+      w.position.set(wx, wy, wz);
+      carGroup.add(w);
+    });
     carGroup.add(carBody, carCabin);
-    const carDir = new THREE.Vector3(0.032, 1, 0.01).normalize();
-    placeOnSphere(carGroup, carDir);
+    const carDir = new THREE.Vector3(0.16, 0.08, 0.98).normalize();
+    placeOnSphere(carGroup, carDir, 0);
     scene.add(carGroup);
 
-    // 2. Pixel Boat at the Ocean Ring Shore
     const boatGroup = new THREE.Group();
-    const boatHull = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.7, 3.4), new THREE.MeshLambertMaterial({ map: texWood }));
-    boatHull.position.y = 0.3;
-    const boatMast = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.6, 0.24), new THREE.MeshLambertMaterial({ map: texWood }));
-    boatMast.position.set(0, 1.5, 0);
-    const boatSail = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 0.12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    boatSail.position.set(0, 2.0, 0.18);
+    const boatHull = new THREE.Mesh(
+      new THREE.BoxGeometry(1.8, 0.65, 3.6),
+      new THREE.MeshStandardMaterial({ color: 0x92623a, roughness: 0.8 })
+    );
+    boatHull.position.y = 0.32;
+    const boatMast = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.08, 0.1, 3.1, 6),
+      new THREE.MeshStandardMaterial({ color: 0x5c3b20 })
+    );
+    boatMast.position.set(0, 1.75, 0);
+    const boatSail = new THREE.Mesh(
+      new THREE.ConeGeometry(1.35, 2.3, 3),
+      new THREE.MeshStandardMaterial({ color: 0xfffdf7, roughness: 0.85, side: THREE.DoubleSide })
+    );
+    boatSail.scale.set(0.25, 1, 1);
+    boatSail.position.set(0, 2.15, 0.35);
     boatGroup.add(boatHull, boatMast, boatSail);
-    const boatDir = new THREE.Vector3(0.58, 0.75, 0.32).normalize();
-    placeOnSphere(boatGroup, boatDir, 0.15);
+    const boatDir = new THREE.Vector3(0.76, 0.56, 0.32).normalize();
+    placeOnSphere(boatGroup, boatDir, 0.85);
     scene.add(boatGroup);
 
-    // 3. Cable Car on South Mountain
     const cableGroup = new THREE.Group();
-    const cableBox = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.6, 1.8), new THREE.MeshLambertMaterial({ color: 0xf59e0b }));
-    cableBox.position.y = 3.0;
+    const cableBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.8, 1.6, 1.8),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 })
+    );
+    cableBox.position.y = 2.6;
     cableGroup.add(cableBox);
-    const cableStartDir = new THREE.Vector3(0, -0.36, 0.93).normalize();
-    const cableEndDir = new THREE.Vector3(0, -0.94, 0.34).normalize();
+    const cableStartDir = new THREE.Vector3(0, -0.42, 0.9).normalize();
+    const cableEndDir = summitDir.clone();
     placeOnSphere(cableGroup, cableStartDir, 0);
     scene.add(cableGroup);
 
-    // === MINI-GAMES ===
+    // Collectible Glowing Stars
     const stars: { mesh: THREE.Mesh; collected: boolean }[] = [];
     for (let i = 0; i < 12; i++) {
       const phi = (i / 12) * Math.PI * 2;
-      const rad = i < 6 ? 0.06 + i * 0.035 : 0.45 + (i - 6) * 0.12;
-      const d = new THREE.Vector3(Math.cos(phi) * rad, i < 8 ? 1.0 : -0.5, Math.sin(phi) * rad).normalize();
-      const sm = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-      placeOnSphere(sm, d, 1.6);
+      const lat = i < 6 ? 0.82 : i < 9 ? 0.05 : -0.68;
+      const rad = Math.sqrt(Math.max(0.01, 1 - lat * lat));
+      const d = new THREE.Vector3(Math.cos(phi) * rad, lat, Math.sin(phi) * rad).normalize();
+      const sm = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.72, 0),
+        new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.1 })
+      );
+      placeOnSphere(sm, d, 1.8);
       scene.add(sm);
       stars.push({ mesh: sm, collected: false });
     }
 
-    const dockDir = new THREE.Vector3(-0.55, 0.76, 0.34).normalize();
-    const dockMesh = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.5, 3.0), new THREE.MeshLambertMaterial({ map: texWood }));
-    placeOnSphere(dockMesh, dockDir, 0.25);
-    scene.add(dockMesh);
+    // === 5. CRAFTED HERO CHARACTER + COMPANION CAT PAIPAI ===
+    const hero = buildCraftedHero(skinRef.current);
+    scene.add(hero.group);
 
-    const summitDir = new THREE.Vector3(0, -1, 0);
-    const summitPad = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, 0.5, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
-    placeOnSphere(summitPad, summitDir, 0.25);
-    scene.add(summitPad);
+    const companion = buildCompanionCat();
+    scene.add(companion.group);
 
-    // === BLOCKY MINECRAFT-STYLE CHARACTER ===
-    const playerGroup = new THREE.Group();
-    const headMat = new THREE.MeshLambertMaterial({ color: skinRef.current.head });
-    const torsoMat = new THREE.MeshLambertMaterial({ color: skinRef.current.torso });
-    const legMat = new THREE.MeshLambertMaterial({ color: skinRef.current.legs });
-
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), headMat);
-    head.position.y = 1.85;
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.95, 0.45), torsoMat);
-    torso.position.y = 1.05;
-    const armL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), torsoMat);
-    armL.position.set(-0.58, 1.05, 0);
-    const armR = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), torsoMat);
-    armR.position.set(0.58, 1.05, 0);
-    const legL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.72, 0.34), legMat);
-    legL.position.set(-0.2, 0.36, 0);
-    const legR = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.72, 0.34), legMat);
-    legR.position.set(0.2, 0.36, 0);
-
-    playerGroup.add(head, torso, armL, armR, legL, legR);
-    scene.add(playerGroup);
-
-    // === GIMBAL-FREE PARALLEL TRANSPORT SPHERICAL STATE ===
-    const playerDir = new THREE.Vector3(0, 1, 0.028).normalize();
+    // Spherical Parallel-Transport Motion State
+    const playerDir = new THREE.Vector3(0, 0.985, 0.17).normalize();
+    const catDir = new THREE.Vector3(0.04, 0.982, 0.18).normalize();
     const prevPlayerDir = playerDir.clone();
-    // Persistent camera forward vector on the tangent plane (rotated by Q/E & mouse!)
     const camBasisFwd = new THREE.Vector3(0, 0, -1).projectOnPlane(playerDir).normalize();
     const charFacingFwd = camBasisFwd.clone();
 
-    let camPitch = 0.42;
-    let camDist = 20;
+    let camPitch = 0.44;
+    let camDist = 17;
     let jumpHeight = 0;
     let jumpVel = 0;
     let currentMode: MoveMode = 'walk';
@@ -396,11 +929,12 @@ export const PixelPlanetWorld: React.FC = () => {
     let cableRiding = false;
     let cableDirSign = 1;
 
-    // Particle Pool
+    // Lightweight Particle Pool (chimney smoke + bursts)
     const particles: { mesh: THREE.Mesh; vel: THREE.Vector3; life: number }[] = [];
-    const spawnBurst = (origin: THREE.Vector3, normal: THREE.Vector3, colorHex: number, count = 8, speed = 0.16) => {
+    const partGeo = new THREE.SphereGeometry(0.24, 6, 6);
+    const spawnBurst = (origin: THREE.Vector3, normal: THREE.Vector3, colorHex: number, count = 6, speed = 0.12) => {
       for (let i = 0; i < count; i++) {
-        const pm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), new THREE.MeshBasicMaterial({ color: colorHex }));
+        const pm = new THREE.Mesh(partGeo, new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.85 }));
         pm.position.copy(origin);
         scene.add(pm);
         const vel = normal
@@ -411,7 +945,7 @@ export const PixelPlanetWorld: React.FC = () => {
       }
     };
 
-    // Mouse Controls: drag or move to steer camera direction smoothly
+    // Mouse / Wheel Camera Control
     let isDragging = false;
     let lastMouse = { x: 0, y: 0 };
     const onPointerDown = (e: PointerEvent) => {
@@ -423,14 +957,14 @@ export const PixelPlanetWorld: React.FC = () => {
       const dx = e.clientX - lastMouse.x;
       const dy = e.clientY - lastMouse.y;
       camBasisFwd.applyAxisAngle(playerDir, -dx * 0.0055).projectOnPlane(playerDir).normalize();
-      camPitch = Math.max(0.14, Math.min(1.15, camPitch + dy * 0.0045));
+      camPitch = Math.max(0.14, Math.min(1.18, camPitch + dy * 0.0045));
       lastMouse = { x: e.clientX, y: e.clientY };
     };
     const onPointerUp = () => {
       isDragging = false;
     };
     const onWheel = (e: WheelEvent) => {
-      camDist = Math.max(10, Math.min(48, camDist + e.deltaY * 0.015));
+      camDist = Math.max(9, Math.min(46, camDist + e.deltaY * 0.015));
     };
 
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -443,12 +977,25 @@ export const PixelPlanetWorld: React.FC = () => {
       if (activeAction) activeAction();
     };
 
+    teleportRef.current = (dirTuple, label) => {
+      const target = new THREE.Vector3(...dirTuple).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(playerDir, target);
+      playerDir.copy(target);
+      catDir.copy(target).add(new THREE.Vector3(0.04, 0, 0.04)).normalize();
+      camBasisFwd.applyQuaternion(q).projectOnPlane(playerDir).normalize();
+      charFacingFwd.copy(camBasisFwd);
+      currentMode = 'walk';
+      cableRiding = false;
+      setShowOverview(false);
+      showToast(`✦ 已传送至：${label}`);
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       keysRef.current[k] = true;
       if (k === 'f') interactTriggerRef.current();
       if (k === 'c') setSkinIdx((s) => (s + 1) % PLANET_SKINS.length);
-      if (k === ' ' && jumpHeight === 0) jumpVel = 0.34;
+      if (k === ' ' && jumpHeight === 0) jumpVel = 0.32;
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keysRef.current[e.key.toLowerCase()] = false;
@@ -460,31 +1007,36 @@ export const PixelPlanetWorld: React.FC = () => {
     let tickCount = 0;
     let lastSkinId = skinRef.current.id;
     let lastTreeBurst = 0;
-    let lastGrassBurst = 0;
     const qTransport = new THREE.Quaternion();
+    const smokeWorld = new THREE.Vector3();
 
     const animate = () => {
       raf = requestAnimationFrame(animate);
       tickCount++;
 
+      // Rotate clouds & lighthouse beacon
+      cloudGroup.rotation.y += 0.00055;
+      beacon.rotation.y += 0.018;
+
+      // Cozy chimney smoke puff
+      if (tickCount % 38 === 0) {
+        smokeWorld.copy(smokeOrigin);
+        houseGroup.localToWorld(smokeWorld);
+        spawnBurst(smokeWorld, houseDir, 0xf8fafc, 1, 0.045);
+      }
+
       if (lastSkinId !== skinRef.current.id) {
         lastSkinId = skinRef.current.id;
-        headMat.color.set(skinRef.current.head);
-        torsoMat.color.set(skinRef.current.torso);
-        legMat.color.set(skinRef.current.legs);
+        hero.headMat.color.set(skinRef.current.head);
+        hero.torsoMat.color.set(skinRef.current.torso);
+        hero.legMat.color.set(skinRef.current.legs);
+        hero.accentMat.color.set(skinRef.current.accent);
       }
 
       const keys = keysRef.current;
+      if (keys['q']) camBasisFwd.applyAxisAngle(playerDir, 0.032).projectOnPlane(playerDir).normalize();
+      if (keys['e']) camBasisFwd.applyAxisAngle(playerDir, -0.032).projectOnPlane(playerDir).normalize();
 
-      // Q / E Smooth Camera Rotation around Planet Surface Normal!
-      if (keys['q']) {
-        camBasisFwd.applyAxisAngle(playerDir, 0.032).projectOnPlane(playerDir).normalize();
-      }
-      if (keys['e']) {
-        camBasisFwd.applyAxisAngle(playerDir, -0.032).projectOnPlane(playerDir).normalize();
-      }
-
-      // WASD Movement strictly aligned with Camera Direction
       let moveF = 0;
       let moveR = 0;
       if (keys['w'] || keys['arrowup']) moveF += 1;
@@ -499,35 +1051,28 @@ export const PixelPlanetWorld: React.FC = () => {
       setMoveMode(currentMode);
 
       if (cableRiding) {
-        cableT += 0.004 * cableDirSign;
+        cableT += 0.005 * cableDirSign;
         if (cableT >= 1 || cableT <= 0) {
           cableT = Math.max(0, Math.min(1, cableT));
           cableDirSign *= -1;
           cableRiding = false;
           currentMode = 'walk';
-          showToast('缆车已到达终点站！');
+          showToast('缆车已抵达观景站！');
         }
         prevPlayerDir.copy(playerDir);
         playerDir.lerpVectors(cableStartDir, cableEndDir, cableT).normalize();
         qTransport.setFromUnitVectors(prevPlayerDir, playerDir);
         camBasisFwd.applyQuaternion(qTransport).projectOnPlane(playerDir).normalize();
         placeOnSphere(cableGroup, playerDir, 0);
-        placeOnSphere(playerGroup, playerDir, 2.5);
+        placeOnSphere(hero.group, playerDir, 2.2);
       } else {
         const basisRight = new THREE.Vector3().crossVectors(camBasisFwd, playerDir).normalize();
         const moveVec = new THREE.Vector3()
           .addScaledVector(camBasisFwd, moveF)
           .addScaledVector(basisRight, moveR);
 
-        // Angular speed tuned for R=900 (~15-20 min full lap on foot!)
         const linearSpeed =
-          currentMode === 'car'
-            ? 0.28
-            : currentMode === 'boat'
-            ? 0.22
-            : currentMode === 'swim'
-            ? 0.08
-            : 0.11;
+          currentMode === 'car' ? 0.34 : currentMode === 'boat' ? 0.28 : currentMode === 'swim' ? 0.14 : 0.2;
         const angSpeed = linearSpeed / R;
 
         if (moveVec.lengthSq() > 0.001) {
@@ -537,26 +1082,23 @@ export const PixelPlanetWorld: React.FC = () => {
           const axis = new THREE.Vector3().crossVectors(playerDir, moveVec).normalize();
           playerDir.applyAxisAngle(axis, angSpeed).normalize();
 
-          // Parallel-transport camera basis so ZERO gimbal flip anywhere on the planet!
           qTransport.setFromUnitVectors(prevPlayerDir, playerDir);
           camBasisFwd.applyQuaternion(qTransport).projectOnPlane(playerDir).normalize();
 
-          const swing = Math.sin(tickCount * 0.24) * 0.55;
-          armL.rotation.x = swing;
-          armR.rotation.x = -swing;
-          legL.rotation.x = -swing;
-          legR.rotation.x = swing;
-
-          if (currentMode === 'car' && tickCount % 5 === 0) {
-            spawnBurst(playerGroup.position, playerDir, 0x94a3b8, 2, 0.09);
-          } else if (currentMode === 'swim' && tickCount % 8 === 0) {
-            spawnBurst(playerGroup.position, playerDir, 0xbae6fd, 3, 0.09);
-          }
+          const swing = Math.sin(tickCount * 0.26) * 0.58;
+          hero.armL.rotation.x = swing;
+          hero.armR.rotation.x = -swing;
+          hero.legL.rotation.x = -swing;
+          hero.legR.rotation.x = swing;
+          hero.bodyPivot.position.y = Math.abs(Math.sin(tickCount * 0.26)) * 0.14;
+          hero.scarfTail.rotation.x = 0.45 + Math.sin(tickCount * 0.24) * 0.18;
         } else {
-          armL.rotation.x *= 0.82;
-          armR.rotation.x *= 0.82;
-          legL.rotation.x *= 0.82;
-          legR.rotation.x *= 0.82;
+          hero.armL.rotation.x *= 0.82;
+          hero.armR.rotation.x *= 0.82;
+          hero.legL.rotation.x *= 0.82;
+          hero.legR.rotation.x *= 0.82;
+          hero.bodyPivot.position.y = Math.sin(tickCount * 0.06) * 0.03;
+          hero.scarfTail.rotation.x = 0.25 + Math.sin(tickCount * 0.07) * 0.06;
         }
 
         if (jumpHeight > 0 || jumpVel !== 0) {
@@ -568,170 +1110,134 @@ export const PixelPlanetWorld: React.FC = () => {
           }
         }
 
-        const extraY = currentMode === 'car' ? 0.95 : currentMode === 'boat' ? 0.55 : jumpHeight;
-        placeOnSphere(playerGroup, playerDir, extraY);
+        const extraY = currentMode === 'car' ? 0.95 : currentMode === 'boat' ? 0.85 : jumpHeight;
+        placeOnSphere(hero.group, playerDir, extraY);
 
         const up = playerDir.clone();
         const fwd = charFacingFwd.clone().projectOnPlane(up).normalize();
         const right = new THREE.Vector3().crossVectors(up, fwd).normalize();
-        const mat = new THREE.Matrix4().makeBasis(right, up, fwd);
-        playerGroup.quaternion.setFromRotationMatrix(mat);
+        hero.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, fwd));
 
         if (currentMode === 'car') {
           placeOnSphere(carGroup, playerDir, 0);
-          carGroup.quaternion.copy(playerGroup.quaternion);
+          carGroup.quaternion.copy(hero.group.quaternion);
         } else if (currentMode === 'boat') {
-          placeOnSphere(boatGroup, playerDir, 0.15);
-          boatGroup.quaternion.copy(playerGroup.quaternion);
+          placeOnSphere(boatGroup, playerDir, 0.85);
+          boatGroup.quaternion.copy(hero.group.quaternion);
         }
       }
 
-      // Tree & Grass Touch Interactions
-      if (tickCount - lastTreeBurst > 18) {
+      // Companion Cat Paipai follows gracefully behind hero
+      const targetCatDir = playerDir.clone().addScaledVector(charFacingFwd, -0.055).normalize();
+      catDir.lerp(targetCatDir, 0.06).normalize();
+      placeOnSphere(companion.group, catDir, 0);
+      const catUp = catDir.clone();
+      const catFwd = playerDir.clone().sub(catDir).projectOnPlane(catUp);
+      if (catFwd.lengthSq() > 0.00001) {
+        catFwd.normalize();
+        const catRight = new THREE.Vector3().crossVectors(catUp, catFwd).normalize();
+        companion.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(catRight, catUp, catFwd));
+      }
+      companion.tail.rotation.z = Math.sin(tickCount * 0.14) * 0.38;
+
+      // Tree touch sparkle
+      if (tickCount - lastTreeBurst > 24) {
         for (const tp of treePositions) {
-          if (playerGroup.position.distanceToSquared(tp) < 9.0) {
+          if (hero.group.position.distanceToSquared(tp) < 7.5) {
             lastTreeBurst = tickCount;
-            spawnBurst(tp, playerDir, 0x22c55e, 6, 0.14);
-            break;
-          }
-        }
-      }
-      if (tickCount - lastGrassBurst > 14) {
-        for (const gp of grassPositions) {
-          if (playerGroup.position.distanceToSquared(gp) < 4.5) {
-            lastGrassBurst = tickCount;
-            spawnBurst(gp, playerDir, 0xfde047, 3, 0.09);
+            spawnBurst(tp, playerDir, 0x52b788, 5, 0.1);
             break;
           }
         }
       }
 
-      // Collect Pixel Stars
+      // Collect Stars
       for (const s of stars) {
         if (s.collected) continue;
         s.mesh.rotation.y += 0.04;
-        if (playerGroup.position.distanceToSquared(s.mesh.position) < 7.0) {
+        if (hero.group.position.distanceToSquared(s.mesh.position) < 8.5) {
           s.collected = true;
           s.mesh.visible = false;
           setStarsCollected((c) => c + 1);
-          spawnBurst(s.mesh.position, playerDir, 0xfde047, 12, 0.2);
-          showToast('★ 收集到一颗灵感像素星！');
+          spawnBurst(s.mesh.position, playerDir, 0xfde047, 10, 0.16);
+          showToast('★ 收集到一颗灵感星尘！');
         }
       }
 
-      // Contextual Prompts (F key or click)
-      const doorWorld = new THREE.Vector3();
-      portalRing.getWorldPosition(doorWorld);
-      let nextPrompt: string | null = null;
-      activeAction = null;
-
-      if (playerGroup.position.distanceTo(doorWorld) < 4.6) {
-        nextPrompt = `[F] ${doorLabel}`;
+      // Proximity Context Prompts
+      const pPos = hero.group.position;
+      if (pPos.distanceTo(portalRing.position) < 5.5) {
+        setPromptText(`按 [F] ${doorLabel}`);
         activeAction = () => {
-          try {
-            sessionStorage.setItem('entered_home', '1');
-          } catch {}
           setEnteringHome(true);
           setTimeout(() => {
             window.location.href = '/';
-          }, 550);
+          }, 520);
         };
-      } else if (currentMode === 'car') {
-        nextPrompt = '[F] 下车徒步';
+      } else if (pPos.distanceTo(carGroup.position) < 5.0) {
+        setPromptText(currentMode === 'car' ? '按 [F] 下车步行' : '按 [F] 驾驶复古敞篷小车');
         activeAction = () => {
-          currentMode = 'walk';
+          currentMode = currentMode === 'car' ? 'walk' : 'car';
+          showToast(currentMode === 'car' ? '🚗 已上车，沿赤道兜风！' : '🚶 已下车步行');
         };
-      } else if (currentMode === 'boat') {
-        nextPrompt = '[F] 下船';
+      } else if (pPos.distanceTo(boatGroup.position) < 5.5) {
+        setPromptText(currentMode === 'boat' ? '按 [F] 靠岸下船' : '按 [F] 扬帆出海');
         activeAction = () => {
-          currentMode = 'walk';
+          currentMode = currentMode === 'boat' ? 'walk' : 'boat';
+          showToast(currentMode === 'boat' ? '⛵ 帆船起航！' : '🚶 已靠岸');
         };
-      } else if (!cableRiding && playerGroup.position.distanceTo(carGroup.position) < 4.2) {
-        nextPrompt = '[F] 驾驶像素小车 (加速 2.5x)';
-        activeAction = () => {
-          currentMode = 'car';
-          showToast('🚗 已上车！WASD 驾驶，Q/E 旋转视角');
-        };
-      } else if (!cableRiding && playerGroup.position.distanceTo(boatGroup.position) < 4.5) {
-        nextPrompt = '[F] 乘坐像素帆船';
-        activeAction = () => {
-          currentMode = 'boat';
-          showToast('⛵ 已登船！开启海上航行');
-        };
-      } else if (!cableRiding && playerGroup.position.distanceTo(cableGroup.position) < 4.5) {
-        nextPrompt = '[F] 乘坐高山缆车';
-        activeAction = () => {
-          cableRiding = true;
-          currentMode = 'cable';
-          showToast('🚡 缆车启动，俯瞰星球雪峰！');
-        };
-      } else if (playerGroup.position.distanceTo(dockMesh.position) < 4.5) {
-        nextPrompt = '[F] 捞起海边漂流瓶';
+      } else if (pPos.distanceTo(dockGroup.position) < 6.0) {
+        setPromptText('按 [F] 在东海码头捞取漂流瓶');
         activeAction = () => {
           showToast(DRIFT_BOTTLES[Math.floor(Math.random() * DRIFT_BOTTLES.length)]);
         };
-      } else if (playerGroup.position.distanceTo(summitPad.position) < 4.5) {
-        nextPrompt = '[F] 发射山顶像素烟花';
+      } else if (pPos.distanceTo(cableGroup.position) < 5.5) {
+        setPromptText('按 [F] 乘坐南极悬空缆车');
         activeAction = () => {
-          const cols = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0xa855f7];
-          spawnBurst(
-            summitPad.position.clone().addScaledVector(playerDir, 5.5),
-            playerDir,
-            cols[Math.floor(Math.random() * cols.length)],
-            20,
-            0.28
-          );
-          showToast('🎆 山顶像素烟花绽放！');
+          cableRiding = true;
+          currentMode = 'cable';
+          showToast('🚡 缆车出发，前往南极玻璃观景站！');
         };
+      } else {
+        setPromptText(null);
+        activeAction = null;
       }
-      setPromptText(nextPrompt);
 
       // Update Particles
       for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.mesh.position.add(p.vel);
-        p.life -= 0.03;
-        p.mesh.scale.setScalar(Math.max(0.01, p.life));
-        if (p.life <= 0) {
-          scene.remove(p.mesh);
+        const pt = particles[i];
+        pt.mesh.position.add(pt.vel);
+        pt.life -= 0.022;
+        pt.mesh.scale.setScalar(Math.max(0.01, pt.life));
+        if (pt.life <= 0) {
+          scene.remove(pt.mesh);
           particles.splice(i, 1);
         }
       }
 
-      // Smooth Camera: Orbital Full-Planet Overview OR Third-Person behind camBasisFwd
+      // Camera Positioning (Cozy 3rd-person OR Full Diorama Planet Overview)
       if (overviewRef.current) {
-        const overviewCam = playerDir.clone().multiplyScalar(R + 1450);
-        camera.position.lerp(overviewCam, 0.08);
-        camera.up.lerp(new THREE.Vector3(0, 1, 0), 0.08);
+        const t = tickCount * 0.004;
+        const ovPos = new THREE.Vector3(Math.cos(t) * (R * 2.55), R * 0.95, Math.sin(t) * (R * 2.55));
+        camera.position.lerp(ovPos, 0.06);
+        camera.up.lerp(new THREE.Vector3(0, 1, 0), 0.06);
         camera.lookAt(0, 0, 0);
       } else {
-        const horizDist = Math.cos(camPitch) * camDist;
-        const vertDist = Math.sin(camPitch) * camDist;
-        const desiredCam = playerGroup.position
+        const up = playerDir.clone();
+        const back = camBasisFwd.clone().negate();
+        const targetCamPos = hero.group.position
           .clone()
-          .addScaledVector(playerDir, vertDist + 1.8)
-          .addScaledVector(camBasisFwd, -horizDist);
-
-        camera.position.lerp(desiredCam, 0.14);
-        camera.up.lerp(playerDir, 0.14);
-        camera.lookAt(playerGroup.position.clone().addScaledVector(playerDir, 1.4));
+          .addScaledVector(back, camDist * Math.cos(camPitch))
+          .addScaledVector(up, camDist * Math.sin(camPitch) + 2.4);
+        camera.position.lerp(targetCamPos, 0.12);
+        camera.up.lerp(up, 0.14);
+        camera.lookAt(hero.group.position.clone().addScaledVector(up, 1.4));
       }
 
       renderer.render(scene, camera);
     };
 
-    teleportRef.current = (dirArr, label) => {
-      const target = new THREE.Vector3(dirArr[0], dirArr[1], dirArr[2]).normalize();
-      const q = new THREE.Quaternion().setFromUnitVectors(playerDir, target);
-      camBasisFwd.applyQuaternion(q).projectOnPlane(target).normalize();
-      playerDir.copy(target);
-      charFacingFwd.copy(camBasisFwd);
-      placeOnSphere(playerGroup, playerDir, 0);
-      setShowOverview(false);
-      showToast(`🚀 已传送至：${label}`);
-    };
-
-    raf = requestAnimationFrame(animate);
+    animate();
 
     const onResize = () => {
       if (!container) return;
@@ -744,289 +1250,146 @@ export const PixelPlanetWorld: React.FC = () => {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+      renderer.domElement.removeEventListener('wheel', onWheel);
       renderer.dispose();
     };
   }, [isNight, doorLabel]);
 
-  const setKey = (k: string, down: boolean) => {
-    keysRef.current[k] = down;
-  };
+  const modeBadge = {
+    walk: { label: '漫步', icon: User },
+    swim: { label: '涉水', icon: Ship },
+    car: { label: '敞篷车', icon: Car },
+    boat: { label: '双桅帆船', icon: Ship },
+    cable: { label: '悬空缆车', icon: CableCar },
+    climb: { label: '踏雪', icon: Compass },
+  }[moveMode];
+  const ModeIcon = modeBadge.icon;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0b1020] text-white select-none overflow-hidden">
+    <div className={`relative w-full h-[100dvh] overflow-hidden select-none transition-opacity duration-500 ${enteringHome ? 'opacity-0 scale-105' : 'opacity-100'}`}>
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {enteringHome && (
-        <div className="fixed inset-0 z-50 bg-cream-50 dark:bg-obsidian flex items-center justify-center transition-opacity duration-500">
-          <div className="text-center space-y-2">
-            <div className="text-2xl font-serif font-bold text-terracotta">欢迎回家 · {doorLabel}</div>
-            <div className="text-xs font-mono opacity-60">正在推开木门...</div>
-          </div>
-        </div>
-      )}
-
-      {/* Top HUD */}
-      <div className="fixed top-4 left-4 right-4 z-30 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-        <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => setShowSkinModal(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/20 text-xs font-mono shadow-lg transition-all"
-            title="打开我的世界角色选择界面 (快捷键 C)"
-          >
-            <User className="w-3.5 h-3.5 text-amber-300" />
-            <span>角色：{PLANET_SKINS[skinIdx].name}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowOverview((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-mono shadow-lg transition-all ${
-              showOverview
-                ? 'bg-amber-400 text-zinc-950 border-white font-bold'
-                : 'bg-black/55 hover:bg-black/75 text-white border-white/20'
-            }`}
-            title="查看全星球并快速传送到不同坐标"
-          >
-            <Compass className="w-3.5 h-3.5" />
-            <span>{showOverview ? '返回地面视角' : '全星球总览 / 传送'}</span>
-          </button>
-
-          <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-mono">
-            {moveMode === 'car' ? (
-              <Car className="w-3.5 h-3.5 text-rose-400" />
-            ) : moveMode === 'boat' ? (
-              <Ship className="w-3.5 h-3.5 text-sky-400" />
-            ) : moveMode === 'cable' ? (
-              <CableCar className="w-3.5 h-3.5 text-amber-400" />
-            ) : (
-              <Compass className="w-3.5 h-3.5 text-emerald-400" />
-            )}
-            <span>
-              {moveMode === 'car'
-                ? '驾驶模式'
-                : moveMode === 'boat'
-                ? '航行模式'
-                : moveMode === 'cable'
-                ? '缆车模式'
-                : moveMode === 'swim'
-                ? '游泳模式'
-                : moveMode === 'climb'
-                ? '攀爬模式'
-                : '徒步探索'}
-            </span>
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-mono text-amber-300">
-            <Star className="w-3.5 h-3.5 fill-current" />
-            <span>{starsCollected} / 12</span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => setIsNight((n) => !n)}
-            className="p-2 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/20 text-amber-300 shadow-lg"
-            title="切换昼夜"
-          >
-            {isNight ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-          <a
-            href="/"
-            onClick={() => {
-              try {
-                sessionStorage.setItem('entered_home', '1');
-              } catch {}
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold shadow-lg transition-all"
-          >
-            <Home className="w-3.5 h-3.5" />
-            <span>直达主页</span>
-          </a>
+      {/* Top-Left Minimal Glass Back + Status */}
+      <div className="fixed top-4 left-4 sm:top-6 sm:left-6 z-30 flex items-center gap-2">
+        <a
+          href="/"
+          className="min-h-[40px] px-3.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-black/10 dark:border-white/15 text-stone-900 dark:text-stone-100 text-xs font-medium inline-flex items-center gap-1.5 shadow-lg hover:scale-[1.02] transition-transform"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>返回星轨</span>
+        </a>
+        <div className="hidden sm:inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-full bg-white/75 dark:bg-zinc-900/70 backdrop-blur-xl border border-black/10 dark:border-white/15 text-stone-800 dark:text-stone-200 text-xs font-mono shadow-lg">
+          <ModeIcon className="w-3.5 h-3.5 text-[#C85A32]" />
+          <span>{modeBadge.label}</span>
+          <span className="opacity-30">|</span>
+          <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+          <span>{starsCollected}/12</span>
         </div>
       </div>
 
-      {/* Contextual Prompt */}
-      {promptText && (
-        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-30">
+      {/* Top-Right Compact Controls */}
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-30 flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setShowOverview((v) => !v)}
+          className={`min-h-[40px] px-3.5 rounded-full backdrop-blur-xl border text-xs font-medium inline-flex items-center gap-1.5 shadow-lg transition-colors ${
+            showOverview
+              ? 'bg-[#1C1917] text-[#F6F3EC] border-transparent'
+              : 'bg-white/80 dark:bg-zinc-900/75 border-black/10 dark:border-white/15 text-stone-800 dark:text-stone-100'
+          }`}
+        >
+          <Eye className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">{showOverview ? '回到角色' : '全景微缩'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowSkinModal((v) => !v)}
+          className="min-h-[40px] px-3.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-black/10 dark:border-white/15 text-stone-800 dark:text-stone-100 text-xs font-medium inline-flex items-center gap-1.5 shadow-lg"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
+          <span className="hidden sm:inline">换装</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsNight((v) => !v)}
+          className="w-10 h-10 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-black/10 dark:border-white/15 text-stone-800 dark:text-stone-100 grid place-items-center shadow-lg"
+          aria-label="切换星球昼夜"
+        >
+          {isNight ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-stone-700" />}
+        </button>
+      </div>
+
+      {/* Bottom Landmark Teleport Bar */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-2 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-xl max-w-[94vw] overflow-x-auto">
+        {PLANET_LANDMARKS.map((lm) => (
           <button
+            key={lm.id}
             type="button"
-            onClick={() => interactTriggerRef.current()}
-            className="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm shadow-2xl border-2 border-white animate-bounce"
+            onClick={() => teleportRef.current(lm.dir, lm.name)}
+            className="min-h-[36px] px-3 rounded-full text-xs font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-900/10 dark:hover:bg-white/10 whitespace-nowrap transition-colors"
+            title={lm.desc}
           >
-            {promptText}
+            {lm.name}
           </button>
-        </div>
+        ))}
+      </div>
+
+      {/* Contextual Action Prompt */}
+      {promptText && (
+        <button
+          type="button"
+          onClick={() => interactTriggerRef.current()}
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 px-5 py-2.5 rounded-full bg-[#1C1917]/90 text-[#F6F3EC] text-xs sm:text-sm font-medium shadow-2xl border border-white/15 backdrop-blur-md hover:bg-[#C85A32] transition-colors"
+        >
+          {promptText}
+        </button>
       )}
 
+      {/* Toast Message */}
       {toastMsg && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-mono shadow-xl">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-[#1C1917]/90 text-[#F6F3EC] text-xs font-mono shadow-xl backdrop-blur-md">
           {toastMsg}
         </div>
       )}
 
-      {/* Full-Planet Overview Quick-Teleport Panel */}
-      {showOverview && (
-        <div className="fixed top-20 right-4 z-40 w-64 rounded-2xl bg-zinc-950/90 backdrop-blur-xl border border-white/20 p-3 shadow-2xl space-y-2">
-          <div className="text-[11px] font-mono text-amber-300 uppercase tracking-wider px-1">
-            全星球坐标 · 快速传送
-          </div>
-          <div className="space-y-1.5">
-            {PLANET_LANDMARKS.map((lm) => (
-              <button
-                key={lm.id}
-                type="button"
-                onClick={() => teleportRef.current(lm.dir, lm.name)}
-                className="w-full text-left px-3 py-2 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-300/50 transition-all"
-              >
-                <div className="text-xs font-semibold text-white">{lm.name}</div>
-                <div className="text-[10px] text-white/50">{lm.desc}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Minecraft-Style Character Selection Modal (Default: Cat) */}
+      {/* Compact Skin Picker Modal */}
       {showSkinModal && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <div
-            className="w-full max-w-2xl rounded-3xl bg-[#181a20] border-2 border-white/20 p-5 sm:p-6 shadow-2xl space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-base sm:text-lg font-bold text-white">我的世界 · 角色选择</h3>
-                <p className="text-[11px] font-mono text-white/50">默认：猫咪 (Cat) · 点击切换星球角色外观</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowSkinModal(false)}
-                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs"
-              >
-                关闭
-              </button>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {PLANET_SKINS.map((sk, idx) => {
-                const selected = idx === skinIdx;
-                return (
-                  <button
-                    key={sk.id}
-                    type="button"
-                    onClick={() => {
-                      setSkinIdx(idx);
-                      setShowSkinModal(false);
-                      showToast(`🎭 已切换角色：${sk.name}`);
-                    }}
-                    className={`flex flex-col items-center gap-2 p-3 rounded-2xl border-2 transition-all ${
-                      selected
-                        ? 'bg-amber-400/20 border-amber-300 scale-[1.03]'
-                        : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30'
-                    }`}
-                  >
-                    <div
-                      className="w-12 h-12 rounded-xl border border-white/20 overflow-hidden flex items-center justify-center bg-zinc-900"
-                      style={{
-                        backgroundImage: `url(${sk.sprite})`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: '0 0',
-                      }}
-                    />
-                    <span className="text-[11px] font-medium text-white truncate w-full text-center">
-                      {sk.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        <div className="fixed top-20 right-4 sm:right-6 z-40 w-64 p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl space-y-1.5">
+          <div className="px-2 py-1 text-[11px] font-mono text-stone-500 dark:text-stone-400">
+            选择手办角色配色（快捷键 C）
           </div>
+          {PLANET_SKINS.map((sk, idx) => (
+            <button
+              key={sk.id}
+              type="button"
+              onClick={() => {
+                setSkinIdx(idx);
+                setShowSkinModal(false);
+              }}
+              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium transition-colors ${
+                idx === skinIdx
+                  ? 'bg-[#C85A32]/15 text-[#C85A32]'
+                  : 'text-stone-700 dark:text-stone-200 hover:bg-black/5 dark:hover:bg-white/10'
+              }`}
+            >
+              <span className="w-4 h-4 rounded-full border border-black/15 shrink-0" style={{ background: sk.head }} />
+              <span className="w-2.5 h-2.5 rounded-full shrink-0 -ml-1.5" style={{ background: sk.accent }} />
+              <span>{sk.name}</span>
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Bottom Controls Hint + Touch Pad */}
-      <div className="fixed bottom-5 left-5 right-5 z-30 flex items-end justify-between pointer-events-none">
-        <div className="grid grid-cols-3 gap-1 w-28 pointer-events-auto sm:opacity-75 hover:opacity-100 transition-opacity">
-          <button
-            onPointerDown={() => setKey('q', true)}
-            onPointerUp={() => setKey('q', false)}
-            onPointerLeave={() => setKey('q', false)}
-            className="h-9 rounded-lg bg-black/55 border border-white/20 text-[10px] font-bold active:bg-terracotta"
-          >
-            Q↺
-          </button>
-          <button
-            onPointerDown={() => setKey('w', true)}
-            onPointerUp={() => setKey('w', false)}
-            onPointerLeave={() => setKey('w', false)}
-            className="h-9 rounded-lg bg-black/55 border border-white/20 text-xs font-bold active:bg-terracotta"
-          >
-            ↑
-          </button>
-          <button
-            onPointerDown={() => setKey('e', true)}
-            onPointerUp={() => setKey('e', false)}
-            onPointerLeave={() => setKey('e', false)}
-            className="h-9 rounded-lg bg-black/55 border border-white/20 text-[10px] font-bold active:bg-terracotta"
-          >
-            E↻
-          </button>
-          <button
-            onPointerDown={() => setKey('a', true)}
-            onPointerUp={() => setKey('a', false)}
-            onPointerLeave={() => setKey('a', false)}
-            className="h-9 rounded-lg bg-black/55 border border-white/20 text-xs font-bold active:bg-terracotta"
-          >
-            ←
-          </button>
-          <button
-            onPointerDown={() => setKey('s', true)}
-            onPointerUp={() => setKey('s', false)}
-            onPointerLeave={() => setKey('s', false)}
-            className="h-9 rounded-lg bg-black/55 border border-white/20 text-xs font-bold active:bg-terracotta"
-          >
-            ↓
-          </button>
-          <button
-            onPointerDown={() => setKey('d', true)}
-            onPointerUp={() => setKey('d', false)}
-            onPointerLeave={() => setKey('d', false)}
-            className="h-9 rounded-lg bg-black/55 border border-white/20 text-xs font-bold active:bg-terracotta"
-          >
-            →
-          </button>
-        </div>
-
-        <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white/80">
-          <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-          <span>WASD 移动 · Q/E 或鼠标拖拽旋转视角 · Space 跳跃 · F 交互(进屋/坐车/坐船/缆车) · C 换装</span>
-        </div>
-
-        <div className="flex gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => interactTriggerRef.current()}
-            className="px-4 py-2.5 rounded-full bg-amber-400/90 text-zinc-950 font-bold text-xs shadow-lg"
-          >
-            交互 (F)
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              keysRef.current[' '] = true;
-              setTimeout(() => (keysRef.current[' '] = false), 120);
-            }}
-            className="px-4 py-2.5 rounded-full bg-black/60 border border-white/20 text-white font-bold text-xs shadow-lg"
-          >
-            跳跃
-          </button>
-        </div>
+      {/* Subtle Bottom-Left Controls Legend */}
+      <div className="hidden lg:block fixed bottom-5 left-6 z-20 text-[11px] font-mono text-stone-600 dark:text-stone-400 bg-white/60 dark:bg-zinc-900/55 px-3 py-1.5 rounded-full backdrop-blur-md border border-black/5 dark:border-white/10">
+        WASD 移动 · 拖拽视角 · Space 跳跃 · F 互动
       </div>
     </div>
   );

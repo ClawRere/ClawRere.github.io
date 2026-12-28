@@ -3,6 +3,12 @@ import Layout from '@/layouts/Layout.astro';
 import { PixelPlanetWorld } from '@/components/planet/PixelPlanetWorld';
 ---
 
-<Layout title="3D 像素星球入口 | 磊大大の小栈" hideFooter={true} fullWidth={true}>
+<Layout
+  title="微缩精修星球 | 磊大大 · Orbital Sanctuary"
+  description="轻量化实例复用环境 + 精细微缩建筑与主角手办的 Three.js 3D 交互星球。"
+  immersiveHome={true}
+  hideFooter={true}
+  fullWidth={true}
+>
   <PixelPlanetWorld client:only="react" />
 </Layout>

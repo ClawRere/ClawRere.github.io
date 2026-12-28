@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { navigate } from 'astro:transitions/client';
 import Fuse from 'fuse.js';
 import {
   Search,
@@ -94,7 +95,7 @@ const FLAT_CORE_ENTRIES: TeleportEntry[] = HIERARCHICAL_SPACES.flatMap((g) =>
   }))
 );
 
-// Lightweight Web Audio gentle ambient rain synthesizer
+// Singleton Web Audio engine attached to window so it NEVER resets across Astro View Transitions!
 class AmbientAudioEngine {
   private ctx: AudioContext | null = null;
   private gain: GainNode | null = null;
@@ -111,11 +112,13 @@ class AmbientAudioEngine {
   }
 
   start() {
+    if (this.playing) return;
     try {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!this.ctx) this.ctx = new AudioCtx();
       if (this.ctx.state === 'suspended') this.ctx.resume();
-      const bufferSize = this.ctx.sampleRate * 3;
+
+      const bufferSize = this.ctx.sampleRate * 4;
       const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
       const data = buffer.getChannelData(0);
       let b0 = 0, b1 = 0, b2 = 0;
@@ -129,19 +132,25 @@ class AmbientAudioEngine {
       const source = this.ctx.createBufferSource();
       source.buffer = buffer;
       source.loop = true;
+
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.value = 950;
+      filter.frequency.value = 920;
+
       const gain = this.ctx.createGain();
       gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.16, this.ctx.currentTime + 0.8);
+
       source.connect(filter);
       filter.connect(gain);
       gain.connect(this.ctx.destination);
       source.start();
+
       this.source = source;
       this.gain = gain;
       this.playing = true;
+      localStorage.setItem('global_ambient_sound_on', '1');
+      window.dispatchEvent(new CustomEvent('ambient-sound-sync', { detail: true }));
     } catch {
       this.playing = false;
     }
@@ -159,6 +168,8 @@ class AmbientAudioEngine {
     } catch {}
     this.source = null;
     this.playing = false;
+    localStorage.setItem('global_ambient_sound_on', '0');
+    window.dispatchEvent(new CustomEvent('ambient-sound-sync', { detail: false }));
   }
 
   isPlaying() {
@@ -166,7 +177,14 @@ class AmbientAudioEngine {
   }
 }
 
-const ambientAudio = new AmbientAudioEngine();
+function getGlobalAmbientAudio(): AmbientAudioEngine {
+  if (typeof window === 'undefined') return new AmbientAudioEngine();
+  const w = window as unknown as { __globalAmbientAudio?: AmbientAudioEngine };
+  if (!w.__globalAmbientAudio) {
+    w.__globalAmbientAudio = new AmbientAudioEngine();
+  }
+  return w.__globalAmbientAudio;
+}
 
 interface CommandCompassProps {
   entries?: TeleportEntry[];
@@ -236,6 +254,33 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  // Sync persistent ambient audio state across pages (and auto-resume if user previously enabled it!)
+  useEffect(() => {
+    const engine = getGlobalAmbientAudio();
+    setSoundOn(engine.isPlaying());
+
+    const onSync = (e: Event) => {
+      setSoundOn(Boolean((e as CustomEvent<boolean>).detail));
+    };
+    window.addEventListener('ambient-sound-sync', onSync);
+
+    // If user previously turned ambient sound on before a hard reload, resume on first gesture
+    const tryAutoResume = () => {
+      if (localStorage.getItem('global_ambient_sound_on') === '1' && !engine.isPlaying()) {
+        engine.start();
+      }
+      window.removeEventListener('pointerdown', tryAutoResume);
+    };
+    if (localStorage.getItem('global_ambient_sound_on') === '1' && !engine.isPlaying()) {
+      window.addEventListener('pointerdown', tryAutoResume, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener('ambient-sound-sync', onSync);
+      window.removeEventListener('pointerdown', tryAutoResume);
+    };
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -247,13 +292,12 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
     };
     const onCustomOpen = () => setOpen(true);
     const onCustomAmbient = (e: Event) => {
+      const engine = getGlobalAmbientAudio();
       const detail = (e as CustomEvent<boolean>).detail;
-      if (detail && !ambientAudio.isPlaying()) {
-        ambientAudio.start();
-        setSoundOn(true);
-      } else if (!detail && ambientAudio.isPlaying()) {
-        ambientAudio.stop();
-        setSoundOn(false);
+      if (detail && !engine.isPlaying()) {
+        engine.start();
+      } else if (!detail && engine.isPlaying()) {
+        engine.stop();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -282,14 +326,19 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
   }, []);
 
   const toggleAmbientSound = useCallback(() => {
-    const nowPlaying = ambientAudio.toggle();
+    const nowPlaying = getGlobalAmbientAudio().toggle();
     setSoundOn(nowPlaying);
     onRainToggle?.(nowPlaying);
   }, [onRainToggle]);
 
   const navigateTo = (href: string) => {
     setOpen(false);
-    window.location.href = href;
+    // Static /resume/ HTML is outside Astro router; internal Astro routes use client-side navigate() so audio never interrupts!
+    if (href.startsWith('/resume') || href.startsWith('http')) {
+      window.location.href = href;
+    } else {
+      navigate(href);
+    }
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent) => {

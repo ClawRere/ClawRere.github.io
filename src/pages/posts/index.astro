@@ -6,16 +6,23 @@ import { getPostCover } from '@/lib/covers';
 
 const allPosts = (await getCollection('posts'))
   .filter((p) => !p.data.hidden && !p.data.hide)
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+  .sort((a, b) => {
+    const sa = typeof a.data.sticky === 'number' ? a.data.sticky : a.data.sticky ? 1 : 0;
+    const sb = typeof b.data.sticky === 'number' ? b.data.sticky : b.data.sticky ? 1 : 0;
+    if (sb !== sa) return sb - sa;
+    return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
+  });
 
-const HIGH_SIGNAL_RE = /(AI|Agent|Prompt|5W1H|产品|Cursor|RAG|Mem0|大模型|LLM|Whisper|作品集)/i;
+const HIGH_SIGNAL_RE = /(FDE|Evals|Context|Spec-Driven|AI|Agent|Prompt|5W1H|产品|Cursor|RAG|Mem0|大模型|LLM|Whisper|作品集)/i;
 const EARLY_NOTE_RE = /(未完成|安装|魔改|Butterfly|Hexo|PyQt5|Qt|cmd|图床|域名|白嫖|羊毛|野猪|津巴布韦|脱口秀)/i;
 
 let curatedCount = 0;
 const zinePosts: ZinePostItem[] = allPosts.map((post, idx) => {
   const title = post.data.title;
+  const stickyWeight = typeof post.data.sticky === 'number' ? post.data.sticky : post.data.sticky ? 1 : 0;
+  const isFlagship = stickyWeight >= 7;
   const isCurated =
-    curatedCount < 12 && HIGH_SIGNAL_RE.test(title) && !EARLY_NOTE_RE.test(title);
+    isFlagship || (curatedCount < 14 && HIGH_SIGNAL_RE.test(title) && !EARLY_NOTE_RE.test(title));
   if (isCurated) curatedCount += 1;
 
   const category = Array.isArray(post.data.categories)
@@ -36,13 +43,14 @@ const zinePosts: ZinePostItem[] = allPosts.map((post, idx) => {
     tags,
     cover: getPostCover(post.data.cover, title, idx, post.body),
     curated: isCurated,
+    flagship: isFlagship,
   };
 });
 ---
 
 <Layout
-  title="独立思考季刊 | 磊大大 · Orbital Sanctuary"
-  description="严选 AI 产品方法论与 Agent 架构手稿，早期技术备忘收纳于地下档案柜。"
+  title="独立思考季刊 · AI PM × FDE | 磊大大 · Orbital Sanctuary"
+  description="主打 AI 产品经理、FDE（前线部署工程师）、Evals 评测治理与 Context Engineering 架构实战。"
   galleryShell={true}
   spaceLabel="独立季刊"
   fullWidth={true}

@@ -1,8 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { ProjectCaseInteractive } from '@/components/portfolio/ProjectCaseInteractive';
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, ArrowUpRight, ExternalLink, Sparkles, User, Bot } from 'lucide-react';
-import { GithubIcon } from '@/components/ui/Icons';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort(
@@ -19,7 +19,10 @@ export async function getStaticPaths() {
 }
 
 const { project, prevProject, nextProject } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
+const cleanHeadings = headings
+  .filter((h) => h.depth <= 2)
+  .map((h) => ({ id: h.slug, text: h.text.replace(/^\d+\.\s*/, '') }));
 ---
 
 <Layout
@@ -33,7 +36,7 @@ const { Content } = await render(project);
   <!-- Hairline Reading Progress -->
   <div id="case-read-progress" class="fixed top-0 left-0 h-[2px] bg-[#C85A32] dark:bg-[#E8744A] z-50 transition-[width] duration-100" style="width: 0%" />
 
-  <!-- Floating Sticky Back Button (always reachable without scrolling back to top) -->
+  <!-- Floating Sticky Back Button -->
   <a
     href="/portfolio"
     class="fixed bottom-6 left-5 sm:left-8 z-40 min-h-[42px] px-4 rounded-full bg-white/85 dark:bg-[#181B22]/85 hover:bg-[#1C1917] hover:text-[#F6F3EC] dark:hover:bg-[#F5F2EB] dark:hover:text-[#0E1014] backdrop-blur-xl border border-stone-900/12 dark:border-white/15 text-xs font-medium text-stone-700 dark:text-stone-200 shadow-[0_10px_30px_rgba(0,0,0,0.12)] inline-flex items-center gap-1.5 transition-all duration-300"
@@ -42,116 +45,28 @@ const { Content } = await render(project);
     <span>返回作品展线</span>
   </a>
 
-  <article class="max-w-4xl mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-28 space-y-12">
-    <!-- Editorial Case Study Hero -->
-    <header class="space-y-6">
-      <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-stone-500 dark:text-stone-400">
-        <span class="text-[#C85A32] dark:text-[#E8744A] font-semibold uppercase tracking-widest">
-          {project.data.category}
-        </span>
-        <span>·</span>
-        <span class="tabular-nums">{new Date(project.data.date).toISOString().slice(0, 10)}</span>
-        {project.data.tags && project.data.tags.slice(0, 4).map((t: string) => (
-          <>
-            <span class="opacity-35">/</span>
-            <span>{t}</span>
-          </>
-        ))}
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-4 sm:pt-8 pb-28">
+    <ProjectCaseInteractive
+      client:load
+      slug={project.id}
+      title={project.data.title}
+      description={project.data.description}
+      category={project.data.category}
+      dateStr={new Date(project.data.date).toISOString().slice(0, 10)}
+      cover={project.data.cover}
+      demoUrl={project.data.demoUrl}
+      githubUrl={project.data.githubUrl}
+      tags={project.data.tags || []}
+      coCreation={project.data.coCreation}
+      headings={cleanHeadings}
+    >
+      <div class="prose prose-stone dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:pb-2 prose-h2:border-b prose-h2:border-stone-900/10 dark:prose-h2:border-white/10 prose-p:leading-[1.85] prose-li:leading-[1.8] prose-a:text-[#C85A32] dark:prose-a:text-[#E8744A] prose-pre:bg-[#14161B] prose-pre:border prose-pre:border-white/10 prose-img:rounded-2xl">
+        <Content />
       </div>
-
-      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] leading-[1.18] tracking-tight">
-        {project.data.title}
-      </h1>
-
-      <p class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-3xl">
-        {project.data.description}
-      </p>
-
-      <!-- Action Links -->
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        {project.data.demoUrl && (
-          <a
-            href={project.data.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-h-[42px] px-5 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity shadow-md"
-          >
-            <span>在线体验 Demo</span>
-            <ExternalLink class="w-3.5 h-3.5" />
-          </a>
-        )}
-        {project.data.githubUrl && (
-          <a
-            href={project.data.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-h-[42px] px-5 rounded-full border border-stone-900/15 dark:border-white/15 text-xs sm:text-sm font-medium hover:border-[#C85A32] inline-flex items-center gap-2 transition-colors"
-          >
-            <GithubIcon className="w-4 h-4" />
-            <span>查看源码</span>
-          </a>
-        )}
-      </div>
-    </header>
-
-    <!-- Full-Width Clean 16:9 Showcase Cover -->
-    {project.data.cover && (
-      <figure class="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-stone-900/10 dark:border-white/10 shadow-[0_24px_60px_-20px_rgba(28,25,23,0.22)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] bg-stone-900/5">
-        <img
-          src={project.data.cover}
-          alt={project.data.title}
-          class="w-full h-full object-cover"
-        />
-      </figure>
-    )}
-
-    <!-- Restrained Human-AI Co-Creation Spec Strip -->
-    <section class="py-7 px-6 sm:px-8 rounded-2xl bg-white/70 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-900/10 dark:border-white/10">
-        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#C85A32] dark:text-[#E8744A] font-semibold">
-          <Sparkles class="w-3.5 h-3.5" />
-          <span>人机协同分工 · Human {project.data.coCreation.humanShare}% / AI {project.data.coCreation.aiShare}%</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          {project.data.coCreation.models.map((m: string) => (
-            <span class="px-2.5 py-0.5 rounded-full bg-stone-900/[0.05] dark:bg-white/[0.07] font-mono text-[11px] text-stone-600 dark:text-stone-300">
-              {m}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <!-- Subtle Proportional Bar -->
-      <div class="w-full h-1.5 rounded-full overflow-hidden bg-stone-900/10 dark:bg-white/10 flex">
-        <div class="h-full bg-[#C85A32] dark:bg-[#E8744A]" style={`width: ${project.data.coCreation.humanShare}%`} />
-        <div class="h-full bg-teal-500/80" style={`width: ${project.data.coCreation.aiShare}%`} />
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-        <div class="flex items-start gap-2.5">
-          <User class="w-4 h-4 text-[#C85A32] dark:text-[#E8744A] mt-0.5 shrink-0" />
-          <div>
-            <div class="font-mono text-[11px] text-stone-400 mb-1">人类主导 · HUMAN</div>
-            <p class="text-stone-700 dark:text-stone-200 leading-relaxed">{project.data.coCreation.humanRole}</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <Bot class="w-4 h-4 text-teal-600 dark:text-teal-400 mt-0.5 shrink-0" />
-          <div>
-            <div class="font-mono text-[11px] text-stone-400 mb-1">AI 协同 · INTELLIGENCE</div>
-            <p class="text-stone-700 dark:text-stone-200 leading-relaxed">{project.data.coCreation.aiRole}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Editorial Long-Form Case Study Body -->
-    <div class="max-w-[700px] mx-auto pt-4 prose prose-stone dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:leading-[1.85] prose-a:text-[#C85A32] dark:prose-a:text-[#E8744A] prose-pre:bg-[#14161B] prose-pre:border prose-pre:border-white/10 prose-img:rounded-2xl">
-      <Content />
-    </div>
+    </ProjectCaseInteractive>
 
     <!-- Prev / Next Seamless Project Navigation -->
-    <nav class="mt-16 pt-8 border-t border-stone-900/12 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
+    <nav class="mt-14 pt-8 border-t border-stone-900/12 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
       {prevProject ? (
         <a href={`/portfolio/${prevProject.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors inline-flex items-center gap-1.5">
           <span>← 上一件：{prevProject.data.title}</span>
@@ -166,7 +81,7 @@ const { Content } = await render(project);
         </a>
       )}
     </nav>
-  </article>
+  </div>
 
   <script is:inline>
     (() => {

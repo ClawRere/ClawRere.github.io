@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import { ZineArchive, type ZinePostItem } from '@/components/blog/ZineArchive';
 import { getCollection } from 'astro:content';
+import { getPostCover } from '@/lib/covers';
 
 const allPosts = (await getCollection('posts'))
   .filter((p) => !p.data.hidden && !p.data.hide)
@@ -11,7 +12,7 @@ const HIGH_SIGNAL_RE = /(AI|Agent|Prompt|5W1H|产品|Cursor|RAG|Mem0|大模型|L
 const EARLY_NOTE_RE = /(未完成|安装|魔改|Butterfly|Hexo|PyQt5|Qt|cmd|图床|域名|白嫖|羊毛|野猪|津巴布韦|脱口秀)/i;
 
 let curatedCount = 0;
-const zinePosts: ZinePostItem[] = allPosts.map((post) => {
+const zinePosts: ZinePostItem[] = allPosts.map((post, idx) => {
   const title = post.data.title;
   const isCurated =
     curatedCount < 12 && HIGH_SIGNAL_RE.test(title) && !EARLY_NOTE_RE.test(title);
@@ -33,6 +34,7 @@ const zinePosts: ZinePostItem[] = allPosts.map((post) => {
     category,
     dateStr: new Date(post.data.date).toISOString().slice(0, 10),
     tags,
+    cover: getPostCover(post.data.cover, title, idx, post.body),
     curated: isCurated,
   };
 });

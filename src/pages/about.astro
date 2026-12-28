@@ -80,17 +80,46 @@ const timeline = [
       </div>
     </header>
 
-    <!-- 3 Thinking Principles -->
+    <!-- 3 Thinking Principles with Fine-Line Architectural Illustrations -->
     <section class="space-y-8">
       <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400 dark:text-stone-500">
         01 · 造物原则
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {principles.map((p) => (
-          <div class="space-y-2.5">
-            <span class="font-mono text-xs text-[#C85A32] dark:text-[#E8744A]">{p.num}</span>
-            <h2 class="font-serif text-lg font-semibold">{p.title}</h2>
-            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{p.desc}</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {principles.map((p, idx) => (
+          <div class="p-6 rounded-2xl bg-white/70 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 space-y-4">
+            <div class="h-24 rounded-xl bg-gradient-to-br from-[#FAF7F2] to-[#F1EAE0] dark:from-[#1A1E28] dark:to-[#12151C] border border-stone-900/8 dark:border-white/10 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 180 84" class="w-full h-full text-[#C85A32] dark:text-[#E8744A]" fill="none" stroke="currentColor" stroke-width="1.3">
+                {idx === 0 && (
+                  <>
+                    <circle cx="52" cy="42" r="22" opacity="0.55" />
+                    <circle cx="90" cy="42" r="22" stroke-dasharray="3 3" opacity="0.7" />
+                    <circle cx="128" cy="42" r="22" opacity="0.55" />
+                    <circle cx="90" cy="42" r="4" fill="currentColor" />
+                  </>
+                )}
+                {idx === 1 && (
+                  <>
+                    <rect x="26" y="20" width="36" height="44" rx="6" opacity="0.5" />
+                    <rect x="72" y="14" width="36" height="56" rx="6" opacity="0.8" />
+                    <rect x="118" y="26" width="36" height="38" rx="6" opacity="0.5" />
+                    <path d="M62 42 H72 M108 42 H118" stroke-dasharray="2 2" />
+                  </>
+                )}
+                {idx === 2 && (
+                  <>
+                    <ellipse cx="90" cy="42" rx="58" ry="18" stroke-dasharray="4 4" opacity="0.55" />
+                    <circle cx="90" cy="42" r="14" opacity="0.85" />
+                    <circle cx="140" cy="34" r="4" fill="currentColor" />
+                  </>
+                )}
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <span class="font-mono text-xs text-[#C85A32] dark:text-[#E8744A]">{p.num}</span>
+              <h2 class="font-serif text-lg font-semibold">{p.title}</h2>
+              <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{p.desc}</p>
+            </div>
           </div>
         ))}
       </div>

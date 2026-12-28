@@ -12,6 +12,7 @@ interface Props {
   fullWidth?: boolean;
   immersiveHome?: boolean;
   galleryShell?: boolean;
+  lockViewport?: boolean;
   spaceLabel?: string;
   sideTitle?: string;
   watermarkTitle?: string;
@@ -24,6 +25,7 @@ const {
   fullWidth = false,
   immersiveHome = false,
   galleryShell = false,
+  lockViewport = false,
   spaceLabel,
   sideTitle,
   watermarkTitle,
@@ -32,6 +34,24 @@ const {
 const isCleanShell = immersiveHome || galleryShell;
 
 const currentPath = Astro.url.pathname;
+
+// Ordered Section Sequence for Seamless Prev / Next Space Flipping
+const SECTION_FLOW = [
+  { href: '/portfolio', label: '造物展线' },
+  { href: '/effects', label: '动效标本' },
+  { href: '/entertain/gallery', label: '沉浸壁纸' },
+  { href: '/posts', label: '独立季刊' },
+  { href: '/links', label: '精选友链' },
+  { href: '/tools', label: '造物桌面' },
+  { href: '/tools/dayly', label: '每日一报' },
+  { href: '/messageboard', label: '留言板' },
+  { href: '/about', label: '关于我' },
+  { href: '/planet', label: '3D 星球' },
+];
+const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+const flowIdx = SECTION_FLOW.findIndex((s) => s.href === normalizedPath);
+const prevSection = flowIdx >= 0 ? SECTION_FLOW[(flowIdx - 1 + SECTION_FLOW.length) % SECTION_FLOW.length] : null;
+const nextSection = flowIdx >= 0 ? SECTION_FLOW[(flowIdx + 1) % SECTION_FLOW.length] : null;
 const isMusicPage = currentPath.startsWith('/entertain/music');
 const resolvedWatermark =
   watermarkTitle || sideTitle || (currentPath !== '/' ? title.split('|')[0].trim() : '');
@@ -254,7 +274,7 @@ const entertainItems = [
     </script>
     <ClientRouter />
   </head>
-  <body class={`${isMusicPage || immersiveHome ? 'h-[100dvh] overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col ${galleryShell ? 'bg-[#F6F3EC] dark:bg-[#0E1014] text-[#1C1917] dark:text-[#F5F2EB]' : 'bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100'} transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
+  <body class={`${isMusicPage || immersiveHome || lockViewport ? 'h-[100dvh] overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col ${galleryShell ? 'bg-[#F6F3EC] dark:bg-[#0E1014] text-[#1C1917] dark:text-[#F5F2EB]' : 'bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100'} transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
     <!-- Top accent line -->
     {!isCleanShell && (
       <div class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-terracotta/60 to-transparent z-50 pointer-events-none" />
@@ -483,7 +503,7 @@ const entertainItems = [
     {!isCleanShell && sideTitle && <HangingSideBoard client:load title={sideTitle} />}
 
     <!-- Main Content Slot -->
-    <main class={`flex-1 w-full relative z-10 ${isMusicPage || immersiveHome ? 'min-h-0 overflow-hidden' : galleryShell ? 'pt-20 sm:pt-24' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth || immersiveHome ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
+    <main class={`flex-1 w-full relative z-10 ${isMusicPage || immersiveHome || lockViewport ? 'min-h-0 overflow-hidden' : galleryShell ? 'pt-20 sm:pt-24' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth || immersiveHome ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
       {!isCleanShell && currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
         <div
           data-parallax-watermark
@@ -505,6 +525,40 @@ const entertainItems = [
         <slot />
       </div>
     </main>
+
+    <!-- Floating Prev / Next Section Switcher on Gallery Shell Pages -->
+    {galleryShell && prevSection && nextSection && (
+      <nav
+        aria-label="板块上一页下一页切换"
+        class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1 p-1 rounded-full bg-white/80 dark:bg-[#181B22]/82 backdrop-blur-xl border border-stone-900/10 dark:border-white/12 shadow-[0_10px_30px_rgba(0,0,0,0.10)] opacity-75 hover:opacity-100 transition-opacity duration-300"
+      >
+        <a
+          href={prevSection.href}
+          class="min-h-[34px] px-3 rounded-full text-[11.5px] font-mono text-stone-600 dark:text-stone-300 hover:bg-stone-900/[0.06] dark:hover:bg-white/10 hover:text-[#C85A32] dark:hover:text-[#E8744A] inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+          title={`上一板块：${prevSection.label}`}
+        >
+          <span>←</span>
+          <span>{prevSection.label}</span>
+        </a>
+        <span class="w-px h-3.5 bg-stone-900/12 dark:bg-white/12" aria-hidden="true" />
+        <a
+          href="/"
+          class="min-h-[34px] px-2.5 rounded-full text-[11px] font-mono text-stone-400 hover:text-stone-900 dark:hover:text-white inline-flex items-center transition-colors"
+          title="返回引力星轨首页"
+        >
+          ✦
+        </a>
+        <span class="w-px h-3.5 bg-stone-900/12 dark:bg-white/12" aria-hidden="true" />
+        <a
+          href={nextSection.href}
+          class="min-h-[34px] px-3 rounded-full text-[11.5px] font-mono text-stone-600 dark:text-stone-300 hover:bg-stone-900/[0.06] dark:hover:bg-white/10 hover:text-[#C85A32] dark:hover:text-[#E8744A] inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+          title={`下一板块：${nextSection.label}`}
+        >
+          <span>{nextSection.label}</span>
+          <span>→</span>
+        </a>
+      </nav>
+    )}
 
     <!-- Global Cmd+K Teleport Palette on legacy sub-pages -->
     {!isCleanShell && <CommandCompass client:load showInlineHud={false} />}

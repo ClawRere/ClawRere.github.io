@@ -59,18 +59,18 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
   }, []);
 
   return (
-    <div className="w-full min-h-[calc(100dvh-6rem)] flex flex-col justify-between pb-12">
-      {/* Minimal Editorial Header + Single-Row Text Filter */}
-      <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 pt-4 sm:pt-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3" />
-              <span>Selected Works · {filtered.length} Exhibits</span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
+    <div className="w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-14 sm:pt-16 pb-16">
+      {/* Compact Editorial Header + Single-Row Text Filter (Fits strictly in 1 viewport!) */}
+      <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 pt-2 sm:pt-3 space-y-3 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div className="flex items-baseline gap-3 flex-wrap">
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight">
               造物与交互展线
             </h1>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1">
+              <Sparkles className="w-3 h-3" />
+              <span>{filtered.length} Exhibits</span>
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -78,14 +78,14 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
               href="/effects"
               className="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors inline-flex items-center gap-1"
             >
-              <span>109+ 动效标本展</span>
+              <span>92+ 动效标本展</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <div className="hidden sm:inline-flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => scrollByAmount(-1)}
-                className="w-10 h-10 rounded-full border border-stone-900/12 dark:border-white/15 hover:bg-stone-900/5 dark:hover:bg-white/10 grid place-items-center transition-colors"
+                className="w-9 h-9 rounded-full border border-stone-900/12 dark:border-white/15 hover:bg-stone-900/5 dark:hover:bg-white/10 grid place-items-center transition-colors"
                 aria-label="向左滑动展线"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -93,7 +93,7 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
               <button
                 type="button"
                 onClick={() => scrollByAmount(1)}
-                className="w-10 h-10 rounded-full border border-stone-900/12 dark:border-white/15 hover:bg-stone-900/5 dark:hover:bg-white/10 grid place-items-center transition-colors"
+                className="w-9 h-9 rounded-full border border-stone-900/12 dark:border-white/15 hover:bg-stone-900/5 dark:hover:bg-white/10 grid place-items-center transition-colors"
                 aria-label="向右滑动展线"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -103,7 +103,7 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
         </div>
 
         {/* Single-line horizontally scrollable clean text tabs */}
-        <div className="flex items-center gap-5 overflow-x-auto pb-2 border-b border-stone-900/10 dark:border-white/10 scrollbar-none">
+        <div className="flex items-center gap-5 overflow-x-auto pb-1.5 border-b border-stone-900/10 dark:border-white/10 scrollbar-none">
           {categories.map((cat) => {
             const active = cat === activeCategory;
             return (
@@ -130,20 +130,20 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
         </div>
       </div>
 
-      {/* Horizontal Film-Reel Gallery */}
+      {/* Horizontal Film-Reel Gallery (Vertically centered, guaranteed full card visibility in 1 screen) */}
       <div
         ref={railRef}
-        className="w-full overflow-x-auto px-5 sm:px-8 lg:px-14 py-8 sm:py-10 flex items-stretch gap-7 sm:gap-10 scrollbar-none"
+        className="w-full flex-1 min-h-0 overflow-x-auto overflow-y-hidden px-5 sm:px-8 lg:px-14 flex items-center gap-7 sm:gap-9 scrollbar-none"
       >
         {filtered.map((item, idx) => (
           <article
             key={item.id}
-            className="snap-center shrink-0 w-[84vw] sm:w-[460px] lg:w-[540px] group flex flex-col"
+            className="shrink-0 w-[82vw] sm:w-[400px] lg:w-[440px] group flex flex-col"
           >
-            {/* Large Breathable Frame */}
+            {/* Clean 16:9 Frame */}
             <a
               href={item.href}
-              className="block relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-stone-900/5 dark:bg-white/[0.04] border border-stone-900/10 dark:border-white/10 shadow-[0_18px_46px_-18px_rgba(28,25,23,0.18)] dark:shadow-[0_18px_46px_-18px_rgba(0,0,0,0.6)]"
+              className="block relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-stone-900/5 dark:bg-white/[0.04] border border-stone-900/10 dark:border-white/10 shadow-[0_18px_42px_-18px_rgba(28,25,23,0.18)] dark:shadow-[0_18px_42px_-18px_rgba(0,0,0,0.6)]"
             >
               <img
                 src={item.cover}
@@ -152,37 +152,35 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-              <span className="absolute top-4 left-4 font-mono text-[11px] tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full">
+              <span className="absolute top-3 left-3 font-mono text-[10.5px] tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-2.5 py-0.5 rounded-full">
                 {String(idx + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
               </span>
               {item.demoUrl && !item.demoUrl.includes('mp.weixin.qq.com') && (
-                <span className="absolute top-4 right-4 font-mono text-[10px] tracking-wider text-emerald-200 bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-emerald-400/30">
+                <span className="absolute top-3 right-3 font-mono text-[10px] tracking-wider text-emerald-200 bg-black/45 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-emerald-400/30">
                   ● LIVE DEMO
                 </span>
               )}
             </a>
 
-            {/* Generous Whitespace Caption Below */}
-            <div className="pt-5 px-1 flex-1 flex flex-col justify-between gap-4">
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-500 dark:text-stone-400">
-                  <span>{item.category}</span>
-                  <span>
-                    Human {item.humanShare}% · AI {item.aiShare}%
-                  </span>
-                </div>
-                <h2 className="font-serif text-xl sm:text-2xl font-semibold leading-snug group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors">
-                  <a href={item.href}>{item.title}</a>
-                </h2>
-                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 line-clamp-2 leading-relaxed">
-                  {item.description}
-                </p>
+            {/* Generous Yet Compact Caption (Zero clipping!) */}
+            <div className="pt-3.5 px-1 flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-500 dark:text-stone-400">
+                <span>{item.category}</span>
+                <span>
+                  Human {item.humanShare}% · AI {item.aiShare}%
+                </span>
               </div>
+              <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors truncate">
+                <a href={item.href}>{item.title}</a>
+              </h2>
+              <p className="text-xs sm:text-[13px] text-stone-600 dark:text-stone-400 line-clamp-2 leading-relaxed min-h-[2.6em]">
+                {item.description}
+              </p>
 
-              <div className="pt-2 flex items-center justify-between text-xs font-mono">
+              <div className="pt-1 flex items-center justify-between text-xs font-mono">
                 <a
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-[#1C1917] dark:text-[#F5F2EB] hover:text-[#C85A32] dark:hover:text-[#E8744A] font-semibold transition-colors"
+                  className="inline-flex items-center gap-1 text-[#1C1917] dark:text-[#F5F2EB] hover:text-[#C85A32] dark:hover:text-[#E8744A] font-semibold transition-colors"
                 >
                   <span>展开作品手记</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -201,11 +199,6 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
             </div>
           </article>
         ))}
-      </div>
-
-      {/* Subtle Whisper Footer Hint */}
-      <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 text-center font-mono text-[11px] text-stone-400 dark:text-stone-500">
-        滚轮或左右滑动浏览展线 · 点击任意作品进入完整交互复盘
       </div>
     </div>
   );

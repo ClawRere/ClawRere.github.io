@@ -9,6 +9,7 @@ export interface ZinePostItem {
   category: string;
   dateStr: string;
   tags: string[];
+  cover: string;
   curated: boolean;
 }
 
@@ -55,35 +56,49 @@ export const ZineArchive: React.FC<ZineArchiveProps> = ({ posts }) => {
         </p>
       </header>
 
-      {/* Curated Editorial Index (High Whitespace, Zero Redundant Cover Clutter) */}
+      {/* Curated Editorial Index with Visual Art Thumbnails (Magazine Row Layout) */}
       <section className="divide-y divide-stone-900/10 dark:divide-white/10">
         {curatedPosts.map((post, idx) => (
           <a
             key={post.id}
             href={`/posts/${post.id}`}
-            className="group py-7 sm:py-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 sm:gap-8 transition-colors"
+            className="group py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-8 transition-colors"
           >
-            <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
-              <span className="font-mono text-xs text-stone-400 dark:text-stone-500 shrink-0 tabular-nums">
+            <div className="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
+              <span className="font-mono text-xs text-stone-400 dark:text-stone-500 shrink-0 tabular-nums pt-1.5">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <div className="space-y-1.5 min-w-0">
+              <div className="space-y-2 min-w-0 flex-1">
+                <div className="flex items-center gap-2.5 font-mono text-[11px] text-stone-400 dark:text-stone-500">
+                  <span className="text-[#C85A32] dark:text-[#E8744A]">{post.category}</span>
+                  <span>·</span>
+                  <span className="tabular-nums">{post.dateStr}</span>
+                </div>
                 <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors leading-snug">
                   {post.title}
                 </h2>
                 {post.description && (
-                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 line-clamp-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
                     {post.description}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="pl-8 sm:pl-0 flex items-center gap-3 shrink-0 font-mono text-[11px] text-stone-400 dark:text-stone-500">
-              <span>{post.category}</span>
-              <span>·</span>
-              <span className="tabular-nums">{post.dateStr}</span>
-              <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-[#C85A32] dark:text-[#E8744A] transition-all" />
+            {/* Magazine Visual Thumbnail (Never pure text!) */}
+            <div className="relative shrink-0 w-full sm:w-44 h-32 sm:h-28 rounded-xl overflow-hidden bg-stone-900/5 dark:bg-white/[0.04] border border-stone-900/10 dark:border-white/10">
+              <img
+                src={post.cover}
+                alt={post.title}
+                loading="lazy"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/img/starry-sky.jpg';
+                }}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/45 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
             </div>
           </a>
         ))}

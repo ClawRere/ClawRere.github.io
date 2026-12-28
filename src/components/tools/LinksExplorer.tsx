@@ -16,11 +16,43 @@ interface CategoryGroup {
   links: LinkItem[];
 }
 
+function getFaviconFallback(link: string): string {
+  try {
+    if (link.startsWith('http')) {
+      const host = new URL(link).hostname;
+      return `https://www.google.com/s2/favicons?domain=${host}&sz=128`;
+    }
+  } catch {}
+  return '';
+}
+
+const LinkAvatar: React.FC<{ item: LinkItem }> = ({ item }) => {
+  const [failed, setFailed] = useState(false);
+  const src = item.avatar && !item.avatar.startsWith('/img/') ? item.avatar : getFaviconFallback(item.link);
+
+  if (!src || failed) {
+    return (
+      <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C85A32]/20 to-amber-500/20 border border-[#C85A32]/20 grid place-items-center font-serif font-bold text-base text-[#C85A32] dark:text-[#E8744A] shrink-0">
+        {item.name.slice(0, 1)}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={item.name}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="w-11 h-11 rounded-xl object-cover bg-stone-900/5 dark:bg-white/10 border border-stone-900/10 dark:border-white/10 shrink-0"
+    />
+  );
+};
+
 export const LinksExplorer: React.FC = () => {
   const groups = linksData as CategoryGroup[];
   const [activeGroup, setActiveGroup] = useState<string>('全部');
   const [query, setQuery] = useState<string>('');
-  const [hoveredItem, setHoveredItem] = useState<(LinkItem & { groupName: string }) | null>(null);
 
   const flatItems = useMemo(() => {
     const out: (LinkItem & { groupName: string })[] = [];
@@ -49,27 +81,20 @@ export const LinksExplorer: React.FC = () => {
     return base.filter((i) => i.groupName === activeGroup);
   }, [query, activeGroup, flatItems, fuse]);
 
-  const getHost = (url: string) => {
-    try {
-      if (url.startsWith('http')) return new URL(url).hostname.replace(/^www\./, '');
-    } catch {}
-    return url;
-  };
-
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-36 space-y-12">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-28 space-y-8">
       {/* Masthead */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-stone-900/12 dark:border-white/10">
-        <div className="space-y-2.5">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b border-stone-900/12 dark:border-white/10">
+        <div className="space-y-2">
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1.5">
             <Sparkles className="w-3 h-3" />
-            <span>Typographic Credits · {flatItems.length} Constellations</span>
+            <span>Curated Directory · {flatItems.length} Links</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight">
-            灵感星图与友链致谢
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
+            友链与精选灵感站
           </h1>
-          <p className="text-sm text-stone-500 dark:text-stone-400">
-            如独立画册扉页般排布同行者与常用站点，滑过任意名字即见注脚。
+          <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+            同行朋友与常用创意站点直观陈列，支持分类筛选与实时模糊搜索。
           </p>
         </div>
 
@@ -79,8 +104,8 @@ export const LinksExplorer: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="检索站点或关键词..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/75 dark:bg-white/[0.04] border border-stone-900/10 dark:border-white/10 text-xs focus:outline-none focus:border-[#C85A32]"
+            placeholder="搜索站点名或简介..."
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/80 dark:bg-white/[0.04] border border-stone-900/10 dark:border-white/10 text-xs focus:outline-none focus:border-[#C85A32]"
           />
         </div>
       </header>
@@ -89,6 +114,7 @@ export const LinksExplorer: React.FC = () => {
       <div className="flex items-center gap-5 overflow-x-auto pb-2 border-b border-stone-900/10 dark:border-white/10 scrollbar-none">
         {['全部', ...groups.map((g) => g.name)].map((name) => {
           const active = name === activeGroup;
+          const count = name === '全部' ? flatItems.length : groups.find((g) => g.name === name)?.links.length || 0;
           return (
             <button
               key={name}
@@ -100,7 +126,7 @@ export const LinksExplorer: React.FC = () => {
                   : 'text-stone-400 dark:text-stone-500 hover:text-stone-700 dark:hover:text-stone-300'
               }`}
             >
-              {name}
+              {name} <span className="font-mono text-[10px] opacity-60">{count}</span>
               {active && (
                 <span className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#C85A32] dark:bg-[#E8744A]" />
               )}
@@ -109,7 +135,7 @@ export const LinksExplorer: React.FC = () => {
         })}
       </div>
 
-      {/* Typographic Credits Constellation */}
+      {/* Visual Card Grid */}
       {visibleItems.length === 0 ? (
         <div className="py-16 text-center space-y-2">
           <p className="text-sm text-stone-500">未找到匹配的站点</p>
@@ -121,59 +147,35 @@ export const LinksExplorer: React.FC = () => {
             }}
             className="text-xs font-mono text-[#C85A32] hover:underline"
           >
-            恢复全部星图
+            恢复全部站点
           </button>
         </div>
       ) : (
-        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-5 leading-none">
-          {visibleItems.map((item, idx) => {
-            const isHovered = hoveredItem?.name === item.name && hoveredItem?.link === item.link;
-            const dimmed = hoveredItem !== null && !isHovered;
-            return (
-              <a
-                key={`${item.groupName}-${item.name}-${idx}`}
-                href={item.link}
-                target={item.link.startsWith('http') ? '_blank' : undefined}
-                rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                onMouseEnter={() => setHoveredItem(item)}
-                onMouseLeave={() => setHoveredItem(null)}
-                onFocus={() => setHoveredItem(item)}
-                onBlur={() => setHoveredItem(null)}
-                className={`group inline-flex items-baseline gap-1.5 py-1 transition-all duration-300 ${
-                  dimmed ? 'opacity-25' : 'opacity-100'
-                }`}
-              >
-                <span className="font-serif text-lg sm:text-2xl font-medium text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors">
-                  {item.name}
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-[#C85A32] dark:text-[#E8744A] transition-all" />
-              </a>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {visibleItems.map((item, idx) => (
+            <a
+              key={`${item.groupName}-${item.name}-${idx}`}
+              href={item.link}
+              target={item.link.startsWith('http') ? '_blank' : undefined}
+              rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="group flex items-center gap-3.5 p-4 rounded-2xl bg-white/80 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.07] border border-stone-900/[0.09] dark:border-white/[0.09] hover:border-[#C85A32]/45 shadow-[0_6px_20px_-12px_rgba(28,25,23,0.12)] hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <LinkAvatar item={item} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif text-[15px] font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] truncate transition-colors">
+                    {item.name}
+                  </h2>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#C85A32] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                <p className="text-xs text-stone-500 dark:text-stone-400 truncate mt-1">
+                  {item.descr || item.groupName}
+                </p>
+              </div>
+            </a>
+          ))}
         </div>
       )}
-
-      {/* Subtle Floating Bottom Peek Caption Bar */}
-      <div
-        className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[92vw] sm:max-w-xl px-5 py-3 rounded-full bg-[#1C1917]/92 dark:bg-[#F5F2EB]/94 text-[#F6F3EC] dark:text-[#0E1014] backdrop-blur-xl shadow-2xl transition-all duration-300 pointer-events-none ${
-          hoveredItem ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}
-      >
-        {hoveredItem && (
-          <div className="flex items-center gap-3 text-xs whitespace-nowrap overflow-hidden">
-            <span className="font-mono text-[#E8744A] dark:text-[#C85A32] font-semibold shrink-0">
-              {hoveredItem.groupName}
-            </span>
-            <span className="opacity-35">·</span>
-            <span className="truncate font-medium">
-              {hoveredItem.descr || getHost(hoveredItem.link)}
-            </span>
-            <span className="opacity-45 font-mono text-[10.5px] hidden sm:inline shrink-0">
-              {getHost(hoveredItem.link)}
-            </span>
-          </div>
-        )}
-      </div>
     </div>
   );
 };

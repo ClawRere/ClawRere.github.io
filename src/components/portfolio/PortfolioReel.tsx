@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 
 export interface ReelProjectItem {
@@ -42,13 +42,21 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
     el.scrollBy({ left: dir * Math.min(560, el.clientWidth * 0.78), behavior: 'smooth' });
   };
 
-  const handleWheel = (e: React.WheelEvent) => {
-    const el = railRef.current;
-    if (!el) return;
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
-      el.scrollLeft += e.deltaY * 1.15;
-    }
-  };
+  // Native non-passive wheel listener so vertical mouse wheel glides the film-reel horizontally!
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      const el = railRef.current;
+      if (!el || el.scrollWidth <= el.clientWidth) return;
+      // Ignore if a modal (like Cmd+K) is open
+      if (document.body.style.overflow === 'hidden') return;
+      if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY * 1.25;
+      }
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, []);
 
   return (
     <div className="w-full min-h-[calc(100dvh-6rem)] flex flex-col justify-between pb-12">
@@ -125,8 +133,7 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
       {/* Horizontal Film-Reel Gallery */}
       <div
         ref={railRef}
-        onWheel={handleWheel}
-        className="w-full overflow-x-auto px-5 sm:px-8 lg:px-14 py-8 sm:py-10 flex items-stretch gap-7 sm:gap-10 snap-x snap-mandatory scrollbar-none"
+        className="w-full overflow-x-auto px-5 sm:px-8 lg:px-14 py-8 sm:py-10 flex items-stretch gap-7 sm:gap-10 scrollbar-none"
       >
         {filtered.map((item, idx) => (
           <article

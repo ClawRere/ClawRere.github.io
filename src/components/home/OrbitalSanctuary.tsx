@@ -173,8 +173,10 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
   const [rainActive, setRainActive] = useState(false);
   const [easterToast, setEasterToast] = useState<string | null>(null);
   const [savedWallpaper, setSavedWallpaper] = useState<string | null>(null);
+  const [hudVisible, setHudVisible] = useState(true);
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const hudTimerRef = useRef<number | null>(null);
   const wheelLockRef = useRef(false);
   const dragStartXRef = useRef<number | null>(null);
   const keyBufferRef = useRef('');
@@ -206,6 +208,27 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
 
     return () => observer.disconnect();
   }, []);
+
+  // Auto-hide top HUD after 2.6s idle; reveal smoothly when cursor approaches top 100px
+  const pulseHud = useCallback(() => {
+    setHudVisible(true);
+    if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
+    hudTimerRef.current = window.setTimeout(() => {
+      setHudVisible(false);
+    }, 2800);
+  }, []);
+
+  useEffect(() => {
+    pulseHud();
+    const onMove = (e: MouseEvent) => {
+      if (e.clientY <= 100) pulseHud();
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
+    };
+  }, [pulseHud]);
 
   // Measure viewport width for responsive orbital radii
   useEffect(() => {
@@ -367,8 +390,13 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
         </div>
       )}
 
-      {/* TOP BORDERLESS HUD */}
-      <header className="relative z-30 w-full max-w-[1380px] mx-auto px-5 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between gap-4">
+      {/* TOP BORDERLESS HUD (auto-hides when idle, reveals when cursor nears top) */}
+      <header
+        onMouseEnter={pulseHud}
+        className={`relative z-30 w-full max-w-[1380px] mx-auto px-5 sm:px-8 pt-5 sm:pt-7 flex items-center justify-between gap-4 transition-all duration-500 ease-out ${
+          hudVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
+        }`}
+      >
         <a
           href="/"
           className="inline-flex items-center gap-2.5 group"

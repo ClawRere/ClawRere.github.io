@@ -77,9 +77,23 @@ class PlanetSFX {
   playJump() {
     this.playTone(260, 0.16, 'sine', 0.08, 440);
   }
+  playBounce(intensity = 1) {
+    const f = 150 + Math.min(220, intensity * 180);
+    this.playTone(f, 0.11, 'sine', Math.min(0.11, 0.04 + intensity * 0.06), f * 0.6);
+  }
 }
 
 const planetSFX = new PlanetSFX();
+
+const PLANET_LANDMARKS = [
+  { id: 'home', name: '暖木书屋', desc: '返回引力星轨首页 (/)', dir: [0, 1, 0.06] as [number, number, number], href: '/' },
+  { id: 'portfolio', name: '造物光刻馆', desc: '进入造物作品展线 (/portfolio)', dir: [0.34, 0.91, 0.24] as [number, number, number], href: '/portfolio' },
+  { id: 'effects', name: '动效水晶塔', desc: '进入 92+ 动效标本展 (/effects)', dir: [-0.34, 0.91, 0.24] as [number, number, number], href: '/effects' },
+  { id: 'equator', name: '赤道灯塔', desc: '灯塔脉冲 / 思考季刊 (/posts)', dir: [0.06, 0.08, 1] as [number, number, number], href: '/posts' },
+  { id: 'sea', name: '东海壁纸码头', desc: '漂流瓶 / 沉浸壁纸馆 (/entertain/gallery)', dir: [0.84, 0.54, 0.05] as [number, number, number], href: '/entertain/gallery' },
+  { id: 'postbox', name: '星图邮局', desc: '留言板与灵感星图 (/messageboard)', dir: [-0.88, 0.12, 0.45] as [number, number, number], href: '/messageboard' },
+  { id: 'snow', name: '南极观景站', desc: '极光天幕 / 正式简历 (/resume/)', dir: [0, -0.94, 0.34] as [number, number, number], href: '/resume/' },
+];
 
 export interface PlanetSkin {
   id: string;
@@ -101,12 +115,7 @@ export const PLANET_SKINS: PlanetSkin[] = [
   { id: 'snow', name: '南极雪灵', sprite: '', head: '#E0F2FE', torso: '#0284C7', legs: '#0C4A6E', accent: '#FDE047', earStyle: 'bear' },
 ];
 
-const PLANET_LANDMARKS = [
-  { id: 'home', name: '暖木书屋', desc: '北极主岛 · 返回首页', dir: [0, 1, 0.06] as [number, number, number] },
-  { id: 'equator', name: '赤道灯塔驿站', desc: '旋转灯塔 & 敞篷小车', dir: [0.06, 0.08, 1] as [number, number, number] },
-  { id: 'sea', name: '东海木栈码头', desc: '双桅帆船出海口', dir: [0.84, 0.54, 0.05] as [number, number, number] },
-  { id: 'snow', name: '南极玻璃观景站', desc: '冰川穹顶 & 高空缆车', dir: [0, -0.94, 0.34] as [number, number, number] },
-];
+// Landmarks defined above alongside PlanetSFX
 
 type MoveMode = 'walk' | 'swim' | 'car' | 'boat' | 'cable' | 'climb';
 
@@ -899,6 +908,120 @@ export const PixelPlanetWorld: React.FC = () => {
     placeOnSphere(observatoryGroup, summitDir, -0.1);
     scene.add(observatoryGroup);
 
+    // === 3b. 3 NEW SITE PORTAL LANDMARKS (Portfolio Pavilion, Effects Crystal Tower, Star Postbox) ===
+    const portfolioDir = new THREE.Vector3(0.34, 0.91, 0.24).normalize();
+    const portfolioGroup = new THREE.Group();
+    const pfBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.4, 2.7, 0.45, 8),
+      new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.5 })
+    );
+    pfBase.position.y = 0.22;
+    const pfGlass = new THREE.Mesh(
+      new THREE.BoxGeometry(2.6, 2.2, 0.25),
+      new THREE.MeshStandardMaterial({ color: 0xe8744a, emissive: 0xc85a32, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 })
+    );
+    pfGlass.position.y = 1.9;
+    const pfGlass2 = new THREE.Mesh(
+      new THREE.BoxGeometry(2.1, 1.7, 0.2),
+      new THREE.MeshStandardMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.7 })
+    );
+    pfGlass2.position.set(0.55, 2.2, 0.45);
+    portfolioGroup.add(pfBase, pfGlass, pfGlass2);
+    placeOnSphere(portfolioGroup, portfolioDir, -0.05);
+    scene.add(portfolioGroup);
+
+    const effectsDir = new THREE.Vector3(-0.34, 0.91, 0.24).normalize();
+    const effectsGroup = new THREE.Group();
+    const efBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.1, 2.5, 0.45, 6),
+      new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.5 })
+    );
+    efBase.position.y = 0.22;
+    const efCrystal = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.55, 0),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x6366f1, emissiveIntensity: 0.9, roughness: 0.15, metalness: 0.2 })
+    );
+    efCrystal.position.y = 2.6;
+    effectsGroup.add(efBase, efCrystal);
+    placeOnSphere(effectsGroup, effectsDir, -0.05);
+    scene.add(effectsGroup);
+
+    const postboxDir = new THREE.Vector3(-0.88, 0.12, 0.45).normalize();
+    const postboxGroup = new THREE.Group();
+    const pbStand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.36, 1.8, 8),
+      new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.6 })
+    );
+    pbStand.position.y = 0.9;
+    const pbBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.6, 1.25, 1.2),
+      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.45, roughness: 0.4 })
+    );
+    pbBox.position.y = 2.2;
+    const pbRoof = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.65, 0.65, 1.7, 10, 1, false, 0, Math.PI),
+      new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 })
+    );
+    pbRoof.rotation.z = Math.PI / 2;
+    pbRoof.position.y = 2.82;
+    postboxGroup.add(pbStand, pbBox, pbRoof);
+    placeOnSphere(postboxGroup, postboxDir, -0.05);
+    scene.add(postboxGroup);
+
+    // === 3c. LIGHTWEIGHT NATIVE SPHERICAL RIGID-BODY PHYSICS PROPS (Zero Extra Dependencies!) ===
+    interface PhysicsProp {
+      mesh: THREE.Mesh;
+      dir: THREE.Vector3;
+      vel: THREE.Vector3; // tangential velocity on unit sphere
+      height: number;
+      radVel: number;
+      radius: number;
+      isBall: boolean;
+    }
+    const physicsProps: PhysicsProp[] = [];
+    const physBallGeo = new THREE.SphereGeometry(0.95, 14, 12);
+    const physCrateGeo = new THREE.BoxGeometry(1.35, 1.35, 1.35);
+    const ballColors = [0xf59e0b, 0x2dd4bf, 0xf43f5e, 0x818cf8];
+    const physSeeds: [number, number, number, boolean][] = [
+      [0.12, 0.98, 0.14, true],
+      [-0.14, 0.98, 0.12, true],
+      [0.08, 0.97, -0.18, true],
+      [0.14, 0.12, 0.98, true],
+      [-0.08, 0.97, 0.22, false],
+      [0.2, 0.96, 0.08, false],
+      [-0.18, 0.96, -0.1, false],
+      [-0.04, 0.14, 0.99, false],
+    ];
+    physSeeds.forEach(([sx, sy, sz, isBall], idx) => {
+      const mat = isBall
+        ? new THREE.MeshStandardMaterial({
+            color: ballColors[idx % ballColors.length],
+            emissive: ballColors[idx % ballColors.length],
+            emissiveIntensity: isNight ? 0.45 : 0.15,
+            roughness: 0.25,
+            metalness: 0.1,
+          })
+        : new THREE.MeshStandardMaterial({
+            color: 0xd97757,
+            roughness: 0.72,
+            flatShading: true,
+          });
+      const mesh = new THREE.Mesh(isBall ? physBallGeo : physCrateGeo, mat);
+      mesh.castShadow = true;
+      const d = new THREE.Vector3(sx, sy, sz).normalize();
+      placeOnSphere(mesh, d, isBall ? 0.95 : 0.72);
+      scene.add(mesh);
+      physicsProps.push({
+        mesh,
+        dir: d,
+        vel: new THREE.Vector3(),
+        height: isBall ? 0.95 : 0.72,
+        radVel: 0,
+        radius: isBall ? 0.95 : 0.82,
+        isBall,
+      });
+    });
+
     // Arctic Shimmering Aurora Ribbon (Unfurls when pressing [F] at South Pole Observatory!)
     const auroraGroup = new THREE.Group();
     const auroraMat = new THREE.MeshBasicMaterial({
@@ -1173,10 +1296,70 @@ export const PixelPlanetWorld: React.FC = () => {
       raf = requestAnimationFrame(animate);
       tickCount++;
 
-      // Rotate clouds & lighthouse beacon (boosted when lighthouse [F] pulse triggered!)
+      // Rotate clouds, lighthouse beacon & floating portal sculptures
       cloudGroup.rotation.y += 0.00055;
       beacon.rotation.y += 0.018 + beaconBoost * 0.14;
       beaconBoost *= 0.975;
+      efCrystal.rotation.y += 0.025;
+      efCrystal.position.y = 2.6 + Math.sin(tickCount * 0.05) * 0.22;
+      pfGlass2.position.y = 2.2 + Math.cos(tickCount * 0.04) * 0.12;
+
+      // Update Lightweight Spherical Rigid-Body Physics Props (Kick, Bounce, Roll & Collide!)
+      const heroPos = hero.group.position;
+      const kickPower = currentMode === 'car' ? 0.012 : 0.0072;
+      for (let i = 0; i < physicsProps.length; i++) {
+        const p = physicsProps[i];
+        const distToHero = p.mesh.position.distanceTo(heroPos);
+        const minHit = p.radius + (currentMode === 'car' ? 1.8 : 1.15);
+        if (distToHero < minHit && distToHero > 0.001) {
+          const pushDir = p.mesh.position.clone().sub(heroPos).projectOnPlane(p.dir).normalize();
+          p.vel.addScaledVector(pushDir, kickPower);
+          p.radVel = Math.max(p.radVel, currentMode === 'car' ? 0.36 : 0.24);
+          planetSFX.playBounce(currentMode === 'car' ? 1.2 : 0.7);
+          spawnBurst(p.mesh.position, p.dir, p.isBall ? 0xfde047 : 0xe8744a, 4, 0.1);
+        }
+
+        // Prop-to-prop elastic collisions
+        for (let j = i + 1; j < physicsProps.length; j++) {
+          const q = physicsProps[j];
+          const dPQ = p.mesh.position.distanceTo(q.mesh.position);
+          const minPQ = p.radius + q.radius;
+          if (dPQ < minPQ && dPQ > 0.001) {
+            const sep = p.mesh.position.clone().sub(q.mesh.position).projectOnPlane(p.dir).normalize();
+            p.vel.addScaledVector(sep, 0.003);
+            q.vel.addScaledVector(sep, -0.003);
+            p.radVel = Math.max(p.radVel, 0.12);
+            q.radVel = Math.max(q.radVel, 0.12);
+          }
+        }
+
+        // Integrate tangential motion on sphere + radial gravity bounce
+        const speedSq = p.vel.lengthSq();
+        if (speedSq > 0.00000004) {
+          p.dir.add(p.vel).normalize();
+          p.vel.projectOnPlane(p.dir).multiplyScalar(p.isBall ? 0.968 : 0.91);
+          p.mesh.rotation.x += p.vel.length() * 14;
+          p.mesh.rotation.z -= p.vel.length() * 10;
+        } else {
+          p.vel.set(0, 0, 0);
+        }
+
+        const baseH = p.isBall ? 0.95 : 0.72;
+        if (p.height > baseH || p.radVel !== 0) {
+          p.height += p.radVel;
+          p.radVel -= 0.022;
+          if (p.height <= baseH) {
+            p.height = baseH;
+            if (Math.abs(p.radVel) > 0.08) {
+              p.radVel = -p.radVel * (p.isBall ? 0.56 : 0.32);
+              planetSFX.playBounce(Math.abs(p.radVel) * 2.2);
+            } else {
+              p.radVel = 0;
+            }
+          }
+        }
+        placeOnSphere(p.mesh, p.dir, p.height);
+      }
 
       // Aurora shimmer animation
       auroraMat.opacity += (auroraTargetOpacity - auroraMat.opacity) * 0.04;
@@ -1372,6 +1555,39 @@ export const PixelPlanetWorld: React.FC = () => {
           setTimeout(() => {
             window.location.href = '/';
           }, 720);
+        };
+      } else if (pPos.distanceTo(portfolioGroup.position) < 6.0) {
+        focusDir = portfolioDir;
+        setActivePromptKind('portfolio');
+        setPromptText('进入「造物作品展线」(/portfolio)');
+        activeAction = () => {
+          planetSFX.playPortal();
+          camFovBoost = 11;
+          spawnShockwave(portfolioDir, 0xe8744a, 14);
+          setEnteringHome(true);
+          setTimeout(() => { window.location.href = '/portfolio'; }, 520);
+        };
+      } else if (pPos.distanceTo(effectsGroup.position) < 6.0) {
+        focusDir = effectsDir;
+        setActivePromptKind('effects');
+        setPromptText('进入「92+ 动效标本陈列室」(/effects)');
+        activeAction = () => {
+          planetSFX.playPortal();
+          camFovBoost = 11;
+          spawnShockwave(effectsDir, 0x38bdf8, 14);
+          setEnteringHome(true);
+          setTimeout(() => { window.location.href = '/effects'; }, 520);
+        };
+      } else if (pPos.distanceTo(postboxGroup.position) < 6.0) {
+        focusDir = postboxDir;
+        setActivePromptKind('postbox');
+        setPromptText('进入「留言板与灵感星图」(/messageboard)');
+        activeAction = () => {
+          planetSFX.playPortal();
+          camFovBoost = 10;
+          spawnShockwave(postboxDir, 0x10b981, 14);
+          setEnteringHome(true);
+          setTimeout(() => { window.location.href = '/messageboard'; }, 520);
         };
       } else if (pPos.distanceTo(carGroup.position) < 5.5) {
         focusDir = carGroup.position.clone().normalize();
@@ -1635,15 +1851,16 @@ export const PixelPlanetWorld: React.FC = () => {
         </button>
       </div>
 
-      {/* Bottom Landmark Teleport Bar */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-2 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-xl max-w-[94vw] overflow-x-auto">
+      {/* Bottom Landmark Teleport & Direct Site Portal Bar */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-xl max-w-[95vw] overflow-x-auto scrollbar-none">
         {PLANET_LANDMARKS.map((lm) => (
           <button
             key={lm.id}
             type="button"
             onClick={() => teleportRef.current(lm.dir, lm.name)}
+            onDoubleClick={() => { window.location.href = lm.href; }}
             className="min-h-[36px] px-3 rounded-full text-xs font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-900/10 dark:hover:bg-white/10 whitespace-nowrap transition-colors"
-            title={lm.desc}
+            title={`${lm.desc}（单击传送至地标 · 双击直达页面）`}
           >
             {lm.name}
           </button>

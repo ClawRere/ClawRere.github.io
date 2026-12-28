@@ -285,9 +285,12 @@ const entertainItems = [
       </div>
     )}
 
-    <!-- Minimal Borderless Gallery Shell Top HUD -->
+    <!-- Minimal Borderless Gallery Shell Top HUD (auto-hides gracefully when idle, reveals on top hover) -->
     {galleryShell && (
-      <header class="fixed top-0 left-0 right-0 z-40 pointer-events-none">
+      <header
+        id="gallery-auto-hud"
+        class="fixed top-0 left-0 right-0 z-40 pointer-events-none transition-all duration-500 ease-out"
+      >
         <div class="max-w-[1380px] mx-auto px-5 sm:px-8 pt-5 sm:pt-6 flex items-center justify-between gap-4">
           <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/75 dark:bg-[#181B22]/80 backdrop-blur-xl border border-stone-900/10 dark:border-white/10 shadow-[0_8px_28px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.4)]">
             <a
@@ -620,6 +623,41 @@ const entertainItems = [
         }, { passive: true });
         bindAutoHideHeader();
         document.addEventListener('astro:page-load', bindAutoHideHeader);
+
+        // Auto-hide gallery-auto-hud after 2.6s idle; reveal when mouse enters top 96px or scrolling up
+        var gHudTimer = null;
+        var lastScrollY = window.scrollY;
+        function showGalleryHud(autoHideDelay) {
+          var gh = document.getElementById('gallery-auto-hud');
+          if (!gh) return;
+          gh.classList.remove('-translate-y-full', 'opacity-0');
+          gh.classList.add('translate-y-0', 'opacity-100');
+          if (gHudTimer) clearTimeout(gHudTimer);
+          if (autoHideDelay && window.innerWidth >= 768) {
+            gHudTimer = setTimeout(function () {
+              var cur = document.getElementById('gallery-auto-hud');
+              if (!cur) return;
+              cur.classList.add('-translate-y-full', 'opacity-0');
+              cur.classList.remove('translate-y-0', 'opacity-100');
+            }, autoHideDelay);
+          }
+        }
+        function initGalleryHud() {
+          if (!document.getElementById('gallery-auto-hud')) return;
+          showGalleryHud(2600);
+        }
+        document.addEventListener('mousemove', function (e) {
+          if (!document.getElementById('gallery-auto-hud')) return;
+          if (e.clientY <= 96) showGalleryHud(2800);
+        }, { passive: true });
+        window.addEventListener('scroll', function () {
+          if (!document.getElementById('gallery-auto-hud')) return;
+          var y = window.scrollY;
+          if (y < 40 || y < lastScrollY - 12) showGalleryHud(2600);
+          lastScrollY = y;
+        }, { passive: true });
+        initGalleryHud();
+        document.addEventListener('astro:page-load', initGalleryHud);
       })();
     </script>
   </body>

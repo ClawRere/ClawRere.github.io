@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import { NetEaseMusicPlayer } from '@/components/ui/NetEaseMusicPlayer';
 import { HangingSideBoard } from '@/components/ui/HangingSideBoard';
+import { CommandCompass } from '@/components/ui/CommandCompass';
 import '@/styles/global.css';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
   description?: string;
   hideFooter?: boolean;
   fullWidth?: boolean;
+  immersiveHome?: boolean;
   sideTitle?: string;
   watermarkTitle?: string;
 }
@@ -18,6 +20,7 @@ const {
   description = '以产品思维定义人机边界，以工程实践打磨 AI 生产力工具。面向 AI 协同时代的数字花园。',
   hideFooter = false,
   fullWidth = false,
+  immersiveHome = false,
   sideTitle,
   watermarkTitle,
 } = Astro.props;
@@ -245,9 +248,11 @@ const entertainItems = [
     </script>
     <ClientRouter />
   </head>
-  <body class={`${isMusicPage ? 'h-screen overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100 transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
+  <body class={`${isMusicPage || immersiveHome ? 'h-[100dvh] overflow-hidden' : 'min-h-screen overflow-x-hidden'} flex flex-col bg-cream-50 dark:bg-[#1c1f2b] text-charcoal-DEFAULT dark:text-cream-100 transition-colors duration-300 relative selection:bg-terracotta/20 selection:text-terracotta`}>
     <!-- Top accent line -->
-    <div class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-terracotta/60 to-transparent z-50 pointer-events-none" />
+    {!immersiveHome && (
+      <div class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-terracotta/60 to-transparent z-50 pointer-events-none" />
+    )}
 
     <!-- Global Page Loading Overlay (DeviceLoader) during View Transitions / initial ready -->
     <div
@@ -263,16 +268,19 @@ const entertainItems = [
       <span class="text-xs font-mono text-charcoal-100 dark:text-cream-400 tracking-widest">LOADING...</span>
     </div>
 
-    <!-- Lightweight Ambient Hero Background (disabled in dark mode so images never look muddy/grey) -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden dark:hidden" style="contain: strict;" aria-hidden="true">
-      <div
-        id="global-blurred-bg"
-        class="w-full h-full opacity-20"
-        style="background: var(--hero-bg, url('/img/starry-sky.jpg') center/cover no-repeat);"
-      />
-    </div>
+    <!-- Lightweight Ambient Hero Background (disabled in dark mode & immersiveHome) -->
+    {!immersiveHome && (
+      <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden dark:hidden" style="contain: strict;" aria-hidden="true">
+        <div
+          id="global-blurred-bg"
+          class="w-full h-full opacity-20"
+          style="background: var(--hero-bg, url('/img/starry-sky.jpg') center/cover no-repeat);"
+        />
+      </div>
+    )}
 
-    <!-- TOP NAVIGATION BAR (auto-hides on music page as smooth overlay, no layout jump) -->
+    <!-- TOP NAVIGATION BAR (omitted on borderless immersiveHome) -->
+    {!immersiveHome && (
     <header
       id="site-header"
       data-home={currentPath === '/' ? 'true' : 'false'}
@@ -401,14 +409,17 @@ const entertainItems = [
             <summary class="list-none cursor-pointer p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-charcoal-200 dark:text-cream-300">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
             </summary>
-            <div class="mobile-nav-panel absolute top-full right-0 mt-2.5 w-56 p-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-black/10 dark:border-white/15 shadow-2xl backdrop-blur-xl z-50 space-y-0.5 text-charcoal-800 dark:text-cream-100">
+            <div class="mobile-nav-panel absolute top-full right-0 mt-2.5 w-60 p-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-black/10 dark:border-white/15 shadow-2xl backdrop-blur-xl z-50 space-y-0.5 text-charcoal-800 dark:text-cream-100 max-h-[75vh] overflow-y-auto">
               {[
-                { name: '首页', href: '/' },
-                { name: '娱乐 · 音乐馆', href: '/entertain/music' },
-                { name: '娱乐 · 93+特效', href: '/effects' },
-                { name: '娱乐 · 烟花', href: '/entertain/fireworks' },
-                { name: '娱乐 · 雨声', href: '/entertain/rain' },
-                { name: '娱乐 · 3D 像素星球', href: '/planet' },
+                { name: '首页 · 引力星轨', href: '/' },
+                { name: '交互简历 (/resume)', href: '/resume/' },
+                { name: '作品集', href: '/portfolio' },
+                { name: '独立季刊 · 博客', href: '/posts' },
+                { name: '沉浸壁纸馆', href: '/entertain/gallery' },
+                { name: '3D 像素星球', href: '/planet' },
+                { name: '109+ 特效标本', href: '/effects' },
+                { name: '黑胶音乐馆', href: '/entertain/music' },
+                { name: '雨夜白噪音', href: '/entertain/rain' },
                 { name: '工具箱', href: '/tools' },
                 { name: '友链', href: '/links' },
                 { name: '关于', href: '/about' },
@@ -417,7 +428,7 @@ const entertainItems = [
                 <a
                   href={item.href}
                   onclick="var mn=document.getElementById('mobile-nav-menu');if(mn)mn.removeAttribute('open');"
-                  class={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  class={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
                       ? 'bg-terracotta/12 text-terracotta font-semibold'
                       : 'text-charcoal-800 dark:text-cream-100 hover:text-terracotta hover:bg-black/5 dark:hover:bg-white/8'
@@ -431,13 +442,14 @@ const entertainItems = [
         </div>
       </div>
     </header>
+    )}
 
     <!-- Left-Margin Nail + Elastic Rope Hanging Wooden Title Board -->
-    {sideTitle && <HangingSideBoard client:load title={sideTitle} />}
+    {!immersiveHome && sideTitle && <HangingSideBoard client:load title={sideTitle} />}
 
     <!-- Main Content Slot -->
-    <main class={`flex-1 w-full relative z-10 ${isMusicPage ? 'min-h-0 overflow-hidden' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
-      {currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
+    <main class={`flex-1 w-full relative z-10 ${isMusicPage || immersiveHome ? 'min-h-0 overflow-hidden' : currentPath === '/' ? '' : 'pt-14'} ${fullWidth || immersiveHome ? '' : 'max-w-6xl mx-auto px-4 sm:px-6'}`}>
+      {!immersiveHome && currentPath !== '/' && !isMusicPage && resolvedWatermark && !currentPath.startsWith('/entertain/fireworks') && !currentPath.startsWith('/entertain/rain') && (
         <div
           data-parallax-watermark
           data-wm-text={resolvedWatermark}
@@ -454,16 +466,19 @@ const entertainItems = [
           <canvas class="wm-canvas pointer-events-none absolute inset-0 w-full h-full opacity-0 transition-opacity duration-300" />
         </div>
       )}
-      <div class={`relative z-10 ${isMusicPage ? 'h-full w-full' : ''}`}>
+      <div class={`relative z-10 ${isMusicPage || immersiveHome ? 'h-full w-full' : ''}`}>
         <slot />
       </div>
     </main>
 
-    <!-- Synced Raga-style NetEase Music Player (persists across View Transitions) -->
-    <NetEaseMusicPlayer client:load transition:persist="global-music-player" />
+    <!-- Global Cmd+K Teleport Palette on sub-pages -->
+    {!immersiveHome && <CommandCompass client:load showInlineHud={false} />}
+
+    <!-- Synced Raga-style NetEase Music Player (only on non-home sub-pages so home stays pure) -->
+    {!immersiveHome && <NetEaseMusicPlayer client:load transition:persist="global-music-player" />}
 
     <!-- Footer -->
-    {!hideFooter && (
+    {!hideFooter && !immersiveHome && (
       <footer class="border-t border-charcoal-500/10 dark:border-white/10 py-10 text-center text-xs text-charcoal-100 dark:text-cream-400 relative z-20">
         <div class="max-w-4xl mx-auto px-4 space-y-3">
           <p class="font-serif text-sm">

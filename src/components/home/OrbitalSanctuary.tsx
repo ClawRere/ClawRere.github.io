@@ -23,7 +23,7 @@ const ARTIFACTS: ArtifactItem[] = [
     tag: '01 · 造物展线',
     kicker: '01 / 08 · AI SYSTEMS & INTERACTIVE PROTOTYPES',
     title: '造物与交互光刻展线',
-    desc: '三层悬浮光刻介质随聚焦立体错位，收录 17 件 AI 产品系统、Agent 工作流与页内可交互原型。',
+    desc: '三层悬浮光刻介质随聚焦立体错位，收录 AI 产品系统、Agent 工作流与页内可交互原型。',
     href: '/portfolio',
     dayGlow: 'radial-gradient(circle at 50% 46%, rgba(200, 90, 50, 0.13), transparent 50%)',
     nightGlow: 'radial-gradient(circle at 50% 46%, rgba(232, 116, 74, 0.20), transparent 50%)',
@@ -31,10 +31,10 @@ const ARTIFACTS: ArtifactItem[] = [
   {
     id: 'crystal',
     num: '02',
-    tag: '02 · 动效与 AI Wiki',
-    kicker: '02 / 08 · 690+ AI WIKI & 92 LIVE SPECIMENS',
-    title: '动效标本室与 AI Wiki 词典',
-    desc: '双层玻璃舱包裹自转发光星核，陈列 92 件原生交互特效，并直通 690+ 条目的 AI Wiki 视觉动效术语图鉴。',
+    tag: '02 · 动效标本',
+    kicker: '02 / 08 · 90+ NATIVE MOTION SPECIMENS',
+    title: '全息棱镜与动效标本室',
+    desc: '双层玻璃舱包裹自转发光星核，完整陈列 90 件本机零 404 原生前端交互、粒子与 3D 动效标本。',
     href: '/effects',
     dayGlow: 'radial-gradient(circle at 50% 46%, rgba(99, 102, 241, 0.12), transparent 50%)',
     nightGlow: 'radial-gradient(circle at 50% 46%, rgba(129, 140, 248, 0.22), transparent 50%)',
@@ -89,7 +89,7 @@ const ARTIFACTS: ArtifactItem[] = [
     tag: '07 · 灵感回响',
     kicker: '07 / 08 · GUESTBOOK & CONSTELLATION LINKS',
     title: '翡翠信匣与互动留言板',
-    desc: '微光信匣弹出火漆信笺与灵感邮戳，连接互动留言板、108+ 精选友链与我的造物桌面。',
+    desc: '微光信匣弹出火漆信笺与灵感邮戳，连接互动留言板、精选友链星图与我的造物桌面。',
     href: '/messageboard',
     dayGlow: 'radial-gradient(circle at 50% 46%, rgba(16, 185, 129, 0.11), transparent 50%)',
     nightGlow: 'radial-gradient(circle at 50% 46%, rgba(52, 211, 153, 0.18), transparent 50%)',
@@ -322,12 +322,16 @@ interface OrbitalSanctuaryProps {
   teleportEntries?: TeleportEntry[];
   projectCount?: number;
   postCount?: number;
+  linkCount?: number;
+  effectCount?: number;
 }
 
 export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
   teleportEntries = [],
-  projectCount = 18,
-  postCount = 103,
+  projectCount = 15,
+  postCount = 82,
+  linkCount = 102,
+  effectCount = 90,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [stageWidth, setStageWidth] = useState(1280);
@@ -380,26 +384,43 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  // Auto-hide top HUD after idle; reveal when cursor approaches top 105px
+  // Auto-hide top HUD after idle on desktop hover devices ONLY; keep always visible on mobile/touch & while Space Map is open!
   const pulseHud = useCallback(() => {
     setHudVisible(true);
     if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
+    const isTouchOrSmall =
+      typeof window !== 'undefined' &&
+      (window.innerWidth < 768 || window.matchMedia('(hover: none)').matches);
+    if (isTouchOrSmall) return;
     hudTimerRef.current = window.setTimeout(() => {
+      if (document.documentElement.classList.contains('compass-open')) return;
       setHudVisible(false);
     }, 3000);
   }, []);
 
   useEffect(() => {
     pulseHud();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const onMove = (e: MouseEvent) => {
       if (e.clientY <= 105) pulseHud();
+      if (reduced) return;
       const nx = (e.clientX / (window.innerWidth || 1280) - 0.5) * 2;
       const ny = (e.clientY / (window.innerHeight || 800) - 0.5) * 2;
       setTilt({ x: nx * 5.5, y: -ny * 4.5 });
     };
+    const onCompassChange = (e: Event) => {
+      if ((e as CustomEvent<boolean>).detail) {
+        setHudVisible(true);
+        if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
+      } else {
+        pulseHud();
+      }
+    };
     window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('compass-open-change', onCompassChange);
     return () => {
       window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('compass-open-change', onCompassChange);
       if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
     };
   }, [pulseHud]);
@@ -735,7 +756,7 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
                     </div>
                   </div>
                   <div className="orbital-layer-front absolute -right-1 top-1 px-2 py-0.5 rounded-full bg-indigo-500 text-white font-mono text-[8.5px] font-bold shadow-lg">
-                    690+ WIKI
+                    {effectCount} FX
                   </div>
                 </div>
               )}
@@ -856,7 +877,7 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
                     <div className="h-[2px] w-10 bg-emerald-500/40 rounded-full" />
                   </div>
                   <div className="absolute z-20 bottom-2 w-[128px] h-[42px] rounded-b-2xl bg-gradient-to-b from-[#065F46] to-[#064E3B] border-t border-emerald-200/20 flex items-center justify-center">
-                    <span className="font-mono text-[8px] tracking-widest text-emerald-100/80">108+ LINKS</span>
+                    <span className="font-mono text-[8px] tracking-widest text-emerald-100/80">{linkCount} LINKS</span>
                   </div>
                 </div>
               )}
@@ -934,8 +955,10 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
           <h1 className="font-serif text-xl sm:text-[26px] font-semibold tracking-tight leading-none whitespace-nowrap">
             {activeItem.title}
           </h1>
-          <p className="mt-2 text-xs sm:text-[13px] text-stone-600 dark:text-stone-400 whitespace-nowrap overflow-hidden text-ellipsis max-w-[92vw]">
-            {activeItem.desc}
+          <p className="mt-2 text-xs sm:text-[13px] text-stone-600 dark:text-stone-400 whitespace-normal sm:whitespace-nowrap line-clamp-2 sm:line-clamp-none overflow-hidden text-ellipsis max-w-lg sm:max-w-[92vw]">
+            {activeItem.id === 'prism'
+              ? `三层悬浮光刻介质随聚焦立体错位，收录 ${projectCount} 件 AI 产品系统、Agent 工作流与页内可交互原型。`
+              : activeItem.desc}
           </p>
         </a>
       </footer>

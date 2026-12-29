@@ -59,7 +59,7 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
   }, []);
 
   return (
-    <div className="w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-14 sm:pt-16 pb-16">
+    <div className="w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-14 sm:pt-16 pb-20">
       {/* Compact Editorial Header + Single-Row Text Filter (Fits strictly in 1 viewport!) */}
       <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 pt-2 sm:pt-3 space-y-3 shrink-0">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -78,7 +78,7 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
               href="/effects"
               className="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors inline-flex items-center gap-1"
             >
-              <span>92+ 动效标本展</span>
+              <span>90 件动效标本展</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <div className="hidden sm:inline-flex items-center gap-1.5">
@@ -138,7 +138,7 @@ export const PortfolioReel: React.FC<PortfolioReelProps> = ({ projects }) => {
         {filtered.map((item, idx) => (
           <article
             key={item.id}
-            className="shrink-0 w-[82vw] sm:w-[400px] lg:w-[440px] group flex flex-col"
+            className="shrink-0 w-[82vw] sm:w-[385px] lg:w-[420px] group flex flex-col"
           >
             {/* Clean 16:9 Frame */}
             <a

@@ -3,39 +3,45 @@ import Layout from '@/layouts/Layout.astro';
 import { DeviceLoader } from '@/components/ui/DeviceLoader';
 ---
 
-<Layout title="404 · 页面迷路了 | 磊大大の小栈" sideTitle="404 · 页面未找到">
-  <div class="min-h-[72vh] flex flex-col items-center justify-center text-center px-4 py-12 space-y-6">
-    <div class="p-6 rounded-3xl glass border border-charcoal-500/15 dark:border-white/10 shadow-xl flex flex-col items-center gap-4">
-      <div class="text-terracotta py-2">
+<Layout
+  title="404 · 页面迷路了 | 磊大大 · Orbital Sanctuary"
+  galleryShell={true}
+  spaceLabel="404 迷航"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <div class="min-h-[76vh] flex flex-col items-center justify-center text-center px-5 py-12">
+    <div class="max-w-lg w-full p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 shadow-xl flex flex-col items-center gap-4">
+      <div class="text-[#C85A32] py-2">
         <DeviceLoader client:load />
       </div>
-      <div class="text-6xl sm:text-7xl font-black tracking-tight text-charcoal-DEFAULT dark:text-cream-50 font-mono">
+      <div class="text-6xl sm:text-7xl font-black tracking-tight font-mono tabular-nums">
         404
       </div>
-      <h1 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-DEFAULT dark:text-cream-50">
-        哎呀，这页顺着潮水漂走了
+      <h1 class="font-serif text-xl sm:text-2xl font-semibold">
+        这颗星尘偏离了引力轨道
       </h1>
-      <p class="text-xs sm:text-sm text-charcoal-100 dark:text-cream-300 max-w-md leading-relaxed">
-        你访问的页面可能已被整理归档或地址有误。别担心，点击下方按钮即可回到数字花园主页。
+      <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 max-w-md leading-relaxed">
+        你访问的地址可能已归档重构。按 <kbd class="px-1.5 py-0.5 rounded bg-stone-900/10 dark:bg-white/10 font-mono">⌘K</kbd> 展开空间地图，或直接返回引力星轨。
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
         <a
           href="/"
-          class="px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs sm:text-sm font-semibold shadow-lg hover:bg-terracotta/90 transition-all hover:-translate-y-0.5"
+          class="px-5 py-2.5 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] text-xs sm:text-sm font-semibold shadow hover:opacity-90 transition-opacity"
         >
-          返回首页
+          返回星轨首页
         </a>
         <a
           href="/portfolio"
-          class="px-5 py-2.5 rounded-xl border border-charcoal-500/20 dark:border-white/15 text-xs sm:text-sm font-medium text-charcoal-DEFAULT dark:text-cream-100 hover:border-terracotta transition-colors"
+          class="px-5 py-2.5 rounded-full border border-stone-900/15 dark:border-white/15 text-xs sm:text-sm font-medium hover:border-[#C85A32] transition-colors"
         >
-          浏览作品集
+          造物展线
         </a>
         <a
           href="/posts"
-          class="px-5 py-2.5 rounded-xl border border-charcoal-500/20 dark:border-white/15 text-xs sm:text-sm font-medium text-charcoal-DEFAULT dark:text-cream-100 hover:border-terracotta transition-colors"
+          class="px-5 py-2.5 rounded-full border border-stone-900/15 dark:border-white/15 text-xs sm:text-sm font-medium hover:border-[#C85A32] transition-colors"
         >
-          阅读博客
+          独立季刊
         </a>
       </div>
     </div>

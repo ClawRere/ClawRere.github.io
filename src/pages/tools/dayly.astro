@@ -40,6 +40,14 @@ import { Newspaper, ExternalLink, Maximize2 } from 'lucide-react';
         >
           速知热榜
         </button>
+        <button
+          type="button"
+          data-feed-src="https://ai-bot.cn/daily-ai-news/"
+          data-feed-label="AI 工具日报 (AI-Bot)"
+          class="feed-tab min-h-[36px] px-3.5 rounded-full border border-stone-900/12 dark:border-white/15 text-stone-600 dark:text-stone-300 hover:border-[#C85A32] text-xs font-medium transition-colors"
+        >
+          AI 日报
+        </button>
         <a
           id="feed-ext-link"
           href="https://www.supertechfans.com/cn"
@@ -47,24 +55,30 @@ import { Newspaper, ExternalLink, Maximize2 } from 'lucide-react';
           rel="noopener noreferrer"
           class="min-h-[36px] px-3.5 rounded-full border border-stone-900/12 dark:border-white/15 text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] inline-flex items-center gap-1 transition-colors"
         >
-          <span>新窗口</span>
+          <span>新窗口直达</span>
           <ExternalLink class="w-3 h-3" />
         </a>
       </div>
     </header>
 
-    <div class="flex-1 min-h-0 rounded-2xl overflow-hidden border border-stone-900/12 dark:border-white/12 bg-white dark:bg-[#14171F] shadow-[0_18px_50px_-20px_rgba(28,25,23,0.18)] flex flex-col">
+    <div class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-stone-900/12 dark:border-white/12 bg-[#FAF8F3] dark:bg-[#14171F] shadow-[0_18px_50px_-20px_rgba(28,25,23,0.18)] flex flex-col">
       <div class="px-4 py-2.5 border-b border-stone-900/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-stone-500 dark:text-stone-400 shrink-0">
         <span id="feed-label">科技头条 (SuperTechFans)</span>
         <a id="feed-open-max" href="https://www.supertechfans.com/cn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#C85A32]">
-          <span>全屏阅读</span>
+          <span>若外部源加载缓慢可点此新窗口阅读</span>
           <Maximize2 class="w-3 h-3" />
         </a>
+      </div>
+      <div id="newsLoading" class="absolute inset-x-0 top-10 bottom-0 grid place-items-center bg-[#FAF8F3] dark:bg-[#14171F] z-10 pointer-events-none transition-opacity duration-300">
+        <div class="text-center space-y-2">
+          <div class="w-6 h-6 mx-auto rounded-full border-2 border-[#C85A32] border-t-transparent animate-spin" />
+          <p class="font-mono text-xs text-stone-400">正在同步今日前沿资讯流…</p>
+        </div>
       </div>
       <iframe
         id="newsFrame"
         src="https://www.supertechfans.com/cn"
-        class="w-full flex-1 border-0 bg-white"
+        class="w-full flex-1 border-0 bg-[#FAF8F3] dark:bg-[#14171F]"
         title="每日一报"
       />
     </div>
@@ -72,29 +86,46 @@ import { Newspaper, ExternalLink, Maximize2 } from 'lucide-react';
 
   <script is:inline>
     (() => {
-      const tabs = document.querySelectorAll('.feed-tab');
-      const frame = document.getElementById('newsFrame');
-      const label = document.getElementById('feed-label');
-      const ext = document.getElementById('feed-ext-link');
-      const maxLink = document.getElementById('feed-open-max');
+      const initDayly = () => {
+        const tabs = document.querySelectorAll('.feed-tab');
+        const frame = document.getElementById('newsFrame');
+        const loader = document.getElementById('newsLoading');
+        const label = document.getElementById('feed-label');
+        const ext = document.getElementById('feed-ext-link');
+        const maxLink = document.getElementById('feed-open-max');
+        if (!frame || frame.dataset.bound === '1') return;
+        frame.dataset.bound = '1';
 
-      tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const src = btn.getAttribute('data-feed-src');
-          const text = btn.getAttribute('data-feed-label');
-          if (frame && src) frame.setAttribute('src', src);
-          if (label && text) label.textContent = text;
-          if (ext && src) ext.setAttribute('href', src);
-          if (maxLink && src) maxLink.setAttribute('href', src);
+        const hideLoader = () => {
+          if (loader) loader.style.opacity = '0';
+        };
+        frame.addEventListener('load', hideLoader);
+        setTimeout(hideLoader, 2400);
 
-          tabs.forEach((b) => {
-            b.className =
-              b === btn
-                ? 'feed-tab min-h-[36px] px-3.5 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] text-xs font-medium transition-colors'
-                : 'feed-tab min-h-[36px] px-3.5 rounded-full border border-stone-900/12 dark:border-white/15 text-stone-600 dark:text-stone-300 hover:border-[#C85A32] text-xs font-medium transition-colors';
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const src = btn.getAttribute('data-feed-src');
+            const text = btn.getAttribute('data-feed-label');
+            if (loader) loader.style.opacity = '1';
+            if (src) {
+              frame.setAttribute('src', src);
+              setTimeout(hideLoader, 2200);
+            }
+            if (label && text) label.textContent = text;
+            if (ext && src) ext.setAttribute('href', src);
+            if (maxLink && src) maxLink.setAttribute('href', src);
+
+            tabs.forEach((b) => {
+              b.className =
+                b === btn
+                  ? 'feed-tab min-h-[36px] px-3.5 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] text-xs font-medium transition-colors'
+                  : 'feed-tab min-h-[36px] px-3.5 rounded-full border border-stone-900/12 dark:border-white/15 text-stone-600 dark:text-stone-300 hover:border-[#C85A32] text-xs font-medium transition-colors';
+            });
           });
         });
-      });
+      };
+      initDayly();
+      document.addEventListener('astro:page-load', initDayly);
     })();
   </script>
 </Layout>

@@ -9,7 +9,7 @@ tags:
   - "AI 产品经理"
   - "企业级落地"
   - "Agent 架构"
-cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
+cover: "/img/blog/cover-1.svg"
 sticky: 10
 ---
 
@@ -17,41 +17,36 @@ sticky: 10
 
 从 Palantir 早期开创 **FDE（Forward Deployed Engineer，前线部署工程师）** 角色，到如今 OpenAI、Anthropic 等头部实验室纷纷大规模招募具备产品抽象能力的前线部署团队，行业正在达成一个新的共识：**在非确定性的生成式 AI 时代，产品定义与现场工程交付之间的墙必须被打破。**
 
-<div style="margin: 2rem 0; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, rgba(200,90,50,0.06), rgba(20,184,166,0.06)); border: 1px solid rgba(200,90,50,0.2);">
+<div class="my-8 p-5 rounded-2xl bg-[#0E121D] border border-[#F07152]/30 shadow-lg">
   <svg viewBox="0 0 720 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <text x="24" y="28" fill="#C85A32" font-family="monospace" font-size="11" font-weight="bold">TRADITIONAL HANDOFF vs. AI PM × FDE LOOP</text>
-    <!-- Top Row: Old Waterfall -->
-    <rect x="24" y="48" width="140" height="54" rx="10" fill="rgba(120,113,108,0.12)" stroke="#A8A29E" stroke-dasharray="4 4"/>
-    <text x="94" y="73" text-anchor="middle" fill="#78716C" font-size="12" font-weight="600">静态 PRD 文档</text>
-    <text x="94" y="90" text-anchor="middle" fill="#A8A29E" font-size="10">假设理想输入</text>
-    <path d="M168 75 H208" stroke="#A8A29E" stroke-width="1.5"/>
-    <rect x="212" y="48" width="140" height="54" rx="10" fill="rgba(120,113,108,0.12)" stroke="#A8A29E" stroke-dasharray="4 4"/>
-    <text x="282" y="73" text-anchor="middle" fill="#78716C" font-size="12" font-weight="600">排期研发 4 周</text>
-    <text x="282" y="90" text-anchor="middle" fill="#A8A29E" font-size="10">脱离真实脏数据</text>
-    <path d="M356 75 H396" stroke="#A8A29E" stroke-width="1.5"/>
-    <rect x="400" y="48" width="160" height="54" rx="10" fill="rgba(239,68,68,0.10)" stroke="#EF4444"/>
-    <text x="480" y="73" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="600">上线即幻觉崩塌</text>
-    <text x="480" y="90" text-anchor="middle" fill="#EF4444" font-size="10">客户放弃信任</text>
-
-    <!-- Bottom Row: FDE Closed Loop -->
-    <rect x="24" y="132" width="150" height="62" rx="12" fill="rgba(200,90,50,0.14)" stroke="#C85A32" stroke-width="1.6"/>
-    <text x="99" y="158" text-anchor="middle" fill="#C85A32" font-size="12.5" font-weight="bold">1. 业务现场拆解</text>
-    <text x="99" y="177" text-anchor="middle" fill="#78716C" font-size="10.5">5W1H + 采集真实边缘样本</text>
-    <path d="M178 163 H216" stroke="#C85A32" stroke-width="1.8"/>
-
-    <rect x="220" y="132" width="155" height="62" rx="12" fill="rgba(200,90,50,0.14)" stroke="#C85A32" stroke-width="1.6"/>
-    <text x="297" y="158" text-anchor="middle" fill="#C85A32" font-size="12.5" font-weight="bold">2. 48h 可操作原型</text>
-    <text x="297" y="177" text-anchor="middle" fill="#78716C" font-size="10.5">带真实 Prompt 与状态机</text>
-    <path d="M379 163 H417" stroke="#14B8A6" stroke-width="1.8"/>
-
-    <rect x="421" y="132" width="150" height="62" rx="12" fill="rgba(20,184,166,0.14)" stroke="#14B8A6" stroke-width="1.6"/>
-    <text x="496" y="158" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="bold">3. Evals 护栏校准</text>
-    <text x="496" y="177" text-anchor="middle" fill="#78716C" font-size="10.5">原文溯源 + 人工确认点</text>
-    <path d="M575 163 H605" stroke="#14B8A6" stroke-width="1.8"/>
-
-    <rect x="609" y="132" width="90" height="62" rx="12" fill="#1C1917"/>
+    <rect width="720" height="220" rx="12" fill="#0E121D"/>
+    <text x="24" y="28" fill="#F07152" font-family="monospace" font-size="11" font-weight="bold">TRADITIONAL HANDOFF vs. AI PM × FDE LOOP</text>
+    <rect x="24" y="48" width="140" height="54" rx="10" fill="#181C28" stroke="#64748B" stroke-dasharray="4 4"/>
+    <text x="94" y="72" text-anchor="middle" fill="#CBD5E1" font-size="12" font-weight="600">静态 PRD 文档</text>
+    <text x="94" y="90" text-anchor="middle" fill="#94A3B8" font-size="10">假设理想输入</text>
+    <path d="M168 75 H208" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="212" y="48" width="140" height="54" rx="10" fill="#181C28" stroke="#64748B" stroke-dasharray="4 4"/>
+    <text x="282" y="72" text-anchor="middle" fill="#CBD5E1" font-size="12" font-weight="600">排期研发 4 周</text>
+    <text x="282" y="90" text-anchor="middle" fill="#94A3B8" font-size="10">脱离真实脏数据</text>
+    <path d="M356 75 H396" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="400" y="48" width="160" height="54" rx="10" fill="#281419" stroke="#EF4444"/>
+    <text x="480" y="72" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="600">上线即幻觉崩塌</text>
+    <text x="480" y="90" text-anchor="middle" fill="#F87171" font-size="10">客户放弃信任</text>
+    <rect x="24" y="132" width="150" height="64" rx="12" fill="#251817" stroke="#F07152" stroke-width="1.6"/>
+    <text x="99" y="158" text-anchor="middle" fill="#F07152" font-size="12.5" font-weight="bold">1. 业务现场拆解</text>
+    <text x="99" y="178" text-anchor="middle" fill="#E2E8F0" font-size="10">5W1H + 采集真实边缘样本</text>
+    <path d="M178 164 H216" stroke="#F07152" stroke-width="1.8"/>
+    <rect x="220" y="132" width="155" height="64" rx="12" fill="#251817" stroke="#F07152" stroke-width="1.6"/>
+    <text x="297" y="158" text-anchor="middle" fill="#F07152" font-size="12.5" font-weight="bold">2. 48h 可操作原型</text>
+    <text x="297" y="178" text-anchor="middle" fill="#E2E8F0" font-size="10">带真实 Prompt 与状态机</text>
+    <path d="M379 164 H417" stroke="#2DD4BF" stroke-width="1.8"/>
+    <rect x="421" y="132" width="150" height="64" rx="12" fill="#11282B" stroke="#2DD4BF" stroke-width="1.6"/>
+    <text x="496" y="158" text-anchor="middle" fill="#5EEAD4" font-size="12.5" font-weight="bold">3. Evals 护栏校准</text>
+    <text x="496" y="178" text-anchor="middle" fill="#E2E8F0" font-size="10">原文溯源 + 人工确认点</text>
+    <path d="M575 164 H605" stroke="#2DD4BF" stroke-width="1.8"/>
+    <rect x="609" y="132" width="90" height="64" rx="12" fill="#1C1A16" stroke="#FBBF24" stroke-opacity="0.6"/>
     <text x="654" y="159" text-anchor="middle" fill="#FAF7F2" font-size="12" font-weight="bold">沉淀标准</text>
-    <text x="654" y="176" text-anchor="middle" fill="#FBBF24" font-size="10">SaaS 资产</text>
+    <text x="654" y="177" text-anchor="middle" fill="#FBBF24" font-size="10">SaaS 资产</text>
   </svg>
 </div>
 

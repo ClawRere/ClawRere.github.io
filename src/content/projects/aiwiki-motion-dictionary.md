@@ -29,44 +29,31 @@ tags:
 
 **AI Wiki（[aiwiki.ldddd.eu.org](https://aiwiki.ldddd.eu.org/)）** 的核心产品定位，就是把原本散落在前端动效工程、电影摄影与平面版式里的隐性知识，整理成一套 **「肉眼先挑中动态效果 → 锁定唯一 `#编号` 与中英专名 → 一键复制工程级约束提示词」** 的可视化对齐系统。
 
-<div class="my-8 p-5 rounded-2xl bg-[#FAF8F3] dark:bg-[#141720] border border-stone-900/10 dark:border-white/10">
+<div class="my-8 p-5 rounded-2xl bg-[#0E121D] border border-white/10 shadow-lg">
   <svg viewBox="0 0 820 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect width="820" height="220" rx="16" fill="#0E121D"/>
     <g font-family="ui-monospace, monospace" font-size="11">
-      <!-- Node 1 -->
       <rect x="28" y="46" width="168" height="128" rx="12" fill="#171E31" stroke="#38BDF8" stroke-opacity="0.5"/>
       <text x="44" y="74" fill="#38BDF8" font-weight="700">01 · 视觉直觉选型</text>
       <text x="44" y="100" fill="#E2E8F0">60fps 午夜舞台预览</text>
-      <text x="44" y="122" fill="#94A3B8">598 术语 + 92 实战沙盒</text>
-      <text x="44" y="148" fill="#5EEAD4">锁定 #001 ~ #690</text>
-
-      <!-- Arrow 1 -->
+      <text x="44" y="122" fill="#94A3B8">598 术语 + 90 实战沙盒</text>
+      <text x="44" y="148" fill="#5EEAD4">锁定 #001 ~ #688</text>
       <path d="M204 110 H236" stroke="#F07152" stroke-width="2" stroke-dasharray="4 3"/>
       <polygon points="236,105 246,110 236,115" fill="#F07152"/>
-
-      <!-- Node 2 -->
       <rect x="252" y="46" width="180" height="128" rx="12" fill="#171E31" stroke="#F07152" stroke-opacity="0.65"/>
       <text x="268" y="74" fill="#F07152" font-weight="700">02 · 语义契约编译</text>
       <text x="268" y="100" fill="#E2E8F0">中英标准术语锚定</text>
       <text x="268" y="122" fill="#94A3B8">合成属性约束 (transform)</text>
       <text x="268" y="148" fill="#FBBF24">无障碍降级保护</text>
-
-      <!-- Arrow 2 -->
       <path d="M440 110 H472" stroke="#F07152" stroke-width="2" stroke-dasharray="4 3"/>
       <polygon points="472,105 482,110 472,115" fill="#F07152"/>
-
-      <!-- Node 3 -->
       <rect x="488" y="46" width="144" height="128" rx="12" fill="#171E31" stroke="#5EEAD4" stroke-opacity="0.5"/>
       <text x="504" y="74" fill="#5EEAD4" font-weight="700">03 · Agent 消费</text>
       <text x="504" y="100" fill="#E2E8F0">单卡一键复制</text>
       <text x="504" y="122" fill="#94A3B8">或拉取开放索引</text>
       <text x="504" y="148" fill="#38BDF8">data/catalog.json</text>
-
-      <!-- Arrow 3 -->
       <path d="M640 110 H668" stroke="#5EEAD4" stroke-width="2"/>
       <polygon points="668,105 678,110 668,115" fill="#5EEAD4"/>
-
-      <!-- Node 4 -->
       <rect x="684" y="46" width="110" height="128" rx="12" fill="#F07152" fill-opacity="0.16" stroke="#F07152"/>
       <text x="700" y="76" fill="#F07152" font-weight="700">04 · 交付物</text>
       <text x="700" y="104" fill="#F8FAFC">一次命中审美</text>

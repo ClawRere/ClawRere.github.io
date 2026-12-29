@@ -9,7 +9,7 @@ tags:
   - "PMOS"
   - "状态机"
   - "人机协同"
-cover: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1200&auto=format&fit=crop"
+cover: "/img/blog/cover-3.svg"
 sticky: 8
 ---
 
@@ -17,34 +17,29 @@ sticky: 8
 
 这并不是模型不够聪明，而是**“纯线性聊天流”根本不适合承载有结构、有版本基线的严肃生产任务**。从单点 Prompt Engineering 迈向系统级 **Context Engineering（上下文工程）**，正是新一代 AI 原生工作台的核心命题。
 
-<div style="margin: 2rem 0; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, rgba(20,184,166,0.07), rgba(245,158,11,0.07)); border: 1px solid rgba(20,184,166,0.24);">
+<div class="my-8 p-5 rounded-2xl bg-[#0E121D] border border-teal-400/25 shadow-lg">
   <svg viewBox="0 0 720 200" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <text x="24" y="26" fill="#0F766E" font-family="monospace" font-size="11" font-weight="bold">STATEFUL CONTEXT ARCHITECTURE (PMOS 5-LAYER MODEL)</text>
-    <rect x="24" y="52" width="122" height="110" rx="12" fill="rgba(255,255,255,0.65)" stroke="#94A3B8"/>
-    <text x="85" y="92" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">1. 探索对话流</text>
-    <text x="85" y="114" text-anchor="middle" fill="#64748B" font-size="10">发散讨论 / 追问</text>
-    <text x="85" y="132" text-anchor="middle" fill="#94A3B8" font-size="9.5">瞬态工作记忆</text>
-
-    <path d="M150 107 H178" stroke="#0D9488" stroke-width="1.8"/>
-
-    <rect x="182" y="52" width="136" height="110" rx="12" fill="rgba(20,184,166,0.12)" stroke="#0D9488" stroke-width="1.5"/>
-    <text x="250" y="88" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold">2. 事实 / 假设分层</text>
-    <text x="250" y="110" text-anchor="middle" fill="#0F766E" font-size="10">✓ 已确认基线事实</text>
-    <text x="250" y="128" text-anchor="middle" fill="#D97706" font-size="10">? 待核验风险假设</text>
-
-    <path d="M322 107 H350" stroke="#C85A32" stroke-width="1.8"/>
-
-    <rect x="354" y="52" width="144" height="110" rx="12" fill="rgba(200,90,50,0.12)" stroke="#C85A32" stroke-width="1.6"/>
-    <text x="426" y="88" text-anchor="middle" fill="#C85A32" font-size="12" font-weight="bold">3. @生成物 定向锁</text>
-    <text x="426" y="110" text-anchor="middle" fill="#78716C" font-size="10">局部作用域修改</text>
-    <text x="426" y="128" text-anchor="middle" fill="#78716C" font-size="10">严禁无声覆盖全局</text>
-
-    <path d="M502 107 H530" stroke="#C85A32" stroke-width="1.8"/>
-
-    <rect x="534" y="52" width="162" height="110" rx="12" fill="#1C1917"/>
+    <rect width="720" height="200" rx="12" fill="#0E121D"/>
+    <text x="24" y="28" fill="#5EEAD4" font-family="monospace" font-size="11" font-weight="bold">STATEFUL CONTEXT ARCHITECTURE (PMOS 5-LAYER MODEL)</text>
+    <rect x="24" y="52" width="122" height="114" rx="12" fill="#171E30" stroke="#475569"/>
+    <text x="85" y="90" text-anchor="middle" fill="#F1F5F9" font-size="12" font-weight="bold">1. 探索对话流</text>
+    <text x="85" y="114" text-anchor="middle" fill="#94A3B8" font-size="10">发散讨论 / 追问</text>
+    <text x="85" y="134" text-anchor="middle" fill="#64748B" font-size="9.5">瞬态工作记忆</text>
+    <path d="M150 109 H178" stroke="#2DD4BF" stroke-width="1.8"/>
+    <rect x="182" y="52" width="136" height="114" rx="12" fill="#11282B" stroke="#2DD4BF" stroke-width="1.5"/>
+    <text x="250" y="88" text-anchor="middle" fill="#5EEAD4" font-size="12" font-weight="bold">2. 事实 / 假设分层</text>
+    <text x="250" y="112" text-anchor="middle" fill="#A7F3D0" font-size="10">✓ 已确认基线事实</text>
+    <text x="250" y="132" text-anchor="middle" fill="#FCD34D" font-size="10">? 待核验风险假设</text>
+    <path d="M322 109 H350" stroke="#F07152" stroke-width="1.8"/>
+    <rect x="354" y="52" width="144" height="114" rx="12" fill="#251817" stroke="#F07152" stroke-width="1.6"/>
+    <text x="426" y="88" text-anchor="middle" fill="#F07152" font-size="12" font-weight="bold">3. @生成物 定向锁</text>
+    <text x="426" y="112" text-anchor="middle" fill="#E2E8F0" font-size="10">局部作用域修改</text>
+    <text x="426" y="132" text-anchor="middle" fill="#94A3B8" font-size="10">严禁无声覆盖全局</text>
+    <path d="M502 109 H530" stroke="#FBBF24" stroke-width="1.8"/>
+    <rect x="534" y="52" width="162" height="114" rx="12" fill="#1A1815" stroke="#FBBF24" stroke-opacity="0.6"/>
     <text x="615" y="88" text-anchor="middle" fill="#FAF7F2" font-size="12" font-weight="bold">4. 影响传播与基线</text>
-    <text x="615" y="110" text-anchor="middle" fill="#FBBF24" font-size="10">⚠ 关联文档受影响提示</text>
-    <text x="615" y="128" text-anchor="middle" fill="#94A3B8" font-size="10">人工拍板同步 &amp; Diff</text>
+    <text x="615" y="112" text-anchor="middle" fill="#FBBF24" font-size="10">⚠ 关联文档受影响提示</text>
+    <text x="615" y="132" text-anchor="middle" fill="#CBD5E1" font-size="10">人工拍板同步 &amp; Diff</text>
   </svg>
 </div>
 

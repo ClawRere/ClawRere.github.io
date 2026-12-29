@@ -9,7 +9,7 @@ tags:
   - "幻觉治理"
   - "AI Agent"
   - "RAG"
-cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
+cover: "/img/blog/cover-2.svg"
 sticky: 9
 ---
 
@@ -17,21 +17,18 @@ sticky: 9
 
 根本原因只有一个：**把生成式 AI 当成了靠感觉调参的“抽卡游戏”，而没有建立工程化的 Evals（评测基线）体系。** 在 AI 产品经理与 FDE 的工具箱里，**写 Evals 用例集与评分量表（Rubric），就是新时代的写 PRD。**
 
-<div style="margin: 2rem 0; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, rgba(30,27,75,0.06), rgba(200,90,50,0.07)); border: 1px solid rgba(99,102,241,0.22);">
-  <svg viewBox="0 0 700 240" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <text x="24" y="26" fill="#6366F1" font-family="monospace" font-size="11" font-weight="bold">4-LAYER ENTERPRISE AGENT EVALS PYRAMID</text>
-    <!-- Layer 4 Top -->
-    <polygon points="350,42 440,86 260,86" fill="rgba(200,90,50,0.22)" stroke="#C85A32" stroke-width="1.5"/>
-    <text x="350" y="73" text-anchor="middle" fill="#C85A32" font-size="11.5" font-weight="bold">L4 线上业务采纳率飞轮</text>
-    <!-- Layer 3 -->
-    <polygon points="252,92 448,92 496,136 204,136" fill="rgba(245,158,11,0.18)" stroke="#D97706" stroke-width="1.5"/>
-    <text x="350" y="119" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold">L3 LLM-as-a-Judge 多维量表 (追问深度 / 语气克制)</text>
-    <!-- Layer 2 -->
-    <polygon points="196,142 504,142 554,186 146,186" fill="rgba(20,184,166,0.16)" stroke="#0D9488" stroke-width="1.5"/>
-    <text x="350" y="169" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold">L2 事实锚定与忠实度校验 (Citation 命中率 / 零无中生有)</text>
-    <!-- Layer 1 Base -->
-    <polygon points="138,192 562,192 610,232 90,232" fill="rgba(99,102,241,0.16)" stroke="#4F46E5" stroke-width="1.5"/>
-    <text x="350" y="217" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="bold">L1 确定性代码断言 (Schema 合法性 / 禁词护栏 / P95 延迟)</text>
+<div class="my-8 p-5 rounded-2xl bg-[#0E121D] border border-indigo-400/25 shadow-lg">
+  <svg viewBox="0 0 700 246" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="246" rx="12" fill="#0E121D"/>
+    <text x="24" y="28" fill="#A5B4FC" font-family="monospace" font-size="11" font-weight="bold">4-LAYER ENTERPRISE AGENT EVALS PYRAMID</text>
+    <polygon points="350,42 440,86 260,86" fill="#2A1816" stroke="#F07152" stroke-width="1.5"/>
+    <text x="350" y="74" text-anchor="middle" fill="#F07152" font-size="11.5" font-weight="bold">L4 线上业务采纳率飞轮</text>
+    <polygon points="252,92 448,92 496,136 204,136" fill="#261F12" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="350" y="119" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="bold">L3 LLM-as-a-Judge 多维量表 (追问深度 / 语气克制)</text>
+    <polygon points="196,142 504,142 554,186 146,186" fill="#10282B" stroke="#2DD4BF" stroke-width="1.5"/>
+    <text x="350" y="169" text-anchor="middle" fill="#5EEAD4" font-size="12" font-weight="bold">L2 事实锚定与忠实度校验 (Citation 命中率 / 零无中生有)</text>
+    <polygon points="138,192 562,192 610,234 90,234" fill="#191B34" stroke="#818CF8" stroke-width="1.5"/>
+    <text x="350" y="218" text-anchor="middle" fill="#C7D2FE" font-size="12" font-weight="bold">L1 确定性代码断言 (Schema 合法性 / 禁词护栏 / P95 延迟)</text>
   </svg>
 </div>
 

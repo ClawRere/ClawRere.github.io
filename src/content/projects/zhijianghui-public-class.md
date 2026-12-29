@@ -4,7 +4,7 @@ description: "省级教育项目实战：统筹活动策划、产品功能设计
 category: "Education & SaaS"
 date: 2026-10-28
 featured: false
-cover: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop"
+cover: "/img/covers/zhijiang-cover.svg"
 coCreation:
   humanShare: 95
   aiShare: 5
@@ -30,8 +30,37 @@ tags:
 - **活动策划与规则设计**：制定寒暑假公益主题活动方案、打卡/激励机制与阶段性运营节奏。
 - **外部资源统筹**：直接负责**名师邀约、合作学校邀约及第三方赞助资源对接**，保障优质内容供给与活动奖励落地。
 
-## 3. 产品与跨组织协作过程
-本项目构建了四方协同交付网络：
+## 3. 四方协同交付网络图解
+本项目构建了平台、名师学校、赞助伙伴与学生家长的四方闭环网络：
+
+<div class="my-7 p-5 rounded-2xl bg-[#0E121D] border border-white/10 shadow-lg">
+  <svg viewBox="0 0 760 195" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="760" height="195" rx="14" fill="#0E121D"/>
+    <g font-family="ui-monospace, monospace" font-size="11">
+      <text x="24" y="28" fill="#38BDF8" font-weight="700">PROVINCIAL PUBLIC CLASSROOM · 4-PARTY ECOSYSTEM LOOP</text>
+      <rect x="24" y="50" width="166" height="116" rx="10" fill="#162036" stroke="#38BDF8"/>
+      <text x="107" y="80" text-anchor="middle" fill="#7DD3FC" font-weight="700">省级教育平台</text>
+      <text x="107" y="104" text-anchor="middle" fill="#E2E8F0">专题选课 / 报名链路</text>
+      <text x="107" y="126" text-anchor="middle" fill="#94A3B8">打卡激励与数据看板</text>
+      <path d="M196 108H218" stroke="#38BDF8" stroke-width="1.8"/>
+      <rect x="224" y="50" width="168" height="116" rx="10" fill="#10282B" stroke="#2DD4BF"/>
+      <text x="308" y="80" text-anchor="middle" fill="#5EEAD4" font-weight="700">一线名师 × 合作学校</text>
+      <text x="308" y="104" text-anchor="middle" fill="#E2E8F0">精品素养公益课供给</text>
+      <text x="308" y="126" text-anchor="middle" fill="#94A3B8">校端通知精准触达动员</text>
+      <path d="M398 108H420" stroke="#FBBF24" stroke-width="1.8"/>
+      <rect x="426" y="50" width="144" height="116" rx="10" fill="#251E14" stroke="#FBBF24"/>
+      <text x="498" y="80" text-anchor="middle" fill="#FDE68A" font-weight="700">第三方赞助生态</text>
+      <text x="498" y="104" text-anchor="middle" fill="#E2E8F0">实物奖品与公益激励</text>
+      <text x="498" y="126" text-anchor="middle" fill="#94A3B8">品牌社会责任共赢</text>
+      <path d="M576 108H598" stroke="#F07152" stroke-width="1.8"/>
+      <rect x="604" y="50" width="132" height="116" rx="10" fill="#251817" stroke="#F07152"/>
+      <text x="670" y="80" text-anchor="middle" fill="#F07152" font-weight="700">30 万学生参与</text>
+      <text x="670" y="104" text-anchor="middle" fill="#F8FAFC">2019 寒假单期记录</text>
+      <text x="670" y="126" text-anchor="middle" fill="#FDE68A">两届连续闭环交付</text>
+    </g>
+  </svg>
+</div>
+
 1. **平台 / 产品团队**：落地专题活动页面、选课报名、互动打卡与数据监控能力。
 2. **名师与合作学校**：引入一线名师录制精品公益课，通过学校端通知触达目标学生群体。
 3. **第三方赞助资源**：引入外部生态伙伴提供活动奖品与公益激励支持。
@@ -42,9 +71,9 @@ tags:
 - 连续两届顺利完成线上活动专题上线、跨校联动及资源交付闭环。
 
 ## 5. 项目证据与原始入口
-- **原始活动页面入口**（历史存档链接，外网访问受当时服务端下线影响可能无法直接打开）：
-  - [之江汇活动页面 A](https://show.zjer.cn/cams/home/index/static-index?platformCode=330000&g=h)
-  - [之江汇活动页面 B](https://show.zjer.cn/cams/home/index/static?time=20191227&g=h)
+- **原始活动页面历史记录**（2019–2020 阶段性专题页已随历史活动收官归档下线，保留原始路径备查）：
+  - `https://show.zjer.cn/cams/home/index/static-index?platformCode=330000&g=h`
+  - `https://show.zjer.cn/cams/home/index/static?time=20191227&g=h`
 - **公开权威背景佐证**：
   - [教育部 2019 年 1 月教育信息化工作月报](https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_jyxxh/jyxxh_xxh/xxh_gzyb/201903/t20190301_371865.html)（记载之江汇于 2019 年 1 月推出第二届寒假公益课堂）
   - [浙江在线 2020 年报道](https://edu.zjol.com.cn/jyjsb/jyfb/202002/t20200202_11628173.shtml)（记载 2020 年寒假公益课堂活动主题与内容板块）

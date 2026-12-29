@@ -1,108 +1,172 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Sparkles, Music, CloudRain, Flame, Gamepad2, ArrowUpRight, Play, Bot } from 'lucide-react';
+import { Sparkles, Music, CloudRain, Flame, Gamepad2, Image as ImageIcon, ArrowUpRight } from 'lucide-react';
 
 const entertainModules = [
   {
-    title: '壁纸与主题图库 (Gallery)',
-    desc: '收录原博客 SimpleDesktops 壁纸、黑神话悟空与漫威主题画廊，支持一键复制链接或设为首页封面。',
-    icon: Sparkles,
+    id: 'gallery',
+    title: '沉浸壁纸暗房',
+    desc: '收录精选极简壁纸、黑神话悟空与漫威画廊，支持 35mm 胶片检视、H 键纯享欣赏与一键设为星轨底景。',
+    icon: ImageIcon,
     link: '/entertain/gallery',
-    color: 'from-emerald-500/20 to-cyan-500/20',
-    tag: '壁纸画廊',
-    badge: '77+ 高清壁纸',
+    tag: '35mm Darkroom',
+    badge: '高清壁纸馆',
   },
   {
-    title: '93+ 原生交互特效实验室 (Effects Lab)',
-    desc: '收录原博客全部 93+ 个 HTML/CSS/JS 原生视效、粒子、按钮与 3D 动效，支持分类检索与在线实时预览。',
+    id: 'effects',
+    title: '动效标本陈列室',
+    desc: '完整陈列本机全部 90 件零 404 原生 HTML/CSS/Canvas/3D 交互动效，悬停即刻唤醒、点击全屏把玩。',
     icon: Sparkles,
     link: '/effects',
-    color: 'from-violet-500/20 to-fuchsia-500/20',
-    tag: '特效合集',
-    badge: '93+ Live Demos',
+    tag: 'Native Lab',
+    badge: '90 件本机动效',
   },
   {
-    title: '网易云音乐馆 (Music Lounge)',
-    desc: '沉浸式黑胶唱片试听室，收录磊大大的私人歌单，支持在线播放与歌词律动。',
+    id: 'music',
+    title: '暗金黑胶音乐馆',
+    desc: '微光粒子河流与 3D 悬浮歌词试听室，支持私人歌单、全网曲库检索与空格键播控。',
     icon: Music,
     link: '/entertain/music',
-    color: 'from-rose-500/20 to-terracotta/20',
-    tag: '音乐随行',
-    badge: 'NetEase 901594222',
+    tag: 'Vinyl Lounge',
+    badge: '沉浸歌词律动',
   },
   {
-    title: '烟花模拟器 (Fireworks Display)',
-    desc: '交互式全屏粒子烟花。鼠标点击屏幕任意位置，即刻绽放绚烂的多彩光芒。',
+    id: 'fireworks',
+    title: '夜空烟花模拟器',
+    desc: '全屏物理粒子烟花舞台。点击夜空任意坐标，即刻引燃带重力拖尾与声光扩散的多彩焰火。',
     icon: Flame,
     link: '/entertain/fireworks',
-    color: 'from-amber-500/20 to-orange-500/20',
-    tag: '视觉盛宴',
-    badge: 'Canvas 粒子模拟',
+    tag: 'Particle Show',
+    badge: 'Canvas 物理焰火',
   },
   {
-    title: '雨夜电影院与白噪音 (Rain & Cinema)',
-    desc: '逼真雨丝滑落动效与清脆的雨声白噪音，适合深夜专注编程与思考。',
+    id: 'rain',
+    title: '雨夜电影院与白噪音',
+    desc: '玻璃窗雨滴凝结滑落模拟与清澈雨声白噪音，适合深夜写代码、阅读长文与放空思绪。',
     icon: CloudRain,
     link: '/entertain/rain',
-    color: 'from-sky-500/20 to-blue-500/20',
-    tag: '沉浸白噪音',
-    badge: 'Audio + Canvas',
+    tag: 'Focus Soundscape',
+    badge: '雨幕 + 白噪音',
   },
   {
-    title: '3D 像素星球 (Pixel Planet)',
-    desc: 'Three.js 轻量化 3D 星球沙盒，支持多角色换装、全星球视角总览与坐标快速传送。',
+    id: 'planet',
+    title: '3D 微缩物理星球',
+    desc: '搭载球面刚体碰撞、7 大传送地标、赤道灯塔光波、南极极光与橘白旅猫派派的立体沙盒。',
     icon: Gamepad2,
     link: '/planet',
-    color: 'from-indigo-500/20 to-purple-500/20',
-    tag: '3D 沙盒',
-    badge: 'Three.js',
+    tag: 'Three.js World',
+    badge: '3D 物理沙盒',
   },
 ];
 ---
 
-<Layout title="娱乐馆 | 磊大大の小栈" sideTitle="娱乐与休闲">
-  <div class="py-6 space-y-8">
-    <!-- Compact Header -->
-    <div class="max-w-2xl xl:hidden">
-      <div class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-terracotta mb-1 font-semibold">
-        <Sparkles class="w-3.5 h-3.5" /> Entertainment Lounge
+<Layout
+  title="视听与动效娱乐馆 | 磊大大 · Orbital Sanctuary"
+  description="壁纸暗房、90 件本机动效、黑胶音乐馆、物理烟花、雨夜电影院与 3D 微缩星球总览。"
+  galleryShell={true}
+  spaceLabel="视听娱乐馆"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-28 space-y-12">
+    <header class="space-y-3 pb-7 border-b border-stone-900/12 dark:border-white/10">
+      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1.5 font-semibold">
+        <Sparkles class="w-3.5 h-3.5" />
+        <span>Immersion &amp; Sensory Spaces · 06 Rooms</span>
       </div>
-      <h1 class="font-serif text-3xl font-bold text-charcoal-DEFAULT dark:text-cream-50">娱乐与休闲</h1>
-    </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight">
+        沉浸视听与动效馆
+      </h1>
+      <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
+        不赶路的时候，任选一间暗房停下来看场烟花、听张黑胶，或在雨声里发一会儿呆。
+      </p>
+    </header>
 
-    <!-- Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {entertainModules.map((item) => {
         const Icon = item.icon;
         return (
           <a
             href={item.link}
-            class="group p-6 rounded-3xl glass border border-charcoal-500/10 dark:border-white/10 hover:border-terracotta/40 dark:hover:border-terracotta/40 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+            class="group rounded-3xl overflow-hidden bg-white/80 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 hover:border-[#C85A32]/50 shadow-[0_14px_36px_-18px_rgba(28,25,23,0.16)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
           >
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-terracotta border border-charcoal-500/5 dark:border-white/5 group-hover:scale-110 transition-transform`}>
-                  <Icon class="w-6 h-6" />
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-cream-200/80 dark:bg-obsidian-border text-[10px] font-mono text-charcoal-200 dark:text-cream-300">
-                  {item.badge}
-                </span>
-              </div>
-
-              <h2 class="font-serif text-xl font-bold text-charcoal-DEFAULT dark:text-cream-50 group-hover:text-terracotta transition-colors">
-                {item.title}
-              </h2>
-
-              <p class="mt-2 text-xs sm:text-sm text-charcoal-100 dark:text-cream-300 leading-relaxed line-clamp-3">
-                {item.desc}
-              </p>
+            {/* Bespoke Architectural Line-Art Visual Preview Stage (Zero Plain-Text Cards!) */}
+            <div class="relative h-40 w-full bg-[#0E121C] border-b border-white/10 overflow-hidden grid place-items-center">
+              <svg viewBox="0 0 320 150" class="w-full h-full" fill="none">
+                <path d="M0 37H320M0 75H320M0 113H320M64 0V150M128 0V150M192 0V150M256 0V150" stroke="#94A3B8" stroke-opacity="0.08" />
+                {item.id === 'gallery' && (
+                  <g stroke="#38BDF8" stroke-width="1.4">
+                    <rect x="78" y="26" width="124" height="92" rx="8" fill="#162033" />
+                    <circle cx="170" cy="54" r="11" fill="#FDE68A" stroke="none" />
+                    <path d="M84 104 L122 68 L154 96 L176 78 L196 104 Z" fill="#38BDF8" fill-opacity="0.22" />
+                    <rect x="208" y="38" width="38" height="68" rx="4" stroke="#F07152" stroke-dasharray="3 3" />
+                  </g>
+                )}
+                {item.id === 'effects' && (
+                  <g transform="translate(160,75)">
+                    <rect x="-34" y="-34" width="68" height="68" rx="12" transform="rotate(15)" stroke="#818CF8" stroke-width="1.5" fill="#1E1B4B" fill-opacity="0.5" />
+                    <rect x="-22" y="-22" width="44" height="44" transform="rotate(45)" stroke="#5EEAD4" stroke-width="1.4" />
+                    <circle cx="0" cy="0" r="6" fill="#F07152" />
+                  </g>
+                )}
+                {item.id === 'music' && (
+                  <g transform="translate(160,75)">
+                    <circle cx="-18" cy="0" r="40" fill="#18181C" stroke="#F07152" stroke-opacity="0.55" stroke-width="1.4" />
+                    <circle cx="-18" cy="0" r="26" stroke="#94A3B8" stroke-opacity="0.3" stroke-dasharray="4 3" />
+                    <circle cx="-18" cy="0" r="12" fill="#F07152" />
+                    <path d="M32 -30 L32 14 L18 24" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                )}
+                {item.id === 'fireworks' && (
+                  <g transform="translate(160,72)" stroke-linecap="round">
+                    <circle cx="0" cy="0" r="4" fill="#FDE047" />
+                    <path d="M0 -12V-42M0 12V42M-12 0H-42M12 0H42M-9 -9L-30 -30M9 -9L30 -30M-9 9L-30 30M9 9L30 30" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4 5" />
+                    <circle cx="0" cy="0" r="26" stroke="#F07152" stroke-opacity="0.45" stroke-dasharray="2 4" />
+                  </g>
+                )}
+                {item.id === 'rain' && (
+                  <g stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round">
+                    <line x1="92" y1="26" x2="76" y2="66" opacity="0.6" />
+                    <line x1="138" y1="18" x2="120" y2="72" opacity="0.85" />
+                    <line x1="184" y1="30" x2="168" y2="78" opacity="0.7" />
+                    <line x1="228" y1="22" x2="212" y2="68" opacity="0.55" />
+                    <ellipse cx="156" cy="112" rx="54" ry="11" stroke="#38BDF8" stroke-opacity="0.55" />
+                    <ellipse cx="156" cy="112" rx="28" ry="5" stroke="#BAE6FD" stroke-opacity="0.8" />
+                  </g>
+                )}
+                {item.id === 'planet' && (
+                  <g transform="translate(160,78)">
+                    <circle cx="0" cy="0" r="34" fill="#134E4A" stroke="#2DD4BF" stroke-width="1.5" />
+                    <ellipse cx="0" cy="0" rx="64" ry="18" transform="rotate(-16)" stroke="#FBBF24" stroke-opacity="0.7" stroke-width="1.4" />
+                    <rect x="-7" y="-45" width="14" height="11" rx="2" fill="#FEF3C7" stroke="#F07152" stroke-width="1.5" />
+                  </g>
+                )}
+              </svg>
+              <span class="absolute top-3 left-3.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[10px] font-mono text-stone-200 border border-white/12">
+                {item.badge}
+              </span>
+              <span class="absolute top-3 right-3.5 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md grid place-items-center text-white border border-white/15">
+                <Icon class="w-4 h-4" />
+              </span>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-charcoal-500/10 dark:border-white/10 flex items-center justify-between text-xs font-mono text-terracotta">
-              <span>{item.tag}</span>
-              <span class="flex items-center gap-1 group-hover:translate-x-1 transition-transform font-medium">
-                进入体验 →
-              </span>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#C85A32] dark:text-[#E8744A]">
+                  {item.tag}
+                </div>
+                <h2 class="font-serif text-xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors">
+                  {item.title}
+                </h2>
+                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+
+              <div class="pt-3.5 border-t border-stone-900/8 dark:border-white/8 flex items-center justify-between text-xs font-mono text-[#C85A32] dark:text-[#E8744A]">
+                <span>步入空间</span>
+                <ArrowUpRight class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </div>
             </div>
           </a>
         );

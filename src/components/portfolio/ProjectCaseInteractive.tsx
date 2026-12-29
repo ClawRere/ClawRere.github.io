@@ -22,6 +22,7 @@ interface ProjectCaseInteractiveProps {
   cover?: string | null;
   demoUrl?: string | null;
   githubUrl?: string | null;
+  resumeUrl?: string | null;
   tags: string[];
   coCreation: {
     humanShare: number;
@@ -43,12 +44,18 @@ export const ProjectCaseInteractive: React.FC<ProjectCaseInteractiveProps> = ({
   cover,
   demoUrl,
   githubUrl,
+  resumeUrl,
   tags,
   coCreation,
   headings,
   children,
 }) => {
-  const canEmbedDemo = Boolean(demoUrl && !demoUrl.includes('mp.weixin.qq.com'));
+  const isSelfSiteLoop = Boolean(
+    demoUrl && /^https?:\/\/(www\.)?clawrere\.github\.io(\/(posts|portfolio)?\/?)?$/i.test(demoUrl.trim())
+  );
+  const canEmbedDemo = Boolean(
+    demoUrl && !isSelfSiteLoop && !demoUrl.includes('mp.weixin.qq.com') && !demoUrl.includes('show.zjer.cn')
+  );
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [sandboxFull, setSandboxFull] = useState(false);
   const [sparks, setSparks] = useState(18);
@@ -100,6 +107,7 @@ export const ProjectCaseInteractive: React.FC<ProjectCaseInteractiveProps> = ({
       {/* 1. 3D Tilt Interactive Hero Card */}
       <div
         onMouseMove={(e) => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           const r = e.currentTarget.getBoundingClientRect();
           const dx = (e.clientX - r.left) / r.width - 0.5;
           const dy = (e.clientY - r.top) / r.height - 0.5;
@@ -182,6 +190,15 @@ export const ProjectCaseInteractive: React.FC<ProjectCaseInteractiveProps> = ({
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>源码</span>
+                </a>
+              )}
+              {resumeUrl && (
+                <a
+                  href={resumeUrl}
+                  className="min-h-[42px] px-4 rounded-full border border-stone-900/15 dark:border-white/15 text-xs sm:text-sm font-mono text-stone-600 dark:text-stone-300 hover:border-[#C85A32] hover:text-[#C85A32] dark:hover:text-[#E8744A] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>可核查简历档案</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
             </div>

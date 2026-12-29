@@ -2,20 +2,26 @@
 import Layout from '@/layouts/Layout.astro';
 import { ProjectCaseInteractive } from '@/components/portfolio/ProjectCaseInteractive';
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { getResumeProjectHref } from '@/lib/projectLinks';
+import { ArrowLeft, ArrowUpRight, ArrowUp } from 'lucide-react';
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('projects')).sort(
+  const allProjects = (await getCollection('projects')).sort(
     (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
   );
-  return projects.map((project, idx) => ({
-    params: { slug: project.id },
-    props: {
-      project,
-      prevProject: idx > 0 ? projects[idx - 1] : null,
-      nextProject: idx < projects.length - 1 ? projects[idx + 1] : null,
-    },
-  }));
+  const publicProjects = allProjects.filter((p) => !p.data.hidden);
+
+  return allProjects.map((project) => {
+    const pubIdx = publicProjects.findIndex((p) => p.id === project.id);
+    return {
+      params: { slug: project.id },
+      props: {
+        project,
+        prevProject: pubIdx > 0 ? publicProjects[pubIdx - 1] : null,
+        nextProject: pubIdx >= 0 && pubIdx < publicProjects.length - 1 ? publicProjects[pubIdx + 1] : null,
+      },
+    };
+  });
 }
 
 const { project, prevProject, nextProject } = Astro.props;
@@ -56,6 +62,7 @@ const cleanHeadings = headings
       cover={project.data.cover}
       demoUrl={project.data.demoUrl}
       githubUrl={project.data.githubUrl}
+      resumeUrl={getResumeProjectHref(project.id)}
       tags={project.data.tags || []}
       coCreation={project.data.coCreation}
       headings={cleanHeadings}
@@ -83,16 +90,36 @@ const cleanHeadings = headings
     </nav>
   </div>
 
+  <!-- Floating Back-to-Top Micro Pill -->
+  <button
+    id="case-back-top"
+    type="button"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="回到顶部"
+    class="fixed bottom-6 right-5 sm:right-8 z-40 w-10 h-10 rounded-full bg-white/85 dark:bg-[#181B22]/85 hover:bg-[#1C1917] hover:text-[#F6F3EC] dark:hover:bg-[#F5F2EB] dark:hover:text-[#0E1014] backdrop-blur-xl border border-stone-900/12 dark:border-white/15 text-stone-700 dark:text-stone-200 shadow-lg grid place-items-center opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <ArrowUp class="w-4 h-4" />
+  </button>
+
   <script is:inline>
     (() => {
-      const bar = document.getElementById('case-read-progress');
-      const onScroll = () => {
-        if (!bar) return;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+      const bindCaseScroll = () => {
+        const bar = document.getElementById('case-read-progress');
+        const topBtn = document.getElementById('case-back-top');
+        const onScroll = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar) bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+          if (topBtn) {
+            const show = window.scrollY > 520;
+            topBtn.classList.toggle('opacity-0', !show);
+            topBtn.classList.toggle('pointer-events-none', !show);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
       };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      bindCaseScroll();
+      document.addEventListener('astro:page-load', bindCaseScroll);
     })();
   </script>
 </Layout>

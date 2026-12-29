@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { CommandCompass } from '@/components/ui/CommandCompass';
 import { PixelPlanetWorld } from '@/components/planet/PixelPlanetWorld';
 ---
 
@@ -10,5 +11,6 @@ import { PixelPlanetWorld } from '@/components/planet/PixelPlanetWorld';
   hideFooter={true}
   fullWidth={true}
 >
+  <CommandCompass client:load showInlineHud={false} />
   <PixelPlanetWorld client:only="react" />
 </Layout>

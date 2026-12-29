@@ -5,7 +5,7 @@ category: "AI Agent"
 date: 2026-11-01
 featured: true
 hidden: false
-cover: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop"
+cover: "/img/covers/bestcem-cover.svg"
 coCreation:
   humanShare: 65
   aiShare: 35
@@ -25,8 +25,36 @@ tags:
 ## 1. 问题与背景
 在企业客户体验管理（CEM）与用户研究场景中，深度一对一访谈长期面临**人力成本高、并发规模受限、人工整理笔录耗时极长**三大痛点；而普通通用大模型直接生成访谈总结时，又极易出现**脱离原意、遗漏关键细节、结论无法核查**的幻觉风险。
 
-## 2. 本人职责
+## 2. 本人职责与全链路架构图解
 作为核心产品经理，主导 BestCEM AI 访谈主持人从方案设计到上线交付的全过程：
+
+<div class="my-7 p-5 rounded-2xl bg-[#0E121D] border border-white/10 shadow-lg">
+  <svg viewBox="0 0 780 205" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="780" height="205" rx="14" fill="#0E121D"/>
+    <g font-family="ui-monospace, monospace" font-size="11">
+      <text x="24" y="28" fill="#38BDF8" font-weight="700">ENTERPRISE AI INTERVIEWER · GROUNDED INSIGHT PIPELINE</text>
+      <rect x="24" y="50" width="132" height="118" rx="10" fill="#161E31" stroke="#38BDF8" stroke-opacity="0.5"/>
+      <text x="90" y="82" text-anchor="middle" fill="#F8FAFC" font-weight="700">1. 大纲契约</text>
+      <text x="90" y="106" text-anchor="middle" fill="#94A3B8">研究目标设定</text>
+      <text x="90" y="126" text-anchor="middle" fill="#7DD3FC">必问节点守卫</text>
+      <path d="M160 109H182" stroke="#38BDF8" stroke-width="1.8"/>
+      <rect x="186" y="50" width="146" height="118" rx="10" fill="#251817" stroke="#F07152"/>
+      <text x="259" y="82" text-anchor="middle" fill="#F07152" font-weight="700">2. 智能追问状态机</text>
+      <text x="259" y="106" text-anchor="middle" fill="#E2E8F0">识别笼统回答</text>
+      <text x="259" y="126" text-anchor="middle" fill="#FDBA74">≤2 轮克制深挖</text>
+      <path d="M336 109H358" stroke="#F07152" stroke-width="1.8"/>
+      <rect x="362" y="50" width="142" height="118" rx="10" fill="#161E31" stroke="#64748B"/>
+      <text x="433" y="82" text-anchor="middle" fill="#F8FAFC" font-weight="700">3. 双轨笔录整理</text>
+      <text x="433" y="106" text-anchor="middle" fill="#94A3B8">语音时间戳对齐</text>
+      <text x="433" y="126" text-anchor="middle" fill="#CBD5E1">说话人角色校正</text>
+      <path d="M508 109H530" stroke="#2DD4BF" stroke-width="1.8"/>
+      <rect x="534" y="50" width="222" height="118" rx="10" fill="#10282B" stroke="#2DD4BF" stroke-width="1.6"/>
+      <text x="645" y="82" text-anchor="middle" fill="#5EEAD4" font-weight="700">4. 原文溯源四维报告</text>
+      <text x="645" y="106" text-anchor="middle" fill="#E2E8F0">每条结论绑定 #Msg-ID</text>
+      <text x="645" y="126" text-anchor="middle" fill="#FDE047">20+ 企业客户生产验证</text>
+    </g>
+  </svg>
+</div>
 - **流程拆解与边界定义**：将传统用研工作拆分为「访谈大纲设计 → 在线 AI 主持 → 上下文智能追问 → 笔录结构化整理 → 洞察报告输出」五个标准化阶段。
 - **可信度与可控性机制**：设计**人工确认节点**与**访谈原文一键回溯**交互，确保 AI 给出的每条洞察结论都能精准锚定到受访者的原始对话片段，供研究人员核查。
 

@@ -14,18 +14,22 @@ const allPosts = (await getCollection('posts'))
     return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
   });
 
-const HIGH_SIGNAL_RE = /(FDE|Evals|Context|Spec-Driven|AI|Agent|Prompt|5W1H|产品|Cursor|RAG|Mem0|大模型|LLM|Whisper|作品集)/i;
-const EARLY_NOTE_RE = /(未完成|安装|魔改|Butterfly|Hexo|PyQt5|Qt|cmd|图床|域名|白嫖|羊毛|野猪|津巴布韦|脱口秀)/i;
+const HIGH_SIGNAL_RE = /(FDE|Evals|Context|Spec-Driven|视觉语义契约|5W1H|产品|RAG|Mem0|Whisper)/i;
+const EARLY_NOTE_RE = /(未完成|\(ing\)|ing\)|安装|魔改|Butterfly|Hexo|PyQt5|Qt|cmd|图床|域名|白嫖|私藏|免费用|羊毛|野猪|津巴布韦|脱口秀|趣软件|SocialAI|hugface|huggingface|常用接口|key生成)/i;
 
 let curatedCount = 0;
 const zinePosts: ZinePostItem[] = allPosts.map((post, idx) => {
   const title = post.data.title;
+  const desc = (post.data.description || '').trim();
   const stickyWeight = typeof post.data.sticky === 'number' ? post.data.sticky : post.data.sticky ? 1 : 0;
   const isFlagship = stickyWeight >= 7;
   const year = new Date(post.data.date).getFullYear();
+  const bodyLen = (post.body || '').length;
   const isCurated =
     isFlagship ||
-    (curatedCount < 18 && (year >= 2026 || HIGH_SIGNAL_RE.test(title)) && !EARLY_NOTE_RE.test(title));
+    (curatedCount < 14 &&
+      (year >= 2026 || (HIGH_SIGNAL_RE.test(title) && (desc.length >= 12 || bodyLen >= 900))) &&
+      !EARLY_NOTE_RE.test(title));
   if (isCurated) curatedCount += 1;
 
   const category = Array.isArray(post.data.categories)

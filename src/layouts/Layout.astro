@@ -59,7 +59,7 @@ const resolvedWatermark =
 const entertainItems = [
   { name: '音乐馆', href: '/entertain/music', emoji: '🎵' },
   { name: '壁纸图库', href: '/entertain/gallery', emoji: '🖼️' },
-  { name: '93+ 特效实验室', href: '/effects', emoji: '✨' },
+  { name: '90+ 特效实验室', href: '/effects', emoji: '✨' },
   { name: '烟花秀', href: '/entertain/fireworks', emoji: '🎆' },
   { name: '雨声院', href: '/entertain/rain', emoji: '🌧️' },
   { name: '3D 像素星球', href: '/planet', emoji: '🪐' },
@@ -472,7 +472,7 @@ const entertainItems = [
                 { name: '独立季刊 · 博客', href: '/posts' },
                 { name: '沉浸壁纸馆', href: '/entertain/gallery' },
                 { name: '3D 像素星球', href: '/planet' },
-                { name: '109+ 特效标本', href: '/effects' },
+                { name: '90+ 特效标本', href: '/effects' },
                 { name: '黑胶音乐馆', href: '/entertain/music' },
                 { name: '雨夜白噪音', href: '/entertain/rain' },
                 { name: '工具箱', href: '/tools' },
@@ -574,7 +574,7 @@ const entertainItems = [
             Crafted with <span class="text-terracotta animate-pulse">♥</span> by 磊大大 & AI Co-creators
           </p>
           <p class="font-mono text-[11px] opacity-75">
-            PMOS V0.2 · 380+ 演进天数 · 108+ 灵感导航 · 93+ 原生动效
+            PMOS V0.2 · 380+ 演进天数 · 100+ 灵感导航 · 90+ 原生动效
           </p>
           <div class="flex items-center justify-center gap-4 text-[11px] pt-1 opacity-60">
             <a href="/messageboard" class="hover:text-terracotta transition-colors">友链互换</a>
@@ -689,6 +689,7 @@ const entertainItems = [
           if (gHudTimer) clearTimeout(gHudTimer);
           if (autoHideDelay && window.innerWidth >= 768) {
             gHudTimer = setTimeout(function () {
+              if (document.documentElement.classList.contains('compass-open')) return;
               var cur = document.getElementById('gallery-auto-hud');
               if (!cur) return;
               cur.classList.add('-translate-y-full', 'opacity-0');
@@ -696,6 +697,10 @@ const entertainItems = [
             }, autoHideDelay);
           }
         }
+        window.addEventListener('compass-open-change', function (e) {
+          if (e.detail) showGalleryHud(0);
+          else showGalleryHud(2600);
+        });
         function initGalleryHud() {
           if (!document.getElementById('gallery-auto-hud')) return;
           showGalleryHud(2600);

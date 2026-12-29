@@ -3,8 +3,13 @@ import Layout from '@/layouts/Layout.astro';
 import { AdminDashboard } from '@/components/admin/AdminDashboard';
 ---
 
-<Layout title="站长管理工作台 | 磊大大の小栈">
-  <div class="py-6">
+<Layout
+  title="站长管理工作台 | 磊大大 · Orbital Sanctuary"
+  galleryShell={true}
+  spaceLabel="管理工作台"
+  hideFooter={true}
+>
+  <div class="py-4 pb-24">
     <AdminDashboard client:load />
   </div>
 </Layout>

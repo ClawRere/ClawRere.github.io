@@ -9,7 +9,7 @@ tags:
   - "Spec-Driven"
   - "敏捷原型"
   - "5W1H"
-cover: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop"
+cover: "/img/blog/cover-4.svg"
 sticky: 7
 ---
 
@@ -17,30 +17,27 @@ sticky: 7
 
 如果按部就班排调研计划、画几十页静态线框图，等两周后端出 PPT 时，业务窗口期早已错过，而且讨论依然停留在抽象想象层面。结合 AI 编码工具链（Claude / Cursor / Astro / React）与结构化产品方法论，我沉淀了一套 **48 小时 Spec-Driven（规格驱动）前线交付工作流**。
 
-<div style="margin: 2rem 0; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(200,90,50,0.06)); border: 1px solid rgba(245,158,11,0.28);">
+<div class="my-8 p-5 rounded-2xl bg-[#0E121D] border border-amber-400/25 shadow-lg">
   <svg viewBox="0 0 720 175" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <text x="24" y="26" fill="#B45309" font-family="monospace" font-size="11" font-weight="bold">48-HOUR SPEC-DRIVEN FDE SPRINT</text>
-    <line x1="40" y1="78" x2="680" y2="78" stroke="#D6D3D1" stroke-width="2"/>
-
-    <circle cx="95" cy="78" r="9" fill="#C85A32"/>
-    <text x="95" y="56" text-anchor="middle" fill="#C85A32" font-family="monospace" font-size="11" font-weight="bold">0–6h</text>
-    <text x="95" y="110" text-anchor="middle" fill="#1C1917" font-size="12" font-weight="bold">5W1H 穿透拆解</text>
-    <text x="95" y="128" text-anchor="middle" fill="#78716C" font-size="10">锁定 1 个高价值闭环</text>
-
-    <circle cx="265" cy="78" r="9" fill="#D97706"/>
-    <text x="265" y="56" text-anchor="middle" fill="#D97706" font-family="monospace" font-size="11" font-weight="bold">6–16h</text>
-    <text x="265" y="110" text-anchor="middle" fill="#1C1917" font-size="12" font-weight="bold">数据契约与 Spec</text>
-    <text x="265" y="128" text-anchor="middle" fill="#78716C" font-size="10">先定 JSON 字段与边界</text>
-
-    <circle cx="445" cy="78" r="9" fill="#0D9488"/>
-    <text x="445" y="56" text-anchor="middle" fill="#0D9488" font-family="monospace" font-size="11" font-weight="bold">16–36h</text>
-    <text x="445" y="110" text-anchor="middle" fill="#1C1917" font-size="12" font-weight="bold">高保真可操作沙盒</text>
-    <text x="445" y="128" text-anchor="middle" fill="#78716C" font-size="10">灌入 20 条脱敏真实样本</text>
-
-    <circle cx="620" cy="78" r="9" fill="#1C1917"/>
-    <text x="620" y="56" text-anchor="middle" fill="#1C1917" font-family="monospace" font-size="11" font-weight="bold">36–48h</text>
-    <text x="620" y="110" text-anchor="middle" fill="#1C1917" font-size="12" font-weight="bold">现场共创与指标对齐</text>
-    <text x="620" y="128" text-anchor="middle" fill="#78716C" font-size="10">锁定验收口径与二期边界</text>
+    <rect width="720" height="175" rx="12" fill="#0E121D"/>
+    <text x="24" y="28" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="bold">48-HOUR SPEC-DRIVEN FDE SPRINT</text>
+    <line x1="40" y1="78" x2="680" y2="78" stroke="#334155" stroke-width="2"/>
+    <circle cx="95" cy="78" r="9" fill="#F07152"/>
+    <text x="95" y="56" text-anchor="middle" fill="#F07152" font-family="monospace" font-size="11" font-weight="bold">0–6h</text>
+    <text x="95" y="112" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="bold">5W1H 穿透拆解</text>
+    <text x="95" y="132" text-anchor="middle" fill="#94A3B8" font-size="10">锁定 1 个高价值闭环</text>
+    <circle cx="265" cy="78" r="9" fill="#FBBF24"/>
+    <text x="265" y="56" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="bold">6–16h</text>
+    <text x="265" y="112" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="bold">数据契约与 Spec</text>
+    <text x="265" y="132" text-anchor="middle" fill="#94A3B8" font-size="10">先定 JSON 字段与边界</text>
+    <circle cx="445" cy="78" r="9" fill="#2DD4BF"/>
+    <text x="445" y="56" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="11" font-weight="bold">16–36h</text>
+    <text x="445" y="112" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="bold">高保真可操作沙盒</text>
+    <text x="445" y="132" text-anchor="middle" fill="#94A3B8" font-size="10">灌入 20 条脱敏真实样本</text>
+    <circle cx="620" cy="78" r="9" fill="#38BDF8"/>
+    <text x="620" y="56" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="bold">36–48h</text>
+    <text x="620" y="112" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="bold">现场共创与指标对齐</text>
+    <text x="620" y="132" text-anchor="middle" fill="#94A3B8" font-size="10">锁定验收口径与二期边界</text>
   </svg>
 </div>
 

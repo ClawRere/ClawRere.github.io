@@ -4,6 +4,8 @@ import { OrbitalSanctuary } from '@/components/home/OrbitalSanctuary';
 import type { TeleportEntry } from '@/components/ui/CommandCompass';
 import { getCollection } from 'astro:content';
 import { getPortfolioHref } from '@/lib/projectLinks';
+import linksData from '@/data/links.json';
+import effectsData from '@/data/effects.json';
 
 const allProjects = (await getCollection('projects'))
   .filter((p) => !p.data.hidden && p.data.title)
@@ -12,6 +14,12 @@ const allProjects = (await getCollection('projects'))
 const allPosts = (await getCollection('posts'))
   .filter((p) => !p.data.hidden && !p.data.hide)
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const linkCount = (linksData as Array<{ links: unknown[] }>).reduce(
+  (sum, g) => sum + (g.links?.length || 0),
+  0
+);
+const effectCount = (effectsData as unknown[]).length;
 
 const teleportEntries: TeleportEntry[] = [
   ...allProjects.map((project) => ({
@@ -47,5 +55,7 @@ const teleportEntries: TeleportEntry[] = [
     teleportEntries={teleportEntries}
     projectCount={allProjects.length}
     postCount={allPosts.length}
+    linkCount={linkCount}
+    effectCount={effectCount}
   />
 </Layout>

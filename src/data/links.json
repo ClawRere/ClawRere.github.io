@@ -112,24 +112,6 @@
     "desc": "AI合集",
     "links": [
       {
-        "name": "ChatGPT（免梯）",
-        "link": "http://gpt4.xn--fiqq6k90ovivepbxtg0bz10m.xyz/",
-        "avatar": "https://t10.baidu.com/it/u=3001416051,198333688&fm=30&app=106&f=JPEG?w=640&h=640&s=A6938D6264C55AF6101FC252020010FD",
-        "descr": "网站需使用个人账号登录，提供一个免梯环境。"
-      },
-      {
-        "name": "国内公益chatgpt",
-        "link": "https://sharedchat.fun/",
-        "avatar": "https://t10.baidu.com/it/u=3001416051,198333688&fm=30&app=106&f=JPEG?w=640&h=640&s=A6938D6264C55AF6101FC252020010FD",
-        "descr": "网站包含gpt4，放心使用。"
-      },
-      {
-        "name": "国内公益chatgpt",
-        "link": "https://chatgptplus.cn/",
-        "avatar": "https://t10.baidu.com/it/u=3001416051,198333688&fm=30&app=106&f=JPEG?w=640&h=640&s=A6938D6264C55AF6101FC252020010FD",
-        "descr": "测试正常可用。"
-      },
-      {
         "name": "ai汇总",
         "link": "https://www.aihub.cn/",
         "avatar": "https://www.aihub.cn/wp-content/uploads/2023/08/aihub_cn_logo.png",
@@ -232,16 +214,10 @@
         "descr": "多功能AI平台，支持图像生成、处理及多种其他应用。"
       },
       {
-        "name": "通义万象",
-        "link": "https://tongyi.aliyun.com/wanxiang/",
-        "avatar": "https://img.alicdn.com/imgextra/i3/O1CN01O4Zouy1qaXx8mPVnp_!!6000000005512-2-tps-134-133.png",
-        "descr": "阿里推出的一款大模型AI绘画，每日免费使用50次。"
-      },
-      {
         "name": "吐司ai",
         "link": "https://tusiart.com/",
         "avatar": "https://images.tusiassets.com/system/5c80acde65a0b0a52bacdc181811fd62.png!mfit_w240_h240_jpg_avif",
-        "descr": "在线文生图  https://www.aihub.cn/tools/music/soundbug/"
+        "descr": "在线文生图"
       },
       {
         "name": "BigJpg AI",
@@ -360,13 +336,13 @@
       {
         "name": "Cat Meme Template Video",
         "link": "https://www.memesstyle.com/region/en",
-        "avatar": "https://pica.zhimg.com/v2-79e835d86b026c7c499de99d49906814.png",
+        "avatar": "",
         "descr": "猫meme素材也能一键下载"
       },
       {
         "name": "Tools-Web",
         "link": "https://tools.ranblogs.com/",
-        "avatar": "https://www.memesstyle.com/mylogo.png",
+        "avatar": "",
         "descr": "开发运维、文本处理、教育学术、图片处理、数据图表、选择随机等类型的工具"
       },
       {
@@ -395,7 +371,7 @@
       },
       {
         "name": "短链生成",
-        "link": "https://tool.chinaz.com/Tools/dwz.aspx https://github.com/OpenGithubs/github-daily-rank?tab=readme-ov-file",
+        "link": "https://tool.chinaz.com/Tools/dwz.aspx",
         "avatar": "https://csstools.chinaz.com/tools/images/public/logos/logo-index.png",
         "descr": "生成QQ微信可用的短网址便于分享"
       },
@@ -412,12 +388,6 @@
         "descr": "jscool，是一个专注于分享一些超酷的前端资源的网站。"
       },
       {
-        "name": "美国身份生成",
-        "link": "https://www.ssnzk.com/",
-        "avatar": "",
-        "descr": "在线信息生成，包含美国，英国，日本，澳大利亚等全世界各个国家的个人、街道地址生成，美国SSN生成以及其他个人生成。"
-      },
-      {
         "name": "Indie Hacker Tools",
         "link": "https://indiehackertools.net/",
         "avatar": "https://indiehackertools.net/_next/image?url=%2Fheader-logo.png&w=48&q=75",
@@ -432,8 +402,8 @@
       {
         "name": "深言达意",
         "link": "https://www.shenyandayi.com/",
-        "avatar": "深言达意是一个支持找词找句，还自带素材库的在线工具。支持据意查词，输入你想表达的意思，它会帮你找到更丰富更恰当的表达方式。",
-        "descr": ""
+        "avatar": "",
+        "descr": "深言达意是一个支持找词找句，还自带素材库的在线工具。支持据意查词，输入你想表达的意思，它会帮你找到更丰富更恰当的表达方式。"
       },
       {
         "name": "代码美化工具",
@@ -500,12 +470,6 @@
         "link": "https://discountingcashflows.com/",
         "avatar": "/img/friend_404.gif",
         "descr": "商务人士必备，不知道投身股市的摸友会不会分析分析上市公司财报？这个网站可以很方便的查看各大上市公司的财报等数据，而且无需登录即可免费使用。"
-      },
-      {
-        "name": "火车票编辑器",
-        "link": "https://fog.vicc.wang/ticket.html",
-        "avatar": "/img/friend_404.gif",
-        "descr": "自行制作火车票，红色普票、蓝色高铁票1都可以"
       },
       {
         "name": "英文字体转换器",
@@ -589,7 +553,13 @@
         "name": "AI Wiki · 视觉与动效图鉴",
         "link": "https://aiwiki.ldddd.eu.org/",
         "avatar": "/img/covers/aiwiki-cover.svg",
-        "descr": "磊大大自研 690+ 网页动效、镜头、光影术语词典与 92 个实战特效沙盒，一键复制 AI 提示词。"
+        "descr": "磊大大自研 670+ 网页动效、镜头、光影术语词典与 90 个实战特效沙盒，一键复制 AI 提示词。"
+      },
+      {
+        "name": "GradientsHub · 渐变生成器",
+        "link": "https://gradientshub.com/gradient-generator",
+        "avatar": "https://www.google.com/s2/favicons?domain=gradientshub.com&sz=128",
+        "descr": "可视化 CSS / Tailwind 渐变与网纹背景生成器，支持渐变文字、多色调制与代码一键复制。"
       },
       {
         "name": "pug to html",
@@ -716,12 +686,6 @@
         "link": "https://hsiaohsihsi.feishu.cn/wiki/NRN7wKiJGioZtIkojr2cYNVknrd",
         "avatar": "https://lf-scm-cn.feishucdn.com/ccm/pc/web/resource/bear/feishu.ico",
         "descr": "博物馆馆藏合集"
-      },
-      {
-        "name": "LangGPT提示词",
-        "link": "https://langgptai.feishu.cn/wiki/RXdbwRyASiShtDky381ciwFEnpe",
-        "avatar": "https://lf-scm-cn.feishucdn.com/ccm/pc/web/resource/bear/feishu.ico",
-        "descr": "LangGPT 是一个帮助你编写高质量提示词的工具,为大众提供一套可操作、可复现的提示词方法论、工具和交流社群。"
       }
     ]
   }

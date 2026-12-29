@@ -28,7 +28,11 @@ function getFaviconFallback(link: string): string {
 
 const LinkAvatar: React.FC<{ item: LinkItem }> = ({ item }) => {
   const [failed, setFailed] = useState(false);
-  const src = item.avatar && !item.avatar.startsWith('/img/') ? item.avatar : getFaviconFallback(item.link);
+  const validLocalOrRemote =
+    item.avatar &&
+    item.avatar !== '/img/friend_404.gif' &&
+    (item.avatar.startsWith('http') || item.avatar.startsWith('/img/'));
+  const src = validLocalOrRemote ? item.avatar : getFaviconFallback(item.link);
 
   if (!src || failed) {
     return (

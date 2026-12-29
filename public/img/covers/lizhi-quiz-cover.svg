@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#121521"/>
+  <circle cx="240" cy="160" r="220" fill="#F59E0B" fill-opacity="0.14"/>
+  <circle cx="760" cy="380" r="220" fill="#10B981" fill-opacity="0.14"/>
+  <g transform="translate(76,92)" font-family="ui-monospace, monospace">
+    <rect width="186" height="28" rx="14" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24"/>
+    <text x="93" y="18" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="700">4-THEME QUIZ ENGINE</text>
+    <text x="0" y="84" fill="#F8FAFC" font-family="Georgia, serif" font-size="40" font-weight="700">荔枝竞答小程序</text>
+    <text x="0" y="124" fill="#94A3B8" font-size="16">四主题令牌切换 × 限时闯关 × 勋章证书</text>
+    <g transform="translate(0,170)">
+      <circle cx="28" cy="28" r="24" fill="#F07152"/>
+      <circle cx="94" cy="28" r="24" fill="#10B981"/>
+      <circle cx="160" cy="28" r="24" fill="#38BDF8"/>
+      <circle cx="226" cy="28" r="24" fill="#A855F7"/>
+    </g>
+  </g>
+  <g transform="translate(548,74)" font-family="ui-monospace, monospace">
+    <rect width="290" height="392" rx="32" fill="#1A2032" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="2"/>
+    <rect x="24" y="34" width="242" height="44" rx="12" fill="#252E47"/>
+    <text x="145" y="61" text-anchor="middle" fill="#FDE047" font-size="14" font-weight="700">⏱ 00:18 · Q05/10</text>
+    <rect x="24" y="102" width="242" height="46" rx="10" fill="#102A28" stroke="#34D399"/>
+    <text x="42" y="130" fill="#6EE7B7" font-size="12">A. 校园安全规范核验 ✓</text>
+    <rect x="24" y="162" width="242" height="46" rx="10" fill="#22293E"/>
+    <rect x="24" y="246" width="242" height="112" rx="16" fill="#291E18" stroke="#F07152"/>
+    <text x="145" y="288" text-anchor="middle" fill="#FDBA74" font-size="13" font-weight="700">🏅 成长勋章 &amp; 电子证书</text>
+    <text x="145" y="318" text-anchor="middle" fill="#94A3B8" font-size="11">海报一键裂变分享</text>
+  </g>
+</svg>

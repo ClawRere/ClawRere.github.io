@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { navigate } from 'astro:transitions/client';
 import Fuse from 'fuse.js';
 import {
@@ -24,7 +25,6 @@ import {
   User,
   Layers,
   Gamepad2,
-  Shield,
 } from 'lucide-react';
 
 export interface TeleportEntry {
@@ -53,34 +53,33 @@ const HIERARCHICAL_SPACES: SpaceGroup[] = [
     accent: 'text-[#C85A32] dark:text-[#E8744A]',
     items: [
       { title: '引力星轨首页', subtitle: '单屏立体展览台', href: '/', icon: Sparkles },
-      { title: '3D 微缩星球', subtitle: '物理交互与全站立体入口', href: '/planet', icon: Globe },
-      { title: '造物作品展线', subtitle: 'AI 产品系统与交互复盘', href: '/portfolio', icon: Layers },
-      { title: '独立思考季刊', subtitle: '精选文章与旧时光档案', href: '/posts', icon: BookOpen },
+      { title: '3D 微缩星球', subtitle: '物理交互与立体入口', href: '/planet', icon: Globe },
+      { title: '造物作品展线', subtitle: 'AI 产品系统与原型', href: '/portfolio', icon: Layers },
+      { title: '独立思考季刊', subtitle: 'AI PM × FDE 深度特辑', href: '/posts', icon: BookOpen },
+      { title: '关于磊大大', subtitle: '产品思维、履历与派派', href: '/about', icon: User },
     ],
   },
   {
-    label: '沉浸视效与娱乐馆 · Immersion',
+    label: '沉浸视听与动效馆 · Immersion',
     accent: 'text-sky-600 dark:text-sky-400',
     items: [
-      { title: '沉浸壁纸暗房', subtitle: '77+ 高清壁纸与 35mm 胶片', href: '/entertain/gallery', icon: ImageIcon },
-      { title: '92+ 动效标本展', subtitle: '原生前端视效洗牌陈列室', href: '/effects', icon: Sparkles },
-      { title: 'AI Wiki 动效词典', subtitle: '690+ 视觉与动效术语图鉴 ↗', href: 'https://aiwiki.ldddd.eu.org/', icon: BookOpen },
-      { title: '黑胶音乐馆', subtitle: '沉浸式黑胶试听室', href: '/entertain/music', icon: Music },
+      { title: '动效标本陈列室', subtitle: '本机原生交互视效全集', href: '/effects', icon: Sparkles },
+      { title: '沉浸壁纸暗房', subtitle: '高清光影壁纸与 35mm 胶片', href: '/entertain/gallery', icon: ImageIcon },
+      { title: '黑胶音乐馆', subtitle: '沉浸歌词律动试听室', href: '/entertain/music', icon: Music },
       { title: '烟花模拟器', subtitle: '全屏交互粒子烟花秀', href: '/entertain/fireworks', icon: Flame },
-      { title: '雨夜电影院', subtitle: '逼真雨丝与白噪音专注', href: '/entertain/rain', icon: CloudRain },
-      { title: '娱乐馆总览', subtitle: '全部视听创意实验入口', href: '/entertain', icon: Gamepad2 },
+      { title: '雨夜电影院', subtitle: '雨丝滑落与专注白噪音', href: '/entertain/rain', icon: CloudRain },
+      { title: '视听娱乐总览', subtitle: '全部休闲实验空间汇总', href: '/entertain', icon: Gamepad2 },
     ],
   },
   {
-    label: '工具、社区与正式名片 · Utility & Identity',
+    label: '工具、社区与正式名片 · Identity & Desk',
     accent: 'text-emerald-600 dark:text-emerald-400',
     items: [
       { title: '正式交互简历', subtitle: '中英双语可核查履历 (/resume)', href: '/resume/', icon: FileText },
-      { title: '留言板', subtitle: '留下足迹与友链互换', href: '/messageboard', icon: MessageSquare },
-      { title: '灵感星图友链', subtitle: '108+ 精选站点致谢墙', href: '/links', icon: Link2 },
-      { title: '造物桌面 / AI 日报', subtitle: '常用工具与前沿观察', href: '/tools', icon: Wrench },
-      { title: '关于磊大大', subtitle: '产品思维、履历与派派', href: '/about', icon: User },
-      { title: '管理后台', subtitle: '站点配置与内容管理', href: '/admin', icon: Shield },
+      { title: 'AI Wiki 动效词典', subtitle: '视觉与动效术语图鉴 ↗', href: 'https://aiwiki.ldddd.eu.org/', icon: BookOpen },
+      { title: '互动留言板', subtitle: '天气卡片与 5s 阅后即焚', href: '/messageboard', icon: MessageSquare },
+      { title: '友链与灵感星图', subtitle: '精选同行与创意导航墙', href: '/links', icon: Link2 },
+      { title: '造物桌面 & 日报', subtitle: '日常工具栈与前沿速递', href: '/tools', icon: Wrench },
     ],
   },
 ];
@@ -115,19 +114,23 @@ class AmbientAudioEngine {
   start() {
     if (this.playing) return;
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!this.ctx) this.ctx = new AudioCtx();
       if (this.ctx.state === 'suspended') this.ctx.resume();
 
       const bufferSize = this.ctx.sampleRate * 4;
       const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
       const data = buffer.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
+      let b0 = 0,
+        b1 = 0,
+        b2 = 0;
       for (let i = 0; i < bufferSize; i++) {
         const white = Math.random() * 2 - 1;
         b0 = 0.997 * b0 + white * 0.029;
         b1 = 0.985 * b1 + white * 0.032;
-        b2 = 0.950 * b2 + white * 0.048;
+        b2 = 0.95 * b2 + white * 0.048;
         data[i] = (b0 + b1 + b2 + white * 0.015) * 0.25;
       }
       const source = this.ctx.createBufferSource();
@@ -164,7 +167,9 @@ class AmbientAudioEngine {
       }
       const src = this.source;
       setTimeout(() => {
-        try { src?.stop(); } catch {}
+        try {
+          src?.stop();
+        } catch {}
       }, 380);
     } catch {}
     this.source = null;
@@ -199,11 +204,16 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
   onRainToggle,
 }) => {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [isDark, setIsDark] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const allEntries = useMemo(() => {
     const seen = new Set<string>();
@@ -233,14 +243,17 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
     return fuse.search(q).slice(0, 12).map((r) => r.item);
   }, [query, fuse]);
 
-  // Lock background page scroll completely while Teleport Modal is open!
+  // Lock background page scroll AND prevent any parent HUD auto-hide while Space Map is open!
   useEffect(() => {
+    document.documentElement.classList.toggle('compass-open', open);
+    window.dispatchEvent(new CustomEvent('compass-open-change', { detail: open }));
     if (!open) return;
     const prevBodyOverflow = document.body.style.overflow;
     const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
     return () => {
+      document.documentElement.classList.remove('compass-open');
       document.body.style.overflow = prevBodyOverflow;
       document.documentElement.style.overflow = prevHtmlOverflow;
     };
@@ -255,7 +268,6 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  // Sync persistent ambient audio state across pages (and auto-resume if user previously enabled it!)
   useEffect(() => {
     const engine = getGlobalAmbientAudio();
     setSoundOn(engine.isPlaying());
@@ -265,7 +277,6 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
     };
     window.addEventListener('ambient-sound-sync', onSync);
 
-    // If user previously turned ambient sound on before a hard reload, resume on first gesture
     const tryAutoResume = () => {
       if (localStorage.getItem('global_ambient_sound_on') === '1' && !engine.isPlaying()) {
         engine.start();
@@ -357,6 +368,147 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
     }
   };
 
+  // Render modal into document.body via Portal so parent HUD auto-hide NEVER hides or shifts the open Space Map!
+  const modalOverlay =
+    open && mounted
+      ? createPortal(
+          <div
+            onWheel={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="全站空间导航地图"
+          >
+            <div
+              className="fixed inset-0 bg-stone-950/60 dark:bg-black/78 backdrop-blur-md transition-opacity"
+              onClick={() => setOpen(false)}
+            />
+            <div className="relative z-10 w-full max-w-[1160px] rounded-3xl bg-[#FAF8F3]/97 dark:bg-[#13161E]/97 backdrop-blur-2xl border border-stone-900/12 dark:border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.42)] overflow-hidden">
+              {/* Top Search & Title Bar */}
+              <div className="flex items-center gap-3 px-5 sm:px-6 py-3.5 border-b border-stone-900/10 dark:border-white/10">
+                <Search className="w-4 h-4 text-[#C85A32] shrink-0" />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setSelectedIdx(0);
+                  }}
+                  onKeyDown={handleInputKeyDown}
+                  placeholder="直接点选下方全部 16 个空间，或输入关键词检索作品与文章..."
+                  className="w-full bg-transparent text-[15px] sm:text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="px-2.5 py-1 rounded-full text-xs font-mono text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white bg-stone-900/5 dark:bg-white/10 inline-flex items-center gap-1 shrink-0 transition-colors"
+                  aria-label="关闭空间地图"
+                >
+                  <span>关闭</span>
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* Body: All 3 Columns Fully Expanded Side-by-Side (Zero Vertical Scroll on Desktop!) */}
+              <div className="p-4 sm:p-6 max-h-[calc(100dvh-7.5rem)] md:max-h-none overflow-y-auto md:overflow-visible">
+                {query.trim() ? (
+                  searchResults.length === 0 ? (
+                    <div className="py-10 text-center space-y-2">
+                      <p className="text-sm text-stone-500 dark:text-stone-400">未找到匹配内容</p>
+                      <button
+                        type="button"
+                        onClick={() => setQuery('')}
+                        className="text-xs font-mono text-[#C85A32] hover:underline"
+                      >
+                        清空搜索返回全景空间图
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      {searchResults.map((item, idx) => {
+                        const active = idx === selectedIdx;
+                        return (
+                          <button
+                            key={item.id + item.href}
+                            type="button"
+                            onMouseEnter={() => setSelectedIdx(idx)}
+                            onClick={() => navigateTo(item.href)}
+                            className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-left border transition-all ${
+                              active
+                                ? 'bg-white dark:bg-white/[0.1] border-[#C85A32]/50 shadow-sm'
+                                : 'bg-white/60 dark:bg-white/[0.03] border-stone-900/[0.07] dark:border-white/[0.07] hover:border-[#C85A32]/35'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-xs sm:text-sm font-semibold text-stone-900 dark:text-stone-100 truncate">
+                                {item.title}
+                              </div>
+                              <div className="text-[11px] text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                                {item.subtitle}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-900/[0.06] dark:bg-white/[0.08] text-stone-500 dark:text-stone-400">
+                                {item.category}
+                              </span>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-[#C85A32]" />
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {HIERARCHICAL_SPACES.map((group) => (
+                      <div key={group.label} className="space-y-2.5">
+                        <div className={`font-mono text-[11px] uppercase tracking-[0.15em] font-semibold px-1 ${group.accent}`}>
+                          {group.label}
+                        </div>
+                        <div className="space-y-2">
+                          {group.items.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <button
+                                key={item.href}
+                                type="button"
+                                onClick={() => navigateTo(item.href)}
+                                className="w-full group flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-white/75 dark:bg-white/[0.035] hover:bg-white dark:hover:bg-white/[0.09] border border-stone-900/[0.08] dark:border-white/[0.08] hover:border-[#C85A32]/45 text-left transition-all"
+                              >
+                                <span className="w-8 h-8 rounded-xl bg-stone-900/[0.05] dark:bg-white/[0.07] grid place-items-center shrink-0 text-stone-700 dark:text-stone-200 group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors">
+                                  <Icon className="w-4 h-4" />
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-xs sm:text-[13px] font-semibold text-stone-900 dark:text-stone-100 flex items-center justify-between gap-1">
+                                    <span className="truncate">{item.title}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#C85A32] shrink-0 transition-opacity" />
+                                  </div>
+                                  <div className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                                    {item.subtitle}
+                                  </div>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Compact Footer */}
+              <div className="px-6 py-2.5 border-t border-stone-900/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-stone-400">
+                <span>全景展开 16 个空间 · 展开期间常驻不自动隐藏 · 按 Esc 关闭</span>
+                <span className="hidden sm:inline">快捷键 ⌘K / Ctrl+K · 首页彩蛋暗语：rain / fire</span>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
+
   return (
     <>
       {showInlineHud && (
@@ -404,139 +556,7 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
         </div>
       )}
 
-      {/* Hierarchical Space Map & Fuzzy Teleport Modal */}
-      {open && (
-        <div
-          onWheel={(e) => e.stopPropagation()}
-          className="fixed inset-0 z-[140] flex items-center justify-center p-4 sm:p-6 overscroll-contain"
-          role="dialog"
-          aria-modal="true"
-          aria-label="全站空间导航地图"
-        >
-          <div
-            className="fixed inset-0 bg-stone-950/55 dark:bg-black/75 backdrop-blur-md transition-opacity"
-            onClick={() => setOpen(false)}
-          />
-          <div className="relative z-10 w-full max-w-3xl max-h-[82dvh] flex flex-col rounded-3xl bg-[#FAF8F3]/96 dark:bg-[#13161E]/96 backdrop-blur-2xl border border-stone-900/12 dark:border-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.38)] overflow-hidden">
-            {/* Search Input */}
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-stone-900/10 dark:border-white/10 shrink-0">
-              <Search className="w-4 h-4 text-stone-400 shrink-0" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setSelectedIdx(0);
-                }}
-                onKeyDown={handleInputKeyDown}
-                placeholder="搜索任意空间、作品、文章、留言板、烟花或 /resume..."
-                className="w-full bg-transparent text-[16px] sm:text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-900/5 dark:hover:bg-white/10"
-                aria-label="关闭空间地图"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Body: Hierarchical Grid when empty, Fuzzy Search List when typing */}
-            <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
-              {query.trim() ? (
-                searchResults.length === 0 ? (
-                  <div className="py-12 text-center space-y-2">
-                    <p className="text-sm text-stone-500 dark:text-stone-400">未找到匹配内容</p>
-                    <button
-                      type="button"
-                      onClick={() => setQuery('')}
-                      className="text-xs font-mono text-[#C85A32] hover:underline"
-                    >
-                      清空搜索返回完整空间地图
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-1">
-                    {searchResults.map((item, idx) => {
-                      const active = idx === selectedIdx;
-                      return (
-                        <button
-                          key={item.id + item.href}
-                          type="button"
-                          onMouseEnter={() => setSelectedIdx(idx)}
-                          onClick={() => navigateTo(item.href)}
-                          className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-left transition-colors ${
-                            active
-                              ? 'bg-stone-900/[0.07] dark:bg-white/[0.09]'
-                              : 'hover:bg-stone-900/[0.04] dark:hover:bg-white/[0.05]'
-                          }`}
-                        >
-                          <div className="min-w-0">
-                            <div className="text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
-                              {item.title}
-                            </div>
-                            <div className="text-xs text-stone-500 dark:text-stone-400 truncate">
-                              {item.subtitle}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-stone-900/[0.06] dark:bg-white/[0.08] text-stone-500 dark:text-stone-400">
-                              {item.category}
-                            </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[#C85A32]" />
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )
-              ) : (
-                HIERARCHICAL_SPACES.map((group) => (
-                  <div key={group.label} className="space-y-3">
-                    <div className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${group.accent}`}>
-                      {group.label}
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                      {group.items.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                          <button
-                            key={item.href}
-                            type="button"
-                            onClick={() => navigateTo(item.href)}
-                            className="group flex items-start gap-3 p-3.5 rounded-2xl bg-white/70 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.08] border border-stone-900/[0.08] dark:border-white/[0.08] hover:border-[#C85A32]/40 text-left transition-all"
-                          >
-                            <span className="w-8 h-8 rounded-xl bg-stone-900/[0.05] dark:bg-white/[0.07] grid place-items-center shrink-0 text-stone-700 dark:text-stone-200 group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors">
-                              <Icon className="w-4 h-4" />
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <div className="text-xs sm:text-[13px] font-semibold text-stone-900 dark:text-stone-100 flex items-center justify-between gap-1">
-                                <span className="truncate">{item.title}</span>
-                                <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#C85A32] shrink-0 transition-opacity" />
-                              </div>
-                              <div className="text-[11px] text-stone-500 dark:text-stone-400 truncate mt-0.5">
-                                {item.subtitle}
-                              </div>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            {/* Footer */}
-            <div className="px-5 py-3 border-t border-stone-900/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-stone-400 shrink-0">
-              <span>全站 17 个核心空间 · Esc 关闭</span>
-              <span className="hidden sm:inline">首页暗语：rain / fire</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {modalOverlay}
     </>
   );
 };

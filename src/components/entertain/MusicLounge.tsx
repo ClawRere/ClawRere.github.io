@@ -19,6 +19,8 @@ import {
   X,
   Maximize2,
   Minimize2,
+  ArrowLeft,
+  Command,
 } from 'lucide-react';
 import { NETEASE_PLAYLISTS } from '@/lib/musicStore';
 import { musicPlayerEngine, type UnifiedMusicState } from '@/lib/musicPlayerEngine';
@@ -88,8 +90,12 @@ export const MusicLounge: React.FC = () => {
   const activeLineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.documentElement.classList.add('dark');
-    const unsub = musicPlayerEngine.subscribe(setMusic);
+    const unsub = musicPlayerEngine.subscribe((nextState) => {
+      setMusic(nextState);
+      if (nextState.isPlaying) {
+        window.dispatchEvent(new CustomEvent('toggle-ambient-rain', { detail: false }));
+      }
+    });
 
     const isMobile = window.innerWidth < 768;
     if (isMobile) {
@@ -98,11 +104,21 @@ export const MusicLounge: React.FC = () => {
       setHeaderVisible(true);
     }
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        musicPlayerEngine.togglePlay();
+      }
+    };
+
     const onHeaderVis = (e: Event) => {
       const vis = (e as CustomEvent<boolean>).detail;
       setHeaderVisible(!!vis);
     };
     const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
+    window.addEventListener('keydown', onKeyDown);
     window.addEventListener('music-header-visibility', onHeaderVis);
     document.addEventListener('fullscreenchange', onFsChange);
 
@@ -110,10 +126,11 @@ export const MusicLounge: React.FC = () => {
       if (!drawerHoverRef.current && !searchActiveRef.current) setDrawerOpen(false);
       if (!isMobile && !bottomHoverRef.current) setBottomOpen(false);
       if (!isMobile) setHeaderVisible(false);
-    }, 1000);
+    }, 1400);
 
     return () => {
       clearTimeout(introTimer);
+      window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('music-header-visibility', onHeaderVis);
       document.removeEventListener('fullscreenchange', onFsChange);
       unsub();
@@ -326,7 +343,6 @@ export const MusicLounge: React.FC = () => {
 
   return (
     <div
-      onClick={() => musicPlayerEngine.togglePlay()}
       onMouseMove={handleStageMouseMove}
       onMouseLeave={() => {
         mouseRef.current.active = false;
@@ -338,16 +354,43 @@ export const MusicLounge: React.FC = () => {
         scheduleHideDrawer();
         scheduleHideBottom();
       }}
-      className="relative h-full w-full bg-[#05060b] text-white overflow-hidden md:cursor-none [&_*]:md:cursor-none select-none"
+      className="relative h-[100dvh] w-full bg-[#05060b] text-white overflow-hidden select-none"
     >
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      {/* Mode Switch + Icon-Only Fullscreen Button (Always below navbar band so never covered or jumped) */}
+      {/* Top-Left Minimal Back Pills */}
+      <div className="absolute top-5 left-5 z-40 flex items-center gap-2">
+        <a
+          href="/entertain"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-xs font-medium text-white/90 shadow-lg transition-all"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>返回视听馆</span>
+        </a>
+        <a
+          href="/"
+          className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-white/12 bg-[#0a0c13]/75 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-xs font-mono text-white/75 hover:text-white shadow-lg transition-all"
+        >
+          <span>星轨首页</span>
+        </a>
+      </div>
+
+      {/* Mode Switch + Space Map (Cmd+K) + Fullscreen Button */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="absolute top-16 right-5 z-30 flex items-center gap-2"
+        className="absolute top-5 right-5 z-40 flex items-center gap-2"
       >
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event('open-command-compass'))}
+          className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-xs font-mono text-white/85 shadow-lg transition-all duration-300"
+          title="呼出全站空间图 (⌘K)"
+        >
+          <Command className="w-3 h-3" />
+          <span>K</span>
+        </button>
+
         <button
           type="button"
           onClick={() => setDisplayMode((m) => (m === 'lyrics' ? 'immersive' : 'lyrics'))}
@@ -375,22 +418,14 @@ export const MusicLounge: React.FC = () => {
         </button>
       </div>
 
-      {/* Floating Music-Note Cursor (OS mouse hidden everywhere on desktop) */}
+      {/* Subtle non-blocking glow aura near cursor (system cursor stays 100% accurate!) */}
       {cursorPos.visible && (
         <div
           style={{
-            transform: `translate3d(${cursorPos.x - 10}px, ${cursorPos.y - 12}px, 0)`,
+            transform: `translate3d(${cursorPos.x - 18}px, ${cursorPos.y - 18}px, 0)`,
           }}
-          className="hidden md:flex fixed top-0 left-0 z-[80] pointer-events-none items-center justify-center"
-        >
-          <span
-            className={`text-xl font-bold drop-shadow-[0_0_10px_rgba(255,255,255,0.65)] transition-transform ${
-              music.isPlaying ? 'animate-bounce text-white' : 'text-white/70'
-            }`}
-          >
-            {music.isPlaying ? '♫' : '♪'}
-          </span>
-        </div>
+          className="hidden md:block fixed top-0 left-0 z-[80] w-9 h-9 rounded-full bg-amber-300/12 blur-md pointer-events-none"
+        />
       )}
 
       {/* Left-Edge Full-Height Gentle Hover Strip (160ms intent) + > 歌单 Pill */}

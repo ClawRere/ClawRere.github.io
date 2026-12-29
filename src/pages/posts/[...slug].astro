@@ -1,12 +1,12 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import { ArrowLeft, Calendar, User } from 'lucide-react';
+import { ArrowLeft, ArrowUp, Calendar, User, Clock, Layers } from 'lucide-react';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
-  );
+  const posts = (await getCollection('posts'))
+    .filter((p) => !p.data.hidden && !p.data.hide)
+    .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
   return posts.map((post, idx) => ({
     params: { slug: post.id },
     props: {
@@ -18,7 +18,14 @@ export async function getStaticPaths() {
 }
 
 const { post, prevPost, nextPost } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+
+const tocItems = headings
+  .filter((h) => h.depth >= 2 && h.depth <= 3)
+  .map((h) => ({ id: h.slug, text: h.text, depth: h.depth }));
+
+const rawTextLen = (post.body || '').replace(/<[^>]+>/g, '').replace(/[#*`>\-\s]/g, '').length;
+const readMinutes = Math.max(1, Math.round(rawTextLen / 380));
 ---
 
 <Layout
@@ -32,7 +39,7 @@ const { Content } = await render(post);
   <!-- Hairline Top Reading Progress Bar -->
   <div id="zine-read-progress" class="fixed top-0 left-0 h-[2px] bg-[#C85A32] dark:bg-[#E8744A] z-50 transition-[width] duration-100" style="width: 0%" />
 
-  <!-- Floating Sticky Back Button (always reachable without scrolling back to top) -->
+  <!-- Floating Sticky Back Button -->
   <a
     href="/posts"
     class="fixed bottom-6 left-5 sm:left-8 z-40 min-h-[42px] px-4 rounded-full bg-white/85 dark:bg-[#181B22]/85 hover:bg-[#1C1917] hover:text-[#F6F3EC] dark:hover:bg-[#F5F2EB] dark:hover:text-[#0E1014] backdrop-blur-xl border border-stone-900/12 dark:border-white/15 text-xs font-medium text-stone-700 dark:text-stone-200 shadow-[0_10px_30px_rgba(0,0,0,0.12)] inline-flex items-center gap-1.5 transition-all duration-300"
@@ -41,81 +48,151 @@ const { Content } = await render(post);
     <span>返回季刊</span>
   </a>
 
-  <article class="max-w-[680px] mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-28">
-    <a
-      href="/posts"
-      class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors mb-10"
-    >
-      <ArrowLeft class="w-3.5 h-3.5" />
-      <span>返回独立季刊目录</span>
-    </a>
+  <!-- Floating Back-to-Top Micro Button -->
+  <button
+    id="zine-back-top"
+    type="button"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="回到顶部"
+    class="fixed bottom-6 right-5 sm:right-8 z-40 w-10 h-10 rounded-full bg-white/85 dark:bg-[#181B22]/85 hover:bg-[#1C1917] hover:text-[#F6F3EC] dark:hover:bg-[#F5F2EB] dark:hover:text-[#0E1014] backdrop-blur-xl border border-stone-900/12 dark:border-white/15 text-stone-700 dark:text-stone-200 shadow-lg grid place-items-center opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <ArrowUp class="w-4 h-4" />
+  </button>
 
-    <header class="mb-12 pb-8 border-b border-stone-900/12 dark:border-white/10 space-y-5">
-      <div class="flex items-center gap-2.5 text-xs font-mono text-stone-500 dark:text-stone-400">
-        <span class="inline-flex items-center gap-1 tabular-nums">
-          <Calendar class="w-3.5 h-3.5 text-[#C85A32] dark:text-[#E8744A]" />
-          {new Date(post.data.date).toISOString().slice(0, 10)}
-        </span>
-        {post.data.categories && (
-          <>
-            <span>·</span>
-            <span class="text-[#C85A32] dark:text-[#E8744A]">
-              {Array.isArray(post.data.categories) ? post.data.categories.join(' / ') : post.data.categories}
-            </span>
-          </>
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-28 grid grid-cols-1 xl:grid-cols-12 gap-10 items-start">
+    <article class={`${tocItems.length >= 2 ? 'xl:col-span-9' : 'xl:col-span-12 max-w-[700px] mx-auto w-full'} min-w-0`}>
+      <a
+        href="/posts"
+        class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors mb-8"
+      >
+        <ArrowLeft class="w-3.5 h-3.5" />
+        <span>返回独立季刊目录</span>
+      </a>
+
+      <header class="mb-10 pb-8 border-b border-stone-900/12 dark:border-white/10 space-y-5">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-stone-500 dark:text-stone-400">
+          <span class="inline-flex items-center gap-1 tabular-nums">
+            <Calendar class="w-3.5 h-3.5 text-[#C85A32] dark:text-[#E8744A]" />
+            {new Date(post.data.date).toISOString().slice(0, 10)}
+          </span>
+          {post.data.categories && (
+            <>
+              <span>·</span>
+              <span class="text-[#C85A32] dark:text-[#E8744A]">
+                {Array.isArray(post.data.categories) ? post.data.categories.join(' / ') : post.data.categories}
+              </span>
+            </>
+          )}
+          <span>·</span>
+          <span class="inline-flex items-center gap-1 tabular-nums">
+            <Clock class="w-3.5 h-3.5 opacity-75" />
+            <span>约 {readMinutes} 分钟阅读</span>
+          </span>
+          <span>·</span>
+          <span class="inline-flex items-center gap-1">
+            <User class="w-3 h-3" />
+            {post.data.author || 'Larry'}
+          </span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] leading-[1.24] tracking-tight">
+          {post.data.title}
+        </h1>
+
+        {post.data.description && (
+          <p class="text-base text-stone-600 dark:text-stone-400 leading-relaxed font-serif">
+            {post.data.description}
+          </p>
         )}
-        <span>·</span>
-        <span class="inline-flex items-center gap-1">
-          <User class="w-3 h-3" />
-          {post.data.author || 'Larry'}
-        </span>
+      </header>
+
+      <div class="prose prose-stone dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:leading-[1.85] prose-a:text-[#C85A32] dark:prose-a:text-[#E8744A] prose-a:underline-offset-4 prose-pre:relative prose-pre:bg-[#14161B] prose-pre:border prose-pre:border-white/10 prose-img:rounded-2xl">
+        <Content />
       </div>
 
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] leading-[1.24] tracking-tight">
-        {post.data.title}
-      </h1>
+      <nav class="mt-16 pt-8 border-t border-stone-900/12 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
+        {prevPost ? (
+          <a href={`/posts/${prevPost.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors truncate max-w-full sm:max-w-[46%]">
+            ← {prevPost.data.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {nextPost && (
+          <a href={`/posts/${nextPost.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors truncate max-w-full sm:max-w-[46%] sm:text-right">
+            {nextPost.data.title} →
+          </a>
+        )}
+      </nav>
+    </article>
 
-      {post.data.description && (
-        <p class="text-base text-stone-600 dark:text-stone-400 leading-relaxed font-serif">
-          {post.data.description}
-        </p>
-      )}
-    </header>
-
-    <div class="prose prose-stone dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-p:leading-[1.85] prose-a:text-[#C85A32] dark:prose-a:text-[#E8744A] prose-a:underline-offset-4 prose-pre:bg-[#14161B] prose-pre:border prose-pre:border-white/10 prose-img:rounded-2xl">
-      <Content />
-    </div>
-
-    <nav class="mt-16 pt-8 border-t border-stone-900/12 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
-      {prevPost ? (
-        <a href={`/posts/${prevPost.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors truncate max-w-[46%]">
-          ← {prevPost.data.title}
-        </a>
-      ) : (
-        <span />
-      )}
-      {nextPost && (
-        <a href={`/posts/${nextPost.id}`} class="text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors truncate max-w-[46%] sm:text-right">
-          {nextPost.data.title} →
-        </a>
-      )}
-    </nav>
-  </article>
+    {tocItems.length >= 2 && (
+      <aside class="hidden xl:block xl:col-span-3 sticky top-24 p-5 rounded-2xl bg-white/65 dark:bg-white/[0.025] border border-stone-900/8 dark:border-white/8 space-y-3">
+        <div class="font-mono text-[10.5px] uppercase tracking-widest text-stone-400 inline-flex items-center gap-1.5">
+          <Layers class="w-3 h-3 text-[#C85A32]" />
+          <span>章节大纲</span>
+        </div>
+        <nav class="space-y-2 max-h-[65vh] overflow-y-auto pr-1">
+          {tocItems.map((item) => (
+            <a
+              href={`#${item.id}`}
+              data-toc-link={item.id}
+              class={`block text-xs leading-snug text-stone-500 dark:text-stone-400 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors ${
+                item.depth === 3 ? 'pl-3.5 text-[11.5px] opacity-85' : 'font-medium'
+              }`}
+            >
+              {item.text}
+            </a>
+          ))}
+        </nav>
+      </aside>
+    )}
+  </div>
 
   <script is:inline>
     (() => {
-      const bar = document.getElementById('zine-read-progress');
-      const onScroll = () => {
-        if (!bar) return;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      const initPostReader = () => {
+        const bar = document.getElementById('zine-read-progress');
+        const topBtn = document.getElementById('zine-back-top');
+        const onScroll = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar) bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+          if (topBtn) {
+            const show = window.scrollY > 520;
+            topBtn.classList.toggle('opacity-0', !show);
+            topBtn.classList.toggle('pointer-events-none', !show);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
 
-      document.querySelectorAll('.prose img').forEach((img) => {
-        img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
-      });
+        // Hide broken legacy images gracefully
+        document.querySelectorAll('.prose img').forEach((img) => {
+          img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
+        });
+
+        // Inject one-click Copy button into every code block
+        document.querySelectorAll('.prose pre').forEach((pre) => {
+          if (pre.dataset.copyReady === '1') return;
+          pre.dataset.copyReady = '1';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = '复制代码';
+          btn.className =
+            'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-mono text-stone-200 border border-white/15 transition-colors';
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code')?.innerText || pre.innerText;
+            try {
+              await navigator.clipboard.writeText(code);
+              btn.textContent = '✓ 已复制';
+              setTimeout(() => { btn.textContent = '复制代码'; }, 1600);
+            } catch {}
+          });
+          pre.appendChild(btn);
+        });
+      };
+      initPostReader();
+      document.addEventListener('astro:page-load', initPostReader);
     })();
   </script>
 </Layout>

@@ -25,7 +25,7 @@ const PROJECT_SLUGS = [
   { slug: 'ccnu-xiaoya-ai', label: '华师小雅 AI 教学助教' },
   { slug: 'cursor-agent-workspace', label: 'Cursor Agent 工作区' },
   { slug: 'daily-report-workbench', label: '每日一报 AI 聚合台' },
-  { slug: 'effects-showroom-matrix', label: '93+ 原生动效矩阵' },
+  { slug: 'effects-showroom-matrix', label: '90 件原生动效矩阵' },
   { slug: 'feishu-agent-bridge', label: '飞书 Agent 桥接器' },
   { slug: 'obsidian-rag-second-brain', label: 'Obsidian RAG 第二大脑' },
   { slug: 'persona-sync-skill', label: 'PersonaSync 人设同步技能' },

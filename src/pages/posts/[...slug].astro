@@ -33,20 +33,13 @@ const readMinutes = Math.max(1, Math.round(rawTextLen / 380));
   description={post.data.description || post.data.title}
   galleryShell={true}
   spaceLabel="独立季刊"
+  backHref="/posts"
+  backLabel="返回季刊"
   fullWidth={true}
   hideFooter={true}
 >
   <!-- Hairline Top Reading Progress Bar -->
   <div id="zine-read-progress" class="fixed top-0 left-0 h-[2px] bg-[#C85A32] dark:bg-[#E8744A] z-50 transition-[width] duration-100" style="width: 0%" />
-
-  <!-- Floating Sticky Back Button -->
-  <a
-    href="/posts"
-    class="fixed bottom-6 left-5 sm:left-8 z-40 min-h-[42px] px-4 rounded-full bg-white/85 dark:bg-[#181B22]/85 hover:bg-[#1C1917] hover:text-[#F6F3EC] dark:hover:bg-[#F5F2EB] dark:hover:text-[#0E1014] backdrop-blur-xl border border-stone-900/12 dark:border-white/15 text-xs font-medium text-stone-700 dark:text-stone-200 shadow-[0_10px_30px_rgba(0,0,0,0.12)] inline-flex items-center gap-1.5 transition-all duration-300"
-  >
-    <ArrowLeft class="w-3.5 h-3.5" />
-    <span>返回季刊</span>
-  </a>
 
   <!-- Floating Back-to-Top Micro Button -->
   <button

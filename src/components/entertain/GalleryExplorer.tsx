@@ -155,13 +155,21 @@ export const GalleryExplorer: React.FC = () => {
           pureMode ? 'opacity-0 -translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0'
         }`}
       >
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <a
             href="/"
-            className="min-h-[38px] px-3.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-xl border border-white/15 text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+            className="min-h-[28px] px-2.5 py-1 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-xl border border-white/15 text-[11px] font-medium text-white/80 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+            title="回到主站"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>返回星轨</span>
+            <span className="w-4 h-4 rounded-full bg-[#F5F2EB] text-[#0E1014] grid place-items-center font-serif font-bold text-[9px]">Y</span>
+            <span>主站</span>
+          </a>
+          <a
+            href="/entertain"
+            className="min-h-[40px] px-4 rounded-full bg-black/55 hover:bg-white hover:text-[#0E1014] backdrop-blur-xl border border-white/20 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors shadow-lg"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>返回视听馆</span>
           </a>
 
           {/* Album Switcher */}

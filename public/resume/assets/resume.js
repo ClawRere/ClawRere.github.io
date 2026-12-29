@@ -601,11 +601,11 @@
     backPill.id = 'resume-back-home-pill';
     backPill.href = '/';
     backPill.setAttribute('aria-label', '返回主站引力星轨');
-    backPill.innerHTML = '<span>←</span><span>返回主站</span>';
+    backPill.innerHTML = '<span style="width:16px;height:16px;border-radius:999px;background:#1F1B16;color:#FFFDF7;display:grid;place-items:center;font-size:9px;font-weight:700;">Y</span><span>主站</span>';
     Object.assign(backPill.style, {
       position: 'fixed',
-      left: '18px',
-      bottom: '20px',
+      left: '16px',
+      top: '16px',
       zIndex: '48',
       display: 'inline-flex',
       alignItems: 'center',

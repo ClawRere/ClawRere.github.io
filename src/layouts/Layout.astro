@@ -14,6 +14,8 @@ interface Props {
   galleryShell?: boolean;
   lockViewport?: boolean;
   spaceLabel?: string;
+  backHref?: string;
+  backLabel?: string;
   sideTitle?: string;
   watermarkTitle?: string;
 }
@@ -27,6 +29,8 @@ const {
   galleryShell = false,
   lockViewport = false,
   spaceLabel,
+  backHref,
+  backLabel,
   sideTitle,
   watermarkTitle,
 } = Astro.props;
@@ -322,20 +326,31 @@ const entertainItems = [
         class="fixed top-0 left-0 right-0 z-40 pointer-events-none transition-all duration-500 ease-out"
       >
         <div class="max-w-[1380px] mx-auto px-5 sm:px-8 pt-5 sm:pt-6 flex items-center justify-between gap-4">
-          <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/75 dark:bg-[#181B22]/80 backdrop-blur-xl border border-stone-900/10 dark:border-white/10 shadow-[0_8px_28px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.4)]">
+          <div class="pointer-events-auto flex items-center gap-2.5 flex-wrap">
+            {/* Small Home Button at Top-Left Corner */}
             <a
               href="/"
-              class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-200 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors min-h-[30px]"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/75 dark:bg-[#181B22]/80 backdrop-blur-xl border border-stone-900/10 dark:border-white/10 shadow-sm text-[11px] font-medium text-stone-600 dark:text-stone-300 hover:text-[#C85A32] dark:hover:text-[#E8744A] transition-colors min-h-[28px]"
+              title="回到主站"
             >
-              <span class="w-6 h-6 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] grid place-items-center font-serif font-bold text-[11px]">Y</span>
-              <span>返回星轨</span>
+              <span class="w-4 h-4 rounded-full bg-[#1C1917] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#0E1014] grid place-items-center font-serif font-bold text-[9px]">Y</span>
+              <span>主站</span>
             </a>
-            {spaceLabel && (
-              <>
-                <span class="text-stone-400/50 text-xs">/</span>
-                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 pr-1">{spaceLabel}</span>
-              </>
-            )}
+
+            {/* Large Back Button on Top-Left Side */}
+            {backHref && backLabel ? (
+              <a
+                href={backHref}
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-[#181B22]/90 hover:bg-[#1C1917] hover:text-[#F6F3EC] dark:hover:bg-[#F5F2EB] dark:hover:text-[#0E1014] backdrop-blur-xl border border-stone-900/15 dark:border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.08)] text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#F5F2EB] transition-all min-h-[40px]"
+              >
+                <span>←</span>
+                <span>{backLabel}</span>
+              </a>
+            ) : spaceLabel ? (
+              <span class="px-3 py-1.5 rounded-full bg-white/60 dark:bg-[#181B22]/65 backdrop-blur-xl border border-stone-900/8 dark:border-white/10 text-xs font-mono text-stone-500 dark:text-stone-400">
+                {spaceLabel}
+              </span>
+            ) : null}
           </div>
           <div class="pointer-events-auto">
             <CommandCompass client:load showInlineHud={true} />

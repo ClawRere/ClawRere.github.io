@@ -14,13 +14,23 @@ import { ArrowLeft, Maximize2, Volume2 } from 'lucide-react';
   <CommandCompass client:load showInlineHud={false} />
   <div class="fixed inset-0 bg-black z-20 flex flex-col">
     <div class="absolute top-5 left-5 right-5 z-30 flex items-center justify-between pointer-events-none">
-      <a
-        href="/entertain"
-        class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-white text-xs font-mono border border-white/20 transition-all shadow-lg"
-      >
-        <ArrowLeft class="w-3.5 h-3.5" />
-        <span>返回视听馆</span>
-      </a>
+      <div class="pointer-events-auto flex items-center gap-2.5">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white/80 hover:text-white text-[11px] font-medium border border-white/15 transition-all min-h-[28px]"
+          title="回到主站"
+        >
+          <span class="w-4 h-4 rounded-full bg-[#F5F2EB] text-[#0E1014] grid place-items-center font-serif font-bold text-[9px]">Y</span>
+          <span>主站</span>
+        </a>
+        <a
+          href="/entertain"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 hover:bg-white hover:text-[#0E1014] backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/20 transition-all shadow-lg min-h-[40px]"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          <span>返回视听馆</span>
+        </a>
+      </div>
 
       <div class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-sky-300 text-xs font-mono border border-white/12">
         <Volume2 class="w-3.5 h-3.5 animate-pulse" />

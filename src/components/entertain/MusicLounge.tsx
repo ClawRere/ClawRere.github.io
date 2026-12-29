@@ -359,20 +359,22 @@ export const MusicLounge: React.FC = () => {
       {/* River-Flowing Mouse-Repelling Particle Background */}
       <canvas ref={starCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      {/* Top-Left Minimal Back Pills */}
-      <div className="absolute top-5 left-5 z-40 flex items-center gap-2">
-        <a
-          href="/entertain"
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#0a0c13]/85 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-xs font-medium text-white/90 shadow-lg transition-all"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>返回视听馆</span>
-        </a>
+      {/* Top-Left: Small Home Button + Large Back Button */}
+      <div className="absolute top-5 left-5 z-40 flex items-center gap-2.5">
         <a
           href="/"
-          className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-white/12 bg-[#0a0c13]/75 hover:bg-white/12 hover:border-white/35 backdrop-blur-xl text-xs font-mono text-white/75 hover:text-white shadow-lg transition-all"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/15 bg-[#0a0c13]/80 hover:bg-white/15 backdrop-blur-xl text-[11px] font-medium text-white/80 hover:text-white shadow transition-all min-h-[28px]"
+          title="回到主站"
         >
-          <span>星轨首页</span>
+          <span className="w-4 h-4 rounded-full bg-[#F5F2EB] text-[#0E1014] grid place-items-center font-serif font-bold text-[9px]">Y</span>
+          <span>主站</span>
+        </a>
+        <a
+          href="/entertain"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-[#0a0c13]/90 hover:bg-white hover:text-[#0E1014] backdrop-blur-xl text-xs sm:text-sm font-semibold text-white shadow-lg transition-all min-h-[40px]"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>返回视听馆</span>
         </a>
       </div>
 

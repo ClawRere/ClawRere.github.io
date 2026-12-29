@@ -586,6 +586,12 @@
     "desc": "前端工具合集",
     "links": [
       {
+        "name": "AI Wiki · 视觉与动效图鉴",
+        "link": "https://aiwiki.ldddd.eu.org/",
+        "avatar": "/img/covers/aiwiki-cover.svg",
+        "descr": "磊大大自研 690+ 网页动效、镜头、光影术语词典与 92 个实战特效沙盒，一键复制 AI 提示词。"
+      },
+      {
         "name": "pug to html",
         "link": "https://codebeautify.org/pug-to-html-converter",
         "avatar": "https://codebeautify.org/img/nlogo.webp",
@@ -669,6 +675,12 @@
     "name": "知识库",
     "desc": "有用的知识库，链接万物",
     "links": [
+      {
+        "name": "AI Wiki · 690+ 动效与视觉术语库",
+        "link": "https://aiwiki.ldddd.eu.org/",
+        "avatar": "/img/covers/aiwiki-cover.svg",
+        "descr": "看得见的 AI 审美词典：598 条微交互/运镜/布光术语 + 92 个交互特效标本，告别模糊沟通。"
+      },
       {
         "name": "通往 AGI 之路",
         "link": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e",

@@ -88,7 +88,7 @@ const planetSFX = new PlanetSFX();
 const PLANET_LANDMARKS = [
   { id: 'home', name: '暖木书屋', desc: '返回引力星轨首页 (/)', dir: [0, 1, 0.06] as [number, number, number], href: '/' },
   { id: 'portfolio', name: '造物光刻馆', desc: '进入造物作品展线 (/portfolio)', dir: [0.34, 0.91, 0.24] as [number, number, number], href: '/portfolio' },
-  { id: 'effects', name: '动效水晶塔', desc: '进入 92+ 动效标本展 (/effects)', dir: [-0.34, 0.91, 0.24] as [number, number, number], href: '/effects' },
+  { id: 'effects', name: '动效与AI Wiki塔', desc: '进入 92+ 动效标本展 & 690+ AI Wiki (/effects)', dir: [-0.34, 0.91, 0.24] as [number, number, number], href: '/effects' },
   { id: 'equator', name: '赤道灯塔', desc: '灯塔脉冲 / 思考季刊 (/posts)', dir: [0.06, 0.08, 1] as [number, number, number], href: '/posts' },
   { id: 'sea', name: '东海壁纸码头', desc: '漂流瓶 / 沉浸壁纸馆 (/entertain/gallery)', dir: [0.84, 0.54, 0.05] as [number, number, number], href: '/entertain/gallery' },
   { id: 'postbox', name: '星图邮局', desc: '留言板与灵感星图 (/messageboard)', dir: [-0.88, 0.12, 0.45] as [number, number, number], href: '/messageboard' },
@@ -122,7 +122,7 @@ type MoveMode = 'walk' | 'swim' | 'car' | 'boat' | 'cable' | 'climb';
 const DRIFT_BOTTLES = [
   '🌊 漂流瓶：「用 AI 重新定义产品边界，把确定性留给人。」',
   '🍾 漂流瓶：「少即是多，留白越干净，造物越有呼吸感。」',
-  '✨ 漂流瓶：「按 ⌘K 可随时瞬移到 109+ 动效标本与壁纸暗房。」',
+  '✨ 漂流瓶：「AI Wiki (aiwiki.ldddd.eu.org) 已收录 690+ 视觉与动效术语标本，支持一键复制提示词。」',
   '🐱 漂流瓶：「身后的橘白小猫是派派，陪你走完每一寸星球弧线。」',
 ];
 
@@ -1570,7 +1570,7 @@ export const PixelPlanetWorld: React.FC = () => {
       } else if (pPos.distanceTo(effectsGroup.position) < 6.0) {
         focusDir = effectsDir;
         setActivePromptKind('effects');
-        setPromptText('进入「92+ 动效标本陈列室」(/effects)');
+        setPromptText('进入「92+ 动效展 & 690+ AI Wiki」(/effects)');
         activeAction = () => {
           planetSFX.playPortal();
           camFovBoost = 11;

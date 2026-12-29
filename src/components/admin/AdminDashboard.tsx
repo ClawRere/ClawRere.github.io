@@ -19,6 +19,7 @@ import {
 type AdminTab = 'layout' | 'home' | 'about' | 'guestbook' | 'ppt' | 'planet' | 'api';
 
 const PROJECT_SLUGS = [
+  { slug: 'aiwiki-motion-dictionary', label: 'AI Wiki｜690+ 视觉与动效术语图鉴' },
   { slug: 'pmos-ai-workspace', label: 'PMOS｜AI 产品经理工作台' },
   { slug: 'bestcem-ai-interviewer', label: 'BestCEM AI 访谈主持人' },
   { slug: 'ccnu-xiaoya-ai', label: '华师小雅 AI 教学助教' },
@@ -765,12 +766,42 @@ export const AdminDashboard: React.FC = () => {
         {/* 6. API CONFIG */}
         {activeTab === 'api' && (
           <div className="space-y-5">
-            <div>
-              <h2 className="font-serif text-lg font-bold">API 自动化发布接入配置</h2>
-              <p className="text-xs opacity-70 mt-1">
-                配置后，在博客页「写新文章」点击 API 一键发布即可自动提交到 GitHub 仓库触发部署。
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="font-serif text-lg font-bold">Agent 文章直发 &amp; API 自动化发布接入配置</h2>
+                <p className="text-xs opacity-70 mt-1">
+                  支持本地 Agent 鉴权 API（<code>http://127.0.0.1:4322/api/v1/posts</code>）与 GitHub Contents API 双通道自动发布。
+                </p>
+              </div>
+              <a
+                href="/agent-api-openapi.json"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-full border border-charcoal-500/15 dark:border-white/15 text-[11px] font-mono inline-flex items-center gap-1 hover:border-terracotta"
+              >
+                <span>OpenAPI 3.1 契约</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-charcoal-500/10 dark:border-white/10 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-mono font-semibold text-terracotta">
+                  🤖 本地 Agent 文章直发服务 (npm run api)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setWebhookUrl('http://127.0.0.1:4322/api/v1/posts')}
+                  className="px-3 py-1 rounded-lg bg-terracotta/15 text-terracotta text-[11px] font-mono font-semibold hover:bg-terracotta/25"
+                >
+                  一键填入本地 Endpoint
+                </button>
+              </div>
+              <p className="text-xs opacity-75 leading-relaxed">
+                终端运行 <code>npm run api</code> 启动守护服务，运行 <code>npm run api:token</code> 获取持久化 Bearer Token（<code>ag_live_...</code>），即可供外部 Agent 或站内「写新文章」直发与 <code>PATCH</code> 增量追加章节。
               </p>
             </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-mono mb-1">GitHub 仓库 (owner/repo)</label>
@@ -781,12 +812,12 @@ export const AdminDashboard: React.FC = () => {
                 <input type="password" value={ghToken} onChange={(e) => setGhToken(e.target.value)} placeholder="ghp_xxxxxxxxxxxx" className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs font-mono" />
               </div>
               <div>
-                <label className="block text-xs font-mono mb-1">自定义 Webhook API Endpoint (可选)</label>
-                <input type="url" value={webhookUrl} onChange={(e) => setWebhookUrl(e.target.value)} placeholder="https://your-api.example.com/publish" className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs font-mono" />
+                <label className="block text-xs font-mono mb-1">Agent / Webhook API Endpoint</label>
+                <input type="url" value={webhookUrl} onChange={(e) => setWebhookUrl(e.target.value)} placeholder="http://127.0.0.1:4322/api/v1/posts" className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs font-mono" />
               </div>
               <div>
-                <label className="block text-xs font-mono mb-1">Webhook Bearer Key (可选)</label>
-                <input type="password" value={webhookKey} onChange={(e) => setWebhookKey(e.target.value)} placeholder="sk-..." className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs font-mono" />
+                <label className="block text-xs font-mono mb-1">Agent API Bearer Token</label>
+                <input type="password" value={webhookKey} onChange={(e) => setWebhookKey(e.target.value)} placeholder="ag_live_..." className="w-full px-3.5 py-2 rounded-xl border border-charcoal-500/15 dark:border-white/10 bg-white/60 dark:bg-black/30 text-xs font-mono" />
               </div>
             </div>
             <button onClick={saveApiConfig} className="px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs font-mono hover:opacity-90">

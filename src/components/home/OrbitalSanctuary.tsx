@@ -31,10 +31,10 @@ const ARTIFACTS: ArtifactItem[] = [
   {
     id: 'crystal',
     num: '02',
-    tag: '02 · 动效标本',
-    kicker: '02 / 08 · 92+ NATIVE MOTION SPECIMENS',
-    title: '全息棱镜与动效标本室',
-    desc: '双层玻璃舱包裹自转发光星核，洗牌式陈列 92 件原生前端交互、粒子与 3D 动效标本。',
+    tag: '02 · 动效与 AI Wiki',
+    kicker: '02 / 08 · 690+ AI WIKI & 92 LIVE SPECIMENS',
+    title: '动效标本室与 AI Wiki 词典',
+    desc: '双层玻璃舱包裹自转发光星核，陈列 92 件原生交互特效，并直通 690+ 条目的 AI Wiki 视觉动效术语图鉴。',
     href: '/effects',
     dayGlow: 'radial-gradient(circle at 50% 46%, rgba(99, 102, 241, 0.12), transparent 50%)',
     nightGlow: 'radial-gradient(circle at 50% 46%, rgba(129, 140, 248, 0.22), transparent 50%)',
@@ -326,7 +326,7 @@ interface OrbitalSanctuaryProps {
 
 export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
   teleportEntries = [],
-  projectCount = 17,
+  projectCount = 18,
   postCount = 103,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -735,7 +735,7 @@ export const OrbitalSanctuary: React.FC<OrbitalSanctuaryProps> = ({
                     </div>
                   </div>
                   <div className="orbital-layer-front absolute -right-1 top-1 px-2 py-0.5 rounded-full bg-indigo-500 text-white font-mono text-[8.5px] font-bold shadow-lg">
-                    92+ FX
+                    690+ WIKI
                   </div>
                 </div>
               )}

@@ -11,9 +11,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables & local agent API secrets
 .env
 .env.production
+.agent-api-token.json
+.trash-posts/
 
 # macOS
 .DS_Store

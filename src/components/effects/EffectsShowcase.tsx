@@ -226,6 +226,54 @@ export const EffectsShowcase: React.FC<EffectsShowcaseProps> = ({ effects }) => 
         </div>
       </div>
 
+      {/* Editorial Bridge Banner to AI Wiki (690+ Motion & Visual Vocabulary) */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F3F1EC] via-[#FAF8F3] to-[#EFECE4] dark:from-[#151821] dark:via-[#11131A] dark:to-[#1B1615] border border-stone-900/12 dark:border-white/12 p-5 sm:p-7 shadow-[0_18px_42px_-18px_rgba(28,25,23,0.16)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="flex items-start sm:items-center gap-5 min-w-0">
+          {/* Crisp Line-Art Mini Stage Illustration */}
+          <div className="hidden sm:grid shrink-0 w-20 h-20 rounded-2xl bg-[#0C1428] border border-white/15 place-items-center relative overflow-hidden shadow-inner">
+            <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
+              <path d="M0 20H80M0 40H80M0 60H80M20 0V80M40 0V80M60 0V80" stroke="#94A3B8" strokeOpacity="0.14" />
+              <circle cx="44" cy="36" r="18" fill="#F07152" fillOpacity="0.28" />
+              <rect x="18" y="22" width="44" height="34" rx="7" stroke="#F07152" strokeWidth="1.5" />
+              <circle cx="44" cy="36" r="3" fill="#FFFFFF" />
+              <text x="14" y="15" fill="#5EEAD4" fontFamily="ui-monospace, monospace" fontSize="8" fontWeight="700">#690</text>
+            </svg>
+          </div>
+          <div className="space-y-1.5 min-w-0">
+            <div className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#C84628] dark:text-[#F07152] font-semibold">
+              <span>✦ Sister Archive · 已全量并入 AI Wiki 视觉与动效术语图鉴</span>
+            </div>
+            <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#17171A] dark:text-[#EFEDE8]">
+              想要用编号直呼动效、一键复制 AI 提示词？前往 AI Wiki（690+ 标本全集）
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
+              本页全部 92 件原生实战特效已与 598 条网页微交互、电影运镜、摄影布光术语合编入 <code className="font-mono text-[11.5px] px-1.5 py-0.5 rounded bg-stone-900/5 dark:bg-white/10">aiwiki.ldddd.eu.org</code>，支持 2077tech 编辑风 60fps 舞台检视与 AI Prompt 直出。
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href="https://aiwiki.ldddd.eu.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[40px] px-4 rounded-full bg-[#C84628] hover:bg-[#b03b20] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+          >
+            <span>打开 AI Wiki 图鉴 (690+)</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://github.com/ClawRere/aiwiki"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[40px] px-3.5 rounded-full border border-stone-900/15 dark:border-white/15 text-xs font-mono text-stone-700 dark:text-stone-300 hover:border-[#C84628] inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>GitHub</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+      </div>
+
       {/* Category Tabs */}
       <div className="flex items-center gap-5 overflow-x-auto pb-2 border-b border-stone-900/10 dark:border-white/10 scrollbar-none">
         {categories.map((cat) => {

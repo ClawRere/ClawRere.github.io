@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { ZineArchive, type ZinePostItem } from '@/components/blog/ZineArchive';
+import { QuickPostButton } from '@/components/blog/QuickPostButton';
 import { getCollection } from 'astro:content';
 import { getPostCover } from '@/lib/covers';
 
@@ -21,8 +22,10 @@ const zinePosts: ZinePostItem[] = allPosts.map((post, idx) => {
   const title = post.data.title;
   const stickyWeight = typeof post.data.sticky === 'number' ? post.data.sticky : post.data.sticky ? 1 : 0;
   const isFlagship = stickyWeight >= 7;
+  const year = new Date(post.data.date).getFullYear();
   const isCurated =
-    isFlagship || (curatedCount < 14 && HIGH_SIGNAL_RE.test(title) && !EARLY_NOTE_RE.test(title));
+    isFlagship ||
+    (curatedCount < 18 && (year >= 2026 || HIGH_SIGNAL_RE.test(title)) && !EARLY_NOTE_RE.test(title));
   if (isCurated) curatedCount += 1;
 
   const category = Array.isArray(post.data.categories)
@@ -56,5 +59,8 @@ const zinePosts: ZinePostItem[] = allPosts.map((post, idx) => {
   fullWidth={true}
   hideFooter={true}
 >
+  <div class="fixed bottom-20 right-6 z-40">
+    <QuickPostButton client:load />
+  </div>
   <ZineArchive client:load posts={zinePosts} />
 </Layout>

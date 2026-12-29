@@ -64,6 +64,7 @@ const HIERARCHICAL_SPACES: SpaceGroup[] = [
     items: [
       { title: '沉浸壁纸暗房', subtitle: '77+ 高清壁纸与 35mm 胶片', href: '/entertain/gallery', icon: ImageIcon },
       { title: '92+ 动效标本展', subtitle: '原生前端视效洗牌陈列室', href: '/effects', icon: Sparkles },
+      { title: 'AI Wiki 动效词典', subtitle: '690+ 视觉与动效术语图鉴 ↗', href: 'https://aiwiki.ldddd.eu.org/', icon: BookOpen },
       { title: '黑胶音乐馆', subtitle: '沉浸式黑胶试听室', href: '/entertain/music', icon: Music },
       { title: '烟花模拟器', subtitle: '全屏交互粒子烟花秀', href: '/entertain/fireworks', icon: Flame },
       { title: '雨夜电影院', subtitle: '逼真雨丝与白噪音专注', href: '/entertain/rain', icon: CloudRain },
@@ -333,8 +334,9 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
 
   const navigateTo = (href: string) => {
     setOpen(false);
-    // Static /resume/ HTML is outside Astro router; internal Astro routes use client-side navigate() so audio never interrupts!
-    if (href.startsWith('/resume') || href.startsWith('http')) {
+    if (href.startsWith('http')) {
+      window.open(href, '_blank', 'noopener,noreferrer');
+    } else if (href.startsWith('/resume')) {
       window.location.href = href;
     } else {
       navigate(href);
@@ -529,7 +531,7 @@ export const CommandCompass: React.FC<CommandCompassProps> = ({
 
             {/* Footer */}
             <div className="px-5 py-3 border-t border-stone-900/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-stone-400 shrink-0">
-              <span>全站 16 个核心空间 · Esc 关闭</span>
+              <span>全站 17 个核心空间 · Esc 关闭</span>
               <span className="hidden sm:inline">首页暗语：rain / fire</span>
             </div>
           </div>

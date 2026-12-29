@@ -33,6 +33,14 @@ const deskItems = [
   },
   {
     num: '05',
+    name: 'AI Wiki · 视觉与动效词典',
+    role: '自研 690+ 动效术语与实战沙盒',
+    note: '将 598 条微交互、运镜、光影术语与 92 个实战特效合编，支持 60fps 预览与一键复制 AI Prompt。',
+    icon: Sparkles,
+    href: 'https://aiwiki.ldddd.eu.org/',
+  },
+  {
+    num: '06',
     name: 'PMOS 工作台',
     role: '自研 AI 产品经理工作流',
     note: '需求对话 → 阶段结论 → 影响分析 → 版本基线，形成可追溯决策闭环。',
@@ -40,7 +48,7 @@ const deskItems = [
     href: '/portfolio/pmos-ai-workspace',
   },
   {
-    num: '06',
+    num: '07',
     name: 'AI 日报 & 工具推荐',
     role: '前沿动态与私藏效率清单',
     note: '持续跟踪值得停下来细看的 AI 工程工具与交互灵感。',
@@ -136,7 +144,17 @@ const deskItems = [
           </div>
         );
 
-        return item.href ? <a href={item.href}>{inner}</a> : <div>{inner}</div>;
+        return item.href ? (
+          <a
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {inner}
+          </a>
+        ) : (
+          <div>{inner}</div>
+        );
       })}
     </section>
   </div>

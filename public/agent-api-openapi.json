@@ -1,0 +1,115 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ClawRere Orbital Sanctuary · Agent Article Publishing API",
+    "version": "1.0.0",
+    "description": "Authenticated HTTP API allowing AI Agents (Claude Code, Cursor, OpenClaw, Antigravity) and QuickPostButton to list, inspect, create, upsert, and incrementally append Markdown essays in src/content/posts/."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4322",
+      "description": "Local Agent Publishing Daemon (npm run api)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token stored in .agent-api-token.json (`ag_live_...`)"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Public service health & collection counts",
+        "responses": {
+          "200": { "description": "Service healthy" }
+        }
+      }
+    },
+    "/api/v1/posts": {
+      "get": {
+        "summary": "List & search existing articles",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } }
+        ],
+        "responses": {
+          "200": { "description": "Array of post metadata" }
+        }
+      },
+      "post": {
+        "summary": "Create, upsert, or append an article",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "slug": { "type": "string" },
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "categories": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+                  "tags": { "type": "array", "items": { "type": "string" } },
+                  "cover": { "type": "string" },
+                  "content": { "type": "string" },
+                  "mode": { "type": "string", "enum": ["create", "upsert", "append"], "default": "upsert" },
+                  "autoBuild": { "type": "boolean", "default": false },
+                  "autoGitCommit": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" },
+          "200": { "description": "Updated or appended" }
+        }
+      }
+    },
+    "/api/v1/posts/{slug}": {
+      "get": {
+        "summary": "Read single post metadata & markdown body",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [{ "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Post details" } }
+      },
+      "patch": {
+        "summary": "Incrementally supplement (`appendContent`) or patch frontmatter/body",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [{ "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "cover": { "type": "string" },
+                  "content": { "type": "string" },
+                  "appendContent": { "type": "string" },
+                  "autoBuild": { "type": "boolean" },
+                  "autoGitCommit": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Patched" } }
+      },
+      "delete": {
+        "summary": "Soft-archive post into .trash-posts/",
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [{ "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Archived" } }
+      }
+    }
+  }
+}

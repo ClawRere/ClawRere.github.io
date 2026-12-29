@@ -166,9 +166,25 @@ const readMinutes = Math.max(1, Math.round(rawTextLen / 380));
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Hide broken legacy images gracefully
+        // Hide broken legacy images gracefully & enable click-to-zoom lightbox
         document.querySelectorAll('.prose img').forEach((img) => {
           img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
+          if (img.dataset.zoomReady === '1') return;
+          img.dataset.zoomReady = '1';
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', () => {
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 z-[240] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out';
+            const big = document.createElement('img');
+            big.src = img.src;
+            big.alt = img.alt || '';
+            big.className = 'max-w-full max-h-[90dvh] rounded-2xl shadow-2xl object-contain';
+            overlay.appendChild(big);
+            const close = () => overlay.remove();
+            overlay.addEventListener('click', close);
+            window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }, { once: true });
+            document.body.appendChild(overlay);
+          });
         });
 
         // Inject one-click Copy button into every code block

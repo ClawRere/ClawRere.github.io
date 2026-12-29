@@ -45,7 +45,7 @@ const ARTIFACTS: ArtifactItem[] = [
     tag: '03 · 沉浸壁纸',
     kicker: '03 / 08 · 35MM WALLPAPER DARKROOM',
     title: '沉浸光影壁纸暗房',
-    desc: '阳极黑装裱框侧面滑出 35mm 透射胶片，收录 77+ 高清光影壁纸，支持 H 键纯享欣赏与氛围底景。',
+    desc: '阳极黑装裱框侧面滑出 35mm 透射胶片，收录精选高清光影壁纸，支持 H 键纯享欣赏与氛围底景。',
     href: '/entertain/gallery',
     dayGlow: 'radial-gradient(circle at 50% 46%, rgba(56, 189, 248, 0.12), transparent 50%)',
     nightGlow: 'radial-gradient(circle at 50% 46%, rgba(56, 189, 248, 0.19), transparent 50%)',

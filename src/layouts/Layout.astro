@@ -75,6 +75,16 @@ const entertainItems = [
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(currentPath, Astro.site || 'https://clawrere.github.io').toString()} />
+    <link rel="alternate" type="application/rss+xml" title="磊大大 · 独立思考季刊 RSS" href="/rss.xml" />
+    <meta property="og:type" content={currentPath.startsWith('/posts/') ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(currentPath, Astro.site || 'https://clawrere.github.io').toString()} />
+    <meta property="og:image" content={new URL('/img/starry-sky.jpg', Astro.site || 'https://clawrere.github.io').toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
@@ -529,6 +539,9 @@ const entertainItems = [
     <!-- Floating Prev / Next Section Switcher on Gallery Shell Pages -->
     {galleryShell && prevSection && nextSection && (
       <nav
+        id="section-flow-nav"
+        data-prev-href={prevSection.href}
+        data-next-href={nextSection.href}
         aria-label="板块上一页下一页切换"
         class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1 p-1 rounded-full bg-white/80 dark:bg-[#181B22]/82 backdrop-blur-xl border border-stone-900/10 dark:border-white/12 shadow-[0_10px_30px_rgba(0,0,0,0.10)] opacity-75 hover:opacity-100 transition-opacity duration-300"
       >
@@ -717,6 +730,25 @@ const entertainItems = [
         }, { passive: true });
         initGalleryHud();
         document.addEventListener('astro:page-load', initGalleryHud);
+
+        // Keyboard [ / ] section flipping on Gallery Shell pages
+        if (!window.__sectionFlipBound) {
+          window.__sectionFlipBound = true;
+          document.addEventListener('keydown', function (e) {
+            if (document.documentElement.classList.contains('compass-open')) return;
+            var tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+            var nav = document.getElementById('section-flow-nav');
+            if (!nav) return;
+            if (e.key === '[') {
+              var prev = nav.getAttribute('data-prev-href');
+              if (prev) window.location.href = prev;
+            } else if (e.key === ']') {
+              var next = nav.getAttribute('data-next-href');
+              if (next) window.location.href = next;
+            }
+          });
+        }
       })();
     </script>
   </body>

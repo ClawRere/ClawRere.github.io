@@ -223,6 +223,72 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Action RPC compatibility endpoint (matches Xiaoqi / Wanqing { action, args: { apiToken } } style)
+  if (req.method === 'POST' && pathname === '/api/v1/action') {
+    try {
+      const { action, args = {} } = await readJsonBody(req);
+      if (String(args.apiToken || '').trim() !== tokenMeta.token) {
+        sendJson(res, 401, { ok: false, error: 'invalid_token' });
+        return;
+      }
+      const files = fs.existsSync(POSTS_DIR) ? fs.readdirSync(POSTS_DIR).filter((f) => /\.mdx?$/i.test(f)) : [];
+      if (action === 'apiListItems') {
+        const q = String(args.query || '').trim().toLowerCase();
+        const limit = Math.min(200, Math.max(1, Number(args.limit || 100)));
+        const items = files
+          .map((file) => {
+            const raw = fs.readFileSync(path.join(POSTS_DIR, file), 'utf8');
+            const { meta, body } = parseMarkdownFile(raw);
+            return { slug: file.replace(/\.mdx?$/i, ''), title: meta.title || file, description: meta.description || '', date: meta.date || '', body: body.slice(0, 400) };
+          })
+          .filter((it) => !q || `${it.title} ${it.description} ${it.body}`.toLowerCase().includes(q))
+          .slice(0, limit);
+        sendJson(res, 200, { ok: true, items });
+        return;
+      }
+      if (action === 'apiGetItem') {
+        const slug = sanitizeSlug(String(args.slug || args.id || ''));
+        const fp = path.join(POSTS_DIR, `${slug}.md`);
+        if (!fs.existsSync(fp)) {
+          sendJson(res, 200, { ok: true, item: null });
+          return;
+        }
+        const { meta, body } = parseMarkdownFile(fs.readFileSync(fp, 'utf8'));
+        sendJson(res, 200, { ok: true, item: { slug, ...meta, body } });
+        return;
+      }
+      if (action === 'apiCreateItem' || action === 'apiUpdateItem') {
+        const slug = sanitizeSlug(String(args.slug || ''), String(args.title || ''));
+        const md = buildPostMarkdown({
+          title: args.title || slug,
+          description: args.description || '',
+          categories: args.category || args.categories || 'AI 产品思考',
+          tags: args.tags || [],
+          content: args.body || args.content || '',
+        });
+        fs.mkdirSync(POSTS_DIR, { recursive: true });
+        fs.writeFileSync(path.join(POSTS_DIR, `${slug}.md`), md, 'utf8');
+        sendJson(res, 200, { ok: true, slug });
+        return;
+      }
+      if (action === 'apiDeleteItem') {
+        const slug = sanitizeSlug(String(args.slug || args.id || ''));
+        const fp = path.join(POSTS_DIR, `${slug}.md`);
+        if (fs.existsSync(fp)) {
+          fs.mkdirSync(TRASH_DIR, { recursive: true });
+          fs.renameSync(fp, path.join(TRASH_DIR, `${slug}-${Date.now()}.md`));
+        }
+        sendJson(res, 200, { ok: true });
+        return;
+      }
+      sendJson(res, 400, { ok: false, error: `Unknown action: ${action}` });
+      return;
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: err?.message || 'Bad action payload' });
+      return;
+    }
+  }
+
   // Require Bearer Token for all content read/write operations
   if (!verifyAuth(req)) {
     sendJson(res, 401, {

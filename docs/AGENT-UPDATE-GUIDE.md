@@ -70,3 +70,17 @@ git -C D:\self\aiwiki fetch origin
 node D:\self\aiwiki\scripts\build-catalog.mjs
 ```
 > 注：AI Wiki 顶栏与各专页的计数徽标由 `assets/app.js` 在加载 `data/catalog.json` 后自动动态同步，无需手动逐页修改数字。
+
+---
+
+## 四、兼容 Action RPC 风格接口 (`POST /api/v1/action`)
+
+为兼容小七 / 晚晴侧的 Action 调用习惯，守护服务同时提供 `POST /api/v1/action`（Token 放在 `args.apiToken` 中）：
+
+```json
+{
+  "action": "apiListItems",
+  "args": { "apiToken": "<YOUR_AGENT_TOKEN>", "query": "FDE", "limit": 20 }
+}
+```
+支持动作：`apiListItems`、`apiGetItem`、`apiCreateItem`、`apiUpdateItem`、`apiDeleteItem`。

@@ -1,15 +1,161 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { ToolboxViewer } from '@/components/tools/ToolboxViewer';
+import { ArrowUpRight, Sparkles, Terminal, Layers, Compass, Cpu, PenTool, Radio } from 'lucide-react';
+
+const deskItems = [
+  {
+    num: '01',
+    name: 'Claude & Gemini',
+    role: '深度架构思考与结对共创',
+    note: '复杂需求 5W1H 拆解、系统契约推演、文案与交互视觉打磨的核心搭档。',
+    icon: Sparkles,
+  },
+  {
+    num: '02',
+    name: 'Cursor / Antigravity',
+    role: 'AI 原生全栈工作台',
+    note: '将产品想法在数小时内推进到可交互高保真原型与静态站点。',
+    icon: Terminal,
+  },
+  {
+    num: '03',
+    name: 'Astro + Three.js + Remotion',
+    role: '极速静态骨架与空间动效',
+    note: '零冗余首屏 + 代码级动态分镜 + 轻量化 InstancedMesh 3D 微缩景观。',
+    icon: Layers,
+  },
+  {
+    num: '04',
+    name: 'Obsidian + RAG',
+    role: '个人第二大脑知识库',
+    note: '沉淀方法论、行业洞察与提示词资产，支撑跨项目的长期记忆复利。',
+    icon: Compass,
+  },
+  {
+    num: '05',
+    name: 'AI Wiki · 视觉与动效词典',
+    role: '自研 690+ 动效术语与实战沙盒',
+    note: '将 598 条微交互、运镜、光影术语与 92 个实战特效合编，支持 60fps 预览与一键复制 AI Prompt。',
+    icon: Sparkles,
+    href: 'https://aiwiki.ldddd.eu.org/',
+  },
+  {
+    num: '06',
+    name: 'PMOS 工作台',
+    role: '自研 AI 产品经理工作流',
+    note: '需求对话 → 阶段结论 → 影响分析 → 版本基线，形成可追溯决策闭环。',
+    icon: Cpu,
+    href: '/portfolio/pmos-ai-workspace',
+  },
+  {
+    num: '07',
+    name: 'AI 日报 & 工具推荐',
+    role: '前沿动态与私藏效率清单',
+    note: '持续跟踪值得停下来细看的 AI 工程工具与交互灵感。',
+    icon: Radio,
+    href: '/tools/dayly',
+  },
+];
 ---
 
-<Layout title="工具箱 | 磊大大の小栈" sideTitle="工具箱" watermarkTitle="工具箱">
-  <div class="py-6 space-y-6">
-    <div class="pb-1 xl:hidden">
-      <p class="text-xs font-mono uppercase tracking-widest text-terracotta mb-1">Productivity Toolbox</p>
-      <h1 class="text-3xl font-extrabold text-charcoal-DEFAULT dark:text-cream-50">工具箱</h1>
-    </div>
+<Layout
+  title="我的造物桌面 | 磊大大 · Orbital Sanctuary"
+  description="My Digital Desk：高频使用的 AI 协作工具、工程栈与自研效率实验。"
+  galleryShell={true}
+  spaceLabel="造物桌面"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-6 sm:pt-12 pb-24 space-y-14">
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-stone-900/12 dark:border-white/10">
+      <div class="space-y-2.5">
+        <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1.5">
+          <PenTool class="w-3 h-3" />
+          <span>My Digital Desk · Daily Stack</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight">
+          我的造物桌面
+        </h1>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed">
+          不堆砌上百个陌生链接，只陈列日常真正在案头陪伴思考与创造的几件主力武器。
+        </p>
+      </div>
 
-    <ToolboxViewer client:load />
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          href="/tools/dayly"
+          class="min-h-[40px] px-4 rounded-full border border-stone-900/12 dark:border-white/15 text-xs font-mono hover:border-[#C85A32] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>AI 日报</span>
+          <ArrowUpRight class="w-3.5 h-3.5" />
+        </a>
+        <a
+          href="/tools/recommend"
+          class="min-h-[40px] px-4 rounded-full border border-stone-900/12 dark:border-white/15 text-xs font-mono hover:border-[#C85A32] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>私藏推荐</span>
+          <ArrowUpRight class="w-3.5 h-3.5" />
+        </a>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {deskItems.map((item, idx) => {
+        const Icon = item.icon;
+        const inner = (
+          <div class="group p-6 rounded-2xl bg-white/75 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 hover:border-[#C85A32]/45 shadow-[0_8px_28px_-14px_rgba(28,25,23,0.12)] flex items-center gap-5 transition-all duration-300 hover:-translate-y-0.5">
+            {/* Minimalist Architectural Line-Art Visual Plate */}
+            <div class="shrink-0 w-24 h-24 rounded-xl bg-gradient-to-br from-[#FAF7F2] to-[#EFE8DC] dark:from-[#1B1F2A] dark:to-[#12151C] border border-stone-900/8 dark:border-white/10 grid place-items-center relative overflow-hidden">
+              <svg viewBox="0 0 96 96" class="w-full h-full opacity-75 text-[#C85A32] dark:text-[#E8744A]" fill="none" stroke="currentColor" stroke-width="1.2">
+                {idx % 3 === 0 && (
+                  <>
+                    <circle cx="48" cy="48" r="30" stroke-dasharray="3 4" opacity="0.5" />
+                    <rect x="26" y="26" width="44" height="44" rx="10" opacity="0.35" />
+                    <path d="M18 48 H78 M48 18 V78" opacity="0.25" />
+                  </>
+                )}
+                {idx % 3 === 1 && (
+                  <>
+                    <polygon points="48,14 80,68 16,68" opacity="0.38" />
+                    <circle cx="48" cy="50" r="16" stroke-dasharray="2 3" opacity="0.6" />
+                  </>
+                )}
+                {idx % 3 === 2 && (
+                  <>
+                    <ellipse cx="48" cy="48" rx="34" ry="14" transform="rotate(-24 48 48)" opacity="0.45" />
+                    <ellipse cx="48" cy="48" rx="34" ry="14" transform="rotate(24 48 48)" opacity="0.45" />
+                    <circle cx="48" cy="48" r="7" opacity="0.65" />
+                  </>
+                )}
+              </svg>
+              <span class="absolute inset-0 grid place-items-center">
+                <Icon class="w-5 h-5 text-[#1C1917] dark:text-[#F5F2EB]" />
+              </span>
+            </div>
+
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="font-mono text-[10px] text-stone-400 dark:text-stone-500">{item.num} · {item.role}</div>
+              <h2 class="font-serif text-lg sm:text-xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors inline-flex items-center gap-1.5">
+                <span>{item.name}</span>
+                {item.href && <ArrowUpRight class="w-4 h-4 opacity-50 group-hover:opacity-100" />}
+              </h2>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-2">{item.note}</p>
+            </div>
+          </div>
+        );
+
+        return item.href ? (
+          <a
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {inner}
+          </a>
+        ) : (
+          <div>{inner}</div>
+        );
+      })}
+    </section>
   </div>
 </Layout>

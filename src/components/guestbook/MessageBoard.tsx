@@ -682,6 +682,15 @@ const WeatherBoxCanvas: React.FC<{ weather: WeatherKind }> = ({ weather }) => {
 
     const w = (canvas.width = canvas.offsetWidth || 220);
     const h = (canvas.height = canvas.offsetHeight || 200);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let inView = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) inView = entries[0].isIntersecting;
+      },
+      { rootMargin: '80px' }
+    );
+    io.observe(canvas);
     let raf = 0, tick = 0, accumLevel = 0, drainX = 0, draining = false, lightningFlash = 0, scorchAlpha = 0, nextLightningTick = 90;
 
     const drawCloud = (cx: number, cy: number, color: string, scale = 0.85) => {
@@ -729,6 +738,10 @@ const WeatherBoxCanvas: React.FC<{ weather: WeatherKind }> = ({ weather }) => {
     };
 
     const render = () => {
+      if (!inView) {
+        if (!reduced) raf = requestAnimationFrame(render);
+        return;
+      }
       tick++;
       ctx.clearRect(0, 0, w, h);
       if (weather === 'sunny') {
@@ -836,10 +849,13 @@ const WeatherBoxCanvas: React.FC<{ weather: WeatherKind }> = ({ weather }) => {
           scorchAlpha *= 0.985;
         }
       }
-      raf = requestAnimationFrame(render);
+      if (!reduced) raf = requestAnimationFrame(render);
     };
-    raf = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(raf);
+    render();
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, [weather]);
 
   return <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 w-full h-full" />;
@@ -950,12 +966,6 @@ export const MessageBoard: React.FC = () => {
         }
       } catch {}
     }
-
-    // Cycle weather states smoothly every 12 seconds
-    const wTimer = setInterval(() => {
-      setWeatherOffset((prev) => (prev + 1) % 4);
-    }, 12000);
-    return () => clearInterval(wTimer);
   }, []);
 
   // Smooth 50ms progress tick so the 5s progress bar reaches 0% cleanly BEFORE burning starts
@@ -1092,16 +1102,7 @@ export const MessageBoard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto py-4">
-      <div className="p-6 rounded-3xl glass border border-charcoal-500/10 dark:border-white/10">
-        <div className="flex items-center gap-2 mb-1.5 text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">
-          <MessageSquare className="w-4 h-4" /> Community Guestbook
-        </div>
-        <p className="text-xs sm:text-sm text-charcoal-100 dark:text-cream-300 leading-relaxed font-serif">
-          欢迎在此写下想法、点赞或申请友链，支持普通留言与 <strong>5s 阅后即焚</strong>。
-        </p>
-      </div>
-
+    <div className="space-y-8 max-w-5xl mx-auto py-2">
       {/* Form */}
       <form onSubmit={handleSubmit} className="p-6 rounded-3xl glass border border-charcoal-500/10 dark:border-white/10 space-y-4 shadow-xl">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1477,6 +1478,7 @@ export const MessageBoard: React.FC = () => {
                 transition={{ duration: isBurning ? 0.06 : 0.38, ease: 'easeOut' }}
                 className={`relative rounded-2xl p-6 sm:p-7 pb-12 sm:pb-14 transition-colors overflow-hidden ${biomeStyles[biomeKind]}`}
               >
+                {bounceIds[msg.id] && <AshPile />}
                 <BiomeDecoration biome={biomeKind} />
                 {/* Right 1/3 Weather Effect Overlay (faithful /effects/weather_box Canvas engine) */}
                 <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 z-20 overflow-hidden" aria-hidden="true">
@@ -1504,8 +1506,30 @@ export const MessageBoard: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-charcoal-100 dark:text-cream-400">
-                    <span className="flex items-center gap-1 mr-1">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-charcoal-100 dark:text-cream-400 relative z-30">
+                    {/* Mobile & Tablet Inline Compact Weather Switcher */}
+                    <div className="inline-flex md:hidden items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10">
+                      {([
+                        ['sunny', '☀'],
+                        ['rainy', '🌧'],
+                        ['snowy', '❄'],
+                        ['wind', '🍃'],
+                        ['thunder', '⚡'],
+                      ] as const).map(([wKey, icon]) => (
+                        <button
+                          key={wKey}
+                          type="button"
+                          onClick={() => setCardWeather(wKey)}
+                          className={`w-5 h-5 rounded-full text-[10px] grid place-items-center transition-transform ${
+                            weather === wKey ? 'bg-slate-900 text-white scale-110' : 'opacity-65'
+                          }`}
+                          aria-label={`切换天气 ${wKey}`}
+                        >
+                          {icon}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="flex items-center gap-1 mr-1 tabular-nums">
                       <Calendar className="w-3 h-3" /> {msg.date}
                     </span>
                     <button

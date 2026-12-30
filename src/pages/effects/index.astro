@@ -1,10 +1,33 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '@/layouts/Layout.astro';
-import { EffectsShowcase } from '@/components/effects/EffectsShowcase';
+import { EffectsShowcase, type EffectItem } from '@/components/effects/EffectsShowcase';
+import rawEffects from '@/data/effects.json';
+
+const publicDir = path.resolve(process.cwd(), 'public');
+const validEffects: EffectItem[] = (rawEffects as EffectItem[])
+  .filter((item) => {
+    const cleanRel = item.path.replace(/^\/+/, '').replace(/\/+$/, '');
+    const indexPath = path.join(publicDir, cleanRel, 'index.html');
+    return fs.existsSync(indexPath);
+  })
+  .map((item) => {
+    const cleanPath = item.path.replace(/\/+$/, '');
+    return {
+      ...item,
+      path: `${cleanPath}/index.html`,
+    };
+  });
 ---
 
-<Layout title="前端动效 | 磊大大の小栈" sideTitle="前端动效" watermarkTitle="前端动效">
-  <div class="py-6">
-    <EffectsShowcase client:load />
-  </div>
+<Layout
+  title="动效标本陈列室 | 磊大大 · Orbital Sanctuary"
+  description="本机原生动效标本展：90 件零 404 前端交互与视效作品，渐变海报封面 + 悬停实时演示。"
+  galleryShell={true}
+  spaceLabel="动效标本展"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <EffectsShowcase client:load effects={validEffects} />
 </Layout>

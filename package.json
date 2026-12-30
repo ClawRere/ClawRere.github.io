@@ -8,7 +8,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "api": "node scripts/agent-post-api.mjs",
+    "api:token": "node scripts/agent-post-api.mjs --print-token",
+    "api:rotate": "node scripts/agent-post-api.mjs --rotate-token --print-token"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -23,6 +26,7 @@
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
+    "fuse.js": "^7.5.0",
     "lucide-react": "^1.79.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

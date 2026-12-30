@@ -327,3 +327,171 @@
   25%, 87.5% { opacity: 0.4; }
   to { opacity: 0.4; }
 }
+
+/* =========================================================
+   Orbital Sanctuary — 3D Depth & Multi-Layer Kinetic Craft
+   ========================================================= */
+.orbital-node {
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
+  will-change: transform, opacity;
+}
+
+/* 01 · Glass Prism layer separation */
+.orbital-layer-back,
+.orbital-layer-mid,
+.orbital-layer-front {
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbital-node.is-center:hover .orbital-layer-back {
+  transform: translate(-11px, 9px) rotate(-4deg);
+}
+.orbital-node.is-center:hover .orbital-layer-mid {
+  transform: translateY(-5px);
+}
+.orbital-node.is-center:hover .orbital-layer-front {
+  transform: translate(9px, -7px);
+}
+
+/* 02 · Wallpaper Frame + Sliding 35mm Translucent Film */
+.orbital-film-slide,
+.orbital-gal-frame {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbital-node.is-center .orbital-film-slide {
+  transform: translateX(26px) rotate(6deg);
+}
+.orbital-node.is-center:hover .orbital-film-slide {
+  transform: translateX(46px) rotate(9deg);
+}
+.orbital-node.is-center:hover .orbital-gal-frame {
+  transform: translateX(-16px) translateY(-4px);
+}
+
+/* 03 · Miniature Diorama Planet */
+.orbital-pl-sphere,
+.orbital-pl-ring,
+.orbital-pl-moon {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbital-node.is-center:hover .orbital-pl-sphere {
+  transform: rotate(8deg) scale(1.05);
+}
+.orbital-node.is-center:hover .orbital-pl-ring {
+  transform: rotate(-8deg) scale(1.07);
+}
+.orbital-node.is-center:hover .orbital-pl-moon {
+  transform: translate(7px, -7px);
+}
+
+/* 04 · Hardcover Linen Folio & Sliding Pages */
+.orbital-folio-page,
+.orbital-folio-ribbon,
+.orbital-folio-cover {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbital-node.is-center .orbital-folio-page {
+  transform: translateX(15px) rotate(4deg);
+}
+.orbital-node.is-center:hover .orbital-folio-page {
+  transform: translateX(28px) rotate(8deg);
+}
+.orbital-node.is-center:hover .orbital-folio-ribbon {
+  transform: translate(12px, -8px) rotate(6deg);
+}
+.orbital-node.is-center:hover .orbital-folio-cover {
+  transform: translateX(-6px) rotate(-2deg);
+}
+
+/* 05 · Letterpress Envelope & Sliding Gold-Foil Namecard */
+.orbital-cotton-card {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbital-node.is-center .orbital-cotton-card {
+  transform: translateY(-15px);
+}
+.orbital-node.is-center:hover .orbital-cotton-card {
+  transform: translateY(-30px) rotate(-1.5deg);
+}
+
+/* 06 · Vinyl Record Slide-Out & Gold Foil Shimmer */
+.orbital-vinyl-disc {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbital-node.is-center .orbital-vinyl-disc {
+  transform: translateX(22px) rotate(35deg);
+}
+.orbital-node.is-center:hover .orbital-vinyl-disc {
+  transform: translateX(44px) rotate(160deg);
+}
+
+@keyframes goldFoilSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(240%) skewX(-22deg); }
+}
+.orbital-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+.orbital-node.is-center:hover .orbital-gold-shimmer::after {
+  animation: goldFoilSweep 1.1s ease-out;
+}
+
+/* Rain Easter Egg Filaments */
+@keyframes orbitalRainFall {
+  0% { transform: translateY(-12vh); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.55; }
+  100% { transform: translateY(108vh); opacity: 0; }
+}
+.orbital-rain-drop {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, rgba(148, 163, 184, 0.65), transparent);
+  animation: orbitalRainFall 1.1s linear infinite;
+}
+
+/* Nighttime Firefly Motes */
+@keyframes orbitalFireflyFloat {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.2; }
+  50% { transform: translate(18px, -22px) scale(1.25); opacity: 0.85; }
+}
+.orbital-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #FDE047;
+  box-shadow: 0 0 10px #FEF08A, 0 0 18px rgba(250, 204, 21, 0.65);
+  animation: orbitalFireflyFloat 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-node,
+  .orbital-layer-back,
+  .orbital-layer-mid,
+  .orbital-layer-front,
+  .orbital-film-slide,
+  .orbital-gal-frame,
+  .orbital-pl-sphere,
+  .orbital-pl-ring,
+  .orbital-pl-moon,
+  .orbital-folio-page,
+  .orbital-folio-ribbon,
+  .orbital-folio-cover,
+  .orbital-cotton-card,
+  .orbital-rain-drop,
+  .orbital-firefly {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -14,6 +14,12 @@ const RESUME_PROJECT_MAP: Record<string, string> = {
   'cursor-agent-workspace': '/resume/projects/agent-lab.html',
 };
 
+// Always keep main-site navigation inside the Astro galleryShell SPA (preserving ambient audio & dark mode)
 export function getPortfolioHref(id: string): string {
-  return RESUME_PROJECT_MAP[id] || `/portfolio/${id}`;
+  return `/portfolio/${id}`;
+}
+
+// Optional secondary deep-link to the verifiable bilingual /resume archive
+export function getResumeProjectHref(id: string): string | null {
+  return RESUME_PROJECT_MAP[id] || null;
 }

@@ -1,109 +1,216 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Sparkles, ArrowLeft, ExternalLink, Cpu, Terminal, Layers } from 'lucide-react';
+import { Sparkles, ArrowLeft, ExternalLink } from 'lucide-react';
 
 const recommendedTools = [
   {
-    name: 'Cursor',
-    category: 'AI 辅助编程',
-    desc: '基于 VS Code 深度定制的 AI 代码编辑器，支持 Composer 跨文件多轮迭代与自然语言一键开发。',
+    id: 'cursor',
+    name: 'Cursor & Antigravity',
+    category: 'Agentic IDE',
+    desc: '多文件上下文理解与 Spec-Driven 结对开发主力工作台，让 FDE 能在 48 小时内把模糊痛点推进到可核查沙盒。',
     link: 'https://www.cursor.com/',
-    tag: '必备生产力',
+    tag: '48h 敏捷交付',
   },
   {
-    name: 'Claude 3.5 Sonnet',
-    category: '大语言模型',
-    desc: '在代码架构推演、逻辑推理与高质量文档生成方面具备顶尖水准的模型，人机共创主力伙伴。',
+    id: 'claude',
+    name: 'Claude Opus / Sonnet & Gemini Pro',
+    category: '前沿推理基座',
+    desc: '负责复杂状态机推演、长上下文架构评审与 Evals 二元量表校准的双核推理搭档。',
     link: 'https://claude.ai/',
-    tag: '主力模型',
+    tag: '架构与 Evals',
   },
   {
+    id: 'aiwiki',
+    name: 'AI Wiki 视觉动效库',
+    category: '自研视觉词典',
+    desc: '收录网页微交互、电影运镜与光影布光术语及 90 个实战沙盒，用唯一编号喂给 AI 消灭模板味。',
+    link: 'https://aiwiki.ldddd.eu.org/',
+    tag: '去 AI 模板感',
+  },
+  {
+    id: 'whisper',
     name: 'Faster-Whisper',
-    category: '本地语音 AI',
-    desc: '基于 CTranslate2 优化的 OpenAI Whisper 模型，推理速度提升 4 倍且大幅降低显存占用。',
+    category: '本地语音流水线',
+    desc: '基于 CTranslate2 加速的高精度语音转写底座，支撑长访谈实时流式字幕与说话人切分。',
     link: 'https://github.com/SYSTRAN/faster-whisper',
-    tag: '语音转写',
+    tag: '4x 推理加速',
   },
   {
-    name: 'Obsidian',
+    id: 'obsidian',
+    name: 'Obsidian + 本地 RAG',
     category: '第二大脑知识库',
-    desc: '本地优先的双链 Markdown 笔记应用，通过丰富插件生态可无缝打造个人 AI 知识库。',
+    desc: '纯本地 Markdown 双链资产库，沉淀行业拆解、5W1H 模板与跨项目复盘索引。',
     link: 'https://obsidian.md/',
-    tag: '知识管理',
+    tag: '长期记忆复利',
   },
   {
-    name: 'SimpleDesktops',
-    category: '极简壁纸灵感',
-    desc: '纯粹、克制、极简主义桌面壁纸站，本站多张封面图片与设计灵感来源。',
-    link: 'https://simpledesktops.com/',
-    tag: '视觉灵感',
-  },
-  {
-    name: 'Figma',
-    category: '产品与原型设计',
-    desc: '协同式界面与交互原型设计平台，支持快速梳理信息架构与交付高保真组件规范。',
-    link: 'https://www.figma.com/',
-    tag: '产品设计',
+    id: 'remotion',
+    name: 'Remotion & Three.js',
+    category: '代码级动效与空间',
+    desc: '用声明式 React 与 WebGL 实例矩阵编排高精度产品演示动效与低开销 3D 微缩场景。',
+    link: 'https://www.remotion.dev/',
+    tag: '60fps 视觉工程',
   },
 ];
 ---
 
-<Layout title="AI 工具与生产力推荐 | 磊大大の小栈">
-  <div class="py-6 space-y-8 max-w-4xl mx-auto">
-    <a
-      href="/tools"
-      class="inline-flex items-center gap-1.5 text-xs font-mono text-charcoal-100 dark:text-cream-400 hover:text-terracotta transition-colors"
-    >
-      <ArrowLeft class="w-3.5 h-3.5" />
-      返回工具箱
-    </a>
-
-    <div>
-      <div class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-terracotta mb-2 font-semibold">
+<Layout
+  title="私藏生产力工具栈 | 磊大大 · Orbital Sanctuary"
+  description="经过真实 FDE 前线交付与产品架构实践验证的主力 AI 工具清单。"
+  galleryShell={true}
+  spaceLabel="私藏推荐"
+  backHref="/tools"
+  backLabel="返回造物桌面"
+  fullWidth={true}
+  hideFooter={true}
+>
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-28 space-y-10">
+    <header class="space-y-2.5 pb-7 border-b border-stone-900/12 dark:border-white/10">
+      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C85A32] dark:text-[#E8744A] inline-flex items-center gap-1.5 font-semibold">
         <Sparkles class="w-3.5 h-3.5" />
-        Curated Toolstack
+        <span>Field-Tested Toolstack · 2026 Edition</span>
       </div>
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-DEFAULT dark:text-cream-50">
-        AI 工具与生产力推荐
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
+        私藏 AI 与工程生产力推荐
       </h1>
-      <p class="mt-2 text-xs sm:text-sm text-charcoal-100 dark:text-cream-300 leading-relaxed font-serif">
-        经过真实工程实践与产品交付验证的优质工具栈。
+      <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
+        只保留在真实企业交付、原型冲刺与知识沉淀中高频使用的六件高杠杆利器。
       </p>
-    </div>
+    </header>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {recommendedTools.map((tool) => (
+      {recommendedTools.map((tool, idx) => (
         <a
           href={tool.link}
           target="_blank"
-          rel="noreferrer"
-          class="group p-6 rounded-3xl glass border border-charcoal-500/10 dark:border-white/10 hover:border-terracotta/40 dark:hover:border-terracotta/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          rel="noopener noreferrer"
+          class="group p-6 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 hover:border-[#C85A32]/50 shadow-[0_12px_32px_-16px_rgba(28,25,23,0.14)] hover:-translate-y-0.5 transition-all duration-300 flex gap-5 items-start"
         >
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-cream-200/80 dark:bg-obsidian-border text-[11px] font-mono text-charcoal-200 dark:text-cream-300">
-                {tool.category}
-              </span>
-              <span class="text-xs font-mono text-terracotta font-medium">
-                {tool.tag}
-              </span>
-            </div>
-
-            <h3 class="font-serif text-xl font-bold text-charcoal-DEFAULT dark:text-cream-50 group-hover:text-terracotta transition-colors">
-              {tool.name}
-            </h3>
-
-            <p class="mt-2 text-xs sm:text-sm text-charcoal-100 dark:text-cream-300 leading-relaxed">
-              {tool.desc}
-            </p>
+          {/* Bespoke Geometric Line-Art Emblem */}
+          <div class="shrink-0 w-20 h-20 rounded-2xl bg-[#0E121C] border border-white/10 grid place-items-center overflow-hidden">
+            <svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
+              <path d="M0 20H80M0 40H80M0 60H80M20 0V80M40 0V80M60 0V80" stroke="#94A3B8" stroke-opacity="0.1" />
+              {idx % 3 === 0 && (
+                <g stroke="#F07152" stroke-width="1.5">
+                  <rect x="18" y="20" width="44" height="40" rx="7" fill="#182032" />
+                  <path d="M27 35 L35 41 L27 47 M39 47 H51" stroke="#5EEAD4" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              )}
+              {idx % 3 === 1 && (
+                <g transform="translate(40,40)">
+                  <circle cx="0" cy="0" r="22" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="3 3" />
+                  <polygon points="0,-15 14,10 -14,10" stroke="#FBBF24" stroke-width="1.5" fill="#FBBF24" fill-opacity="0.15" />
+                  <circle cx="0" cy="2" r="3.5" fill="#F07152" />
+                </g>
+              )}
+              {idx % 3 === 2 && (
+                <g transform="translate(40,40)">
+                  <rect x="-18" y="-18" width="36" height="36" rx="8" transform="rotate(15)" stroke="#5EEAD4" stroke-width="1.4" />
+                  <circle cx="-8" cy="-6" r="3" fill="#F07152" />
+                  <circle cx="10" cy="-4" r="3" fill="#38BDF8" />
+                  <circle cx="2" cy="10" r="3" fill="#FDE047" />
+                  <path d="M-8 -6 L10 -4 L2 10 Z" stroke="#E2E8F0" stroke-opacity="0.5" />
+                </g>
+              )}
+            </svg>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-charcoal-500/10 dark:border-white/10 flex items-center justify-between text-xs font-mono text-terracotta">
-            <span>前往官方站点</span>
-            <ExternalLink class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <div class="min-w-0 flex-1 space-y-2">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+              <span class="px-2 py-0.5 rounded-md bg-stone-900/[0.05] dark:bg-white/[0.08] text-stone-600 dark:text-stone-300">
+                {tool.category}
+              </span>
+              <span class="text-[#C85A32] dark:text-[#E8744A] font-semibold">{tool.tag}</span>
+            </div>
+            <h2 class="font-serif text-lg sm:text-xl font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] transition-colors inline-flex items-center gap-1.5">
+              <span>{tool.name}</span>
+              <ExternalLink class="w-3.5 h-3.5 opacity-45 group-hover:opacity-100" />
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              {tool.desc}
+            </p>
           </div>
         </a>
       ))}
     </div>
+
+    <!-- Curated Design & Visual Bookmarks -->
+    <section class="pt-4 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-900/10 dark:border-white/10 pb-3">
+        <div class="font-mono text-xs uppercase tracking-[0.18em] text-[#C85A32] dark:text-[#E8744A] font-semibold">
+          ✦ 精选设计资源与配色书签 · Visual Bookmarks
+        </div>
+        <a href="/links" class="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-[#C85A32] transition-colors">
+          查看全部 102+ 站点 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a
+          href="https://gradientshub.com/gradient-generator"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group p-4 rounded-2xl bg-white/80 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 hover:border-[#C85A32]/50 transition-all duration-300 flex items-center gap-4 hover:-translate-y-0.5"
+        >
+          <div
+            class="w-14 h-14 rounded-xl shrink-0 border border-white/20 shadow-inner transition-transform duration-500 group-hover:scale-105"
+            style="background: radial-gradient(circle at 20% 20%, #F07152, transparent 58%), radial-gradient(circle at 80% 30%, #38BDF8, transparent 55%), linear-gradient(135deg, #1E1B4B 0%, #312E81 52%, #0F172A 100%);"
+          />
+          <div class="min-w-0 flex-1">
+            <div class="font-serif text-base font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] inline-flex items-center gap-1 truncate">
+              <span>GradientsHub 渐变生成器</span>
+              <ExternalLink class="w-3 h-3 opacity-50 shrink-0" />
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
+              CSS / Tailwind 渐变与网纹背景生成器，支持渐变文字与一键复制代码。
+            </p>
+          </div>
+        </a>
+
+        <a
+          href="https://www.color4bg.com/zh-hans/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group p-4 rounded-2xl bg-white/80 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 hover:border-[#C85A32]/50 transition-all duration-300 flex items-center gap-4 hover:-translate-y-0.5"
+        >
+          <div
+            class="w-14 h-14 rounded-xl shrink-0 border border-white/20 shadow-inner transition-transform duration-500 group-hover:scale-105"
+            style="background: conic-gradient(from 140deg at 50% 50%, #F59E0B, #EC4899, #6366F1, #14B8A6, #F59E0B);"
+          />
+          <div class="min-w-0 flex-1">
+            <div class="font-serif text-base font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] inline-flex items-center gap-1 truncate">
+              <span>Color4bg 抽象流光背景</span>
+              <ExternalLink class="w-3 h-3 opacity-50 shrink-0" />
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
+              多色抽象动态背景生成与高帧率视频/图片导出工具。
+            </p>
+          </div>
+        </a>
+
+        <a
+          href="https://brandingcolors.net/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group p-4 rounded-2xl bg-white/80 dark:bg-white/[0.03] border border-stone-900/10 dark:border-white/10 hover:border-[#C85A32]/50 transition-all duration-300 flex items-center gap-4 hover:-translate-y-0.5"
+        >
+          <div class="w-14 h-14 rounded-xl shrink-0 border border-stone-900/10 dark:border-white/15 overflow-hidden grid grid-cols-2 grid-rows-2 transition-transform duration-500 group-hover:scale-105">
+            <span class="bg-[#D97757]" />
+            <span class="bg-[#1C1917]" />
+            <span class="bg-[#5EEAD4]" />
+            <span class="bg-[#FBBF24]" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-serif text-base font-semibold text-[#1C1917] dark:text-[#F5F2EB] group-hover:text-[#C85A32] dark:group-hover:text-[#E8744A] inline-flex items-center gap-1 truncate">
+              <span>Branding Colors 品牌色板</span>
+              <ExternalLink class="w-3 h-3 opacity-50 shrink-0" />
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
+              手工精选的经典品牌与产品系统配色方案灵感库。
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
   </div>
 </Layout>

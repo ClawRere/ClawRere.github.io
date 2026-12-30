@@ -1,8 +1,16 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { CommandCompass } from '@/components/ui/CommandCompass';
 import { MusicLounge } from '@/components/entertain/MusicLounge';
 ---
 
-<Layout title="音乐馆 | 磊大大の小栈" hideFooter={true} fullWidth={true}>
+<Layout
+  title="暗金黑胶音乐馆 | 磊大大 · Orbital Sanctuary"
+  description="沉浸式粒子河流与 3D 歌词律动试听室。"
+  immersiveHome={true}
+  hideFooter={true}
+  fullWidth={true}
+>
+  <CommandCompass client:load showInlineHud={false} />
   <MusicLounge client:load />
 </Layout>

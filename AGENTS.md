@@ -118,3 +118,53 @@ author: "Larry"
   - 正文与界面：`font-sans`（苹果极简无衬线体）
   - 代码与元数据：`font-mono`（JetBrains Mono 等宽字体）
 - **图片防破损机制**：所有图片渲染优先使用 `src/components/ui/ImageWithFallback.tsx`，当图片加载失败或 URL 空缺时自动平滑回退到高清抽象光影封面。
+
+---
+
+## 🔌 4. Agent 文章直发与增量更新 API（Bearer Token 鉴权）
+
+为了支持外部 AI Agent（如 OpenClaw、Claude Code、Cursor、自动化日报/季刊流水线）以及站内 `QuickPostButton` 免手改代码直发或追加更新文章，项目内置零依赖鉴权 API 服务（OpenAPI 规范见 `/agent-api-openapi.json`）：
+
+### 启动与查看 Token
+```bash
+# 启动本地 Agent 文章 API（默认监听 http://127.0.0.1:4322）
+npm run api
+
+# 查看当前持久化的 Bearer Token（保存于已加入 .gitignore 的 .agent-api-token.json）
+npm run api:token
+
+# 轮换生成新 Token
+npm run api:rotate
+```
+
+### 核心接口调用示例
+1. **新建或全量更新文章（`POST /api/v1/posts`）**
+```bash
+curl -X POST http://127.0.0.1:4322/api/v1/posts \
+  -H "Authorization: Bearer <YOUR_AGENT_API_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "slug": "agent-eval-notes",
+    "title": "Agent 线上评测闭环手记",
+    "description": "从离线黄金集到生产环境灰度采样。",
+    "categories": ["AI 产品思考", "FDE"],
+    "tags": ["Agent", "Evals"],
+    "content": "## 1. 核心指标\n\n正文支持标准 Markdown 与内嵌 SVG 架构图...",
+    "mode": "upsert",
+    "autoBuild": true
+  }'
+```
+
+2. **向已有文章增量补充章节（`PATCH /api/v1/posts/:slug`）**
+```bash
+curl -X PATCH http://127.0.0.1:4322/api/v1/posts/agent-eval-notes \
+  -H "Authorization: Bearer <YOUR_AGENT_API_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appendContent": "## 2. 补充实验数据\n\n新增一节线上回放对比结论。",
+    "autoBuild": false
+  }'
+```
+
+3. **纯云端无本地进程直发（GitHub Contents API 远端方案）**
+若在无本地守护进程的云端 Agent 环境更新线上 GitHub Pages，可直接调用 `PUT https://api.github.com/repos/ClawRere/ClawRere.github.io/contents/src/content/posts/<slug>.md`（携带 GitHub Fine-Grained PAT，`contents: write` 权限），推送后 `.github/workflows/deploy.yml` 会自动触发构建上线。

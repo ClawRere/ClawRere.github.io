@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#101522"/>
+  <circle cx="740" cy="180" r="210" fill="#38BDF8" fill-opacity="0.14"/>
+  <g transform="translate(76,94)" font-family="ui-monospace, monospace">
+    <rect width="194" height="28" rx="14" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8"/>
+    <text x="97" y="18" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700">300,000+ PARTICIPANTS</text>
+    <text x="0" y="84" fill="#F8FAFC" font-family="Georgia, serif" font-size="40" font-weight="700">之江汇寒暑假公益课堂</text>
+    <text x="0" y="124" fill="#94A3B8" font-size="16">省级教育平台 × 名师学校 × 生态赞助四方闭环</text>
+  </g>
+  <g transform="translate(520,130)" font-family="ui-monospace, monospace" font-size="12">
+    <rect x="0" y="0" width="160" height="84" rx="14" fill="#182238" stroke="#38BDF8"/>
+    <text x="80" y="47" text-anchor="middle" fill="#E2E8F0" font-weight="700">省级教育平台</text>
+    <rect x="200" y="0" width="160" height="84" rx="14" fill="#182238" stroke="#5EEAD4"/>
+    <text x="280" y="47" text-anchor="middle" fill="#5EEAD4" font-weight="700">一线名师供给</text>
+    <rect x="0" y="136" width="160" height="84" rx="14" fill="#182238" stroke="#FBBF24"/>
+    <text x="80" y="183" text-anchor="middle" fill="#FDE68A" font-weight="700">合作学校动员</text>
+    <rect x="200" y="136" width="160" height="84" rx="14" fill="#251918" stroke="#F07152"/>
+    <text x="280" y="183" text-anchor="middle" fill="#F07152" font-weight="700">生态奖品激励</text>
+    <path d="M160 42H200M80 84V136M280 84V136M160 178H200" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+</svg>

@@ -594,4 +594,45 @@
       syncStickyNav();
     }
   }
+
+  // 10. Global Floating Return-to-Main-Site Pill across all /resume/*.html pages
+  if (!document.getElementById('resume-back-home-pill')) {
+    const backPill = document.createElement('a');
+    backPill.id = 'resume-back-home-pill';
+    backPill.href = '/';
+    backPill.setAttribute('aria-label', '返回主站引力星轨');
+    backPill.innerHTML = '<span style="width:16px;height:16px;border-radius:999px;background:#1F1B16;color:#FFFDF7;display:grid;place-items:center;font-size:9px;font-weight:700;">Y</span><span>主站</span>';
+    Object.assign(backPill.style, {
+      position: 'fixed',
+      left: '16px',
+      top: '16px',
+      zIndex: '48',
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '6px',
+      padding: '8px 14px',
+      borderRadius: '999px',
+      background: 'rgba(255, 253, 247, 0.92)',
+      color: '#1F1B16',
+      border: '1px solid rgba(31, 27, 22, 0.14)',
+      boxShadow: '0 8px 24px rgba(31, 27, 22, 0.10)',
+      backdropFilter: 'blur(12px)',
+      WebkitBackdropFilter: 'blur(12px)',
+      fontSize: '12px',
+      fontWeight: '600',
+      textDecoration: 'none',
+      transition: 'transform 0.22s ease, border-color 0.22s ease, color 0.22s ease',
+    });
+    backPill.addEventListener('mouseenter', () => {
+      backPill.style.transform = 'translateY(-2px)';
+      backPill.style.borderColor = '#D94F22';
+      backPill.style.color = '#D94F22';
+    });
+    backPill.addEventListener('mouseleave', () => {
+      backPill.style.transform = 'translateY(0)';
+      backPill.style.borderColor = 'rgba(31, 27, 22, 0.14)';
+      backPill.style.color = '#1F1B16';
+    });
+    document.body.appendChild(backPill);
+  }
 })();

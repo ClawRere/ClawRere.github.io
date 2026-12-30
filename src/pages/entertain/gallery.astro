@@ -3,8 +3,12 @@ import Layout from '@/layouts/Layout.astro';
 import { GalleryExplorer } from '@/components/entertain/GalleryExplorer';
 ---
 
-<Layout title="图库与壁纸画廊 | 磊大大の小栈" sideTitle="壁纸与图库">
-  <div class="py-6">
-    <GalleryExplorer client:load />
-  </div>
+<Layout
+  title="沉浸壁纸暗房 | 磊大大 · Orbital Sanctuary"
+  description="全屏无边框光影壁纸暗房与 35mm 胶片滚轴，支持一键设为星轨氛围底景与 H 键纯享模式。"
+  immersiveHome={true}
+  hideFooter={true}
+  fullWidth={true}
+>
+  <GalleryExplorer client:load />
 </Layout>

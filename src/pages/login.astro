@@ -3,8 +3,13 @@ import Layout from '@/layouts/Layout.astro';
 import { LoginForm } from '@/components/auth/LoginForm';
 ---
 
-<Layout title="系统登录 | 磊大大の小栈">
-  <div class="py-12">
+<Layout
+  title="系统登录 | 磊大大 · Orbital Sanctuary"
+  galleryShell={true}
+  spaceLabel="系统登录"
+  hideFooter={true}
+>
+  <div class="py-12 pb-24">
     <LoginForm client:load />
   </div>
 </Layout>

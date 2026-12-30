@@ -1,601 +1,541 @@
 [
   {
     "title": "猫咪互动",
-    "path": "/effects/lovely_cat",
+    "path": "/effects/lovely_cat/index.html",
     "image": "",
     "category": "趣味动效"
-  },
-  {
-    "title": "秘密涂鸦",
-    "path": "/effects/secret_graffiti",
-    "image": "",
-    "category": "趣味动效"
-  },
-  {
-    "title": "纸飞机飞行",
-    "path": "/effects/airplane_fly",
-    "image": "",
-    "category": "3D视觉"
-  },
-  {
-    "title": "我的世界角色图鉴",
-    "path": "/effects/minecraft_scene",
-    "image": "",
-    "category": "互动游戏"
-  },
-  {
-    "title": "柴犬动画",
-    "path": "/effects/shiba_inu",
-    "image": "",
-    "category": "趣味动效"
-  },
-  {
-    "title": "ISO 毛玻璃卡片",
-    "path": "/effects/iso_frosted_glass",
-    "image": "",
-    "category": "UI交互"
-  },
-  {
-    "title": "黑洞入口",
-    "path": "/effects/black_hole",
-    "image": "",
-    "category": "3D视觉"
-  },
-  {
-    "title": "滑冰兔子",
-    "path": "/effects/skating_rabbit",
-    "image": "",
-    "category": "趣味动效"
-  },
-  {
-    "title": "海边灯塔",
-    "path": "/effects/lighthouse",
-    "image": "",
-    "category": "3D视觉"
   },
   {
     "title": "邮箱订阅邮筒旗帜",
-    "path": "/effects/mailbox_subscribe",
+    "path": "/effects/mailbox_subscribe/index.html",
     "image": "",
     "category": "UI交互"
   },
   {
     "title": "CSS 动态渐变动画合集",
-    "path": "/effects/gradient_animations",
+    "path": "/effects/gradient_animations/index.html",
     "image": "",
     "category": "UI交互"
   },
   {
     "title": "3D 悬浮视差卡片",
-    "path": "/effects/parallax_cards",
+    "path": "/effects/parallax_cards/index.html",
     "image": "",
     "category": "UI交互"
   },
   {
     "title": "脉冲烟花爱心点赞",
-    "path": "/effects/heart_like",
+    "path": "/effects/heart_like/index.html",
     "image": "",
     "category": "UI交互"
   },
   {
     "title": "3D 鼠标倾斜与跑马灯",
-    "path": "/effects/tilt_marquee_card",
+    "path": "/effects/tilt_marquee_card/index.html",
     "image": "",
     "category": "UI交互"
   },
   {
     "title": "阅后即焚粒子焚烧",
-    "path": "/effects/burn_particles",
+    "path": "/effects/burn_particles/index.html",
     "image": "",
     "category": "趣味动效"
   },
   {
     "title": "生态天气留言卡片",
-    "path": "/effects/eco_weather_cards",
+    "path": "/effects/eco_weather_cards/index.html",
     "image": "",
     "category": "趣味动效"
   },
   {
     "title": "拉花卡布奇诺",
-    "path": "/effects/cappuccino",
+    "path": "/effects/cappuccino/index.html",
     "image": "",
     "category": "趣味动效"
   },
   {
     "title": "兰博小猪加载",
-    "path": "/effects/rambo_pig_loding",
+    "path": "/effects/rambo_pig_loding/index.html",
     "image": "",
     "category": "加载动画"
   },
   {
     "title": "大叔眨眼追踪",
-    "path": "/effects/uncle_eyes",
+    "path": "/effects/uncle_eyes/index.html",
     "image": "",
     "category": "趣味动效"
   },
   {
     "title": "海底泡泡多角鱼",
-    "path": "/effects/fishes",
+    "path": "/effects/fishes/index.html",
     "image": "https://mmbiz.qpic.cn/mmbiz_gif/iaVb9cSjKNDdU8kPStZt1xPhTDxBicicmic3ZPXs1sib0lj1hicdg7ddgJtFX77WUxWlNs9CwP2xf1rWoSMACUFYIicFg/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
     "category": "趣味动效"
   },
   {
     "title": "万圣节礼物盒子",
-    "path": "/effects/halloween",
+    "path": "/effects/halloween/index.html",
     "image": "https://mmbiz.qpic.cn/mmbiz_gif/R3U8DGGYpXGwgNIQicXyEVZqhibibqol5Eu8MwTKzrPwwjTJVqo3RAM0uCrqPtRe8nSoymMBayo8nM02bS5pR51XQ/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
     "category": "趣味动效"
   },
   {
     "title": "生一群熊猫玩玩",
-    "path": "/effects/get_pandas",
+    "path": "/effects/get_pandas/index.html",
     "image": "https://mmbiz.qpic.cn/sz_mmbiz_gif/dDmpM78CC6jEApyDiaWdRmb8AuQAIS6fVaqibXRRjTT0G6bbqQsb1kKkBmBJ7ZJ9GKTbLfHpmTC4oOpzMBbTzdgQ/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1",
     "category": "趣味动效"
   },
   {
     "title": "小黄人",
-    "path": "/effects/yellow_boy",
+    "path": "/effects/yellow_boy/index.html",
     "image": "https://mmbiz.qpic.cn/mmbiz_png/kQx1dbviap4XOoep3iazxBFnpRhb4uA07v0iamX6oIFricz479TIliaAfIcL8JkW6H0KJ3OTbek4EVS6EwsUWz1Gib1Q/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1",
     "category": "趣味动效"
   },
   {
     "title": "巫师加载",
-    "path": "/effects/wizard_loading",
+    "path": "/effects/wizard_loading/index.html",
     "image": "https://mmbiz.qpic.cn/mmbiz_gif/iaVb9cSjKNDdolHo2ODbZVXDNZBpRib4XiauK5fiaqr2SIxjMWPqU3TvRXfV9Qr1XxtquicRXcQ1dNRoA3e9z5ZPLyg/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
     "category": "加载动画"
   },
   {
     "title": "卫生纸开关",
-    "path": "/effects/t_paper_butoom",
+    "path": "/effects/t_paper_butoom/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202411021436974.png",
     "category": "UI交互"
   },
   {
     "title": "有趣的小星星",
-    "path": "/effects/cute_star",
+    "path": "/effects/cute_star/index.html",
     "image": "https://mmbiz.qpic.cn/sz_mmbiz_gif/iboghYD5pWrHX7qkZiarCdcmiawHHHmgfT4B7sGTrqib90ExiaKD4ia6DHKWV0bum7hSQQsGHDmRCnjLdJxajVdpDOcQ/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1",
     "category": "趣味动效"
   },
   {
     "title": "彩色卡片",
-    "path": "/effects/color_cards",
+    "path": "/effects/color_cards/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131435586.png",
     "category": "趣味动效"
   },
   {
     "title": "嘻嘻不嘻嘻狗狗版",
-    "path": "/effects/happy_dog_button",
+    "path": "/effects/happy_dog_button/index.html",
     "image": "https://mmbiz.qpic.cn/sz_mmbiz_gif/dDmpM78CC6heD7QLDXIvicvX9w0Nl4OruSibqUkRdCXOqHG9j3f8cFQ61nYoJq1tnAexT7O35rnGPfM8dF9wOEcQ/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1",
     "category": "UI交互"
   },
   {
     "title": "炫彩键盘",
-    "path": "/effects/cool_keyboard",
+    "path": "/effects/cool_keyboard/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131431366.png",
     "category": "趣味动效"
   },
   {
     "title": "彩色数字时钟",
-    "path": "/effects/colorful_clock",
+    "path": "/effects/colorful_clock/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131429118.png",
     "category": "实用组件"
   },
   {
     "title": "阴天与晴天",
-    "path": "/effects/sun_cloud_button",
+    "path": "/effects/sun_cloud_button/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131428219.png",
     "category": "UI交互"
   },
   {
     "title": "灯光追踪",
-    "path": "/effects/light_flow",
+    "path": "/effects/light_flow/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131427409.png",
     "category": "趣味动效"
   },
   {
     "title": "3D警车模型",
-    "path": "/effects/3d_police_car",
+    "path": "/effects/3d_police_car/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131425260.png",
     "category": "3D视觉"
   },
   {
     "title": "漏水的水龙头",
-    "path": "/effects/faucet_unlock",
+    "path": "/effects/faucet_unlock/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202410131424620.png",
     "category": "趣味动效"
   },
   {
     "title": "穿越太空的火箭",
-    "path": "/effects/rocket_flying",
+    "path": "/effects/rocket_flying/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409141421409.png",
     "category": "趣味动效"
   },
   {
     "title": "会滑行的小球",
-    "path": "/effects/slide_ball",
+    "path": "/effects/slide_ball/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409112031329.png",
     "category": "趣味动效"
   },
   {
     "title": "线性切换",
-    "path": "/effects/liner_buttom",
+    "path": "/effects/liner_buttom/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409112030968.png",
     "category": "趣味动效"
   },
   {
     "title": "战斗机出击",
-    "path": "/effects/helicopter_fighting",
+    "path": "/effects/helicopter_fighting/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409112029514.png",
     "category": "趣味动效"
   },
   {
     "title": "路径动画复选框",
-    "path": "/effects/checkbox",
+    "path": "/effects/checkbox/index.html",
     "image": "https://mmbiz.qpic.cn/mmbiz_gif/R3U8DGGYpXHXI1zIU36RpMac8SJvSMtzyD9yqB9Pwvh1BnWSYVRrMeLDLzOVEMUmVVQx6zJLn8YJZSYKNYLaTg/640?wx_fmt=gif&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
     "category": "UI交互"
   },
   {
     "title": "煎锅加载",
-    "path": "/effects/cooking_loading",
+    "path": "/effects/cooking_loading/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409061220393.png",
     "category": "加载动画"
   },
   {
     "title": "动画表情评分",
-    "path": "/effects/animated_emoticons",
+    "path": "/effects/animated_emoticons/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409061217459.png",
     "category": "趣味动效"
   },
   {
     "title": "别捅马蜂窝",
-    "path": "/effects/bee_hive",
+    "path": "/effects/bee_hive/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409061047295.png",
     "category": "趣味动效"
   },
   {
-    "title": "彩虹猪加载",
-    "path": "/effects/rambo_pig_loding",
-    "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090007988.png",
-    "category": "加载动画"
-  },
-  {
     "title": "动态搜索框",
-    "path": "/effects/search_box_dynamic",
+    "path": "/effects/search_box_dynamic/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090007983.png",
     "category": "UI交互"
   },
   {
     "title": "内凹导航栏",
-    "path": "/effects/navigation_bar_recessed",
+    "path": "/effects/navigation_bar_recessed/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090014348.png",
     "category": "UI交互"
   },
   {
     "title": "罗盘时钟",
-    "path": "/effects/compass_clock",
+    "path": "/effects/compass_clock/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090020940.png",
     "category": "实用组件"
   },
   {
     "title": "日夜交替",
-    "path": "/effects/day_night_change",
+    "path": "/effects/day_night_change/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090020217.png",
     "category": "趣味动效"
   },
   {
     "title": "烟花模拟器",
-    "path": "/effects/fireworks",
+    "path": "/effects/fireworks/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090020957.png",
     "category": "趣味动效"
   },
   {
     "title": "嘻嘻不嘻嘻",
-    "path": "/effects/happy_button",
+    "path": "/effects/happy_button/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090019278.png",
     "category": "UI交互"
   },
   {
     "title": "灯光效果按钮",
-    "path": "/effects/lighting_button",
+    "path": "/effects/lighting_button/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090019535.png",
     "category": "UI交互"
   },
   {
     "title": "线性灯光文字",
-    "path": "/effects/lighting_text",
+    "path": "/effects/lighting_text/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090018031.png",
     "category": "趣味动效"
   },
   {
     "title": "爱心柯基❤",
-    "path": "/effects/lovely_dog",
+    "path": "/effects/lovely_dog/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090019689.png",
     "category": "趣味动效"
   },
   {
     "title": "图片悬停组件",
-    "path": "/effects/pic_floating",
+    "path": "/effects/pic_floating/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408090018182.png",
     "category": "趣味动效"
   },
   {
     "title": "手风琴效果扩展",
-    "path": "/effects/accordion_icon_expands",
+    "path": "/effects/accordion_icon_expands/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171408766.png",
     "category": "趣味动效"
   },
   {
     "title": "蜡烛吹灭动画",
-    "path": "/effects/candle_bg",
+    "path": "/effects/candle_bg/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171409469.png",
     "category": "趣味动效"
   },
   {
     "title": "喵星人与洗衣机的快乐时光",
-    "path": "/effects/cat_loding",
+    "path": "/effects/cat_loding/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171410423.png",
     "category": "加载动画"
   },
   {
     "title": "小幽灵盯着我的鼠标怎么办",
-    "path": "/effects/ghost_bg",
+    "path": "/effects/ghost_bg/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171414983.png",
     "category": "趣味动效"
   },
   {
     "title": "马里奥&坦克大战加载",
-    "path": "/effects/mario_tanke_loding",
+    "path": "/effects/mario_tanke_loding/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171418554.png",
     "category": "加载动画"
   },
   {
     "title": "边缘融合加载组件",
-    "path": "/effects/merge_loding",
+    "path": "/effects/merge_loding/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171418233.png",
     "category": "加载动画"
   },
   {
     "title": "星际旋转",
-    "path": "/effects/solar_animation",
+    "path": "/effects/solar_animation/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171420600.png",
     "category": "趣味动效"
   },
   {
     "title": "天气盒子",
-    "path": "/effects/weather_box",
+    "path": "/effects/weather_box/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171429730.png",
     "category": "UI交互"
   },
   {
     "title": "通用天气特效",
-    "path": "/effects/weather_normal",
+    "path": "/effects/weather_normal/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171431087.png",
     "category": "趣味动效"
   },
   {
     "title": "简约登录注册表单",
-    "path": "/effects/login_regist_page",
+    "path": "/effects/login_regist_page/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408171603505.png",
     "category": "趣味动效"
   },
   {
     "title": "右键菜单案例",
-    "path": "/effects/right_menu_multi",
+    "path": "/effects/right_menu_multi/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408181438209.png",
     "category": "趣味动效"
   },
   {
     "title": "开灯！关灯！",
-    "path": "/effects/light_on_off",
+    "path": "/effects/light_on_off/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408181438685.png",
     "category": "趣味动效"
   },
   {
     "title": "禁止打开盖子",
-    "path": "/effects/open_lid",
+    "path": "/effects/open_lid/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408181443027.png",
     "category": "趣味动效"
   },
   {
     "title": "霓虹灯背景魔术卡",
-    "path": "/effects/magic_card",
+    "path": "/effects/magic_card/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408181446212.png",
     "category": "趣味动效"
   },
   {
     "title": "虚拟键盘",
-    "path": "/effects/keybord_vertual",
+    "path": "/effects/keybord_vertual/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408191525656.png",
     "category": "趣味动效"
   },
   {
     "title": "四叶草布局特效",
-    "path": "/effects/four_leaf_clover_card",
+    "path": "/effects/four_leaf_clover_card/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408191527811.png",
     "category": "趣味动效"
   },
   {
     "title": "鼠标粒子特效",
-    "path": "/effects/mouse_effect",
+    "path": "/effects/mouse_effect/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408221048686.png",
     "category": "趣味动效"
   },
   {
     "title": "萤火虫按钮",
-    "path": "/effects/fireflies_button",
+    "path": "/effects/fireflies_button/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251609915.png",
     "category": "UI交互"
   },
   {
     "title": "好看的摆钟",
-    "path": "/effects/pendulum_clock",
+    "path": "/effects/pendulum_clock/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251609644.png",
     "category": "实用组件"
   },
   {
     "title": "抓蝴蝶",
-    "path": "/effects/catch_butterfly",
+    "path": "/effects/catch_butterfly/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251622475.png",
     "category": "趣味动效"
   },
   {
     "title": "会跳舞的花朵",
-    "path": "/effects/dancing-flower",
+    "path": "/effects/dancing-flower/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251739657.png",
     "category": "趣味动效"
   },
   {
     "title": "老爷爷拄拐杖",
-    "path": "/effects/old_man_walking_loding",
+    "path": "/effects/old_man_walking_loding/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251740223.png",
     "category": "加载动画"
   },
   {
     "title": "人群流动模拟动画",
-    "path": "/effects/canvas_crowd",
+    "path": "/effects/canvas_crowd/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251814461.png",
     "category": "趣味动效"
   },
   {
     "title": "碰撞检测穿马路动画游戏",
-    "path": "/effects/impac_checking_game",
+    "path": "/effects/impac_checking_game/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251822737.png",
     "category": "互动游戏"
   },
   {
     "title": "3D鼠标滑过动画",
-    "path": "/effects/3d_background",
+    "path": "/effects/3d_background/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251840965.png",
     "category": "3D视觉"
   },
   {
     "title": "漩涡样式的Loading加载动画",
-    "path": "/effects/swirl_loading",
+    "path": "/effects/swirl_loading/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251842455.png",
     "category": "加载动画"
   },
   {
     "title": "图片切换动画",
-    "path": "/effects/image_animation",
+    "path": "/effects/image_animation/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251850308.png",
     "category": "趣味动效"
   },
   {
     "title": "动画表情",
-    "path": "/effects/face_expression",
+    "path": "/effects/face_expression/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251913197.png",
     "category": "趣味动效"
   },
   {
     "title": "青蛙表情",
-    "path": "/effects/frog_expression",
+    "path": "/effects/frog_expression/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251913725.png",
     "category": "趣味动效"
   },
   {
-    "title": "太阳系行星运行动画",
-    "path": "/effects/solar_animation",
-    "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251950468.png",
-    "category": "趣味动效"
-  },
-  {
     "title": "模拟自行车行驶",
-    "path": "/effects/bike_running",
+    "path": "/effects/bike_running/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251951345.png",
     "category": "趣味动效"
   },
   {
     "title": "蓝蝴蝶",
-    "path": "/effects/blue_butterfly",
+    "path": "/effects/blue_butterfly/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251953299.png",
     "category": "趣味动效"
   },
   {
     "title": "下雨动画",
-    "path": "/effects/rain_movie",
+    "path": "/effects/rain_movie/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408251958805.png",
     "category": "趣味动效"
   },
   {
     "title": "天气动画",
-    "path": "/effects/weather_icon",
+    "path": "/effects/weather_icon/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408252003618.png",
     "category": "趣味动效"
   },
   {
     "title": "小蜜蜂",
-    "path": "/effects/bee",
+    "path": "/effects/bee/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408252004620.png",
     "category": "趣味动效"
   },
   {
     "title": "简易版仿超级玛丽小游戏",
-    "path": "/effects/simple_mario_game",
+    "path": "/effects/simple_mario_game/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408252005494.png",
     "category": "互动游戏"
   },
   {
     "title": "赛车游戏",
-    "path": "/effects/car_racing_game",
+    "path": "/effects/car_racing_game/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408252015601.png",
     "category": "互动游戏"
   },
   {
     "title": "打字效果",
-    "path": "/effects/typing_text",
+    "path": "/effects/typing_text/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408261920039.png",
     "category": "趣味动效"
   },
   {
     "title": "随机设备加载组件",
-    "path": "/effects/random_device_loding",
+    "path": "/effects/random_device_loding/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408281509884.png",
     "category": "加载动画"
   },
   {
     "title": "隐式动态侧边栏",
-    "path": "/effects/sidemenu_hide",
+    "path": "/effects/sidemenu_hide/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408281547828.png",
     "category": "趣味动效"
   },
   {
     "title": "可以射击的3D直升机",
-    "path": "/effects/3d_helicopter",
+    "path": "/effects/3d_helicopter/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202408281511956.png",
     "category": "3D视觉"
   },
   {
     "title": "带光按钮",
-    "path": "/effects/button_with_light",
+    "path": "/effects/button_with_light/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409021219735.png",
     "category": "UI交互"
   },
   {
     "title": "霓虹灯",
-    "path": "/effects/neon_lights_button",
+    "path": "/effects/neon_lights_button/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409021221405.png",
     "category": "UI交互"
   },
   {
     "title": "品字加载",
-    "path": "/effects/pin_word_loding",
+    "path": "/effects/pin_word_loding/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409021225663.png",
     "category": "加载动画"
   },
   {
     "title": "萤火虫背景",
-    "path": "/effects/fireflies_background",
+    "path": "/effects/fireflies_background/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409021400855.png",
     "category": "趣味动效"
   },
   {
     "title": "擎天柱",
-    "path": "/effects/optimus_prime",
+    "path": "/effects/optimus_prime/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409021528376.png",
     "category": "趣味动效"
   },
   {
     "title": "组装电脑加载",
-    "path": "/effects/laptop_loading",
+    "path": "/effects/laptop_loading/index.html",
     "image": "https://cdn.jsdelivr.net/gh/Eddie-Hyu/picx-images-hosting@master/poster/202409021530116.png",
     "category": "加载动画"
   }
